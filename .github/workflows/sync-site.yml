@@ -1,0 +1,51 @@
+name: Sync tools from the website
+
+# Pulls the published POC Decision pages from aliaraghimd.org and opens a pull request
+# when anything changed, so every tool update is reviewed before it reaches the apps.
+on:
+  workflow_dispatch:
+    inputs:
+      commit_directly:
+        description: Commit the snapshot straight to the selected branch instead of opening a pull request
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 11 * * 1' # Mondays
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run sync
+      - run: npm run build:strict
+      - name: Offline check
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node tests/offline-check.mjs
+      - name: Commit to this branch
+        if: ${{ inputs.commit_directly }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/site
+          git diff --cached --quiet || git commit -m "Sync POC Decision tools from aliaraghimd.org"
+          git push
+      - uses: peter-evans/create-pull-request@v7
+        if: ${{ !inputs.commit_directly }}
+        with:
+          branch: sync/website-tools
+          commit-message: Sync POC Decision tools from aliaraghimd.org
+          title: Sync POC Decision tools from aliaraghimd.org
+          body: |
+            Automated snapshot of the POC Decision page and tools 03–06 from aliaraghimd.org.
+            Review the diff under `sources/site/` before merging; the apps ship exactly what is here.
+          add-paths: sources/site
