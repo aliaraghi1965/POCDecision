@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICU Drug Dosing – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t11" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Concentrations and dose ranges vary by institution: always check against your pharmacy's standard concentrations and the product label.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 11</div>
+    <h1>ICU Drug Dosing</h1>
+    <p>Weight-based infusion calculator for vasopressors, inotropes and sedation (dose ↔ mL/h) · creatinine clearance and renal dose adjustment for common ICU drugs</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="inf" aria-selected="true">1 · Infusions</button>
+    <button role="tab" data-v="renal" aria-selected="false">2 · Renal dosing</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+  <div class="cmain">
+
+  <section data-view="inf">
+    <p class="intro">Pick a drug: the usual concentration fills in and can be changed. Enter a dose to get the pump rate, or a rate to get the dose.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Drug and bag</h2>
+        <div class="row"><div class="fld" style="flex-basis:100%"><label for="drug">Drug</label><select id="drug"></select></div></div>
+        <div class="row">
+          <div class="fld"><label for="amt">Amount in bag</label><div style="display:flex;gap:6px;align-items:center"><input id="amt" type="number" inputmode="decimal"><span id="amtU" class="hint" style="margin:0;white-space:nowrap"></span></div></div>
+          <div class="fld"><label for="vol">Bag volume (mL)</label><input id="vol" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="wt">Weight (kg)</label><input id="wt" type="number" inputmode="decimal"></div>
+        </div>
+        <p class="hint" id="wtHint"></p></div>
+      <div class="card"><h2><span class="step">2</span>Dose or rate</h2>
+        <div class="row">
+          <div class="fld"><label for="dose">Dose (<span id="doseU"></span>)</label><input id="dose" type="number" inputmode="decimal" step="any"></div>
+          <div class="fld"><label for="rate">Rate (mL/h)</label><input id="rate" type="number" inputmode="decimal" step="any"></div>
+        </div>
+        <p class="hint">Fill one; the other is calculated. Clear both to start again.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Infusion</div><div class="bd" id="infOut"></div></div>
+      <div class="card"><h2>Rate table</h2><div class="tw"><table class="mini" id="infTbl"></table></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="renal" hidden>
+    <p class="intro">Cockcroft–Gault creatinine clearance, then usual adult adjustments from product labeling. Not valid with changing creatinine (AKI), on dialysis or CRRT, or with augmented renal clearance; give a full first dose of β-lactams regardless of renal function.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Creatinine clearance</h2>
+        <div class="row">
+          <div class="fld"><label>Sex</label><div class="seg"><label><input type="radio" name="rsex" value="M" checked>Male</label><label><input type="radio" name="rsex" value="F">Female</label></div></div>
+          <div class="fld"><label for="rage">Age (years)</label><input id="rage" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="rwt">Actual weight (kg)</label><input id="rwt" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="rht">Height (cm)</label><input id="rht" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="rcr">Serum creatinine (mg/dL)</label><input id="rcr" type="number" inputmode="decimal" step="0.1"></div>
+        </div>
+        <p class="hint">Weight used: actual if below ideal; ideal if within 20% of ideal; adjusted (IBW + 0.4 × excess) if more than 120% of ideal.</p></div>
+      <div class="card"><h2><span class="step">2</span>Drug</h2>
+        <select id="rdrug"></select>
+        <div id="rTbl" style="margin-top:8px"></div></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Renal function and dose</div><div class="bd" id="renalOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>Devlin JW, et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU (PADIS). <i>Crit Care Med</i> 2018;46:e825–73. Sedative and opioid infusion ranges.</li>
+      <li>Evans L, et al. Surviving Sepsis Campaign 2021. <i>Crit Care Med</i> 2021;49:e1063–143. Vasopressin 0.03 units/min.</li>
+      <li>Khanna A, et al. Angiotensin II for the treatment of vasodilatory shock (ATHOS-3). <i>N Engl J Med</i> 2017;377:419–30. Start 20 ng/kg/min, maximum 80 in the first 3 h, then ≤ 40.</li>
+      <li>Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. <i>Nephron</i> 1976;16:31–41.</li>
+      <li>US prescribing information (FDA labels) for cefepime, meropenem, piperacillin–tazobactam, levofloxacin, acyclovir, fluconazole, levetiracetam, enoxaparin, trimethoprim–sulfamethoxazole and famotidine: renal adjustment tables.</li>
+      <li>Rybak MJ, et al. Therapeutic monitoring of vancomycin for serious MRSA infections: a revised consensus guideline (ASHP/IDSA/PIDS/SIDP). <i>Am J Health Syst Pharm</i> 2020;77:835–64. AUC-guided dosing.</li>
+    </ol></div>
+  </section>
+  </div>
+</div>
+<script src="../../app/tool.js"></script>
+<script>
+(function(){
+var $=PT.$,num=PT.num,fin=Number.isFinite,fmt=PT.fmt;
+/* id, name, amount, amount unit, volume mL, dose unit, usual range [lo, hi], note */
+var DRUGS=[
+ ['ne','Norepinephrine',4,'mg',250,'mcg/kg/min',[0.01,0.5],'Higher doses are used in refractory shock. Peripheral IV acceptable short term with site checks.'],
+ ['epi','Epinephrine',4,'mg',250,'mcg/kg/min',[0.01,0.5],'Watch lactate (β2 effect) and arrhythmias.'],
+ ['vaso','Vasopressin',20,'units',100,'units/min',[0.03,0.04],'Fixed dose, not titrated. SSC 2021: add when NE is 0.25–0.5 mcg/kg/min.'],
+ ['phe','Phenylephrine',50,'mg',250,'mcg/min',[10,200],'Pure α-agonist; may lower cardiac output.'],
+ ['dopa','Dopamine',400,'mg',250,'mcg/kg/min',[2,20],'Not recommended as first line in septic or cardiogenic shock.'],
+ ['dobu','Dobutamine',500,'mg',250,'mcg/kg/min',[2.5,20],'Inotrope; can cause hypotension and tachyarrhythmia.'],
+ ['mil','Milrinone',20,'mg',100,'mcg/kg/min',[0.125,0.75],'Reduce dose in renal impairment; vasodilates.'],
+ ['ang','Angiotensin II',2.5,'mg',500,'ng/kg/min',[20,80],'Start 20; maximum 80 in the first 3 h, then ≤ 40 (ATHOS-3). Give with VTE prophylaxis.'],
+ ['prop','Propofol',1000,'mg',100,'mcg/kg/min',[5,50],'PADIS 5–50 mcg/kg/min. Propofol infusion syndrome risk above ~70 mcg/kg/min (4 mg/kg/h) for > 48 h; check triglycerides. 1.1 kcal/mL.'],
+ ['dex','Dexmedetomidine',400,'mcg',100,'mcg/kg/h',[0.2,1.5],'PADIS 0.2–1.5 mcg/kg/h; bradycardia and hypotension; no loading dose in unstable patients.'],
+ ['mid','Midazolam',100,'mg',100,'mg/kg/h',[0.02,0.1],'PADIS 0.02–0.1 mg/kg/h. Accumulates in renal failure and obesity; benzodiazepines raise delirium risk.'],
+ ['fent','Fentanyl',2500,'mcg',250,'mcg/kg/h',[0.7,10],'PADIS 0.7–10 mcg/kg/h. Use analgesia-first sedation.'],
+ ['hm','Hydromorphone',10,'mg',50,'mg/h',[0.5,3],'PADIS 0.5–3 mg/h.'],
+ ['ket','Ketamine',500,'mg',250,'mg/kg/h',[0.05,0.4],'Analgesic dose range; higher for sedation.']
+];
+var AMT={mg:1000,mcg:1,units:1};          // to mcg (units stay units)
+function perMinFactor(u){return /\/min$/.test(u)?60:1;}  // dose per min → per h
+function doseToMicro(u){return /^mg/.test(u)?1000:/^ng/.test(u)?0.001:1;} // dose unit → mcg (or units)
+$('drug').innerHTML=DRUGS.map(function(d,i){return '<option value="'+i+'">'+d[1]+' · '+d[2]+' '+d[3]+' / '+d[4]+' mL</option>'}).join('');
+var cur=-1,lastEdited='dose';
+function pick(){var d=DRUGS[+$('drug').value];$('amt').value=d[2];$('amtU').textContent=d[3];$('vol').value=d[4];$('doseU').textContent=d[5];$('dose').value='';$('rate').value='';
+  $('wtHint').textContent=/kg/.test(d[5])?'Weight-based: actual body weight is usual for vasopressors; for propofol and dexmedetomidine in obesity many centers use adjusted or ideal body weight.':'This drug is not dosed by weight.';}
+$('drug').addEventListener('change',function(){pick();inf();});
+$('dose').addEventListener('input',function(){lastEdited='dose';});
+$('rate').addEventListener('input',function(){lastEdited='rate';});
+function conc(){var d=DRUGS[+$('drug').value],a=num('amt'),v=num('vol');if(!fin(a)||!fin(v)||v<=0)return NaN;return a*AMT[d[3]]/v;} // mcg (or units) per mL
+function rateFor(dose,d,w,c){var perKg=/kg/.test(d[5]);if(perKg&&!fin(w))return NaN;return dose*doseToMicro(d[5])*(perKg?w:1)*perMinFactor(d[5])/c;}
+function inf(){
+  var d=DRUGS[+$('drug').value],c=conc(),w=num('wt'),perKg=/kg/.test(d[5]),h='';
+  if(!fin(c)){$('infOut').innerHTML='<p class="hint" style="margin:0">Enter the bag contents.</p>';return;}
+  var ctxt=d[3]==='units'?fmt(c,2)+' units/mL':c>=1000?fmt(c/1000,2)+' mg/mL':fmt(c,c<10?2:1)+' mcg/mL';
+  h+='<p style="margin:0"><b>Concentration</b> '+ctxt+'</p>';
+  if(perKg&&!fin(w)) h+='<p class="hint">Enter weight.</p>';
+  var dose=num('dose'),rate=num('rate');
+  if(lastEdited==='dose'&&fin(dose)){var r=rateFor(dose,d,w,c);if(fin(r)){$('rate').value=+r.toPrecision(4);rate=r;}}
+  else if(lastEdited==='rate'&&fin(rate)){var one=rateFor(1,d,w,c);if(fin(one)&&one>0){dose=rate/one;$('dose').value=+dose.toPrecision(3);}}
+  if(fin(dose)&&fin(rate)){
+    var lo=d[6][0],hi=d[6][1],cls=dose>hi*1.0001?'bad':dose<lo*0.999?'warn':'ok';
+    h+='<p class="big" style="margin-top:8px">'+fmt(rate,rate<10?2:1)+' mL/h</p><p style="margin:2px 0 0">= '+(+dose.toPrecision(3))+' '+d[5]+' <span class="pill '+cls+'">'+(cls==='bad'?'above usual range':cls==='warn'?'below usual range':'usual range')+'</span></p>';
+  }
+  h+='<p class="hint">Usual range: '+d[6][0]+'–'+d[6][1]+' '+d[5]+'. '+d[7]+'</p>';
+  $('infOut').innerHTML=h;
+  var steps=[],lo=d[6][0],hi=d[6][1];for(var i=0;i<=6;i++)steps.push(lo+(hi-lo)*i/6);
+  $('infTbl').innerHTML='<tr><th>'+d[5]+'</th><th>mL/h</th></tr>'+steps.map(function(s){var r=rateFor(s,d,w,c);return '<tr><td>'+(+s.toPrecision(3))+'</td><td>'+(fin(r)?fmt(r,r<10?2:1):'—')+'</td></tr>'}).join('');
+}
+
+/* ---------- renal ---------- */
+// bands are [lower CrCl bound (inclusive), text], highest first
+var RD=[
+ ['Cefepime (2 g q8h regimen)',[[61,'2 g every 8 h'],[30,'2 g every 12 h'],[11,'2 g every 24 h'],[0,'1 g every 24 h']],'Neurotoxicity (encephalopathy, myoclonus, NCSE) when not adjusted.'],
+ ['Meropenem (1 g q8h regimen)',[[51,'1 g every 8 h'],[26,'1 g every 12 h'],[10,'500 mg every 12 h'],[0,'500 mg every 24 h']],'For CNS infection or resistant organisms, adjust the 2 g q8h regimen proportionally.'],
+ ['Piperacillin–tazobactam (4.5 g q6h regimen)',[[41,'4.5 g every 6 h'],[20,'3.375 g every 6 h'],[0,'2.25 g every 6 h']],'Extended infusion (4 h) regimens use different intervals.'],
+ ['Levofloxacin (750 mg regimen)',[[50,'750 mg every 24 h'],[20,'750 mg every 48 h'],[0,'750 mg once, then 500 mg every 48 h']],''],
+ ['Acyclovir IV (5–10 mg/kg q8h)',[[51,'Usual dose every 8 h'],[25,'Usual dose every 12 h'],[10,'Usual dose every 24 h'],[0,'50% of dose every 24 h']],'Dose by ideal body weight in obesity; hydrate to prevent crystal nephropathy.'],
+ ['Fluconazole',[[51,'Usual dose'],[0,'Loading dose, then 50% of usual daily dose']],''],
+ ['Levetiracetam',[[81,'500–1500 mg every 12 h'],[50,'500–1000 mg every 12 h'],[30,'250–750 mg every 12 h'],[0,'250–500 mg every 12 h']],''],
+ ['Enoxaparin',[[30,'Usual dose (treatment 1 mg/kg every 12 h; prophylaxis 40 mg daily)'],[0,'Treatment 1 mg/kg every 24 h; prophylaxis 30 mg daily']],'Consider unfractionated heparin when CrCl < 30 or renal function is unstable; anti-Xa monitoring in obesity.'],
+ ['Trimethoprim–sulfamethoxazole',[[31,'Usual dose'],[15,'50% of usual dose'],[0,'Not recommended (or 50% with close monitoring)']],'Hyperkalemia and creatinine rise (blocked tubular secretion) are common.'],
+ ['Famotidine',[[60,'Usual dose'],[0,'Reduce: 50% of dose or a longer interval (see label)']],'Confusion and other CNS effects accumulate in renal failure.'],
+ ['Vancomycin',[[0,'Loading dose 20–35 mg/kg (actual body weight, max ~3 g), then AUC-guided dosing (target AUC 400–600) with pharmacy']],'Fixed CrCl bands are not used; dose by levels.']
+];
+$('rdrug').innerHTML=RD.map(function(r,i){return '<option value="'+i+'">'+r[0]+'</option>'}).join('');
+function renal(){
+  var age=num('rage'),w=num('rwt'),ht=num('rht'),cr=num('rcr'),f=PT.radio('rsex')==='F',h='',cl=NaN,used='';
+  if(fin(age)&&fin(w)&&fin(cr)&&cr>0){
+    var ibw=fin(ht)?(f?45.5:50)+0.91*(ht-152.4):NaN,wu=w;used='actual';
+    if(fin(ibw)){if(w<ibw){wu=w;used='actual (below ideal)';}else if(w>1.2*ibw){wu=ibw+0.4*(w-ibw);used='adjusted';}else{wu=ibw;used='ideal';}}
+    cl=(140-age)*wu/(72*cr)*(f?0.85:1);
+    h+='<p class="big">CrCl '+Math.round(cl)+' mL/min</p><p class="hint" style="margin-top:2px">Cockcroft–Gault with '+used+' weight ('+fmt(wu,1)+' kg)'+(fin(ibw)?'; IBW '+fmt(ibw,1)+' kg':'; add height for weight adjustment')+'.</p>';
+    if(cr<0.7&&age>=65) h+='<p class="hint">Low creatinine in older or frail patients overestimates clearance; some clinicians round creatinine up to 0.8–1.0.</p>';
+  }
+  var r=RD[+$('rdrug').value];
+  $('rTbl').innerHTML='<table class="mini"><tr><th>CrCl (mL/min)</th><th>Dose</th></tr>'+r[1].map(function(b,i){var up=i?r[1][i-1][0]-1:null;var lab=r[1].length===1?'any':i===0?'≥ '+b[0]:b[0]===0?'< '+(r[1][i-1][0]):b[0]+'–'+up;var hit=fin(cl)&&cl>=b[0]&&(i===0||cl<r[1][i-1][0]);return '<tr'+(hit?' style="background:var(--teal-l);font-weight:700"':'')+'><td>'+lab+'</td><td>'+b[1]+'</td></tr>'}).join('')+'</table>'+(r[2]?'<p class="hint">'+r[2]+'</p>':'');
+  if(fin(cl)){var b=r[1].find(function(x){return cl>=x[0]});h+='<div class="note ok"><b>'+r[0]+':</b> '+b[1]+'</div>';}
+  else h+='<p class="hint" style="margin:0">Enter age, weight and creatinine.</p>';
+  h+='<p class="hint">Check with your ICU pharmacist, especially for dialysis, CRRT and drug levels.</p>';
+  $('renalOut').innerHTML=h;
+}
+pick();
+PT.live($('t11'),function(){inf();renal();});
+})();
+</script>
+</body>
+</html>

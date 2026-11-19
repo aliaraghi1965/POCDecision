@@ -7,7 +7,7 @@ import { readFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-import { TOOLS } from '../scripts/tools.config.mjs';
+import { TOOLS, NEW_TOOLS } from '../scripts/tools.config.mjs';
 
 const WWW = path.resolve('www');
 const TYPES = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2', '.woff': 'font/woff', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -25,7 +25,7 @@ if (shots) await mkdir(shots, { recursive: true });
 
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
-const pages = [['home', 'index.html'], ...TOOLS.map(t => [t.id, `tools/${t.id}/index.html`])];
+const pages = [['home', 'index.html'], ...[...TOOLS, ...NEW_TOOLS].map(t => [t.id, `tools/${t.id}/index.html`])];
 let failed = 0;
 
 for (const [id, rel] of pages) {

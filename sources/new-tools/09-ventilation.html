@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventilation – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t09" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 09</div>
+    <h1>Mechanical Ventilation</h1>
+    <p>ARDSnet tidal volume and PEEP/FiO₂ tables · plateau, driving pressure and compliance · P/F and S/F with ARDS severity · extubation readiness</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="lpv" aria-selected="true">1 · Tidal volume &amp; PEEP</button>
+    <button role="tab" data-v="ox" aria-selected="false">2 · P/F and S/F</button>
+    <button role="tab" data-v="ext" aria-selected="false">3 · Extubation</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+  <div class="cmain">
+
+  <section data-view="lpv">
+    <p class="intro">Lung-protective ventilation per the ARDS Network protocol. For obese patients and individual PEEP titration, see Tool 03.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Predicted body weight</h2>
+        <div class="row">
+          <div class="fld"><label>Sex</label><div class="seg"><label><input type="radio" name="sex" value="M" checked>Male</label><label><input type="radio" name="sex" value="F">Female</label></div></div>
+          <div class="fld"><label for="ht">Height (cm)</label><input id="ht" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="vtml">Target VT (mL/kg PBW)</label><select id="vtml"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></div>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>Current settings and mechanics</h2>
+        <div class="row">
+          <div class="fld"><label for="vt">Set VT (mL)</label><input id="vt" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="pplat">Plateau pressure (cmH₂O)</label><input id="pplat" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="peep">PEEP (cmH₂O)</label><input id="peep" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="fio2">FiO₂ (%)</label><input id="fio2" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="ph">pH</label><input id="ph" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="rr">Set RR (/min)</label><input id="rr" type="number" inputmode="numeric"></div>
+        </div>
+        <p class="hint">Plateau from a 0.5-s inspiratory hold. Driving pressure = plateau − PEEP.</p></div>
+      <div class="card"><h2><span class="step">3</span>PEEP/FiO₂ table</h2>
+        <div class="seg"><label><input type="radio" name="tbl" value="low" checked>Lower PEEP / higher FiO₂</label><label><input type="radio" name="tbl" value="high">Higher PEEP / lower FiO₂</label></div>
+        <div class="tw"><table class="mini" id="peepTbl"></table></div>
+        <p class="hint">Oxygenation goal: PaO₂ 55–80 mmHg or SpO₂ 88–95%. Rows matching the current FiO₂ are highlighted.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Protective ventilation</div><div class="bd" id="lpvOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="ox" hidden>
+    <p class="intro">Oxygenation index and ARDS severity. The 2023 global definition allows SpO₂/FiO₂ when arterial blood gas is not available (SpO₂ must be ≤ 97%).</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Values</h2>
+        <div class="row">
+          <div class="fld"><label for="opao2">PaO₂ (mmHg)</label><input id="opao2" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="ospo2">SpO₂ (%)</label><input id="ospo2" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="ofio2">FiO₂ (%)</label><input id="ofio2" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="opeep">PEEP or CPAP (cmH₂O)</label><input id="opeep" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="omap">Mean airway pressure (cmH₂O)</label><input id="omap" type="number" inputmode="numeric"></div>
+        </div>
+        <div class="row"><div class="fld"><label for="osup">Respiratory support</label><select id="osup"><option value="imv">Invasive ventilation</option><option value="niv">NIV or CPAP</option><option value="hfno">High-flow nasal oxygen ≥ 30 L/min</option><option value="none">Other / none</option></select></div></div>
+        <div class="checks"><label><input type="checkbox" id="oards" checked>Acute onset, bilateral opacities not fully explained by effusion, collapse or nodules, not mainly cardiac</label></div></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Oxygenation</div><div class="bd" id="oxOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="ext" hidden>
+    <p class="intro">Daily screen for a spontaneous breathing trial (SBT), the trial itself, and the plan after extubation.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Readiness screen</h2>
+        <div class="checks">
+          <label><input type="checkbox" class="rd">Cause of respiratory failure improving</label>
+          <label><input type="checkbox" class="rd">FiO₂ ≤ 40–50% and PEEP ≤ 8 cmH₂O</label>
+          <label><input type="checkbox" class="rd">P/F ≥ 150 (SpO₂ ≥ 90%)</label>
+          <label><input type="checkbox" class="rd">Hemodynamically stable, no or low-dose vasopressor</label>
+          <label><input type="checkbox" class="rd">Awake, following commands (sedation interrupted)</label>
+          <label><input type="checkbox" class="rd">Able to initiate breaths</label>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>Spontaneous breathing trial</h2>
+        <div class="row">
+          <div class="fld"><label for="srr">RR on SBT (/min)</label><input id="srr" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="svt">VT on SBT (mL)</label><input id="svt" type="number" inputmode="numeric"></div>
+        </div>
+        <h3>Failure signs during the trial</h3>
+        <div class="checks">
+          <label><input type="checkbox" class="sf">RR &gt; 35 for &gt; 5 min</label>
+          <label><input type="checkbox" class="sf">SpO₂ &lt; 90%</label>
+          <label><input type="checkbox" class="sf">HR &gt; 140 or change &gt; 20%</label>
+          <label><input type="checkbox" class="sf">SBP &gt; 180 or &lt; 90 mmHg</label>
+          <label><input type="checkbox" class="sf">Agitation, diaphoresis, accessory muscles, paradoxical breathing</label>
+        </div>
+        <p class="hint">30–120 min on pressure support 5–8 cmH₂O (preferred by ATS/CHEST 2017 for the first trial) or T-piece.</p></div>
+      <div class="card"><h2><span class="step">3</span>Airway and risk after extubation</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="xcough">Strong cough</label>
+          <label><input type="checkbox" id="xsecr">Secretions manageable (suction &lt; every 2 h)</label>
+          <label><input type="checkbox" id="xleak">Failed cuff-leak test, or high stridor risk without a test</label>
+          <label><input type="checkbox" class="hr">Age &gt; 65</label>
+          <label><input type="checkbox" class="hr">Chronic heart failure or COPD</label>
+          <label><input type="checkbox" class="hr">BMI ≥ 30</label>
+          <label><input type="checkbox" class="hr">Ventilated &gt; 7 days or ≥ 1 failed SBT</label>
+          <label><input type="checkbox" class="hr">Hypercapnia (PaCO₂ &gt; 45) at end of SBT</label>
+        </div></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Extubation</div><div class="bd" id="extOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>ARDS Network. Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and ARDS. <i>N Engl J Med</i> 2000;342:1301–8. PBW formula, VT 6 mL/kg, plateau ≤ 30, pH goal.</li>
+      <li>Brower RG, et al. Higher versus lower positive end-expiratory pressures in patients with ARDS (ALVEOLI). <i>N Engl J Med</i> 2004;351:327–36. PEEP/FiO₂ tables (as in the NHLBI ARDSnet protocol card).</li>
+      <li>Amato MBP, et al. Driving pressure and survival in the acute respiratory distress syndrome. <i>N Engl J Med</i> 2015;372:747–55. Driving pressure &gt; 15 linked to mortality.</li>
+      <li>ARDS Definition Task Force. Acute respiratory distress syndrome: the Berlin Definition. <i>JAMA</i> 2012;307:2526–33.</li>
+      <li>Matthay MA, et al. A new global definition of acute respiratory distress syndrome. <i>Am J Respir Crit Care Med</i> 2024;209:37–47. S/F ≤ 315 with SpO₂ ≤ 97%; HFNO ≥ 30 L/min.</li>
+      <li>Rice TW, et al. Comparison of the SpO₂/FiO₂ ratio and the PaO₂/FiO₂ ratio in patients with acute lung injury or ARDS. <i>Chest</i> 2007;132:410–7. S/F 235 ≈ P/F 200; S/F 315 ≈ P/F 300.</li>
+      <li>Yang KL, Tobin MJ. A prospective study of indexes predicting the outcome of trials of weaning from mechanical ventilation. <i>N Engl J Med</i> 1991;324:1445–50. RSBI &lt; 105.</li>
+      <li>Schmidt GA, et al. Official executive summary of an ATS/CHEST clinical practice guideline: liberation from mechanical ventilation in critically ill adults. <i>Am J Respir Crit Care Med</i> 2017;195:115–9. Pressure-support SBT, cuff-leak test and steroids, NIV after extubation in high-risk patients.</li>
+      <li>Rochwerg B, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. <i>Eur Respir J</i> 2017;50:1602426.</li>
+      <li>Hernández G, et al. Effect of postextubation high-flow nasal cannula vs noninvasive ventilation on reintubation in high-risk patients. <i>JAMA</i> 2016;316:1565–74.</li>
+    </ol></div>
+  </section>
+  </div>
+</div>
+<script src="../../app/tool.js"></script>
+<script>
+(function(){
+var $=PT.$,num=PT.num,on=PT.on,fmt=PT.fmt,fin=Number.isFinite;
+var LOW=[[30,5],[40,5],[40,8],[50,8],[50,10],[60,10],[70,10],[70,12],[70,14],[80,14],[90,14],[90,16],[90,18],[100,18],[100,20],[100,22],[100,24]];
+var HIGH=[[30,5],[30,8],[30,10],[30,12],[30,14],[40,14],[40,16],[50,16],[50,18],[50,20],[60,20],[70,20],[80,20],[80,22],[90,22],[100,22],[100,24]];
+
+function pbw(){var h=num('ht');if(!fin(h))return NaN;return (PT.radio('sex')==='F'?45.5:50)+0.91*(h-152.4);}
+function lpv(){
+  var w=pbw(),vt=num('vt'),pp=num('pplat'),pe=num('peep'),fi=num('fio2'),ph=num('ph'),rr=num('rr'),h='<dl class="kv">';
+  var tbl=PT.radio('tbl')==='high'?HIGH:LOW;
+  $('peepTbl').innerHTML='<tr><th>FiO₂ %</th>'+tbl.map(function(r){return '<td'+(fin(fi)&&Math.abs(r[0]-fi)<5?' style="background:var(--teal-l);font-weight:700"':'')+'>'+r[0]+'</td>'}).join('')+'</tr><tr><th>PEEP</th>'+tbl.map(function(r){return '<td'+(fin(fi)&&Math.abs(r[0]-fi)<5?' style="background:var(--teal-l);font-weight:700"':'')+'>'+r[1]+'</td>'}).join('')+'</tr>';
+  var out=[];
+  if(fin(w)){
+    var tg=+$('vtml').value;
+    h+='<dt>PBW</dt><dd>'+fmt(w,1)+' kg</dd><dt>VT '+tg+' mL/kg</dt><dd>'+Math.round(w*tg)+' mL</dd><dt>VT range 4–8 mL/kg</dt><dd>'+Math.round(w*4)+'–'+Math.round(w*8)+' mL</dd>';
+    if(fin(vt)){var mlkg=vt/w;h+='<dt>Set VT</dt><dd>'+fmt(mlkg,1)+' mL/kg PBW</dd>';if(mlkg>8.05)out.push(['bad','Set VT is above 8 mL/kg PBW. Reduce by 1 mL/kg every ≤ 2 h toward 6 mL/kg.']);}
+  }
+  if(fin(pp)){
+    h+='<dt>Plateau</dt><dd>'+pp+' cmH₂O</dd>';
+    if(pp>30) out.push(['bad','Plateau > 30: reduce VT by 1 mL/kg steps (to a minimum of 4 mL/kg).']);
+    else if(pp<25&&fin(w)&&fin(vt)&&vt/w<5.95) out.push(['','Plateau < 25 with VT < 6 mL/kg: VT may be raised by 1 mL/kg until plateau > 25 or VT = 6 mL/kg (ARDSnet).']);
+  }
+  if(fin(pp)&&fin(pe)){
+    var dp=pp-pe;h+='<dt>Driving pressure</dt><dd>'+dp+' cmH₂O <span class="pill '+(dp>15?'bad':'ok')+'">'+(dp>15?'> 15':'≤ 15')+'</span></dd>';
+    if(fin(vt)&&dp>0) h+='<dt>Static compliance</dt><dd>'+fmt(vt/dp,0)+' mL/cmH₂O</dd>';
+    if(dp>15) out.push(['warn','Driving pressure > 15 is linked to higher mortality (Amato 2015). Consider lowering VT, re-checking PEEP (Tool 03), or prone positioning if P/F < 150.']);
+  }
+  if(fin(fi)&&fin(pe)){
+    var rows=tbl.filter(function(r){return Math.abs(r[0]-fi)<5}).map(function(r){return r[1]});
+    if(rows.length){var lo=Math.min.apply(null,rows),hi=Math.max.apply(null,rows);if(pe<lo||pe>hi) out.push(['warn','At FiO₂ '+fi+'%, the '+(PT.radio('tbl')==='high'?'higher':'lower')+'-PEEP table pairs PEEP '+(lo===hi?lo:lo+'–'+hi)+' (current '+pe+').']);}
+  }
+  if(fin(ph)){
+    if(ph<7.15) out.push(['bad','pH < 7.15: increase RR up to 35; if pH stays < 7.15, VT may be raised in 1 mL/kg steps (plateau target may be exceeded); consider bicarbonate.']);
+    else if(ph<7.30) out.push(['warn','pH 7.15–7.30: increase RR until pH > 7.30 or PaCO₂ < 25 (maximum RR 35).']);
+    else if(ph>7.45) out.push(['','pH > 7.45: decrease RR if possible.']);
+  }
+  h+='</dl>';
+  h+=out.map(function(o){return '<div class="note '+o[0]+'">'+o[1]+'</div>'}).join('');
+  $('lpvOut').innerHTML=(fin(w)||fin(pp))?h:'<p class="hint" style="margin:0">Enter height and sex to begin.</p>';
+}
+
+function ox(){
+  var pa=num('opao2'),sp=num('ospo2'),fi=num('ofio2'),pe=num('opeep'),mp=num('omap'),sup=$('osup').value,h='';
+  if(!fin(fi)){$('oxOut').innerHTML='<p class="hint" style="margin:0">Enter FiO₂ with PaO₂ or SpO₂.</p>';return;}
+  var f=fi/100,pf=fin(pa)?pa/f:NaN,sf=fin(sp)?sp/f:NaN,sev='';
+  if(fin(pf)) h+='<p class="big" style="font-size:1.3rem">P/F '+Math.round(pf)+'</p>';
+  if(fin(sf)) h+='<p style="margin:4px 0"><b>S/F</b> '+Math.round(sf)+(sp>97?' <span class="pill warn">SpO₂ > 97%: S/F not valid</span>':'')+'</p>';
+  if(fin(pa)&&fin(mp)) h+='<p style="margin:4px 0"><b>Oxygenation index</b> '+fmt(mp*fi/pa,1)+' <span class="hint">(MAP × FiO₂% ÷ PaO₂)</span></p>';
+  if(on('oards')){
+    var peepOK=fin(pe)&&pe>=5;
+    if(sup==='imv'){
+      if(fin(pf)&&peepOK) sev=pf<=100?'Severe ARDS':pf<=200?'Moderate ARDS':pf<=300?'Mild ARDS':'';
+      else if(fin(sf)&&sp<=97&&peepOK) sev=sf<=148?'Severe ARDS':sf<=235?'Moderate ARDS':sf<=315?'Mild ARDS':'';
+    } else if(sup==='niv'||sup==='hfno'){
+      var ok=sup==='hfno'||peepOK;
+      if(ok&&((fin(pf)&&pf<=300)||(fin(sf)&&sp<=97&&sf<=315))) sev='ARDS (non-intubated; severity not graded)';
+    }
+    if(sev) h+='<div class="note '+(/Severe/.test(sev)?'bad':'warn')+'"><b>'+sev+'</b>'+'</div>';
+    else if(sup==='imv'&&!peepOK) h+='<p class="hint">ARDS grading needs PEEP ≥ 5 cmH₂O.</p>';
+    if(sup==='imv'&&fin(pf)&&pf<150) h+='<div class="note">P/F &lt; 150 on FiO₂ ≥ 60% and PEEP ≥ 5 after stabilization: prone positioning ≥ 16 h/day (PROSEVA).</div>';
+  }
+  h+='<p class="hint">Global definition 2023 thresholds (intubated): mild P/F 201–300 or S/F 236–315; moderate P/F 101–200 or S/F 149–235; severe P/F ≤ 100 or S/F ≤ 148.</p>';
+  $('oxOut').innerHTML=h;
+}
+
+function ext(){
+  var R=$('t09'),rd=R.querySelectorAll('.rd'),rdOk=[].every.call(rd,function(c){return c.checked}),nrd=[].filter.call(rd,function(c){return c.checked}).length;
+  var fails=[].filter.call(R.querySelectorAll('.sf'),function(c){return c.checked}).length;
+  var hrisk=[].filter.call(R.querySelectorAll('.hr'),function(c){return c.checked}).length;
+  var rr=num('srr'),vt=num('svt'),h='';
+  h+='<p style="margin:0"><b>Screen:</b> '+nrd+' / '+rd.length+' '+(rdOk?'<span class="pill ok">ready for SBT</span>':'<span class="pill warn">not yet</span>')+'</p>';
+  if(fin(rr)&&fin(vt)&&vt>0){var rsbi=rr/(vt/1000);h+='<p style="margin:6px 0 0"><b>RSBI</b> '+Math.round(rsbi)+' breaths/min/L <span class="pill '+(rsbi<105?'ok':'bad')+'">'+(rsbi<105?'< 105':'≥ 105')+'</span></p><p class="hint">RSBI &lt; 105 predicted weaning success (sensitivity 97%, specificity 64%). Use it with the trial, not instead of it.</p>';}
+  var passed=rdOk&&fails===0&&(fin(rr)&&fin(vt));
+  if(fails) h+='<div class="note bad"><b>SBT failed.</b> Return to rested settings, look for the cause (fluid overload, weakness, secretions, delirium, cardiac ischemia) and retry in 24 h.</div>';
+  else if(passed){
+    var air=on('xcough')&&on('xsecr');
+    h+='<div class="note ok"><b>SBT passed.</b> '+(air?'Airway protection adequate: extubate.':'Check cough strength and secretions before extubation.')+'</div>';
+    if(on('xleak')) h+='<div class="note warn">Cuff leak absent or high stridor risk: give systemic steroids at least 4 h before extubation (e.g., methylprednisolone 20 mg IV every 4 h × 4) — ATS/CHEST 2017.</div>';
+    if(hrisk) h+='<div class="note warn"><b>High risk of reintubation</b> ('+hrisk+' factor'+(hrisk>1?'s':'')+'): extubate directly to prophylactic NIV — especially with hypercapnia — or high-flow nasal oxygen (ERS/ATS 2017; Hernández 2016).</div>';
+    else h+='<p class="hint">Low risk: high-flow nasal oxygen after extubation reduces reintubation compared with conventional oxygen.</p>';
+  } else if(rdOk) h+='<p class="hint">Run the SBT and enter RR and VT at its end.</p>';
+  $('extOut').innerHTML=h;
+}
+PT.live($('t09'),function(){lpv();ox();ext();});
+})();
+</script>
+</body>
+</html>

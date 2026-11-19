@@ -3,14 +3,14 @@
 import { mkdir, writeFile, readFile, rm, cp, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
-import { APP_NAME, ARTIFACTS, TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
+import { APP_NAME, ARTIFACTS, TOOLS, NEW_TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
 
 const WWW = path.resolve('www');
 const exists = p => access(p).then(() => true, () => false);
 const warnings = [];
 
 // ---------- clean generated output (www/app is hand-written and kept) ----------
-for (const d of ['tools', 'site', 'index.html', 'app/fonts', 'app/artifact-fonts.css', 'build-info.json'])
+for (const d of ['tools', 'site', 'index.html', 'app/fonts', 'app/artifact-fonts.css', 'app/inter.css', 'build-info.json'])
   await rm(path.join(WWW, d), { recursive: true, force: true });
 await mkdir(path.join(WWW, 'app/fonts'), { recursive: true });
 
@@ -78,6 +78,37 @@ for (const a of ARTIFACTS) {
   built[a.id] = 'artifact snapshot';
 }
 
+// ---------- tools 07+: new ICU tools written for the app ----------
+const siteManifest = await readFile(path.resolve('sources/site/manifest.json'), 'utf8').then(JSON.parse, () => ({ assets: {} }));
+const interFile = Object.values(siteManifest.assets).find(n => /^InterVariable-[0-9a-f]+\.woff2$/.test(n));
+if (interFile) await writeFile(path.join(WWW, 'app/inter.css'),
+  `@font-face{font-family:Inter;font-style:normal;font-weight:100 800;font-display:swap;src:url(../site/assets/${interFile}) format("woff2")}\n`);
+else warnings.push('Inter font not found in site assets');
+for (const t of NEW_TOOLS) {
+  let html = await readFile(path.resolve('sources/new-tools', `${t.id}.html`), 'utf8');
+  html = html
+    .replace('<html lang="en">', `<html lang="en" data-poc-tool="${t.n}">`)
+    .replace('</head>', shellHead('../../') + '</head>')
+    .replace(/<\/body>(?![\s\S]*<\/body>)/, shellBody('../../') + '</body>');
+  await mkdir(path.join(WWW, 'tools', t.id), { recursive: true });
+  await writeFile(path.join(WWW, 'tools', t.id, 'index.html'), html);
+  built[t.id] = `new tool (${t.status})`;
+}
+
+// Home-screen section listing the new tools, styled to sit under the website's own content.
+function newToolsSection() {
+  if (!NEW_TOOLS.length) return '';
+  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  return `
+<section class="pocapp-new" aria-labelledby="pocapp-new-h">
+  <p class="pocapp-new-kick">NEW IN THE APP</p>
+  <h2 id="pocapp-new-h">ICU tools</h2>
+  ${NEW_TOOLS.map(t => `<a class="pocapp-new-card" href="tools/${t.id}/index.html">
+    <span class="pocapp-new-n">POC DECISION TOOL ${t.n}${t.status === 'draft' ? ' · <em>Pending clinical review</em>' : ''}</span>
+    <strong>${esc(t.title)}</strong><span>${esc(t.blurb)}</span><span class="pocapp-new-go">Open tool →</span></a>`).join('\n  ')}
+</section>`;
+}
+
 // ---------- home + tools 03–06: website snapshots ----------
 const siteDir = path.resolve('sources/site');
 if (await exists(path.join(siteDir, 'assets')))
@@ -138,7 +169,7 @@ for (const sp of SITE_PAGES) {
     for (const el of c.querySelectorAll('p')) if (!el.textContent.trim() && !el.children.length) el.remove();
   }
   if (isHome) p.title = APP_NAME;
-  p.content = c.innerHTML;
+  p.content = c.innerHTML + (isHome ? newToolsSection() : '');
   const t = TOOLS.find(t => t.id === sp.id);
   await writeFile(out, sitePage(p, { prefix, toolN: t?.n }));
   built[sp.id] = `site snapshot ${p.url}`;

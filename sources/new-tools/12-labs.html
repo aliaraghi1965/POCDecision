@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABG and Sodium – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t12" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 12</div>
+    <h1>ABG Interpreter &amp; Sodium Planner</h1>
+    <p>Stepwise acid–base analysis (anion gap, albumin correction, Winter's formula, delta ratio, osmolar gap, A–a gradient) · hyponatremia and hypernatremia correction with safe limits</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="abg" aria-selected="true">1 · ABG</button>
+    <button role="tab" data-v="na" aria-selected="false">2 · Sodium</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+  <div class="cmain">
+
+  <section data-view="abg">
+    <p class="intro">Enter the gas and the chemistry from the same time. For COPD-specific interpretation (acute-on-chronic hypercapnia, NIV decisions), see Tool 04.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Arterial gas</h2>
+        <div class="row">
+          <div class="fld"><label for="ph">pH</label><input id="ph" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="pco2">PaCO₂ (mmHg)</label><input id="pco2" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="hco3">HCO₃⁻ (mmol/L)</label><input id="hco3" type="number" inputmode="decimal" step="0.1"></div>
+          <div class="fld"><label for="po2">PaO₂ (mmHg, optional)</label><input id="po2" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="fio2">FiO₂ (%, optional)</label><input id="fio2" type="number" inputmode="numeric" value="21"></div>
+          <div class="fld"><label for="age">Age (optional)</label><input id="age" type="number" inputmode="numeric"></div>
+        </div>
+        <div class="row"><div class="fld"><label for="chron">Respiratory disorder timing</label><select id="chron"><option value="acute">Acute (&lt; 3–5 days)</option><option value="chronic">Chronic (≥ 3–5 days)</option></select></div></div>
+        <p class="hint">Use the serum (chemistry) HCO₃⁻ or total CO₂ if available; leave blank to calculate it from pH and PaCO₂.</p></div>
+      <div class="card"><h2><span class="step">2</span>Chemistry</h2>
+        <div class="row">
+          <div class="fld"><label for="na">Na⁺ (mmol/L)</label><input id="na" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="cl">Cl⁻ (mmol/L)</label><input id="cl" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="alb">Albumin (g/dL)</label><input id="alb" type="number" inputmode="decimal" step="0.1"></div>
+          <div class="fld"><label for="lac">Lactate (mmol/L)</label><input id="lac" type="number" inputmode="decimal" step="0.1"></div>
+          <div class="fld"><label for="agn">Normal AG for your lab</label><input id="agn" type="number" inputmode="decimal" value="12"></div>
+        </div>
+        <h3>Osmolar gap (optional)</h3>
+        <div class="row">
+          <div class="fld"><label for="osm">Measured osmolality (mOsm/kg)</label><input id="osm" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="glu">Glucose (mg/dL)</label><input id="glu" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="bun">BUN (mg/dL)</label><input id="bun" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="etoh">Ethanol (mg/dL)</label><input id="etoh" type="number" inputmode="decimal"></div>
+        </div></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Interpretation</div><div class="bd" id="abgOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="na" hidden>
+    <p class="intro">Adrogué–Madias estimate of the change in serum sodium from 1 L of an infusate, with the rate limits from the US expert panel (2013) and European guideline (2014). Recheck sodium every 2–4 h; the formula ignores urine losses.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Patient</h2>
+        <div class="row">
+          <div class="fld"><label for="sna">Serum Na⁺ (mmol/L)</label><input id="sna" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="swt">Weight (kg)</label><input id="swt" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="stbw">Body water fraction</label><select id="stbw"><option value="0.6">0.6 · adult man</option><option value="0.5">0.5 · adult woman or older man</option><option value="0.45">0.45 · older woman</option></select></div>
+        </div>
+        <div class="row"><div class="fld"><label for="sacute">Onset</label><select id="sacute"><option value="chronic">Chronic (≥ 48 h) or unknown</option><option value="acute">Documented acute (&lt; 48 h)</option></select></div></div>
+        <h3>Hyponatremia only</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="ssev">Severe symptoms (seizure, coma, vomiting with confusion, respiratory arrest)</label>
+          <label><input type="checkbox" class="ods">Na⁺ ≤ 105 mmol/L</label>
+          <label><input type="checkbox" class="ods">Hypokalemia</label>
+          <label><input type="checkbox" class="ods">Alcohol use disorder</label>
+          <label><input type="checkbox" class="ods">Malnutrition</label>
+          <label><input type="checkbox" class="ods">Advanced liver disease</label>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>Infusate</h2>
+        <div class="row">
+          <div class="fld"><label for="sinf">Fluid</label><select id="sinf"><option value="513">3% NaCl (Na 513)</option><option value="154">0.9% NaCl (Na 154)</option><option value="130|4">Lactated Ringer's (Na 130, K 4)</option><option value="140|5">Plasma-Lyte (Na 140, K 5)</option><option value="77">0.45% NaCl (Na 77)</option><option value="34">0.2% NaCl (Na 34)</option><option value="0">D5W (Na 0)</option></select></div>
+          <div class="fld"><label for="skadd">Added K⁺ (mmol/L)</label><input id="skadd" type="number" inputmode="decimal" value="0"></div>
+          <div class="fld"><label for="starget">Planned change in 24 h (mmol/L)</label><input id="starget" type="number" inputmode="decimal" step="0.5"></div>
+        </div>
+        <p class="hint">Leave the planned change blank to use the recommended goal. For hypernatremia, add the free water you also need for ongoing losses.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Sodium plan</div><div class="bd" id="naOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>Berend K, de Vries APJ, Gans ROB. Physiological approach to assessment of acid–base disturbances. <i>N Engl J Med</i> 2014;371:1434–45. Stepwise approach; expected compensation.</li>
+      <li>Albert MS, Dell RB, Winters RW. Quantitative displacement of acid–base equilibrium in metabolic acidosis. <i>Ann Intern Med</i> 1967;66:312–22. Winter's formula.</li>
+      <li>Figge J, Jabor A, Kazda A, Fencl V. Anion gap and hypoalbuminemia. <i>Crit Care Med</i> 1998;26:1807–10. +2.5 per 1 g/dL albumin below 4.</li>
+      <li>Rastegar A. Use of the ΔAG/ΔHCO₃⁻ ratio in the diagnosis of mixed acid–base disorders. <i>J Am Soc Nephrol</i> 2007;18:2429–31.</li>
+      <li>Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. <i>Clin J Am Soc Nephrol</i> 2007;2:162–74.</li>
+      <li>Adrogué HJ, Madias NE. Hyponatremia; Hypernatremia. <i>N Engl J Med</i> 2000;342:1581–9 and 1493–9. Change in Na per litre of infusate.</li>
+      <li>Verbalis JG, et al. Diagnosis, evaluation, and treatment of hyponatremia: expert panel recommendations. <i>Am J Med</i> 2013;126:S1–42. Limits 10–12 (8 if high ODS risk) per 24 h; 3% bolus 100 mL.</li>
+      <li>Spasovski G, et al. Clinical practice guideline on diagnosis and treatment of hyponatraemia. <i>Eur J Endocrinol</i> 2014;170:G1–47. 150 mL 3% over 20 min, repeat; ≤ 10 in first 24 h, ≤ 8 per day after.</li>
+    </ol></div>
+  </section>
+  </div>
+</div>
+<script src="../../app/tool.js"></script>
+<script>
+(function(){
+var $=PT.$,num=PT.num,fin=Number.isFinite,fmt=PT.fmt;
+function li(a){return '<li>'+a+'</li>';}
+
+function abg(){
+  var ph=num('ph'),pc=num('pco2'),hc=num('hco3'),out=[],dx=[],flags=[];
+  if(!fin(ph)||!fin(pc)){$('abgOut').innerHTML='<p class="hint" style="margin:0">Enter pH and PaCO₂.</p>';return;}
+  var hcCalc=0.03*pc*Math.pow(10,ph-6.1);
+  if(!fin(hc)){hc=hcCalc;out.push('HCO₃⁻ calculated from pH and PaCO₂: '+fmt(hc,1)+'.');}
+  else if(Math.abs(hc-hcCalc)>4) flags.push('Entered HCO₃⁻ ('+hc+') differs from the value calculated from pH and PaCO₂ ('+fmt(hcCalc,1)+') by more than 4: check for a sampling error or a venous sample.');
+  var chronic=$('chron').value==='chronic';
+  // step 1: pH
+  var state=ph<7.35?'Acidemia':ph>7.45?'Alkalemia':'Normal pH';
+  // step 2: primary process
+  var prim=[];
+  if(ph<7.35){if(hc<22)prim.push('metA');if(pc>45)prim.push('respA');}
+  else if(ph>7.45){if(hc>26)prim.push('metK');if(pc<35)prim.push('respK');}
+  else{ // normal pH: look for offsetting disorders
+    if(hc<22&&pc<35) prim.push(ph<7.40?'metA':'respK');
+    else if(hc>26&&pc>45) prim.push(ph<7.40?'respA':'metK');
+    else if(hc<22) prim.push('metA'); else if(hc>26) prim.push('metK');
+  }
+  var NAMES={metA:'Metabolic acidosis',respA:'Respiratory acidosis',metK:'Metabolic alkalosis',respK:'Respiratory alkalosis'};
+  if(prim.length===2) dx.push('Mixed: '+NAMES[prim[0]].toLowerCase()+' and '+NAMES[prim[1]].toLowerCase());
+  else if(prim.length===1) dx.push('Primary '+NAMES[prim[0]].toLowerCase());
+  else dx.push('No primary acid–base disorder on the gas');
+  // step 3: compensation
+  var p=prim.length===1?prim[0]:null;
+  if(p==='metA'){var exp=1.5*hc+8;out.push("Winter's: expected PaCO₂ "+fmt(exp-2,0)+'–'+fmt(exp+2,0)+' mmHg.');
+    if(pc>exp+2) dx.push('plus respiratory acidosis (PaCO₂ higher than expected)'); else if(pc<exp-2) dx.push('plus respiratory alkalosis (PaCO₂ lower than expected)'); else out.push('Respiratory compensation appropriate.');}
+  if(p==='metK'){var e2=0.7*hc+21;out.push('Expected PaCO₂ '+fmt(e2-2,0)+'–'+fmt(e2+2,0)+' mmHg (0.7 × HCO₃⁻ + 21).');
+    if(pc>e2+2) dx.push('plus respiratory acidosis'); else if(pc<e2-2) dx.push('plus respiratory alkalosis'); else out.push('Respiratory compensation appropriate.');}
+  if(p==='respA'){var e3=24+(pc-40)/10*(chronic?3.5:1);out.push('Expected HCO₃⁻ '+fmt(e3,1)+' ('+(chronic?'chronic: +3.5':'acute: +1')+' per 10 mmHg PaCO₂ above 40).');
+    if(hc>e3+2) dx.push('plus metabolic alkalosis'+(chronic?'':' (or chronic compensation)')); else if(hc<e3-2) dx.push('plus metabolic acidosis');}
+  if(p==='respK'){var e4=24-(40-pc)/10*(chronic?4:2);out.push('Expected HCO₃⁻ '+fmt(e4,1)+' ('+(chronic?'chronic: −4':'acute: −2')+' per 10 mmHg PaCO₂ below 40).');
+    if(hc<e4-2) dx.push('plus metabolic acidosis'+(chronic?'':' (or chronic compensation)')); else if(hc>e4+2) dx.push('plus metabolic alkalosis');}
+  // step 4: anion gap
+  var na=num('na'),cl=num('cl'),alb=num('alb'),agN=num('agn');if(!fin(agN))agN=12;
+  var ag=NaN,agc=NaN;
+  if(fin(na)&&fin(cl)){
+    ag=na-(cl+hc);agc=fin(alb)?ag+2.5*(4-alb):ag;
+    out.push('Anion gap '+fmt(ag,1)+(fin(alb)?' · albumin-corrected '+fmt(agc,1):'')+' (normal ≈ '+agN+').');
+    if(agc>agN+2){
+      dx.push('High anion gap metabolic acidosis');
+      var dr=(agc-agN)/(24-hc);
+      if(24-hc>0.5){
+        out.push('Delta ratio (ΔAG/ΔHCO₃⁻) '+fmt(dr,2)+'.');
+        if(dr<0.4) dx.push('with a normal-gap (hyperchloremic) acidosis');
+        else if(dr<0.8) dx.push('with a combined normal-gap acidosis');
+        else if(dr>2) dx.push('with a metabolic alkalosis (or compensated chronic respiratory acidosis)');
+        else if(dr<1) out.push('Delta ratio 0.8–1: pure high-gap acidosis; values near 1 are typical of ketoacidosis.');
+        else out.push('Delta ratio 1–2: pure high-gap acidosis; lactic acidosis is typically about 1.6.');
+      } else if(ph>=7.35) dx.push('with a concurrent metabolic alkalosis (gap raised with near-normal HCO₃⁻)');
+    } else if(prim.indexOf('metA')>=0) dx.push('Normal anion gap (hyperchloremic) metabolic acidosis: GI bicarbonate loss, renal tubular acidosis, saline, early kidney disease. Urine anion gap helps separate them.');
+  } else if(prim.indexOf('metA')>=0) out.push('Add Na⁺ and Cl⁻ to calculate the anion gap.');
+  var lac=num('lac');if(fin(lac)&&lac>=2) out.push('Lactate '+lac+' mmol/L '+(lac>=4?'(≥ 4: high risk)':'(elevated)')+'.');
+  // osmolar gap
+  var osm=num('osm'),glu=num('glu'),bun=num('bun'),et=num('etoh');
+  if(fin(osm)&&fin(na)&&fin(glu)&&fin(bun)){var calc=2*na+glu/18+bun/2.8+(fin(et)?et/3.7:0),og=osm-calc;out.push('Osmolar gap '+fmt(og,0)+' mOsm/kg'+(fin(et)?' (ethanol-corrected)':'')+'.');if(og>10&&agc>agN+2) flags.push('High anion gap with osmolar gap > 10: consider toxic alcohols (methanol, ethylene glycol). Fomepizole and nephrology early.');else if(og>10) flags.push('Osmolar gap > 10.');}
+  // A-a
+  var po2=num('po2'),fi=num('fio2'),age=num('age');
+  if(fin(po2)&&fin(fi)){var pa=fi/100*(760-47)-pc/0.8,aa=pa-po2,lim=fin(age)?age/4+4:NaN;out.push('PAO₂ '+fmt(pa,0)+' · A–a gradient '+fmt(aa,0)+' mmHg'+(fin(lim)?' (expected ≤ '+fmt(lim,0)+' for age on room air)':'')+'.');
+    if(fin(lim)&&fi<=21&&aa>lim) flags.push('Raised A–a gradient: V/Q mismatch, shunt or diffusion problem (not hypoventilation alone).');}
+  // hints for causes
+  if(dx.join(' ').indexOf('High anion gap')>=0) out.push('High-gap causes: lactate, ketones (diabetic, alcoholic, starvation), kidney failure, toxins (methanol, ethylene glycol, salicylate), pyroglutamic acid (acetaminophen).');
+  var h='<p style="margin:0;color:var(--mute);font-weight:600">'+state+' · pH '+ph+' · PaCO₂ '+pc+' · HCO₃⁻ '+fmt(hc,1)+'</p>';
+  h+='<p class="big" style="font-size:1.15rem;margin-top:6px">'+dx[0]+'</p>';
+  if(dx.length>1) h+='<ul class="why" style="font-weight:600">'+dx.slice(1).map(li).join('')+'</ul>';
+  h+='<ul class="why">'+out.map(li).join('')+'</ul>';
+  h+=flags.map(function(f){return '<div class="note warn">'+f+'</div>'}).join('');
+  $('abgOut').innerHTML=h;
+}
+
+function sodium(){
+  var na=num('sna'),w=num('swt'),fr=+$('stbw').value,acute=$('sacute').value==='acute';
+  if(!fin(na)||!fin(w)){$('naOut').innerHTML='<p class="hint" style="margin:0">Enter serum sodium and weight.</p>';return;}
+  var tbw=w*fr,inf=$('sinf').value.split('|'),inNa=+inf[0],inK=(+inf[1]||0)+(num('skadd')||0);
+  var per1L=(inNa+inK-na)/(tbw+1),h='<dl class="kv"><dt>Total body water</dt><dd>'+fmt(tbw,1)+' L</dd><dt>Δ Na⁺ per 1 L</dt><dd>'+(per1L>=0?'+':'')+fmt(per1L,1)+' mmol/L</dd></dl>';
+  var tgt=num('starget'),plan;
+  if(na<135){
+    var ods=[].filter.call($('t12').querySelectorAll('.ods'),function(c){return c.checked}).length+(na<=105&&!$('t12').querySelector('.ods').checked?1:0);
+    var maxD=ods?8:10, goal=acute?null:(ods?'4–6':'4–8');
+    h+='<p class="big" style="font-size:1.2rem;margin-top:8px">Hyponatremia '+na+' mmol/L</p>';
+    if($('ssev').checked) h+='<div class="note bad"><b>Severe symptoms:</b> 3% NaCl 150 mL IV over 20 min (or 100 mL over 10 min), repeat up to 2–3 times, checking Na⁺ after each, until symptoms improve or Na⁺ has risen 4–6 mmol/L. Then stop hypertonic saline.</div>';
+    h+='<div class="note '+(ods?'warn':'')+'">Limit: '+(acute?'acute hyponatremia can be corrected faster, but stay within ≤ 10 in the first 24 h unless symptoms require more.':'≤ '+maxD+' mmol/L in any 24 h'+(ods?' (high risk of osmotic demyelination)':'')+'. Usual goal '+goal+' per 24 h.')+'</div>';
+    if(!fin(tgt)) tgt=6;
+    if(tgt>maxD) h+='<div class="note bad">Planned change '+tgt+' exceeds the '+maxD+' mmol/L limit.</div>';
+    if(per1L<=0) h+='<div class="note bad">This fluid will not raise sodium (its Na⁺ + K⁺ is not above the serum sodium). In SIADH, 0.9% saline can even lower it.</div>';
+    else {var L=tgt/per1L;plan='To raise Na⁺ by '+tgt+' mmol/L: about '+fmt(L*1000,0)+' mL over 24 h ('+fmt(L*1000/24,0)+' mL/h).';h+='<p style="margin:8px 0 0"><b>'+plan+'</b></p>';}
+    h+='<p class="hint">Watch for overcorrection from a water diuresis (urine output &gt; 100 mL/h, e.g. after volume repletion or stopping thiazide or desmopressin). If the limit is exceeded, re-lower with D5W 3 mL/kg/h ± desmopressin 2 mcg IV.</p>';
+  } else if(na>145){
+    var fwd=tbw*(na/140-1);
+    h+='<p class="big" style="font-size:1.2rem;margin-top:8px">Hypernatremia '+na+' mmol/L</p><p style="margin:0">Free water deficit ≈ <b>'+fmt(fwd,1)+' L</b> (to reach 140).</p>';
+    var lim=acute?'Acute (< 48 h): may correct about 1 mmol/L/h toward normal.':'Chronic: lower by ≤ 10–12 mmol/L per 24 h (≈ 0.5 mmol/L/h) to avoid cerebral edema.';
+    h+='<div class="note">'+lim+'</div>';
+    if(!fin(tgt)) tgt=acute?-12:-10;
+    if(tgt>0) tgt=-tgt;
+    if(per1L>=0) h+='<div class="note bad">This fluid will not lower sodium. Use D5W, 0.2% or 0.45% NaCl, or enteral free water.</div>';
+    else {var L2=tgt/per1L;h+='<p style="margin:8px 0 0"><b>To lower Na⁺ by '+(-tgt)+' mmol/L: about '+fmt(L2*1000,0)+' mL over 24 h ('+fmt(L2*1000/24,0)+' mL/h)</b>, plus ongoing free-water losses (insensible ≈ 30–40 mL/h, and urine or GI losses).</p>';}
+    h+='<p class="hint">Treat the cause (diabetes insipidus, osmotic diuresis, GI losses) and recheck Na⁺ every 4–6 h.</p>';
+  } else h+='<p style="margin:8px 0 0">Sodium is in the normal range.</p>';
+  $('naOut').innerHTML=h;
+}
+PT.live($('t12'),function(){abg();sodium();});
+})();
+</script>
+</body>
+</html>

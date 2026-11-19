@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POCUS Shock Assessment (RUSH) – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t07" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 07</div>
+    <h1>POCUS Shock Assessment</h1>
+    <p>RUSH exam (Pump · Tank · Pipes) → leading shock pattern · VExUS venous congestion grade · LVOT VTI stroke volume and fluid responsiveness</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="rush" aria-selected="true">1 · RUSH exam</button>
+    <button role="tab" data-v="vexus" aria-selected="false">2 · VExUS</button>
+    <button role="tab" data-v="vti" aria-selected="false">3 · LVOT VTI</button>
+    <button role="tab" data-v="blue" aria-selected="false">4 · BLUE / FALLS</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+
+  <div class="cmain">
+  <!-- ============ RUSH ============ -->
+  <section data-view="rush">
+    <p class="intro">Tick what you see. The panel ranks the four shock patterns from the RUSH protocol and flags findings that need action now. Patterns overlap; mixed shock is common.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">P</span>Pump · heart</h2>
+        <h3>Pericardium</h3>
+        <div class="checks">
+          <label><input type="checkbox" data-f="eff">Pericardial effusion</label>
+          <label><input type="checkbox" data-f="tamp">RA systolic or RV diastolic collapse</label>
+        </div>
+        <h3>Left ventricle</h3>
+        <div class="row"><div class="fld"><label for="lv">LV contractility (visual)</label>
+          <select id="lv"><option value="">Not assessed</option><option value="hyper">Hyperdynamic (small, near-obliterated cavity)</option><option value="normal">Normal</option><option value="reduced">Reduced</option><option value="severe">Severely reduced</option></select></div></div>
+        <h3>Right ventricle</h3>
+        <div class="checks">
+          <label><input type="checkbox" data-f="rvdil">RV:LV ratio &gt; 1 (apical 4-chamber)</label>
+          <label><input type="checkbox" data-f="dsign">Septal flattening (D-sign)</label>
+          <label><input type="checkbox" data-f="mcc">McConnell sign</label>
+          <label><input type="checkbox" data-f="clot">Clot in transit (right heart)</label>
+        </div>
+      </div>
+      <div class="card"><h2><span class="step">T</span>Tank · volume</h2>
+        <div class="row">
+          <div class="fld"><label for="ivc">IVC maximum diameter (cm)</label><input id="ivc" type="number" inputmode="decimal" step="0.1" min="0" max="5"></div>
+          <div class="fld"><label for="ivcc">IVC collapse with sniff / inspiration</label>
+            <select id="ivcc"><option value="">Not assessed</option><option value="gt50">&gt; 50%</option><option value="lt50">&lt; 50%</option><option value="none">Minimal / none (plethoric)</option></select></div>
+        </div>
+        <p class="hint">Spontaneously breathing patient, subcostal view 1–2 cm from the RA junction. In ventilated patients the IVC is less reliable; see the VTI tab.</p>
+        <div class="checks">
+          <label><input type="checkbox" data-f="blines">Bilateral diffuse B-lines</label>
+          <label><input type="checkbox" data-f="pleff">Pleural effusion</label>
+          <label><input type="checkbox" data-f="fast">Free fluid (Morison's, splenorenal, pelvis)</label>
+          <label><input type="checkbox" data-f="nosliding">Absent lung sliding with lung point</label>
+          <label><input type="checkbox" data-f="consol">Consolidation / hepatization</label>
+        </div>
+      </div>
+      <div class="card"><h2><span class="step">P</span>Pipes · vessels</h2>
+        <div class="checks">
+          <label><input type="checkbox" data-f="aaa">Abdominal aorta ≥ 3 cm</label>
+          <label><input type="checkbox" data-f="flap">Aortic intimal flap or aortic root ≥ 3.8 cm</label>
+          <label><input type="checkbox" data-f="dvt">Non-compressible femoral or popliteal vein</label>
+        </div>
+      </div>
+      <div class="card"><h2><span class="step">C</span>Context</h2>
+        <div class="checks">
+          <label><input type="checkbox" data-f="trauma">Trauma</label>
+          <label><input type="checkbox" data-f="infect">Suspected infection / fever</label>
+          <label><input type="checkbox" data-f="ventilated">Positive-pressure ventilation</label>
+        </div>
+        <div class="btns" style="margin-top:8px"><button class="btn ghost" type="button" id="reset">Clear all</button></div>
+      </div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Leading pattern</div><div class="bd" id="rushOut"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ VExUS ============ -->
+  <section data-view="vexus" hidden>
+    <p class="intro">Venous Excess Ultrasound grade (Beaubien-Souligny 2020). Grade the hepatic, portal and intrarenal venous Doppler only when the IVC is ≥ 2 cm.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>IVC</h2>
+        <div class="row"><div class="fld"><label for="vivc">IVC maximum diameter (cm)</label><input id="vivc" type="number" inputmode="decimal" step="0.1" min="0" max="5"></div></div>
+        <p class="hint">Filled from the RUSH tab if entered there.</p></div>
+      <div class="card"><h2><span class="step">2</span>Hepatic vein Doppler</h2>
+        <select id="hv"><option value="">Not assessed</option><option value="0">Normal: S &gt; D</option><option value="1">Mildly abnormal: S &lt; D</option><option value="2">Severely abnormal: S-wave reversal</option></select></div>
+      <div class="card"><h2><span class="step">3</span>Portal vein Doppler</h2>
+        <div class="row"><div class="fld"><label for="pvmax">Vmax (cm/s)</label><input id="pvmax" type="number" inputmode="decimal" min="0"></div>
+        <div class="fld"><label for="pvmin">Vmin (cm/s)</label><input id="pvmin" type="number" inputmode="decimal" min="0"></div></div>
+        <p class="hint">Pulsatility fraction = (Vmax − Vmin) / Vmax. Or choose directly:</p>
+        <select id="pv"><option value="">Use velocities above</option><option value="0">&lt; 30% (normal, continuous)</option><option value="1">30–49% (mild)</option><option value="2">≥ 50% (severe)</option></select></div>
+      <div class="card"><h2><span class="step">4</span>Intrarenal venous Doppler</h2>
+        <select id="irv"><option value="">Not assessed</option><option value="0">Continuous monophasic flow (normal)</option><option value="1">Discontinuous biphasic (S and D)</option><option value="2">Discontinuous monophasic (D only)</option></select></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">VExUS grade</div><div class="bd" id="vexOut"></div></div>
+      <div class="card"><h2>Grading rule</h2><div class="tw"><table class="mini">
+        <tr><th>Grade</th><th>Definition</th></tr>
+        <tr><td>0</td><td>IVC &lt; 2 cm</td></tr>
+        <tr><td>1 · mild</td><td>IVC ≥ 2 cm with normal or only mildly abnormal patterns</td></tr>
+        <tr><td>2 · moderate</td><td>IVC ≥ 2 cm with one severely abnormal pattern</td></tr>
+        <tr><td>3 · severe</td><td>IVC ≥ 2 cm with ≥ 2 severely abnormal patterns</td></tr></table></div>
+        <p class="hint">In the derivation cohort after cardiac surgery, grade 3 predicted acute kidney injury (HR ≈ 3.7). Hepatic Doppler is unreliable in atrial fibrillation or severe TR; portal pulsatility can be high in thin patients without congestion.</p></div>
+    </div></div>
+  </section>
+
+  <!-- ============ VTI ============ -->
+  <section data-view="vti" hidden>
+    <p class="intro">Stroke volume from the LVOT velocity-time integral (apical 5-chamber, PW Doppler just below the aortic valve), and the change in VTI after a passive leg raise or a 100 mL mini-fluid challenge.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Baseline</h2>
+        <div class="row">
+          <div class="fld"><label for="lvotd">LVOT diameter (cm)</label><input id="lvotd" type="number" inputmode="decimal" step="0.1" min="1" max="3.5"></div>
+          <div class="fld"><label for="vti0">LVOT VTI (cm)</label><input id="vti0" type="number" inputmode="decimal" step="0.1" min="0"></div>
+          <div class="fld"><label for="hr">Heart rate (/min)</label><input id="hr" type="number" inputmode="numeric" min="0"></div>
+          <div class="fld"><label for="bsa">BSA (m², optional)</label><input id="bsa" type="number" inputmode="decimal" step="0.01" min="0"></div>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>After the challenge</h2>
+        <div class="row">
+          <div class="fld"><label for="chal">Challenge</label><select id="chal"><option value="plr">Passive leg raise (read at 60–90 s)</option><option value="mini">Mini-fluid challenge 100 mL over 1 min</option></select></div>
+          <div class="fld"><label for="vti1">LVOT VTI after (cm)</label><input id="vti1" type="number" inputmode="decimal" step="0.1" min="0"></div>
+        </div>
+        <p class="hint">Keep the same view, sample position and angle for both readings. Average 3 beats (5 in atrial fibrillation).</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Stroke volume and responsiveness</div><div class="bd" id="vtiOut"></div></div>
+      <div class="card"><h2>Fluid tolerance check</h2><p class="hint" style="margin-top:0">A positive challenge says the heart would increase stroke volume with fluid. It does not say fluid is needed or safe. Before giving fluid, also check the RUSH tank findings (diffuse B-lines) and the VExUS grade.</p><div id="tolOut"></div></div>
+    </div></div>
+  </section>
+
+  <!-- ============ BLUE / FALLS ============ -->
+  <section data-view="blue" hidden>
+    <p class="intro">Lung ultrasound protocols of Lichtenstein. BLUE: cause of acute respiratory failure from the anterior lung profile, venous scan and posterolateral (PLAPS) point. FALLS: shock work-up that removes obstructive, then pneumothorax, then cardiogenic causes, then uses the appearance of B-lines as the limit for fluids.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Anterior lung profile</h2>
+        <select id="bprof"><option value="">Not assessed</option>
+          <option value="A">A-profile: lung sliding with A-lines, both sides</option>
+          <option value="B">B-profile: lung sliding with ≥ 3 B-lines per view, both sides</option>
+          <option value="Bp">B′-profile: B-lines with abolished lung sliding</option>
+          <option value="AB">A/B-profile: B-lines on one side, A-lines on the other</option>
+          <option value="C">C-profile: anterior consolidation</option>
+          <option value="Ap">A′-profile: abolished lung sliding with A-lines</option></select>
+        <div class="checks" style="margin-top:8px">
+          <label><input type="checkbox" id="blp">Lung point seen</label>
+          <label><input type="checkbox" id="bdvt">Venous thrombosis on leg scan</label>
+          <label><input type="checkbox" id="bplaps">PLAPS: posterolateral consolidation and/or effusion</label>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>FALLS · shock with fluids</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="fobst">Tamponade or RV dilation present (obstructive)</label>
+          <label><input type="checkbox" id="fgiven">Fluid given in small boluses</label>
+          <label><input type="checkbox" id="fbl">B-lines appeared during fluid (A → B transformation)</label>
+          <label><input type="checkbox" id="fbetter">Shock improved with fluid</label>
+        </div>
+        <p class="hint">FALLS uses the anterior profile above. It applies to shock without an obvious cause.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">BLUE profile</div><div class="bd" id="blueOut"></div></div>
+      <div class="res" aria-live="polite"><div class="hd">FALLS step</div><div class="bd" id="fallsOut"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ References ============ -->
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>Perera P, Mailhot T, Riley D, Mandavia D. The RUSH exam: Rapid Ultrasound in SHock in the evaluation of the critically ill. <i>Emerg Med Clin North Am</i> 2010;28:29–56. Shock-pattern table (pump, tank, pipes by shock type).</li>
+      <li>Rudski LG, et al. Guidelines for the echocardiographic assessment of the right heart in adults. <i>J Am Soc Echocardiogr</i> 2010;23:685–713. IVC 2.1 cm / 50% collapse thresholds for RA pressure.</li>
+      <li>Lang RM, et al. Recommendations for cardiac chamber quantification by echocardiography (ASE/EACVI). <i>J Am Soc Echocardiogr</i> 2015;28:1–39.</li>
+      <li>Beaubien-Souligny W, et al. Quantifying systemic congestion with point-of-care ultrasound: development of the venous excess ultrasound grading system. <i>Ultrasound J</i> 2020;12:16.</li>
+      <li>Monnet X, Marik P, Teboul JL. Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis. <i>Intensive Care Med</i> 2016;42:1935–47.</li>
+      <li>Lamia B, et al. Echocardiographic prediction of volume responsiveness in critically ill patients with spontaneously breathing activity. <i>Intensive Care Med</i> 2007;33:1125–32. PLR-induced SV increase ≥ 12.5%.</li>
+      <li>Muller L, et al. An increase in aortic blood flow after an infusion of 100 ml colloid over 1 minute can predict fluid responsiveness: the mini-fluid challenge study. <i>Anesthesiology</i> 2011;115:541–7. ΔVTI ≥ 10%.</li>
+      <li>Volpicelli G, et al. International evidence-based recommendations for point-of-care lung ultrasound. <i>Intensive Care Med</i> 2012;38:577–91. B-line pattern, lung point.</li>
+      <li>Lichtenstein DA, Mezière GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. <i>Chest</i> 2008;134:117–25. Profiles and decision tree (90.5% accuracy).</li>
+      <li>Lichtenstein D. FALLS-protocol: lung ultrasound in hemodynamic assessment of shock. <i>Heart Lung Vessel</i> 2013;5:142–7.</li>
+      <li>Blanco P, et al. Rationale for using the velocity–time integral and the minute distance for assessing the stroke volume and cardiac output in point-of-care settings. <i>Ultrasound J</i> 2020;12:21. LVOT VTI &lt; 18 cm as low stroke distance.</li>
+    </ol>
+    <p class="hint">Educational decision support for clinicians trained in point-of-care ultrasound. It does not replace a formal echocardiogram, clinical judgment or institutional protocols.</p></div>
+  </section>
+  </div>
+</div>
+
+<script>
+(function(){
+var R=document.getElementById('t07');
+var $=function(id){return document.getElementById(id)};
+var num=function(id){var v=$(id).value;return v===''?NaN:parseFloat(v)};
+var on=function(f){var e=R.querySelector('[data-f="'+f+'"]');return !!(e&&e.checked)};
+var fin=Number.isFinite;
+
+/* tabs */
+R.querySelectorAll('.ctabs button').forEach(function(b){b.onclick=function(){
+  R.querySelectorAll('.ctabs button').forEach(function(x){x.setAttribute('aria-selected',x===b)});
+  R.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==b.dataset.v});
+  window.scrollTo(0,0);
+}});
+
+/* ---------- RUSH ---------- */
+var TYPES={hypo:['Hypovolemic','var(--hypo)'],cardio:['Cardiogenic','var(--cardio)'],obst:['Obstructive','var(--obst)'],dist:['Distributive','var(--dist)']};
+function ivcState(){
+  var d=num('ivc'),c=$('ivcc').value;
+  if(!fin(d)&&!c) return null;
+  // Rudski 2010: ≤2.1 cm and >50% collapse → RAP ~3; >2.1 cm and <50% → ~15; otherwise ~8
+  if(fin(d)&&d<=2.1&&c==='gt50') return {k:'small',t:'Small, collapsing IVC (estimated RAP 0–5 mmHg)'};
+  if(fin(d)&&d>2.1&&(c==='lt50'||c==='none')) return {k:'full',t:'Dilated IVC with < 50% collapse (estimated RAP 10–20 mmHg)'};
+  if(c==='none') return {k:'full',t:'Plethoric IVC (minimal collapse)'};
+  if(fin(d)&&d<1.0) return {k:'small',t:'Very small IVC (< 1 cm)'};
+  return {k:'mid',t:'Indeterminate IVC (estimated RAP 5–10 mmHg)'};
+}
+function rush(){
+  var s={hypo:0,cardio:0,obst:0,dist:0},why={hypo:[],cardio:[],obst:[],dist:[]},alarms=[];
+  var add=function(k,p,t){s[k]+=p;why[k].push(t)};
+  var lv=$('lv').value, ivc=ivcState(), vent=on('ventilated');
+
+  if(on('eff')&&on('tamp')){add('obst',4,'Effusion with chamber collapse');alarms.push(['Cardiac tamponade physiology','Pericardiocentesis or surgical drainage; avoid intubation and high PEEP if possible until drained.']);}
+  else if(on('eff')) add('obst',1,'Pericardial effusion without collapse');
+  var rv=(on('rvdil')?1:0)+(on('dsign')?1:0)+(on('mcc')?1:0);
+  if(rv) add('obst',rv+1,'RV strain ('+[on('rvdil')&&'RV:LV > 1',on('dsign')&&'D-sign',on('mcc')&&'McConnell'].filter(Boolean).join(', ')+')');
+  if(on('clot')){add('obst',3,'Clot in transit');alarms.push(['Clot in transit','High-risk PE: activate PERT and consider reperfusion.']);}
+  if(rv&&on('dvt')) alarms.push(['Probable massive or submassive PE','RV strain plus DVT in shock: treat as high-risk PE; see Tool 02 (PE Console).']);
+  if(on('nosliding')){add('obst',3,'Absent sliding with lung point');alarms.push(['Pneumothorax','In shock, treat as tension pneumothorax: needle or finger decompression, then chest tube.']);}
+  if(on('dvt')) add('obst',1,'Proximal DVT');
+
+  if(lv==='hyper'){add('hypo',2,'Hyperdynamic, small LV');add('dist',2,'Hyperdynamic LV');}
+  if(lv==='normal') add('dist',1,'Normal LV function');
+  if(lv==='reduced') add('cardio',2,'Reduced LV contractility');
+  if(lv==='severe') add('cardio',4,'Severely reduced LV contractility');
+
+  if(ivc){
+    if(ivc.k==='small'){add('hypo',3,ivc.t);add('dist',1,ivc.t);}
+    if(ivc.k==='full'){add('cardio',2,ivc.t);add('obst',2,ivc.t);}
+  }
+  if(on('blines')) add('cardio',2,'Diffuse bilateral B-lines (interstitial / alveolar edema)');
+  if(on('pleff')) add('cardio',1,'Pleural effusion');
+  if(on('fast')){
+    add('hypo',on('trauma')?3:1,'Free intraperitoneal fluid');
+    if(on('trauma')) alarms.push(['Hemoperitoneum in trauma','Hemorrhagic shock until proven otherwise: activate massive transfusion and surgery.']);
+    if(on('infect')) add('dist',1,'Free fluid with infection (peritonitis?)');
+  }
+  if(on('consol')) add('dist',on('infect')?2:1,'Lung consolidation');
+  if(on('infect')) add('dist',2,'Suspected infection');
+
+  if(on('aaa')){add('hypo',2,'Abdominal aorta ≥ 3 cm');alarms.push(['Abdominal aortic aneurysm in shock','Assume rupture: vascular surgery now, permissive hypotension, blood products.']);}
+  if(on('flap')){add('hypo',2,'Aortic flap or dilated root');alarms.push(['Possible aortic dissection','CT angiography and cardiothoracic surgery; no thrombolysis or anticoagulation.']);}
+
+  var ranked=Object.keys(s).filter(function(k){return s[k]>0}).sort(function(a,b){return s[b]-s[a]});
+  var max=Math.max.apply(null,[1].concat(ranked.map(function(k){return s[k]})));
+  var h='';
+  alarms.forEach(function(a){h+='<div class="alarm"><b>'+a[0]+'.</b> '+a[1]+'</div>'});
+  if(!ranked.length){ $('rushOut').innerHTML=h+'<p class="hint" style="margin:0">Enter findings to rank shock patterns.</p>'; return; }
+  var top=ranked[0],second=ranked[1];
+  var lead=TYPES[top][0]+(second&&s[second]>=s[top]-1?' or '+TYPES[second][0].toLowerCase()+' (mixed picture likely)':'');
+  h+='<p style="margin:0 0 10px;font-size:1.15rem;font-weight:700">'+lead+'</p><div class="bars">';
+  Object.keys(TYPES).forEach(function(k){
+    h+='<div class="bar"><span>'+TYPES[k][0]+'</span><span class="tr"><span class="fi" style="display:block;width:'+Math.round(100*s[k]/max)+'%;background:'+TYPES[k][1]+'"></span></span><b>'+s[k]+'</b></div>';
+    if(why[k].length) h+='<ul class="why">'+why[k].map(function(w){return '<li>'+w+'</li>'}).join('')+'</ul>';
+  });
+  h+='</div>';
+  if(vent&&ivc) h+='<p class="hint">Positive-pressure ventilation dilates the IVC and blunts collapse; weigh IVC findings less.</p>';
+  h+='<p class="hint">Weights are a teaching aid built from the RUSH pattern table, not a validated score.</p>';
+  $('rushOut').innerHTML=h;
+}
+
+/* ---------- VExUS ---------- */
+function vexus(){
+  var d=num('vivc'); if(!fin(d)) d=num('ivc');
+  var hv=$('hv').value, irv=$('irv').value, pv=$('pv').value, pf=NaN;
+  if(pv===''){var mx=num('pvmax'),mn=num('pvmin'); if(fin(mx)&&fin(mn)&&mx>0){pf=(mx-mn)/mx; pv=pf<0.3?'0':pf<0.5?'1':'2';}}
+  var h='';
+  if(!fin(d)){$('vexOut').innerHTML='<p class="hint" style="margin:0">Enter the IVC diameter.</p>';return;}
+  if(d<2){$('vexOut').innerHTML='<p style="font-size:1.6rem;font-weight:700;margin:0" class="ok">Grade 0</p><p style="margin:4px 0 0">IVC &lt; 2 cm: no significant venous congestion by VExUS.</p>';return;}
+  var parts=[['Hepatic vein',hv],['Portal vein',pv],['Intrarenal vein',irv]];
+  var done=parts.filter(function(p){return p[1]!==''});
+  var severe=done.filter(function(p){return p[1]==='2'}).length;
+  var g=severe>=2?3:severe===1?2:1;
+  var cls=g===3?'bad':g===2?'warn':'ok';
+  h+='<p style="font-size:1.6rem;font-weight:700;margin:0" class="'+cls+'">Grade '+g+(done.length<3&&g<3?' <span style="font-size:.9rem;font-weight:600;color:var(--mute)">(at least)</span>':'')+'</p>';
+  h+='<p style="margin:4px 0 8px">'+['','Mild congestion','Moderate congestion','Severe congestion'][g]+'.</p><dl class="kv"><dt>IVC</dt><dd>'+d.toFixed(1)+' cm</dd>';
+  parts.forEach(function(p){h+='<dt>'+p[0]+'</dt><dd>'+(p[1]===''?'not assessed':['normal','mildly abnormal','severely abnormal'][+p[1]])+(p[0]==='Portal vein'&&fin(pf)?' · pulsatility '+Math.round(pf*100)+'%':'')+'</dd>'});
+  h+='</dl>';
+  if(done.length<3&&g<3) h+='<p class="hint">Grade may be higher: '+(3-done.length)+' Doppler site(s) not assessed.</p>';
+  if(g>=2) h+='<p class="hint">Congestion argues against further fluid; consider decongestion (diuretics or ultrafiltration) if perfusion allows.</p>';
+  $('vexOut').innerHTML=h;
+}
+
+/* ---------- VTI ---------- */
+function vti(){
+  var dd=num('lvotd'),v0=num('vti0'),v1=num('vti1'),hr=num('hr'),bsa=num('bsa'),chal=$('chal').value;
+  var h='<dl class="kv">';
+  if(fin(v0)){h+='<dt>Baseline VTI</dt><dd>'+v0.toFixed(1)+' cm '+(v0<18?'<span class="pill warn">low (&lt; 18 cm)</span>':'<span class="pill ok">normal range</span>')+'</dd>';}
+  if(fin(dd)&&fin(v0)){
+    var sv=Math.PI*Math.pow(dd/2,2)*v0; h+='<dt>Stroke volume</dt><dd>'+Math.round(sv)+' mL</dd>';
+    if(fin(bsa)&&bsa>0) h+='<dt>SV index</dt><dd>'+Math.round(sv/bsa)+' mL/m²</dd>';
+    if(fin(hr)){var co=sv*hr/1000;h+='<dt>Cardiac output</dt><dd>'+co.toFixed(1)+' L/min</dd>'; if(fin(bsa)&&bsa>0) h+='<dt>Cardiac index</dt><dd>'+(co/bsa).toFixed(1)+' L/min/m² '+(co/bsa<2.2?'<span class="pill bad">low</span>':'')+'</dd>';}
+  }
+  if(fin(v0)&&fin(hr)) h+='<dt>Minute distance</dt><dd>'+(v0*hr/100).toFixed(1)+' m/min</dd>';
+  h+='</dl>';
+  if(fin(v0)&&fin(v1)&&v0>0){
+    var dv=(v1-v0)/v0*100, cut=10;
+    var pos=dv>=cut;
+    h+='<p style="font-size:1.25rem;font-weight:700;margin:12px 0 2px" class="'+(pos?'ok':'warn')+'">ΔVTI '+(dv>=0?'+':'')+dv.toFixed(0)+'% · '+(pos?'fluid responsive':'not fluid responsive')+'</p>';
+    h+='<p class="hint">'+(chal==='plr'
+      ?'PLR: a rise in VTI or stroke volume ≥ 10% predicts responsiveness (pooled AUC ≈ 0.94; Monnet 2016). Lamia 2007 used ≥ 12.5% for stroke volume.'
+      :'Mini-fluid challenge: ΔVTI ≥ 10% after 100 mL predicted responsiveness (Muller 2011). A change below the measurement error (~10%) is hard to interpret.')+'</p>';
+    if(chal==='plr') h+='<p class="hint">PLR is unreliable with intra-abdominal hypertension, and needs a true change in posture (from semi-recumbent 45° to legs up 45°).</p>';
+  }
+  $('vtiOut').innerHTML=h==='<dl class="kv"></dl>'?'<p class="hint" style="margin:0">Enter LVOT VTI to begin.</p>':h;
+  /* tolerance */
+  var t=[];
+  if(on('blines')) t.push(['bad','Diffuse B-lines on the RUSH tab: lungs are already wet.']);
+  var d=num('vivc'); if(!fin(d)) d=num('ivc');
+  var gtxt=$('vexOut').textContent.match(/Grade (\d)/);
+  if(gtxt&&+gtxt[1]>=2) t.push(['bad','VExUS grade '+gtxt[1]+': venous congestion.']);
+  if(gtxt&&+gtxt[1]<=1) t.push(['ok','VExUS grade '+gtxt[1]+'.']);
+  if(!t.length) t.push(['', 'No B-line or VExUS data entered yet.']);
+  $('tolOut').innerHTML='<ul class="why">'+t.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join('')+'</ul>';
+}
+
+/* ---------- BLUE / FALLS ---------- */
+function blue(){
+  var pr=$('bprof').value,lp=$('blp').checked,dvt=$('bdvt').checked,pl=$('bplaps').checked,d,detail='';
+  if(!pr){$('blueOut').innerHTML='<p class="hint" style="margin:0">Choose the anterior profile.</p>';}
+  else{
+    if(pr==='B'){d='Hemodynamic (cardiogenic) pulmonary edema';detail='B-profile.';}
+    else if(pr==='Bp'||pr==='AB'||pr==='C'){d='Pneumonia';detail={Bp:'B′-profile.',AB:'A/B-profile.',C:'C-profile.'}[pr];}
+    else if(pr==='Ap'){d=lp?'Pneumothorax':'Possible pneumothorax: look for a lung point, or use another imaging test';detail='A′-profile'+(lp?' with lung point.':' without lung point.');}
+    else if(pr==='A'){
+      if(dvt){d='Pulmonary embolism';detail='A-profile with venous thrombosis.';}
+      else if(pl){d='Pneumonia';detail='A-profile, no thrombosis, PLAPS present.';}
+      else{d='COPD or asthma exacerbation';detail='A-profile, no thrombosis, no PLAPS (\u201cnude\u201d profile).';}
+    }
+    $('blueOut').innerHTML='<p class="big" style="font-size:1.25rem">'+d+'</p><p class="hint">'+detail+' The BLUE protocol was 90.5% accurate for these diagnoses in its derivation study; it was not built for patients with several causes at once.</p>';
+  }
+  var f;
+  if($('fobst').checked) f=['bad','Step 1 · Obstructive shock: treat tamponade or PE first. FALLS stops here.'];
+  else if(pr==='Ap'&&lp) f=['bad','Step 2 · Pneumothorax: decompress. FALLS stops here.'];
+  else if(pr==='B') f=['warn','Step 3 · B-profile: cardiogenic shock from the left heart is likely. Withhold fluid.'];
+  else if(pr==='A'||pr==='AB'||pr==='C'||pr==='Bp'){
+    if(!$('fgiven').checked) f=['ok','Step 4 · \u201cFALLS-responder\u201d profile: give fluid in small boluses and rescan the anterior lung after each.'];
+    else if($('fbl').checked) f=['bad','B-lines appeared: stop fluids. This is the limit of fluid tolerance (FALLS endpoint). '+($('fbetter').checked?'':'Shock not corrected by fluid: distributive (septic) shock is the working diagnosis.')];
+    else if($('fbetter').checked) f=['ok','Shock improved without B-lines: hypovolemic shock is likely.'];
+    else f=['warn','Continue small boluses while rescanning; stop when B-lines appear.'];
+  } else f=['','Choose the anterior profile above.'];
+  $('fallsOut').innerHTML='<div class="note '+f[0]+'" style="margin:0">'+f[1]+'</div>';
+}
+
+function all(){rush();vexus();vti();blue();}
+R.addEventListener('input',all); R.addEventListener('change',all);
+$('reset').onclick=function(){R.querySelectorAll('input').forEach(function(i){i.type==='checkbox'?i.checked=false:i.value=''});R.querySelectorAll('select').forEach(function(s){s.selectedIndex=0});all();};
+all();
+})();
+</script>
+</body>
+</html>

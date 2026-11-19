@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resuscitation – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t08" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 08</div>
+    <h1>Resuscitation</h1>
+    <p>Fluid responsiveness (PPV, PLR, end-expiratory occlusion) · vasopressor choice, norepinephrine-equivalent dose and escalation · massive transfusion trigger</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="fluid" aria-selected="true">1 · Fluid responsiveness</button>
+    <button role="tab" data-v="press" aria-selected="false">2 · Vasopressors</button>
+    <button role="tab" data-v="mtp" aria-selected="false">3 · Massive transfusion</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+  <div class="cmain">
+
+  <!-- ============ Fluid ============ -->
+  <section data-view="fluid">
+    <p class="intro">Dynamic tests predict whether stroke volume will rise with fluid. Pick the test that is valid for this patient; the panel checks its conditions.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">A</span>Pulse pressure variation</h2>
+        <div class="row">
+          <div class="fld"><label for="ppmax">Max pulse pressure (mmHg)</label><input id="ppmax" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="ppmin">Min pulse pressure (mmHg)</label><input id="ppmin" type="number" inputmode="numeric"></div>
+          <div class="fld"><label for="ppvd">…or PPV from monitor (%)</label><input id="ppvd" type="number" inputmode="decimal"></div>
+        </div>
+        <h3>Conditions for PPV to be valid</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="c_pass" checked>Controlled ventilation, no spontaneous breathing effort</label>
+          <label><input type="checkbox" id="c_sinus" checked>Sinus rhythm</label>
+          <label><input type="checkbox" id="c_vt" checked>Tidal volume ≥ 8 mL/kg PBW</label>
+          <label><input type="checkbox" id="c_chest" checked>Closed chest, normal abdominal pressure</label>
+          <label><input type="checkbox" id="c_hrrr" checked>HR/RR ratio &gt; 3.6</label>
+          <label><input type="checkbox" id="c_rv" checked>No RV failure</label>
+        </div>
+        <h3>Tidal volume challenge (when VT is 6 mL/kg)</h3>
+        <div class="row">
+          <div class="fld"><label for="tvc0">PPV at 6 mL/kg (%)</label><input id="tvc0" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="tvc1">PPV after 1 min at 8 mL/kg (%)</label><input id="tvc1" type="number" inputmode="decimal"></div>
+        </div>
+      </div>
+      <div class="card"><h2><span class="step">B</span>Passive leg raise</h2>
+        <div class="row">
+          <div class="fld"><label for="plr0">Cardiac output, SV or VTI before</label><input id="plr0" type="number" inputmode="decimal"></div>
+          <div class="fld"><label for="plr1">Peak value during PLR (60–90 s)</label><input id="plr1" type="number" inputmode="decimal"></div>
+        </div>
+        <p class="hint">Works in spontaneously breathing patients and in arrhythmia. Needs a real-time measure of flow; blood pressure alone is less reliable.</p></div>
+      <div class="card"><h2><span class="step">C</span>End-expiratory occlusion test</h2>
+        <div class="row">
+          <div class="fld"><label for="eeo0">Cardiac index before</label><input id="eeo0" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="eeo1">Cardiac index at end of 15-s hold</label><input id="eeo1" type="number" inputmode="decimal" step="0.01"></div>
+        </div>
+        <p class="hint">Ventilated patients who can tolerate a 15-second expiratory hold. Needs pulse-contour cardiac output.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Fluid responsiveness</div><div class="bd" id="fluidOut"></div></div>
+      <div class="note warn">Responsiveness is not a reason to give fluid. Give fluid only if the patient is responsive <i>and</i> still hypoperfused <i>and</i> fluid tolerant (no venous congestion or worsening oxygenation; see Tool 07).</div></div>
+    </div>
+  </section>
+
+  <!-- ============ Vasopressors ============ -->
+  <section data-view="press" hidden>
+    <p class="intro">Choose the shock type for first-line advice, then enter current doses to get the norepinephrine-equivalent (NEE) dose and the next step from the Surviving Sepsis Campaign 2021 escalation sequence.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Shock type</h2>
+        <select id="stype">
+          <option value="septic">Septic / vasodilatory</option>
+          <option value="cardio">Cardiogenic (LV)</option>
+          <option value="rv">RV failure / pulmonary embolism</option>
+          <option value="hypo">Hypovolemic / hemorrhagic</option>
+          <option value="anaph">Anaphylactic</option>
+          <option value="neuro">Neurogenic (spinal cord injury)</option>
+        </select>
+        <div class="row"><div class="fld"><label for="map">Current MAP (mmHg)</label><input id="map" type="number" inputmode="numeric"></div>
+        <div class="fld"><label for="mapt">MAP target (mmHg)</label><input id="mapt" type="number" inputmode="numeric" value="65"></div></div>
+        <div class="checks"><label><input type="checkbox" id="lowco">Low cardiac output with hypoperfusion despite MAP at target</label>
+        <label><input type="checkbox" id="hrs4">Vasopressor ≥ 0.25 mcg/kg/min (NE or epinephrine) for ≥ 4 h</label></div>
+      </div>
+      <div class="card"><h2><span class="step">2</span>Current infusions</h2>
+        <div class="row">
+          <div class="fld"><label for="ne">Norepinephrine (mcg/kg/min)</label><input id="ne" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="epi">Epinephrine (mcg/kg/min)</label><input id="epi" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="vaso">Vasopressin (units/min)</label><input id="vaso" type="number" inputmode="decimal" step="0.01"></div>
+          <div class="fld"><label for="phe">Phenylephrine (mcg/kg/min)</label><input id="phe" type="number" inputmode="decimal" step="0.1"></div>
+          <div class="fld"><label for="dopa">Dopamine (mcg/kg/min)</label><input id="dopa" type="number" inputmode="decimal" step="0.5"></div>
+          <div class="fld"><label for="ang">Angiotensin II (ng/kg/min)</label><input id="ang" type="number" inputmode="decimal"></div>
+        </div>
+        <p class="hint">NEE conversion (Goradia 2021): epinephrine 1:1 · phenylephrine ÷ 10 · dopamine ÷ 100 · vasopressin units/min × 2.5 · angiotensin II ng/kg/min × 0.01. Drip rates: Tool 11.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Vasopressor plan</div><div class="bd" id="pressOut"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ MTP ============ -->
+  <section data-view="mtp" hidden>
+    <p class="intro">Early recognition of hemorrhage that will need massive transfusion (≥ 10 units RBC in 24 h). Activate on clinical judgment; scores help when unsure.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Shock index</h2>
+        <div class="row"><div class="fld"><label for="mhr">Heart rate (/min)</label><input id="mhr" type="number" inputmode="numeric"></div>
+        <div class="fld"><label for="msbp">Systolic BP (mmHg)</label><input id="msbp" type="number" inputmode="numeric"></div></div></div>
+      <div class="card"><h2><span class="step">2</span>ABC score (trauma)</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="abc_pen">Penetrating mechanism</label>
+          <label><input type="checkbox" id="abc_fast">Positive FAST</label>
+        </div>
+        <p class="hint">SBP ≤ 90 and HR ≥ 120 are taken from the fields above.</p></div>
+      <div class="card"><h2><span class="step">3</span>Other triggers</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="mt_cont">Ongoing uncontrolled bleeding</label>
+          <label><input type="checkbox" id="mt_4u">≥ 4 units RBC needed within 1 hour</label>
+          <label><input type="checkbox" id="mt_nonresp">Hypotension not responding to blood</label>
+          <label><input type="checkbox" id="mt_nontrauma">Non-trauma bleeding (GI, obstetric, vascular)</label>
+        </div></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Massive transfusion</div><div class="bd" id="mtpOut"></div></div></div>
+    </div>
+  </section>
+
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>Michard F, et al. Relation between respiratory changes in arterial pulse pressure and fluid responsiveness in septic patients with acute circulatory failure. <i>Am J Respir Crit Care Med</i> 2000;162:134–8. PPV &gt; 13%.</li>
+      <li>Cannesson M, et al. Assessing the diagnostic accuracy of pulse pressure variations for the prediction of fluid responsiveness: a “gray zone” approach. <i>Anesthesiology</i> 2011;115:231–41. Gray zone 9–13%.</li>
+      <li>Teboul JL, Monnet X, Chemla D, Michard F. Arterial pulse pressure variation with mechanical ventilation. <i>Am J Respir Crit Care Med</i> 2019;199:22–31. Validity conditions.</li>
+      <li>Myatra SN, et al. The changes in pulse pressure variation or stroke volume variation after a “tidal volume challenge” reliably predict fluid responsiveness during low tidal volume ventilation. <i>Crit Care Med</i> 2017;45:415–21. ΔPPV ≥ 3.5%.</li>
+      <li>Monnet X, Marik P, Teboul JL. Passive leg raising for predicting fluid responsiveness: a systematic review and meta-analysis. <i>Intensive Care Med</i> 2016;42:1935–47. ΔCO ≥ 10%.</li>
+      <li>Gavelli F, Shi R, Teboul JL, Azzolina D, Monnet X. The end-expiratory occlusion test for detecting preload responsiveness: a systematic review and meta-analysis. <i>Ann Intensive Care</i> 2020;10:65. ΔCI ≈ 5%.</li>
+      <li>Evans L, et al. Surviving Sepsis Campaign: international guidelines 2021. <i>Crit Care Med</i> 2021;49:e1063–e1143. MAP 65, norepinephrine first, vasopressin at 0.25–0.5 mcg/kg/min NE, epinephrine next, dobutamine for cardiac dysfunction, hydrocortisone.</li>
+      <li>Goradia S, Sardaneh AA, Narayan SW, Penm J, Patanwala AE. Vasopressor dose equivalence: a scoping review and suggested formula. <i>J Crit Care</i> 2021;61:233–40.</li>
+      <li>De Backer D, et al. Comparison of dopamine and norepinephrine in the treatment of shock (SOAP II). <i>N Engl J Med</i> 2010;362:779–89.</li>
+      <li>Nunez TC, et al. Early prediction of massive transfusion in trauma: simple as ABC? <i>J Trauma</i> 2009;66:346–52. ABC ≥ 2.</li>
+      <li>Holcomb JB, et al. Transfusion of plasma, platelets, and red blood cells in a 1:1:1 vs a 1:1:2 ratio (PROPPR). <i>JAMA</i> 2015;313:471–82.</li>
+      <li>CRASH-2 collaborators. Effects of tranexamic acid on death, vascular occlusive events, and blood transfusion in trauma patients with significant haemorrhage. <i>Lancet</i> 2010;376:23–32. TXA within 3 h.</li>
+    </ol></div>
+  </section>
+  </div>
+</div>
+<script src="../../app/tool.js"></script>
+<script>
+(function(){
+var $=PT.$,num=PT.num,on=PT.on,fmt=PT.fmt,fin=Number.isFinite;
+
+function fluid(){
+  var h='',any=false;
+  var mx=num('ppmax'),mn=num('ppmin'),ppv=num('ppvd');
+  if(fin(mx)&&fin(mn)&&mx+mn>0) ppv=(mx-mn)/((mx+mn)/2)*100;
+  if(fin(ppv)){
+    any=true;
+    var bad=[['c_pass','spontaneous breathing'],['c_sinus','arrhythmia'],['c_vt','tidal volume < 8 mL/kg'],['c_chest','open chest or high abdominal pressure'],['c_hrrr','HR/RR ≤ 3.6'],['c_rv','RV failure']].filter(function(c){return !on(c[0])}).map(function(c){return c[1]});
+    var cls=ppv>13?'ok':ppv<9?'':'warn', txt=ppv>13?'Likely fluid responsive':ppv<9?'Unlikely fluid responsive':'Gray zone (9–13%): inconclusive';
+    h+='<p class="big" style="font-size:1.25rem">PPV '+fmt(ppv,1)+'% · <span class="'+cls+'">'+txt+'</span></p>';
+    if(bad.length) h+='<div class="note bad">PPV is not valid here: '+bad.join(', ')+'. '+(bad.length===1&&!on('c_vt')?'Use the tidal volume challenge or PLR.':'Use PLR instead.')+'</div>';
+  }
+  var t0=num('tvc0'),t1=num('tvc1');
+  if(fin(t0)&&fin(t1)){any=true;var d=t1-t0;h+='<p style="margin:10px 0 0"><b>Tidal volume challenge:</b> ΔPPV '+(d>=0?'+':'')+fmt(d,1)+' points · <span class="'+(d>=3.5?'ok':'')+'">'+(d>=3.5?'fluid responsive':'not fluid responsive')+'</span> <span class="hint">(threshold 3.5)</span></p>';}
+  var p0=num('plr0'),p1=num('plr1');
+  if(fin(p0)&&fin(p1)&&p0>0){any=true;var dp=(p1-p0)/p0*100;h+='<p style="margin:10px 0 0"><b>PLR:</b> '+(dp>=0?'+':'')+fmt(dp,0)+'% · <span class="'+(dp>=10?'ok':'')+'">'+(dp>=10?'fluid responsive':'not fluid responsive')+'</span> <span class="hint">(threshold 10%)</span></p>';}
+  var e0=num('eeo0'),e1=num('eeo1');
+  if(fin(e0)&&fin(e1)&&e0>0){any=true;var de=(e1-e0)/e0*100;h+='<p style="margin:10px 0 0"><b>EEO test:</b> '+(de>=0?'+':'')+fmt(de,1)+'% · <span class="'+(de>=5?'ok':'')+'">'+(de>=5?'fluid responsive':'not fluid responsive')+'</span> <span class="hint">(threshold 5%; needs a precise CO monitor)</span></p>';}
+  $('fluidOut').innerHTML=any?h:'<p class="hint" style="margin:0">Enter values for any test.</p>';
+}
+
+var FIRST={
+  septic:'Norepinephrine first line; start peripherally rather than delay. Target MAP 65 mmHg.',
+  cardio:'Norepinephrine for hypotension; add an inotrope (dobutamine, or milrinone if β-blocked) for low output. Avoid dopamine (more arrhythmias, higher mortality in cardiogenic shock in SOAP II). Consider mechanical support early.',
+  rv:'Norepinephrine to keep systemic pressure above RV pressure; vasopressin is reasonable (does not raise pulmonary vascular resistance). Avoid large fluid boluses. Inotrope (dobutamine) if low output. For PE, reperfusion is the definitive treatment: see Tool 02.',
+  hypo:'Volume and blood first, and stop the bleeding. Vasopressors only as a bridge; consider permissive hypotension (SBP 80–90) in trauma without brain injury.',
+  anaph:'Epinephrine IM 0.5 mg (0.01 mg/kg) now and repeat every 5–15 min; start an epinephrine infusion if shock persists. Large-volume crystalloid.',
+  neuro:'Norepinephrine (α and β effect helps bradycardia). Atropine or pacing for symptomatic bradycardia. Commonly targeted MAP 85–90 mmHg for the first days after acute spinal cord injury (low-quality evidence).'
+};
+function press(){
+  var t=$('stype').value,ne=num('ne'),epi=num('epi'),va=num('vaso'),ph=num('phe'),dp=num('dopa'),an=num('ang');
+  var z=function(x){return fin(x)?x:0};
+  var nee=z(ne)+z(epi)+z(ph)/10+z(dp)/100+z(va)*2.5+z(an)*0.01;
+  var any=[ne,epi,va,ph,dp,an].some(fin);
+  var h='<div class="note">'+FIRST[t]+'</div>';
+  if(any){
+    var cls=nee>=0.5?'bad':nee>=0.25?'warn':'ok';
+    h+='<p class="big" style="font-size:1.25rem">NEE '+fmt(nee,2)+' mcg/kg/min <span class="pill '+cls+'">'+(nee>=0.5?'high dose':nee>=0.25?'moderate–high':'low–moderate')+'</span></p>';
+    var map=num('map'),tgt=num('mapt'),below=fin(map)&&fin(tgt)&&map<tgt;
+    var next=[];
+    if(t==='septic'||t==='cardio'||t==='rv'){
+      if(below&&z(ne)>=0.25&&!(z(va)>0)) next.push('Add vasopressin 0.03 units/min (SSC 2021: when NE is 0.25–0.5 mcg/kg/min). Do not titrate vasopressin.');
+      if(below&&z(va)>0&&!(z(epi)>0)&&z(ne)>=0.25) next.push('MAP still low on NE + vasopressin: add epinephrine.');
+      if(below&&z(va)>0&&z(epi)>0) next.push('Refractory shock: reassess the diagnosis (echo: Tool 07), source control, ionized calcium, acidosis, adrenal insufficiency. Angiotensin II (20 ng/kg/min) is an option in vasodilatory shock.');
+    }
+    if(on('hrs4')||(z(ne)+z(epi))>=0.25&&t==='septic') next.push('Hydrocortisone 200 mg/day (50 mg IV every 6 h or infusion) when NE or epinephrine ≥ 0.25 mcg/kg/min for ≥ 4 h (SSC 2021).');
+    if(on('lowco')) next.push('Low output with hypoperfusion: add dobutamine (2.5–20 mcg/kg/min) or switch to epinephrine.');
+    if(z(dp)>0&&t!=='neuro') next.push('Dopamine: SSC 2021 suggests norepinephrine instead (more arrhythmias with dopamine).');
+    if(z(ph)>0&&t==='septic') next.push('Phenylephrine is not a first-line drug in septic shock; reserve for tachyarrhythmia with high output.');
+    if(!below&&fin(map)) next.push('MAP at or above target: wean the newest or most arrhythmogenic agent first; in practice vasopressin is often weaned last when NE is ≤ 0.1.');
+    if(next.length) h+='<h3>Next step</h3><ul class="why">'+next.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
+  } else h+='<p class="hint">Enter current doses to compute NEE and the next step.</p>';
+  $('pressOut').innerHTML=h;
+}
+
+function mtp(){
+  var hr=num('mhr'),sbp=num('msbp'),h='',si=NaN;
+  if(fin(hr)&&fin(sbp)&&sbp>0){si=hr/sbp;h+='<p style="margin:0"><b>Shock index</b> '+fmt(si,2)+' <span class="pill '+(si>=1?'bad':si>=0.9?'warn':'ok')+'">'+(si>=1?'≥ 1.0: high risk':si>=0.9?'≥ 0.9: abnormal':'normal')+'</span></p>';}
+  var abc=(on('abc_pen')?1:0)+(on('abc_fast')?1:0)+(fin(sbp)&&sbp<=90?1:0)+(fin(hr)&&hr>=120?1:0);
+  if(!on('mt_nontrauma')) h+='<p style="margin:8px 0 0"><b>ABC score</b> '+abc+' / 4 <span class="pill '+(abc>=2?'bad':'ok')+'">'+(abc>=2?'≥ 2: predicts massive transfusion':'< 2')+'</span></p><p class="hint">ABC ≥ 2: sensitivity ≈ 75%, specificity ≈ 86% in the derivation cohort.</p>';
+  var trig=abc>=2&&!on('mt_nontrauma')||si>=1||on('mt_cont')||on('mt_4u')||on('mt_nonresp');
+  h+='<div class="note '+(trig?'bad':'')+'"><b>'+(trig?'Activate the massive transfusion protocol.':'No trigger met yet. Reassess after each unit and with every change.')+'</b></div>';
+  if(trig) h+='<ul class="why"><li>Balanced ratio plasma : platelets : RBC ≈ 1:1:1 (PROPPR) until viscoelastic or lab results guide therapy.</li><li>Tranexamic acid 1 g IV over 10 min, then 1 g over 8 h, only within 3 h of injury (CRASH-2); not for GI bleeding (HALT-IT).</li><li>Give calcium (keep ionized Ca &gt; 1.1 mmol/L), warm all products, correct acidosis.</li><li>Control the source: surgery, interventional radiology or endoscopy.</li><li>Fibrinogen &lt; 1.5–2 g/L: cryoprecipitate or fibrinogen concentrate.</li></ul>';
+  $('mtpOut').innerHTML=h;
+}
+PT.live($('t08'),function(){fluid();press();mtp();});
+})();
+</script>
+</body>
+</html>

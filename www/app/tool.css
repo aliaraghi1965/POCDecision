@@ -1,0 +1,86 @@
+/* Shared look for the ICU tools written for the app (07+). Mirrors the palette of tools 04–06. */
+.pt{
+  --navy:#1d2b42; --navy2:#2b3d5c; --teal:#0d7a84; --teal-l:#e3f3f4;
+  --bg:#f3f5f8; --card:#fff; --line:#dde3ec; --ink:#1c2533; --mute:#5b6779;
+  --blue:#2f6fd1; --blue-l:#eaf1fd; --green:#1d8a4c; --green-l:#e8f6ee;
+  --red:#c53434; --red-l:#fdeded; --amber:#b87d00; --amber-l:#fff5dc;
+  --grey-l:#eef1f5; --r:10px;
+  --hypo:#b87d00; --cardio:#c53434; --obst:#6a43ad; --dist:#2f6fd1;
+}
+body{margin:0;background:#f3f5f8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pt, .pt *{box-sizing:border-box}
+.pt{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.45}
+.pt h1, .pt h2{font-family:Georgia,serif;margin:0}
+.pt h3{margin:12px 0 6px;font-size:.98rem;color:var(--navy2)}
+.pt a{color:var(--teal)}
+.pt .review{background:var(--amber-l);border-left:4px solid var(--amber);padding:10px 16px;font-size:.9rem}
+.pt .review b{color:var(--amber)}
+.pt .top{background:var(--navy);color:#fff;padding:18px 20px 14px}
+.pt .top .wrap{max-width:1240px;margin:0 auto}
+.pt .top .kick{font-size:.75rem;letter-spacing:.1em;font-weight:700;color:#8fd3dc}
+.pt .top h1{font-size:1.55rem;margin-top:4px}
+.pt .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+.pt .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.pt .ctabs .wrap{max-width:1240px;margin:0 auto;display:flex;overflow-x:auto}
+.pt .ctabs button{all:unset;cursor:pointer;color:#cfd8e6;padding:12px 16px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.95rem}
+.pt .ctabs button[aria-selected=true]{color:#fff;border-bottom-color:#e8b300}
+.pt .ctabs button:focus-visible{outline:2px solid #8fd3dc;outline-offset:-2px}
+.pt .cmain{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
+.pt .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+.pt .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+.pt .sticky{position:sticky;top:56px}
+@media (max-width:900px){.pt .grid{grid-template-columns:1fr} .pt .sticky{position:static}}
+.pt .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;margin-bottom:14px}
+.pt .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.pt .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem Inter,sans-serif;flex:none}
+.pt .row{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0}
+.pt .fld{display:flex;flex-direction:column;gap:3px;min-width:120px;flex:1 1 140px}
+.pt .fld label{font-size:.83rem;color:var(--mute);font-weight:600}
+.pt input[type=number], .pt select{font:inherit;padding:7px 9px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%}
+.pt input[type=number]:focus, .pt select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.pt .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:4px 0}
+.pt .checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:.93rem}
+.pt .checks label:hover{background:var(--grey-l)}
+.pt .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+.pt .hint{font-size:.82rem;color:var(--mute);margin:4px 0 0}
+.pt .btn{background:var(--teal);color:#fff;border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pt .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+.pt .res{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:14px}
+.pt .res .hd{background:var(--navy);color:#fff;padding:10px 14px;font-weight:700}
+.pt .res .bd{padding:12px 14px}
+.pt .alarm{background:var(--red-l);border-left:4px solid var(--red);padding:9px 12px;border-radius:6px;margin:0 0 8px;font-size:.93rem}
+.pt .alarm b{color:var(--red)}
+.pt .bars{display:flex;flex-direction:column;gap:8px}
+.pt .bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:.9rem}
+.pt .bar .tr{height:10px;background:var(--grey-l);border-radius:5px;overflow:hidden}
+.pt .bar .fi{height:100%;border-radius:5px}
+.pt .bar b{font-variant-numeric:tabular-nums;text-align:right}
+.pt .why{font-size:.88rem;margin:4px 0 0;padding-left:18px}
+.pt .why li{margin:2px 0}
+.pt .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:20px;border:1.5px solid currentColor}
+.pt .ok{color:var(--green)} .pt .warn{color:var(--amber)} .pt .bad{color:var(--red)}
+.pt .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
+.pt .kv dt{color:var(--mute)} .pt .kv dd{margin:0;font-weight:600}
+.pt table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:6px}
+.pt table.mini th, .pt table.mini td{border-bottom:1px solid var(--line);text-align:left;padding:5px 6px;vertical-align:top}
+.pt table.mini th{background:var(--grey-l)}
+.pt .tw{overflow-x:auto}
+.pt .refs{font-size:.85rem;color:var(--mute)} .pt .refs li{margin:4px 0}
+.pt [hidden]{display:none!important}
+.pt .btns{display:flex;gap:8px;flex-wrap:wrap}
+.pt .seg{display:inline-flex;flex-wrap:wrap;border:1px solid #c6cfdc;border-radius:7px;overflow:hidden;background:#fff}
+.pt .seg label{padding:7px 11px;cursor:pointer;font-size:.9rem;border-left:1px solid #c6cfdc;display:flex;gap:6px;align-items:center}
+.pt .seg label:first-child{border-left:0}
+.pt .seg input{accent-color:var(--teal)}
+.pt .seg label:has(input:checked){background:var(--teal-l);color:var(--navy);font-weight:600}
+.pt .big{font-size:1.6rem;font-weight:700;margin:0}
+.pt .note{background:var(--grey-l);border-radius:7px;padding:9px 12px;font-size:.9rem;margin:8px 0}
+.pt .note.warn{background:var(--amber-l);color:var(--ink)}
+.pt .note.bad{background:var(--red-l);color:var(--ink)}
+.pt .note.ok{background:var(--green-l);color:var(--ink)}
+.pt .score{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.pt .score:first-of-type{border-top:0}
+.pt .score .lbl{font-size:.93rem}
+.pt .score .lbl small{display:block;color:var(--mute);font-size:.8rem}
+.pt .score select{width:auto;max-width:220px}
+
