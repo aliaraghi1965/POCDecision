@@ -6,3 +6,14 @@
 .pocapp-bar a:focus-visible{outline:2px solid #8fd3dc;outline-offset:2px;border-radius:4px}
 .pocapp-bar .pocapp-n{margin-left:auto;font-weight:500;font-size:12px;letter-spacing:.08em;opacity:.75}
 @media print{.pocapp-bar{display:none}}
+
+/* Home-screen section for tools written for the app */
+.pocapp-new{max-width:1100px;margin:48px auto 32px;padding:0 16px;font-family:Inter,system-ui,sans-serif}
+.pocapp-new-kick{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0}
+.pocapp-new h2{font-family:Georgia,serif;font-size:38px;line-height:1.15;color:#1d2b42;margin:6px 0 16px}
+.pocapp-new-card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:#243746;background:#fff;border:1px solid #dde3ec;border-left:4px solid #0d7a84;border-radius:12px;padding:18px 18px 16px;margin-bottom:14px}
+.pocapp-new-card strong{font-family:Georgia,serif;font-size:24px;color:#1d2b42;line-height:1.2}
+.pocapp-new-card span{font-size:16px;line-height:1.6;color:#526A7D}
+.pocapp-new-n{font-size:12px!important;font-weight:700;letter-spacing:.08em;color:#176B87!important}
+.pocapp-new-n em{font-style:normal;color:#b87d00}
+.pocapp-new-go{color:#0d7a84!important;font-weight:700}

@@ -30,6 +30,13 @@ export const TOOLS = [
   { id: '06-end-of-life', n: '06', title: 'End-of-Life Decisions & Decision-Making Capacity', links: ['aliaraghimd.org/poc-end-of-life-capacity'] },
 ];
 
+// New ICU tools written for the app (not on the website yet). Source HTML is in sources/new-tools/.
+// status 'draft' shows a "pending clinical review" label on the home screen until Ali signs off.
+export const NEW_TOOLS = [
+  { id: '07-pocus-shock', n: '07', status: 'draft', title: 'POCUS Shock Assessment',
+    blurb: 'RUSH exam (pump, tank, pipes) to rank hypovolemic, cardiogenic, obstructive and distributive shock, with VExUS congestion grading and LVOT VTI stroke volume and fluid responsiveness.' },
+];
+
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
 // when the replacement is '') so the app does not tell people to sign in to Claude.ai.
 export const HOME_TEXT_EDITS = [
