@@ -33,8 +33,8 @@ export const TOOLS = [
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
 // when the replacement is '') so the app does not tell people to sign in to Claude.ai.
 export const HOME_TEXT_EDITS = [
-  [/^\s*POC Decision\s*$/, 'ICU POC Decision'], // page title only (exact match)
   [/Tools 01 and 02 open in Claude\.ai and may require a free sign-in\.\s*Tools 03 to 06 run directly on this website without a Claude\.ai account\./, 'All tools run on this device and work offline.'],
   [/Using this tool may require signing in to Claude\.ai\.\s*Sign-up is free\./, ''],
   [/\s*No Claude\.ai sign-in required\./, ''],
+  // The page title "POC Decision" becomes APP_NAME (see build-www.mjs).
 ];

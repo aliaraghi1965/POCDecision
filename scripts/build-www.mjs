@@ -123,15 +123,18 @@ for (const sp of SITE_PAGES) {
   const c = document.getElementById('c');
   rewriteLinks(c, prefix);
   if (isHome) {
+    // Edit text nodes only, so formatting such as <strong> around other words is kept.
+    const texts = [];
+    const walk = n => { for (const k of n.childNodes) { if (k.nodeType === 3) texts.push(k); else if (k.nodeType === 1 && !/^(SCRIPT|STYLE)$/.test(k.tagName)) walk(k); } };
+    walk(c);
     for (const [re, rep] of HOME_TEXT_EDITS) {
       let hits = 0;
-      for (const el of c.querySelectorAll('h1, h2, p, span, em, strong, small, div')) {
-        if (el.children.length) continue;
-        const txt = el.textContent;
-        if (re.test(txt)) { el.textContent = txt.replace(new RegExp(re.source, 'g'), rep).trim(); hits++; }
-      }
+      for (const t of texts) if (re.test(t.data)) { t.data = t.data.replace(new RegExp(re.source, 'g'), rep); hits++; }
       if (!hits) warnings.push(`home: text edit not applied: ${re}`);
     }
+    const h1 = c.querySelector('h1');
+    if (h1 && h1.textContent.trim() === 'POC Decision') h1.textContent = APP_NAME;
+    else warnings.push('home: page title "POC Decision" not found');
     for (const el of c.querySelectorAll('p')) if (!el.textContent.trim() && !el.children.length) el.remove();
   }
   if (isHome) p.title = APP_NAME;
