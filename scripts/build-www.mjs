@@ -10,7 +10,7 @@ const exists = p => access(p).then(() => true, () => false);
 const warnings = [];
 
 // ---------- clean generated output (www/app is hand-written and kept) ----------
-for (const d of ['tools', 'site', 'index.html', 'app/fonts', 'app/artifact-fonts.css', 'build-info.json'])
+for (const d of ['tools', 'site', 'index.html', 'app/fonts', 'app/artifact-fonts.css', 'app/inter.css', 'build-info.json'])
   await rm(path.join(WWW, d), { recursive: true, force: true });
 await mkdir(path.join(WWW, 'app/fonts'), { recursive: true });
 
@@ -81,13 +81,15 @@ for (const a of ARTIFACTS) {
 // ---------- tools 07+: new ICU tools written for the app ----------
 const siteManifest = await readFile(path.resolve('sources/site/manifest.json'), 'utf8').then(JSON.parse, () => ({ assets: {} }));
 const interFile = Object.values(siteManifest.assets).find(n => /^InterVariable-[0-9a-f]+\.woff2$/.test(n));
+if (interFile) await writeFile(path.join(WWW, 'app/inter.css'),
+  `@font-face{font-family:Inter;font-style:normal;font-weight:100 800;font-display:swap;src:url(../site/assets/${interFile}) format("woff2")}\n`);
+else warnings.push('Inter font not found in site assets');
 for (const t of NEW_TOOLS) {
   let html = await readFile(path.resolve('sources/new-tools', `${t.id}.html`), 'utf8');
-  html = html.replace('__INTER__', interFile ? `../../site/assets/${interFile}` : 'data:,')
+  html = html
     .replace('<html lang="en">', `<html lang="en" data-poc-tool="${t.n}">`)
     .replace('</head>', shellHead('../../') + '</head>')
     .replace(/<\/body>(?![\s\S]*<\/body>)/, shellBody('../../') + '</body>');
-  if (!interFile) warnings.push(`${t.id}: Inter font not found in site assets`);
   await mkdir(path.join(WWW, 'tools', t.id), { recursive: true });
   await writeFile(path.join(WWW, 'tools', t.id, 'index.html'), html);
   built[t.id] = `new tool (${t.status})`;

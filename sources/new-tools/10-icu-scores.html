@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICU Scores – ICU POC Decision</title>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
+</head>
+<body>
+<div id="t10" class="pt">
+  <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
+  <div class="top"><div class="wrap">
+    <div class="kick">ICU POC DECISION · TOOL 10</div>
+    <h1>ICU Severity Scores</h1>
+    <p>GCS · qSOFA · SOFA · APACHE II. CAM-ICU and RASS are in Tool 06; Wells, Geneva and PERC are in Tool 02.</p>
+  </div></div>
+  <nav class="ctabs" role="tablist" aria-label="Sections"><div class="wrap">
+    <button role="tab" data-v="gcs" aria-selected="true">GCS</button>
+    <button role="tab" data-v="qsofa" aria-selected="false">qSOFA</button>
+    <button role="tab" data-v="sofa" aria-selected="false">SOFA</button>
+    <button role="tab" data-v="apache" aria-selected="false">APACHE II</button>
+    <button role="tab" data-v="refs" aria-selected="false">References</button>
+  </div></nav>
+  <div class="cmain">
+
+  <section data-view="gcs">
+    <div class="grid"><div class="card" id="gcsIn"></div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">Glasgow Coma Scale</div><div class="bd" id="gcsOut"></div></div></div></div>
+  </section>
+
+  <section data-view="qsofa" hidden>
+    <p class="intro">Bedside prompt outside the ICU to identify suspected infection at risk of poor outcome (Sepsis-3). It is not a diagnostic criterion for sepsis, and SSC 2021 recommends against using it alone as a screening tool.</p>
+    <div class="grid"><div class="card">
+      <div class="checks" style="grid-template-columns:1fr">
+        <label><input type="checkbox" class="q">Respiratory rate ≥ 22/min</label>
+        <label><input type="checkbox" class="q">Altered mentation (GCS &lt; 15)</label>
+        <label><input type="checkbox" class="q">Systolic BP ≤ 100 mmHg</label>
+      </div></div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">qSOFA</div><div class="bd" id="qOut"></div></div></div></div>
+  </section>
+
+  <section data-view="sofa" hidden>
+    <p class="intro">Sequential Organ Failure Assessment (Vincent 1996). Use the worst value in each 24-h period. Sepsis = suspected infection with an acute rise of ≥ 2 points from baseline (assume 0 if no known organ dysfunction).</p>
+    <div class="grid"><div class="card" id="sofaIn"></div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">SOFA</div><div class="bd" id="sofaOut"></div></div></div></div>
+  </section>
+
+  <section data-view="apache" hidden>
+    <p class="intro">APACHE II (Knaus 1985) from the worst values in the first 24 h of ICU admission. Leave a value blank if not measured (scored as normal).</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Physiology</h2><div class="row" id="apIn"></div>
+        <div class="checks"><label><input type="checkbox" id="ap_arf">Acute kidney injury (doubles creatinine points)</label></div>
+        <p class="hint">Oxygenation: with FiO₂ ≥ 50% the A–a gradient is scored (calculated from PaO₂, PaCO₂ and FiO₂ at sea level); below 50% the PaO₂ is scored. GCS from the GCS tab.</p></div>
+      <div class="card"><h2><span class="step">2</span>Age and chronic health</h2>
+        <div class="row"><div class="fld"><label for="ap_age">Age (years)</label><input id="ap_age" type="number" inputmode="numeric"></div>
+        <div class="fld"><label for="ap_ch">Severe chronic organ insufficiency or immunocompromise</label><select id="ap_ch"><option value="0">None</option><option value="5">Yes · non-operative or emergency surgery</option><option value="2">Yes · elective surgery</option></select></div></div>
+        <p class="hint">Cirrhosis with portal hypertension, NYHA IV heart failure, severe COPD with chronic hypoxemia or hypercapnia, chronic dialysis, or immunosuppression.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">APACHE II</div><div class="bd" id="apOut"></div></div></div></div>
+  </section>
+
+  <section data-view="refs" hidden>
+    <div class="card"><h2>Sources</h2><ol class="refs">
+      <li>Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. <i>Lancet</i> 1974;2:81–4.</li>
+      <li>Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). <i>JAMA</i> 2016;315:801–10. qSOFA; sepsis as SOFA rise ≥ 2.</li>
+      <li>Evans L, et al. Surviving Sepsis Campaign 2021. <i>Crit Care Med</i> 2021;49:e1063–143. Against qSOFA as a single screening tool.</li>
+      <li>Vincent JL, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. <i>Intensive Care Med</i> 1996;22:707–10.</li>
+      <li>Knaus WA, Draper EA, Wagner DP, Zimmerman JE. APACHE II: a severity of disease classification system. <i>Crit Care Med</i> 1985;13:818–29.</li>
+    </ol>
+    <p class="hint">An updated SOFA-2 score has been proposed; this tool uses the original 1996 SOFA, which Sepsis-3 is built on.</p></div>
+  </section>
+  </div>
+</div>
+<script src="../../app/tool.js"></script>
+<script>
+(function(){
+var $=PT.$,num=PT.num,fin=Number.isFinite,fmt=PT.fmt;
+function sel(id,label,opts,hint){return '<div class="score"><div class="lbl">'+label+(hint?'<small>'+hint+'</small>':'')+'</div><select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join('')+'</select></div>';}
+
+/* GCS */
+$('gcsIn').innerHTML='<h2>Best response</h2>'+
+ sel('g_e','Eye opening',[['','—'],[4,'4 · Spontaneous'],[3,'3 · To sound'],[2,'2 · To pressure'],[1,'1 · None'],['NT','NT · Not testable']])+
+ sel('g_v','Verbal',[['','—'],[5,'5 · Oriented'],[4,'4 · Confused'],[3,'3 · Words'],[2,'2 · Sounds'],[1,'1 · None'],['T','T · Intubated / not testable']])+
+ sel('g_m','Motor',[['','—'],[6,'6 · Obeys commands'],[5,'5 · Localizing'],[4,'4 · Normal flexion (withdrawal)'],[3,'3 · Abnormal flexion'],[2,'2 · Extension'],[1,'1 · None']]);
+function gcsVal(){var e=$('g_e').value,v=$('g_v').value,m=$('g_m').value;return {e:e,v:v,m:m,ok:e!==''&&v!==''&&m!=='',num:(+e||0)+(+v||0)+(+m||0),nt:isNaN(+e)||isNaN(+v)};}
+function gcs(){
+  var g=gcsVal(),h;
+  if(!g.ok){$('gcsOut').innerHTML='<p class="hint" style="margin:0">Choose all three components.</p>';return;}
+  var txt='E'+g.e+'V'+g.v+'M'+g.m;
+  if(g.nt) h='<p class="big">'+txt+'</p><p class="hint">Report components when a part is not testable; a sum is not valid. Motor score alone carries most of the prognostic information.</p>';
+  else{var s=g.num;h='<p class="big">GCS '+s+' <span style="font-size:1rem;color:var(--mute)">'+txt+'</span></p><p style="margin:6px 0 0">'+(s<=8?'<span class="bad"><b>Severe (≤ 8)</b></span>: consider airway protection.':s<=12?'<span class="warn"><b>Moderate (9–12)</b></span>':'<b>Mild (13–15)</b>')+'</p>';}
+  $('gcsOut').innerHTML=h;
+}
+
+/* qSOFA */
+function qs(){var n=[].filter.call($('t10').querySelectorAll('.q'),function(c){return c.checked}).length;
+  $('qOut').innerHTML='<p class="big">'+n+' / 3</p><div class="note '+(n>=2?'bad':'')+'">'+(n>=2?'<b>Positive (≥ 2).</b> Higher risk of death or prolonged ICU stay. Assess for organ dysfunction (SOFA) and treat sepsis promptly.':'Negative. A negative qSOFA does not rule out sepsis.')+'</div>';}
+
+/* SOFA */
+$('sofaIn').innerHTML='<h2>Worst values</h2><div class="row">'+
+ '<div class="fld"><label for="s_pf">PaO₂/FiO₂</label><input id="s_pf" type="number" inputmode="numeric"></div>'+
+ '<div class="fld"><label for="s_plt">Platelets (×10³/µL)</label><input id="s_plt" type="number" inputmode="numeric"></div>'+
+ '<div class="fld"><label for="s_bili">Bilirubin (mg/dL)</label><input id="s_bili" type="number" inputmode="decimal" step="0.1"></div>'+
+ '<div class="fld"><label for="s_gcs">GCS</label><input id="s_gcs" type="number" inputmode="numeric" min="3" max="15"></div>'+
+ '<div class="fld"><label for="s_cr">Creatinine (mg/dL)</label><input id="s_cr" type="number" inputmode="decimal" step="0.1"></div>'+
+ '<div class="fld"><label for="s_uo">Urine output (mL/day)</label><input id="s_uo" type="number" inputmode="numeric"></div>'+
+ '<div class="fld"><label for="s_map">Lowest MAP (mmHg)</label><input id="s_map" type="number" inputmode="numeric"></div>'+
+ '<div class="fld"><label for="s_ne">Norepinephrine (mcg/kg/min)</label><input id="s_ne" type="number" inputmode="decimal" step="0.01"></div>'+
+ '<div class="fld"><label for="s_epi">Epinephrine (mcg/kg/min)</label><input id="s_epi" type="number" inputmode="decimal" step="0.01"></div>'+
+ '<div class="fld"><label for="s_dop">Dopamine (mcg/kg/min)</label><input id="s_dop" type="number" inputmode="decimal" step="0.5"></div>'+
+ '</div><div class="checks"><label><input type="checkbox" id="s_resp">On respiratory support (needed for 3–4 respiratory points)</label><label><input type="checkbox" id="s_dobu">Dobutamine (any dose)</label></div>'+
+ '<div class="row"><div class="fld"><label for="s_base">Baseline SOFA (if known)</label><input id="s_base" type="number" inputmode="numeric" value="0"></div></div>'+
+ '<p class="hint">Vasopressors given for ≥ 1 h. If GCS is blank, the GCS tab is used.</p>';
+function sofa(){
+  var B=PT.band,parts=[],pf=num('s_pf'),pl=num('s_plt'),bi=num('s_bili'),g=num('s_gcs'),cr=num('s_cr'),uo=num('s_uo'),mp=num('s_map'),ne=num('s_ne'),ep=num('s_epi'),dp=num('s_dop');
+  if(!fin(g)){var gv=gcsVal();if(gv.ok&&!gv.nt)g=gv.num;}
+  var resp=PT.on('s_resp');
+  if(fin(pf)) parts.push(['Respiration',pf<100&&resp?4:pf<200&&resp?3:pf<300?2:pf<400?1:0]);
+  if(fin(pl)) parts.push(['Coagulation',B(pl,[[function(x){return x<20},4],[function(x){return x<50},3],[function(x){return x<100},2],[function(x){return x<150},1]])]);
+  if(fin(bi)) parts.push(['Liver',B(bi,[[function(x){return x>=12},4],[function(x){return x>=6},3],[function(x){return x>=2},2],[function(x){return x>=1.2},1]])]);
+  var z=function(x){return fin(x)?x:0},cv=null;
+  if(z(dp)>15||z(ep)>0.1||z(ne)>0.1) cv=4; else if(z(dp)>5||z(ep)>0||z(ne)>0) cv=3; else if(z(dp)>0||PT.on('s_dobu')) cv=2; else if(fin(mp)) cv=mp<70?1:0;
+  if(cv!==null) parts.push(['Cardiovascular',cv]);
+  if(fin(g)) parts.push(['CNS',B(g,[[function(x){return x<6},4],[function(x){return x<=9},3],[function(x){return x<=12},2],[function(x){return x<=14},1]])]);
+  if(fin(cr)||fin(uo)){var rc=fin(cr)?B(cr,[[function(x){return x>=5},4],[function(x){return x>=3.5},3],[function(x){return x>=2},2],[function(x){return x>=1.2},1]]):0;
+    if(fin(uo)) rc=Math.max(rc,uo<200?4:uo<500?3:0); parts.push(['Renal',rc]);}
+  if(!parts.length){$('sofaOut').innerHTML='<p class="hint" style="margin:0">Enter any organ values.</p>';return;}
+  var tot=parts.reduce(function(a,p){return a+p[1]},0),base=num('s_base'),d=fin(base)?tot-base:NaN;
+  var h='<p class="big">SOFA '+tot+'<span style="font-size:1rem;color:var(--mute)"> / '+parts.length*4+' scored</span></p><dl class="kv">'+parts.map(function(p){return '<dt>'+p[0]+'</dt><dd>'+p[1]+'</dd>'}).join('')+'</dl>';
+  if(fin(d)) h+='<div class="note '+(d>=2?'bad':'')+'">Change from baseline: '+(d>=0?'+':'')+d+'. '+(d>=2?'<b>With suspected infection, this meets Sepsis-3 criteria for sepsis</b> (in-hospital mortality roughly ≥ 10%).':'Below the ≥ 2-point sepsis threshold.')+'</div>';
+  if(parts.length<6) h+='<p class="hint">'+(6-parts.length)+' organ system(s) not entered (counted as 0).</p>';
+  $('sofaOut').innerHTML=h;
+}
+
+/* APACHE II */
+var AP=[
+ ['ap_t','Temperature (°C, core)',0.1,function(x){return x>=41?4:x>=39?3:x>=38.5?1:x>=36?0:x>=34?1:x>=32?2:x>=30?3:4}],
+ ['ap_map','Mean arterial pressure',1,function(x){return x>=160?4:x>=130?3:x>=110?2:x>=70?0:x>=50?2:4}],
+ ['ap_hr','Heart rate',1,function(x){return x>=180?4:x>=140?3:x>=110?2:x>=70?0:x>=55?2:x>=40?3:4}],
+ ['ap_rr','Respiratory rate',1,function(x){return x>=50?4:x>=35?3:x>=25?1:x>=12?0:x>=10?1:x>=6?2:4}],
+ ['ap_fio2','FiO₂ (%)',1,null],['ap_pao2','PaO₂ (mmHg)',1,null],['ap_paco2','PaCO₂ (mmHg)',1,null],
+ ['ap_ph','Arterial pH',0.01,function(x){return x>=7.7?4:x>=7.6?3:x>=7.5?1:x>=7.33?0:x>=7.25?2:x>=7.15?3:4}],
+ ['ap_na','Sodium (mmol/L)',1,function(x){return x>=180?4:x>=160?3:x>=155?2:x>=150?1:x>=130?0:x>=120?2:x>=111?3:4}],
+ ['ap_k','Potassium (mmol/L)',0.1,function(x){return x>=7?4:x>=6?3:x>=5.5?1:x>=3.5?0:x>=3?1:x>=2.5?2:4}],
+ ['ap_cr','Creatinine (mg/dL)',0.1,function(x){return x>=3.5?4:x>=2?3:x>=1.5?2:x>=0.6?0:2}],
+ ['ap_hct','Hematocrit (%)',0.1,function(x){return x>=60?4:x>=50?2:x>=46?1:x>=30?0:x>=20?2:4}],
+ ['ap_wbc','WBC (×10³/µL)',0.1,function(x){return x>=40?4:x>=20?2:x>=15?1:x>=3?0:x>=1?2:4}]
+];
+$('apIn').innerHTML=AP.map(function(a){return '<div class="fld"><label for="'+a[0]+'">'+a[1]+'</label><input id="'+a[0]+'" type="number" inputmode="decimal" step="'+a[2]+'"></div>'}).join('');
+function apache(){
+  var pts=0,rows=[],n=0;
+  AP.forEach(function(a){if(!a[3])return;var v=num(a[0]);if(fin(v)){var p=a[3](v);if(a[0]==='ap_cr'&&PT.on('ap_arf'))p*=2;pts+=p;n++;if(p)rows.push([a[1],p]);}});
+  var fi=num('ap_fio2'),pa=num('ap_pao2'),pc=num('ap_paco2');
+  if(fin(fi)&&fin(pa)){n++;var op;
+    if(fi>=50){var aa=fi/100*(760-47)-(fin(pc)?pc:40)/0.8-pa;op=aa>=500?4:aa>=350?3:aa>=200?2:0;rows.push(['A–a gradient '+Math.round(aa),op]);}
+    else{op=pa>70?0:pa>=61?1:pa>=55?3:4;if(op)rows.push(['PaO₂',op]);}
+    pts+=op;}
+  var gv=gcsVal(),gp=0;if(gv.ok&&!gv.nt){gp=15-gv.num;pts+=gp;if(gp)rows.push(['GCS (15 − '+gv.num+')',gp]);}
+  var age=num('ap_age'),agep=fin(age)?(age>=75?6:age>=65?5:age>=55?3:age>=45?2:0):0;pts+=agep;if(agep)rows.push(['Age',agep]);
+  var ch=+$('ap_ch').value;pts+=ch;if(ch)rows.push(['Chronic health',ch]);
+  if(!n&&!fin(age)){$('apOut').innerHTML='<p class="hint" style="margin:0">Enter physiology values.</p>';return;}
+  var mort=pts<=4?'≈ 4%':pts<=9?'≈ 8%':pts<=14?'≈ 15%':pts<=19?'≈ 25%':pts<=24?'≈ 40%':pts<=29?'≈ 55%':pts<=34?'≈ 75%':'≈ 85%';
+  var h='<p class="big">APACHE II '+pts+'</p><p style="margin:4px 0 8px">Approximate hospital mortality (non-operative): <b>'+mort+'</b></p>';
+  if(rows.length) h+='<dl class="kv">'+rows.map(function(r){return '<dt>'+r[0]+'</dt><dd>+'+r[1]+'</dd>'}).join('')+'</dl>';
+  if(!(gv.ok&&!gv.nt)) h+='<p class="hint">GCS not entered (GCS tab): scored as 15.</p>';
+  h+='<p class="hint">Mortality bands are the commonly quoted approximations from Knaus 1985; the original model also weights the admission diagnosis, and calibration in current ICUs is poor. Use for description and research, not for individual prognosis.</p>';
+  $('apOut').innerHTML=h;
+}
+PT.live($('t10'),function(){gcs();qs();sofa();apache();});
+})();
+</script>
+</body>
+</html>

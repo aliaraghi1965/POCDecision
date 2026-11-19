@@ -34,7 +34,17 @@ export const TOOLS = [
 // status 'draft' shows a "pending clinical review" label on the home screen until Ali signs off.
 export const NEW_TOOLS = [
   { id: '07-pocus-shock', n: '07', status: 'draft', title: 'POCUS Shock Assessment',
-    blurb: 'RUSH exam (pump, tank, pipes) to rank hypovolemic, cardiogenic, obstructive and distributive shock, with VExUS congestion grading and LVOT VTI stroke volume and fluid responsiveness.' },
+    blurb: 'RUSH exam (pump, tank, pipes) to rank hypovolemic, cardiogenic, obstructive and distributive shock, with VExUS congestion grading, LVOT VTI stroke volume and fluid responsiveness, and the BLUE and FALLS lung protocols.' },
+  { id: '08-resuscitation', n: '08', status: 'draft', title: 'Resuscitation',
+    blurb: 'Fluid responsiveness (pulse pressure variation, passive leg raise, end-expiratory occlusion), vasopressor choice with norepinephrine-equivalent dose and escalation, and the massive transfusion trigger.' },
+  { id: '09-ventilation', n: '09', status: 'draft', title: 'Mechanical Ventilation',
+    blurb: 'ARDSnet tidal volume and PEEP/FiO2 tables, plateau and driving pressure, P/F and S/F with ARDS severity, and extubation readiness.' },
+  { id: '10-icu-scores', n: '10', status: 'draft', title: 'ICU Severity Scores',
+    blurb: 'GCS, qSOFA, SOFA and APACHE II.' },
+  { id: '11-drug-dosing', n: '11', status: 'draft', title: 'ICU Drug Dosing',
+    blurb: 'Weight-based infusion calculator for vasopressors, inotropes and sedation, and creatinine clearance with renal dose adjustment for common ICU drugs.' },
+  { id: '12-labs', n: '12', status: 'draft', title: 'ABG Interpreter & Sodium Planner',
+    blurb: 'Stepwise acid–base analysis with anion gap, Winter\'s formula and delta ratio, and a hyponatremia and hypernatremia correction planner with safe limits.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed

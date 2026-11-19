@@ -4,80 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>POCUS Shock Assessment (RUSH) – ICU POC Decision</title>
-<style>
-@font-face{font-family:Inter;font-style:normal;font-weight:100 800;font-display:swap;src:url(__INTER__) format("woff2")}
-#t07{
-  --navy:#1d2b42; --navy2:#2b3d5c; --teal:#0d7a84; --teal-l:#e3f3f4;
-  --bg:#f3f5f8; --card:#fff; --line:#dde3ec; --ink:#1c2533; --mute:#5b6779;
-  --blue:#2f6fd1; --blue-l:#eaf1fd; --green:#1d8a4c; --green-l:#e8f6ee;
-  --red:#c53434; --red-l:#fdeded; --amber:#b87d00; --amber-l:#fff5dc;
-  --grey-l:#eef1f5; --r:10px;
-  --hypo:#b87d00; --cardio:#c53434; --obst:#6a43ad; --dist:#2f6fd1;
-}
-body{margin:0;background:#f3f5f8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-#t07, #t07 *{box-sizing:border-box}
-#t07{background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.45}
-#t07 h1, #t07 h2{font-family:Georgia,serif;margin:0}
-#t07 h3{margin:12px 0 6px;font-size:.98rem;color:var(--navy2)}
-#t07 a{color:var(--teal)}
-#t07 .review{background:var(--amber-l);border-left:4px solid var(--amber);padding:10px 16px;font-size:.9rem}
-#t07 .review b{color:var(--amber)}
-#t07 .top{background:var(--navy);color:#fff;padding:18px 20px 14px}
-#t07 .top .wrap{max-width:1240px;margin:0 auto}
-#t07 .top .kick{font-size:.75rem;letter-spacing:.1em;font-weight:700;color:#8fd3dc}
-#t07 .top h1{font-size:1.55rem;margin-top:4px}
-#t07 .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
-#t07 .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
-#t07 .ctabs .wrap{max-width:1240px;margin:0 auto;display:flex;overflow-x:auto}
-#t07 .ctabs button{all:unset;cursor:pointer;color:#cfd8e6;padding:12px 16px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.95rem}
-#t07 .ctabs button[aria-selected=true]{color:#fff;border-bottom-color:#e8b300}
-#t07 .ctabs button:focus-visible{outline:2px solid #8fd3dc;outline-offset:-2px}
-#t07 .cmain{max-width:1240px;margin:0 auto;padding:18px 16px 60px}
-#t07 .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
-#t07 .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
-#t07 .sticky{position:sticky;top:56px}
-@media (max-width:900px){#t07 .grid{grid-template-columns:1fr} #t07 .sticky{position:static}}
-#t07 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 14px;margin-bottom:14px}
-#t07 .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-#t07 .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem Inter,sans-serif;flex:none}
-#t07 .row{display:flex;flex-wrap:wrap;gap:10px 14px;margin:6px 0}
-#t07 .fld{display:flex;flex-direction:column;gap:3px;min-width:120px;flex:1 1 140px}
-#t07 .fld label{font-size:.83rem;color:var(--mute);font-weight:600}
-#t07 input[type=number], #t07 select{font:inherit;padding:7px 9px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%}
-#t07 input[type=number]:focus, #t07 select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
-#t07 .checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 14px;margin:4px 0}
-#t07 .checks label{display:flex;gap:8px;align-items:flex-start;padding:5px 6px;border-radius:6px;cursor:pointer;font-size:.93rem}
-#t07 .checks label:hover{background:var(--grey-l)}
-#t07 .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
-#t07 .hint{font-size:.82rem;color:var(--mute);margin:4px 0 0}
-#t07 .btn{background:var(--teal);color:#fff;border:0;border-radius:7px;padding:8px 14px;font:inherit;font-weight:600;cursor:pointer}
-#t07 .btn.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal)}
-#t07 .res{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff;margin-bottom:14px}
-#t07 .res .hd{background:var(--navy);color:#fff;padding:10px 14px;font-weight:700}
-#t07 .res .bd{padding:12px 14px}
-#t07 .alarm{background:var(--red-l);border-left:4px solid var(--red);padding:9px 12px;border-radius:6px;margin:0 0 8px;font-size:.93rem}
-#t07 .alarm b{color:var(--red)}
-#t07 .bars{display:flex;flex-direction:column;gap:8px}
-#t07 .bar{display:grid;grid-template-columns:110px 1fr 34px;gap:8px;align-items:center;font-size:.9rem}
-#t07 .bar .tr{height:10px;background:var(--grey-l);border-radius:5px;overflow:hidden}
-#t07 .bar .fi{height:100%;border-radius:5px}
-#t07 .bar b{font-variant-numeric:tabular-nums;text-align:right}
-#t07 .why{font-size:.88rem;margin:4px 0 0;padding-left:18px}
-#t07 .why li{margin:2px 0}
-#t07 .pill{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:20px;border:1.5px solid currentColor}
-#t07 .ok{color:var(--green)} #t07 .warn{color:var(--amber)} #t07 .bad{color:var(--red)}
-#t07 .kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.92rem}
-#t07 .kv dt{color:var(--mute)} #t07 .kv dd{margin:0;font-weight:600}
-#t07 table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin-top:6px}
-#t07 table.mini th, #t07 table.mini td{border-bottom:1px solid var(--line);text-align:left;padding:5px 6px;vertical-align:top}
-#t07 table.mini th{background:var(--grey-l)}
-#t07 .tw{overflow-x:auto}
-#t07 .refs{font-size:.85rem;color:var(--mute)} #t07 .refs li{margin:4px 0}
-#t07 [hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="../../app/inter.css">
+<link rel="stylesheet" href="../../app/tool.css">
 </head>
 <body>
-<div id="t07">
+<div id="t07" class="pt">
   <div class="review"><b>Draft for clinical review.</b> Not yet reviewed by Dr. Araghi. Thresholds and logic are taken from the cited sources and must be checked before clinical use.</div>
   <div class="top"><div class="wrap">
     <div class="kick">ICU POC DECISION · TOOL 07</div>
@@ -88,6 +19,7 @@ body{margin:0;background:#f3f5f8;font-family:Inter,system-ui,-apple-system,"Sego
     <button role="tab" data-v="rush" aria-selected="true">1 · RUSH exam</button>
     <button role="tab" data-v="vexus" aria-selected="false">2 · VExUS</button>
     <button role="tab" data-v="vti" aria-selected="false">3 · LVOT VTI</button>
+    <button role="tab" data-v="blue" aria-selected="false">4 · BLUE / FALLS</button>
     <button role="tab" data-v="refs" aria-selected="false">References</button>
   </div></nav>
 
@@ -199,6 +131,37 @@ body{margin:0;background:#f3f5f8;font-family:Inter,system-ui,-apple-system,"Sego
     </div></div>
   </section>
 
+  <!-- ============ BLUE / FALLS ============ -->
+  <section data-view="blue" hidden>
+    <p class="intro">Lung ultrasound protocols of Lichtenstein. BLUE: cause of acute respiratory failure from the anterior lung profile, venous scan and posterolateral (PLAPS) point. FALLS: shock work-up that removes obstructive, then pneumothorax, then cardiogenic causes, then uses the appearance of B-lines as the limit for fluids.</p>
+    <div class="grid"><div>
+      <div class="card"><h2><span class="step">1</span>Anterior lung profile</h2>
+        <select id="bprof"><option value="">Not assessed</option>
+          <option value="A">A-profile: lung sliding with A-lines, both sides</option>
+          <option value="B">B-profile: lung sliding with ≥ 3 B-lines per view, both sides</option>
+          <option value="Bp">B′-profile: B-lines with abolished lung sliding</option>
+          <option value="AB">A/B-profile: B-lines on one side, A-lines on the other</option>
+          <option value="C">C-profile: anterior consolidation</option>
+          <option value="Ap">A′-profile: abolished lung sliding with A-lines</option></select>
+        <div class="checks" style="margin-top:8px">
+          <label><input type="checkbox" id="blp">Lung point seen</label>
+          <label><input type="checkbox" id="bdvt">Venous thrombosis on leg scan</label>
+          <label><input type="checkbox" id="bplaps">PLAPS: posterolateral consolidation and/or effusion</label>
+        </div></div>
+      <div class="card"><h2><span class="step">2</span>FALLS · shock with fluids</h2>
+        <div class="checks">
+          <label><input type="checkbox" id="fobst">Tamponade or RV dilation present (obstructive)</label>
+          <label><input type="checkbox" id="fgiven">Fluid given in small boluses</label>
+          <label><input type="checkbox" id="fbl">B-lines appeared during fluid (A → B transformation)</label>
+          <label><input type="checkbox" id="fbetter">Shock improved with fluid</label>
+        </div>
+        <p class="hint">FALLS uses the anterior profile above. It applies to shock without an obvious cause.</p></div>
+    </div>
+    <div class="sticky"><div class="res" aria-live="polite"><div class="hd">BLUE profile</div><div class="bd" id="blueOut"></div></div>
+      <div class="res" aria-live="polite"><div class="hd">FALLS step</div><div class="bd" id="fallsOut"></div></div></div>
+    </div>
+  </section>
+
   <!-- ============ References ============ -->
   <section data-view="refs" hidden>
     <div class="card"><h2>Sources</h2><ol class="refs">
@@ -210,6 +173,8 @@ body{margin:0;background:#f3f5f8;font-family:Inter,system-ui,-apple-system,"Sego
       <li>Lamia B, et al. Echocardiographic prediction of volume responsiveness in critically ill patients with spontaneously breathing activity. <i>Intensive Care Med</i> 2007;33:1125–32. PLR-induced SV increase ≥ 12.5%.</li>
       <li>Muller L, et al. An increase in aortic blood flow after an infusion of 100 ml colloid over 1 minute can predict fluid responsiveness: the mini-fluid challenge study. <i>Anesthesiology</i> 2011;115:541–7. ΔVTI ≥ 10%.</li>
       <li>Volpicelli G, et al. International evidence-based recommendations for point-of-care lung ultrasound. <i>Intensive Care Med</i> 2012;38:577–91. B-line pattern, lung point.</li>
+      <li>Lichtenstein DA, Mezière GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. <i>Chest</i> 2008;134:117–25. Profiles and decision tree (90.5% accuracy).</li>
+      <li>Lichtenstein D. FALLS-protocol: lung ultrasound in hemodynamic assessment of shock. <i>Heart Lung Vessel</i> 2013;5:142–7.</li>
       <li>Blanco P, et al. Rationale for using the velocity–time integral and the minute distance for assessing the stroke volume and cardiac output in point-of-care settings. <i>Ultrasound J</i> 2020;12:21. LVOT VTI &lt; 18 cm as low stroke distance.</li>
     </ol>
     <p class="hint">Educational decision support for clinicians trained in point-of-care ultrasound. It does not replace a formal echocardiogram, clinical judgment or institutional protocols.</p></div>
@@ -353,7 +318,35 @@ function vti(){
   $('tolOut').innerHTML='<ul class="why">'+t.map(function(x){return '<li class="'+x[0]+'">'+x[1]+'</li>'}).join('')+'</ul>';
 }
 
-function all(){rush();vexus();vti();}
+/* ---------- BLUE / FALLS ---------- */
+function blue(){
+  var pr=$('bprof').value,lp=$('blp').checked,dvt=$('bdvt').checked,pl=$('bplaps').checked,d,detail='';
+  if(!pr){$('blueOut').innerHTML='<p class="hint" style="margin:0">Choose the anterior profile.</p>';}
+  else{
+    if(pr==='B'){d='Hemodynamic (cardiogenic) pulmonary edema';detail='B-profile.';}
+    else if(pr==='Bp'||pr==='AB'||pr==='C'){d='Pneumonia';detail={Bp:'B′-profile.',AB:'A/B-profile.',C:'C-profile.'}[pr];}
+    else if(pr==='Ap'){d=lp?'Pneumothorax':'Possible pneumothorax: look for a lung point, or use another imaging test';detail='A′-profile'+(lp?' with lung point.':' without lung point.');}
+    else if(pr==='A'){
+      if(dvt){d='Pulmonary embolism';detail='A-profile with venous thrombosis.';}
+      else if(pl){d='Pneumonia';detail='A-profile, no thrombosis, PLAPS present.';}
+      else{d='COPD or asthma exacerbation';detail='A-profile, no thrombosis, no PLAPS (\u201cnude\u201d profile).';}
+    }
+    $('blueOut').innerHTML='<p class="big" style="font-size:1.25rem">'+d+'</p><p class="hint">'+detail+' The BLUE protocol was 90.5% accurate for these diagnoses in its derivation study; it was not built for patients with several causes at once.</p>';
+  }
+  var f;
+  if($('fobst').checked) f=['bad','Step 1 · Obstructive shock: treat tamponade or PE first. FALLS stops here.'];
+  else if(pr==='Ap'&&lp) f=['bad','Step 2 · Pneumothorax: decompress. FALLS stops here.'];
+  else if(pr==='B') f=['warn','Step 3 · B-profile: cardiogenic shock from the left heart is likely. Withhold fluid.'];
+  else if(pr==='A'||pr==='AB'||pr==='C'||pr==='Bp'){
+    if(!$('fgiven').checked) f=['ok','Step 4 · \u201cFALLS-responder\u201d profile: give fluid in small boluses and rescan the anterior lung after each.'];
+    else if($('fbl').checked) f=['bad','B-lines appeared: stop fluids. This is the limit of fluid tolerance (FALLS endpoint). '+($('fbetter').checked?'':'Shock not corrected by fluid: distributive (septic) shock is the working diagnosis.')];
+    else if($('fbetter').checked) f=['ok','Shock improved without B-lines: hypovolemic shock is likely.'];
+    else f=['warn','Continue small boluses while rescanning; stop when B-lines appear.'];
+  } else f=['','Choose the anterior profile above.'];
+  $('fallsOut').innerHTML='<div class="note '+f[0]+'" style="margin:0">'+f[1]+'</div>';
+}
+
+function all(){rush();vexus();vti();blue();}
 R.addEventListener('input',all); R.addEventListener('change',all);
 $('reset').onclick=function(){R.querySelectorAll('input').forEach(function(i){i.type==='checkbox'?i.checked=false:i.value=''});R.querySelectorAll('select').forEach(function(s){s.selectedIndex=0});all();};
 all();
