@@ -1,0 +1,36 @@
+// Single source of truth for which tools ship in the app and where they come from.
+export const SITE = process.env.POC_SITE || 'https://aliaraghimd.org';
+
+// Pages pulled from the website by `npm run sync`. "home" is the POC Decision page itself.
+export const SITE_PAGES = [
+  { id: 'home', path: '/poc-decision/' },
+  { id: '03-peep', path: '/poc-peep-optimization-obese-ards/' },
+  { id: '04-copd', path: '/poc-copd-gold-2026/' },
+  { id: '05-asthma', path: '/poc-asthma-gina-2026/' },
+  { id: '06-end-of-life', path: '/poc-end-of-life-capacity/' },
+];
+
+// Tools published as Claude artifacts. Their HTML is snapshotted in sources/artifacts/.
+// To update one, replace the file with the artifact's current HTML.
+export const ARTIFACTS = [
+  { id: '01-antibiotics', url: 'https://claude.ai/artifact/8HaAPj3iMwuN6cBxVwbcp2' },
+  { id: '02-pe', url: 'https://claude.ai/artifact/VUhWDKDrG5aknNF4fQdmmb' },
+];
+
+// Every tool in home-page order, with the link(s) the website uses for it.
+export const TOOLS = [
+  { id: '01-antibiotics', n: '01', title: 'Empirical Antibiotic Therapy', links: ['claude.ai/artifact/8HaAPj3iMwuN6cBxVwbcp2'] },
+  { id: '02-pe', n: '02', title: 'Pulmonary Embolism Console', links: ['claude.ai/artifact/VUhWDKDrG5aknNF4fQdmmb'] },
+  { id: '03-peep', n: '03', title: 'PEEP Optimization in Obese Patients with ARDS', links: ['aliaraghimd.org/poc-peep-optimization-obese-ards'] },
+  { id: '04-copd', n: '04', title: 'COPD: Stable Disease, Exacerbations, Oxygen & NIV', links: ['aliaraghimd.org/poc-copd-gold-2026'] },
+  { id: '05-asthma', n: '05', title: 'Asthma: Diagnosis, Outpatient, Acute Care & Biologics', links: ['aliaraghimd.org/poc-asthma-gina-2026'] },
+  { id: '06-end-of-life', n: '06', title: 'End-of-Life Decisions & Decision-Making Capacity', links: ['aliaraghimd.org/poc-end-of-life-capacity'] },
+];
+
+// Home-page sentences that only make sense on the website. Each is replaced (or removed
+// when the replacement is '') so the app does not tell people to sign in to Claude.ai.
+export const HOME_TEXT_EDITS = [
+  [/Tools 01 and 02 open in Claude\.ai and may require a free sign-in\.\s*Tools 03 to 06 run directly on this website without a Claude\.ai account\./, 'All tools run on this device and work offline.'],
+  [/Using this tool may require signing in to Claude\.ai\.\s*Sign-up is free\./, ''],
+  [/\s*No Claude\.ai sign-in required\./, ''],
+];

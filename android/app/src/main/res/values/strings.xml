@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">POC Decision</string>
+    <string name="title_activity_main">POC Decision</string>
+    <string name="package_name">org.aliaraghimd.pocdecision</string>
+    <string name="custom_url_scheme">org.aliaraghimd.pocdecision</string>
+</resources>

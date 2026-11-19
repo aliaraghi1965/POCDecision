@@ -1,0 +1,1476 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>PE Pathway Console</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap">
+<style>
+/* Layout: bedside console — input stack on the left, sticky verdict column on the right; one column on phones with a docked category bar. */
+:root{
+  --bg:#edf1f3; --surface:#ffffff; --sunk:#f5f8f9; --ink:#14222c; --muted:#5a6b76; --line:#d2dce2;
+  --accent:#23458f; --accent-soft:#e3eaf8; --accent-ink:#1a356f;
+  --ok:#1d7550; --ok-soft:#e1f1e8; --warn:#9a5a00; --warn-soft:#fbefd9; --crit:#b0261d; --crit-soft:#f9e1de; --harm:#7c1f45; --harm-soft:#f4e0e8;
+  --c0:#3c8a66; --c1:#5f9440; --c2:#7d9a2f; --c3:#c19316; --c4:#cf761c; --c5:#c4511d; --c6:#b23827; --c7:#9b2a2a; --c8:#7a1f3c; --c9:#561535;
+  --gp:#2456b5; --gd:#0e7670; --gi:#a35d00; --gs:#6a43ad; --gh:#1d7550; --gb:#b0261d;
+  --display:"Newsreader", Georgia, "Times New Roman", serif;
+  --body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e161b; --surface:#152129; --sunk:#111b21; --ink:#e2eaee; --muted:#93a5b0; --line:#2a3a45;
+  --accent:#8fb0f5; --accent-soft:#1d2c48; --accent-ink:#c5d6fb;
+  --ok:#6fcf9d; --ok-soft:#14302a; --warn:#f0b35a; --warn-soft:#352612; --crit:#ff8a7e; --crit-soft:#3a1a18; --harm:#f08bb4; --harm-soft:#381a28;
+  --c0:#4fa57d; --c1:#74ab51; --c2:#94b03e; --c3:#d6a82a; --c4:#e08a33; --c5:#dc6835; --c6:#d1503d; --c7:#c24444; --c8:#a8355e; --c9:#8a2c5c;
+  --gp:#86aef7; --gd:#5cc8bf; --gi:#f0b35a; --gs:#b89af0; --gh:#6fcf9d; --gb:#ff8a7e;
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e161b; --surface:#152129; --sunk:#111b21; --ink:#e2eaee; --muted:#93a5b0; --line:#2a3a45;
+  --accent:#8fb0f5; --accent-soft:#1d2c48; --accent-ink:#c5d6fb;
+  --ok:#6fcf9d; --ok-soft:#14302a; --warn:#f0b35a; --warn-soft:#352612; --crit:#ff8a7e; --crit-soft:#3a1a18; --harm:#f08bb4; --harm-soft:#381a28;
+  --c0:#4fa57d; --c1:#74ab51; --c2:#94b03e; --c3:#d6a82a; --c4:#e08a33; --c5:#dc6835; --c6:#d1503d; --c7:#c24444; --c8:#a8355e; --c9:#8a2c5c;
+  --gp:#86aef7; --gd:#5cc8bf; --gi:#f0b35a; --gs:#b89af0; --gh:#6fcf9d; --gb:#ff8a7e;
+  color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.app{max-width:1320px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:20px 96px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px}
+.top .kicker{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.top h1{font:600 clamp(28px,4vw,40px)/1.05 var(--display);letter-spacing:-.01em;margin-top:8px}
+.top .tools{font:12px/1.5 var(--mono);color:var(--muted);margin-top:8px;max-width:62ch}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:700;font-size:14px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.exflag{display:flex;gap:8px;align-items:center;background:var(--warn-soft);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);padding:8px 12px;border-radius:6px;font-size:13px;margin-bottom:16px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+@media (min-width:1000px){.grid{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+  .results{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding-right:4px}}
+
+/* input blocks */
+.inputs{display:flex;flex-direction:column;gap:12px;min-width:0}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px}
+.block > summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.block > summary::-webkit-details-marker{display:none}
+.block > summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.block h2{font:700 15px/1.3 var(--body)}
+.block .hint{font:12px/1.4 var(--mono);color:var(--muted)}
+.block .count{font:600 11px/1 var(--mono);color:var(--accent);background:var(--accent-soft);padding:4px 7px;border-radius:4px;white-space:nowrap}
+.block > summary .chev{font:12px var(--mono);color:var(--muted);transition:transform .15s}
+.block[open] > summary .chev{transform:rotate(90deg)}
+.body{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.sub{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:7px 10px 7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--sunk);cursor:pointer;font-size:14px;line-height:1.25;user-select:none}
+.chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chip .box{flex:none;width:16px;height:16px;border:1.5px solid var(--muted);border-radius:3px;display:grid;place-items:center;background:var(--surface)}
+.chip input[type=radio] ~ .box{border-radius:50%}
+.chip .tag{font:500 10px/1 var(--mono);color:var(--muted);letter-spacing:.03em}
+.chip:hover{border-color:var(--accent)}
+.chip:has(input:checked){background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.chip:has(input:checked) .box{background:var(--accent);border-color:var(--accent)}
+.chip:has(input:checked) .box::after{content:"";width:8px;height:5px;border:2px solid var(--surface);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.chip input[type=radio]:checked ~ .box::after{width:6px;height:6px;border:0;border-radius:50%;background:var(--surface);transform:none}
+.chip:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.chip.abs:has(input:checked){background:var(--crit-soft);border-color:var(--crit);color:var(--crit)}
+.chip.abs:has(input:checked) .box{background:var(--crit);border-color:var(--crit)}
+.chip.rel:has(input:checked){background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.chip.rel:has(input:checked) .box{background:var(--warn);border-color:var(--warn)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font:600 11px/1.2 var(--mono);color:var(--muted);letter-spacing:.03em}
+.field .in{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--sunk)}
+.field .in:focus-within{border-color:var(--accent);outline:2px solid var(--accent-soft)}
+.field input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:500 16px/1 var(--mono);padding:8px 4px 8px 10px;font-variant-numeric:tabular-nums;outline:none}
+.field .u{font:11px var(--mono);color:var(--muted);padding-right:8px;white-space:nowrap}
+.legend{font:11px/1.6 var(--mono);color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 12px}
+.legend b{color:var(--ink);font-weight:600}
+
+/* results */
+.results{display:flex;flex-direction:column;gap:12px;min-width:0}
+.results > *{flex-shrink:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px}
+.card h3{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.verdict{border:0;background:var(--surface);position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.verdict::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--cat)}
+.vhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.vcode{font:600 64px/0.9 var(--display);color:var(--cat);letter-spacing:-.02em}
+.vcode .r{font-size:.5em;margin-left:4px;color:var(--ink)}
+.vname{font:700 18px/1.25 var(--body);max-width:30ch}
+.vmeaning{color:var(--muted);font-size:14px;margin-top:2px}
+.why{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.why span{font:12px/1 var(--mono);background:var(--sunk);border:1px solid var(--line);padding:5px 7px;border-radius:4px}
+.ladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:16px}
+.rung{display:flex;flex-direction:column;align-items:center;gap:5px}
+.rung i{display:block;width:100%;height:10px;border-radius:2px;background:var(--rc);opacity:.22}
+.rung.on i{opacity:1;height:16px}
+.rung b{font:500 10px/1 var(--mono);color:var(--muted)}
+.rung.on b{color:var(--ink);font-weight:600}
+.ladder-axis{display:flex;justify-content:space-between;font:10px/1 var(--mono);color:var(--muted);margin-top:6px}
+.note{font-size:13px;padding:10px 12px;border-radius:6px;margin-top:12px;border-left:3px solid var(--warn);background:var(--warn-soft);color:var(--ink)}
+.note.crit{border-color:var(--crit);background:var(--crit-soft)}
+.note.ok{border-color:var(--ok);background:var(--ok-soft)}
+.note.info{border-color:var(--accent);background:var(--accent-soft)}
+
+.plan{display:flex;flex-direction:column;gap:0}
+.prow{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0;padding-top:0}
+.prow .k{font:600 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:2px}
+.prow .v{min-width:0}
+.prow .v strong{display:block}
+.prow .v small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.dose{font:500 13px/1.5 var(--mono);background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:6px 8px;margin-top:6px;font-variant-numeric:tabular-nums}
+@media (max-width:480px){.prow{grid-template-columns:1fr;gap:4px}}
+
+.tx{width:100%;border-collapse:collapse;font-size:14px}
+.tx td{padding:9px 0;border-top:1px solid var(--line);vertical-align:top}
+.tx tr:first-child td{border-top:0;padding-top:0}
+.tx td:first-child{font-weight:700;padding-right:10px;width:38%}
+.tx td:last-child small{display:block;color:var(--muted);font-size:12.5px;margin-top:4px}
+.st{display:inline-block;font:600 11px/1 var(--mono);padding:4px 7px;border-radius:4px;letter-spacing:.02em;white-space:nowrap}
+.st.harm{background:var(--harm-soft);color:var(--harm)}
+.st.no{background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.st.unc{background:var(--warn-soft);color:var(--warn)}
+.st.may{background:var(--accent-soft);color:var(--accent-ink)}
+.st.yes{background:var(--ok-soft);color:var(--ok)}
+.st.pref{background:var(--ok);color:var(--surface)}
+.st.ci{background:var(--crit);color:var(--surface)}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.tile{border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--sunk);display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile .tn{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tile .tv{font:600 24px/1 var(--mono);font-variant-numeric:tabular-nums}
+.tile .tb{font-size:12.5px;line-height:1.3}
+.tile.g .tb{color:var(--ok)} .tile.w .tb{color:var(--warn)} .tile.r .tb{color:var(--crit)}
+.tile.g{box-shadow:inset 3px 0 0 var(--ok)} .tile.w{box-shadow:inset 3px 0 0 var(--warn)} .tile.r{box-shadow:inset 3px 0 0 var(--crit)}
+
+.list{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px}
+.list li::marker{color:var(--muted)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:14px}
+.kv dt{font:500 12px/1.6 var(--mono);color:var(--muted)}
+.kv dd{margin:0}
+.dd-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;font-size:14px;padding:7px 0;border-top:1px solid var(--line)}
+.dd-row:first-of-type{border-top:0}
+.dd-row .cut{font:500 13px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+
+.foot{margin-top:24px;font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
+.foot a{color:var(--accent)}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px))}
+.dock .dc{font:600 26px/1 var(--display);color:var(--cat);min-width:56px}
+.dock .dn{font-size:13px;line-height:1.3;flex:1;min-width:0}
+.dock .dn small{display:block;color:var(--muted);font:11px var(--mono)}
+.dock a{font-weight:700;color:var(--accent);text-decoration:none;font-size:14px;white-space:nowrap}
+@media (min-width:1000px){.dock{display:none}}
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs a{padding:10px 14px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tlink{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.tlink:hover{color:var(--accent)}
+
+/* score guide */
+.guide{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.gintro h2{font:600 clamp(24px,3.4vw,32px)/1.15 var(--display)}
+.gintro p{color:var(--muted);max-width:68ch;margin-top:6px}
+.lrscale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:12px}
+.lrscale > div{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:10px 12px;font-size:13.5px}
+.lrscale h4{margin:0 0 6px;font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lrrow{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
+.lrrow b{font:600 13px var(--mono)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.jump{position:sticky;top:env(safe-area-inset-top, 0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.jgroup{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.jgroup b{font:600 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--grp);min-width:132px}
+.jump button{border:1px solid color-mix(in srgb,var(--grp) 45%,var(--line));background:color-mix(in srgb,var(--grp) 9%,var(--surface));color:var(--ink);font:700 12.5px/1 var(--body);padding:6px 9px;border-radius:5px;cursor:pointer}
+.jump button:hover{background:color-mix(in srgb,var(--grp) 18%,var(--surface))}
+.jump button:focus-visible{outline:2px solid var(--grp);outline-offset:2px}
+@media (max-width:600px){.jgroup b{min-width:0;width:100%}.jump{position:static}}
+.gcard{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--grp);border-radius:8px;overflow:hidden;scroll-margin-top:150px}
+.ghead{padding:14px 16px 12px;background:color-mix(in srgb,var(--grp) 8%,var(--surface));border-bottom:1px solid color-mix(in srgb,var(--grp) 22%,var(--line))}
+.gtag{font:600 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--grp)}
+.ghead h2{font:600 25px/1.2 var(--display);margin-top:6px}
+.gq{margin-top:4px;color:var(--muted);font-size:14.5px}
+.gq b{color:var(--ink)}
+.gbody{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:760px){.gbody{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.gbody .wide{grid-column:1/-1}
+.box{border-radius:6px;padding:12px 14px;border:1px solid var(--line);min-width:0}
+.box h4{margin:0 0 8px;font:700 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.box ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}
+.box p{font-size:14px;line-height:1.5}
+.box.use{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 35%,transparent)} .box.use h4{color:var(--accent-ink)}
+.box.how{background:var(--sunk)} .box.how h4{color:var(--muted)}
+.box.ev{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 35%,transparent)} .box.ev h4{color:var(--ok)}
+.box.lim{background:var(--crit-soft);border-color:color-mix(in srgb,var(--crit) 35%,transparent)} .box.lim h4{color:var(--crit)}
+.box.pearl{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 35%,transparent)} .box.pearl h4{color:var(--warn)}
+.box.vq{background:color-mix(in srgb,var(--gi) 11%,var(--surface));border:2px solid var(--gi)} .box.vq h4{color:var(--gi)}
+.vqgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:640px){.vqgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vqgrid h5{margin:0 0 6px;font:700 13px var(--body)}
+.pts{width:100%;border-collapse:collapse;font-size:14px}
+.pts td{padding:5px 0;border-top:1px solid var(--line);vertical-align:top}
+.pts tr:first-child td{border-top:0}
+.pts td:last-child{text-align:right;font:600 13px var(--mono);white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+.pts.tiers td:nth-child(2){color:var(--muted);padding-left:8px}
+.tierlbl{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+.gstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:560px){.gstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gs{border:1px solid var(--line);border-radius:6px;padding:10px 8px;background:var(--surface);text-align:center;display:flex;flex-direction:column;gap:3px;min-width:0}
+.gs .l{font:600 10.5px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.gs .v{font:600 21px/1.15 var(--mono);font-variant-numeric:tabular-nums}
+.gs .n{font-size:11.5px;color:var(--muted);line-height:1.3}
+.gs.strong{border-color:var(--ok);background:var(--ok-soft)} .gs.strong .v{color:var(--ok)}
+.gs.mod{border-color:var(--warn);background:var(--warn-soft)} .gs.mod .v{color:var(--warn)}
+.gs.weak{background:var(--sunk)}
+.gs.risk{border-color:var(--crit);background:var(--crit-soft)} .gs.risk .v{color:var(--crit)}
+.src{font-size:12.5px;color:var(--muted);line-height:1.5}
+.gnote{font-size:12.5px;color:var(--muted);max-width:80ch;line-height:1.6}
+
+/* calculators */
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.chead .glinks{margin-top:6px;font-size:13px}
+.cchip{font:600 15px/1 var(--mono);padding:8px 10px;border-radius:6px;white-space:nowrap;border:1px solid var(--line);background:var(--surface);font-variant-numeric:tabular-nums}
+.cchip.g{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+.cchip.w{color:var(--warn);border-color:var(--warn);background:var(--warn-soft)}
+.cchip.r{color:var(--crit);border-color:var(--crit);background:var(--crit-soft)}
+.cbody{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:10px 16px 16px}
+@media (min-width:820px){.cbody{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.cres{position:sticky;top:160px}}
+.cin{min-width:0}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow.sel{grid-template-columns:minmax(0,1fr)}
+.cl{font-size:14.5px;line-height:1.35}
+.cl small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg label{position:relative;padding:7px 12px;font-size:13.5px;font-weight:700;cursor:pointer;border-left:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:58px;line-height:1.1;flex:1 1 auto}
+.seg label:first-child{border-left:0}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg .p{font:500 10.5px/1 var(--mono);opacity:.75}
+.seg label:hover{background:color-mix(in srgb,var(--grp) 10%,var(--surface))}
+.seg label:has(input:checked){background:var(--grp);color:var(--bg)}
+.seg label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-3px}
+.cnum{display:flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:var(--sunk);width:160px}
+.cnum:focus-within{border-color:var(--grp)}
+.cnum input{width:100%;min-width:0;border:0;background:transparent;color:var(--ink);font:500 16px/1 var(--mono);padding:9px 4px 9px 10px;outline:none;font-variant-numeric:tabular-nums}
+.cnum .u{font:11px var(--mono);color:var(--muted);padding-right:8px;white-space:nowrap}
+.cres{align-self:start;display:flex;flex-direction:column;gap:10px;min-width:0}
+.crbox{border-radius:8px;padding:14px 16px;border:1px solid var(--line);background:var(--sunk)}
+.crbox.g{background:var(--ok-soft);border-color:var(--ok)}
+.crbox.w{background:var(--warn-soft);border-color:var(--warn)}
+.crbox.r{background:var(--crit-soft);border-color:var(--crit)}
+.crtop{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.crn{font:600 38px/1 var(--mono);font-variant-numeric:tabular-nums}
+.cru{font:12px var(--mono);color:var(--muted)}
+.crtier{font-weight:700;font-size:17px;margin-top:6px}
+.crbox.g .crn,.crbox.g .crtier{color:var(--ok)}
+.crbox.w .crn,.crbox.w .crtier{color:var(--warn)}
+.crbox.r .crn,.crbox.r .crtier{color:var(--crit)}
+.crint{font-size:14px;margin-top:6px;line-height:1.5}
+.crnext{border:1px solid var(--line);border-left:4px solid var(--grp);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.crnext h4{margin:0 0 6px;font:700 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--grp)}
+.crnext p{font-size:14px;line-height:1.5}
+.crnext .cnote{color:var(--muted);font-size:13px;margin-top:6px}
+.crlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.crlinks a{font-weight:700;font-size:13px;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:5px;padding:6px 10px}
+.crlinks a:hover{background:var(--accent-soft)}
+.creset{margin-top:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:5px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.creset:hover{color:var(--ink);border-color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="kicker">Point-of-care decision support · Acute PE · 2026</div>
+      <h1>PE Pathway Console</h1>
+      <p class="tools">Wells · Geneva · PERC · YEARS · PEGeD · age-adjusted D-dimer → PESI · sPESI · Bova · Hestia → AHA/ACC A–E → anticoagulation, advanced therapy, bleeding risk (lysis contraindications, PE-CH, BACS, VTE-BLEED)</p>
+    </div>
+    <div class="actions">
+      <button type="button" class="btn" id="btnExample">Load example</button>
+      <button type="button" class="btn primary" id="btnClear">New patient</button>
+    </div>
+  </header>
+  <nav class="tabs" aria-label="Views">
+    <a href="#console" id="tab_console" aria-current="page">Console</a>
+    <a href="#guide" id="tab_guide">Score guide</a>
+    <a href="#calc" id="tab_calc">Calculators</a>
+  </nav>
+  <div id="view-console">
+  <div class="exflag" id="exflag">Example patient loaded. Select <b>New patient</b> to start your own.</div>
+
+  <div class="grid">
+  <form class="inputs" id="f" autocomplete="off">
+
+    <section class="block">
+      <div class="body" style="margin-top:0">
+        <div class="sub">Phase</div>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="phase" id="ph_s" value="suspected"><span class="box"></span>Suspected PE · workup</label>
+          <label class="chip"><input type="radio" name="phase" id="ph_c" value="confirmed" checked><span class="box"></span>PE confirmed on imaging</label>
+        </div>
+        <div class="legend"><span><b>W</b> Wells</span><span><b>G</b> Geneva</span><span><b>P</b> PERC</span><span><b>Y</b> YEARS</span><span><b>Pe</b> PESI/sPESI</span><span><b>Bo</b> Bova</span><span><b>H</b> Hestia</span><span><b>Bl</b> bleeding scores</span></div>
+      </div>
+    </section>
+
+    <details class="block" open>
+      <summary><div><h2>Patient and vitals</h2><div class="hint">Feeds every score; weight and creatinine drive dosing</div></div><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="chips">
+          <label class="chip"><input type="radio" name="sex" id="sx_m" value="M" checked><span class="box"></span>Male</label>
+          <label class="chip"><input type="radio" name="sex" id="sx_f" value="F"><span class="box"></span>Female</label>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="age">Age</label><div class="in"><input id="age" type="number" inputmode="numeric" min="18" max="110"><span class="u">yr</span></div></div>
+          <div class="field"><label for="wt">Weight</label><div class="in"><input id="wt" type="number" inputmode="decimal"><span class="u">kg</span></div></div>
+          <div class="field"><label for="cr">Creatinine</label><div class="in"><input id="cr" type="number" inputmode="decimal" step="0.1"><span class="u">mg/dL</span></div></div>
+          <div class="field"><label for="hb">Hemoglobin</label><div class="in"><input id="hb" type="number" inputmode="decimal" step="0.1"><span class="u">g/dL</span></div></div>
+          <div class="field"><label for="hr">Heart rate</label><div class="in"><input id="hr" type="number" inputmode="numeric"><span class="u">/min</span></div></div>
+          <div class="field"><label for="sbp">Systolic BP</label><div class="in"><input id="sbp" type="number" inputmode="numeric"><span class="u">mmHg</span></div></div>
+          <div class="field"><label for="dbp">Diastolic BP</label><div class="in"><input id="dbp" type="number" inputmode="numeric"><span class="u">mmHg</span></div></div>
+          <div class="field"><label for="rr">Resp. rate</label><div class="in"><input id="rr" type="number" inputmode="numeric"><span class="u">/min</span></div></div>
+          <div class="field"><label for="spo2">SpO₂</label><div class="in"><input id="spo2" type="number" inputmode="numeric"><span class="u">%</span></div></div>
+          <div class="field"><label for="temp">Temp</label><div class="in"><input id="temp" type="number" inputmode="decimal" step="0.1"><span class="u">°C</span></div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Presenting symptoms and signs</h2><div class="hint">Plus clinical gestalt</div></div><span class="count" id="cnt_sx"></span><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="sub">Symptoms</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="sx_dysp"><span class="box"></span>Dyspnea</label>
+          <label class="chip"><input type="checkbox" id="sx_pleur"><span class="box"></span>Pleuritic chest pain</label>
+          <label class="chip"><input type="checkbox" id="sx_hemop"><span class="box"></span>Hemoptysis <span class="tag">W G P Y</span></label>
+          <label class="chip"><input type="checkbox" id="sx_sync"><span class="box"></span>Syncope / presyncope <span class="tag">Bl</span></label>
+          <label class="chip"><input type="checkbox" id="sx_legpain"><span class="box"></span>Unilateral leg pain <span class="tag">G</span></label>
+          <label class="chip"><input type="checkbox" id="sx_ams"><span class="box"></span>Altered mental status <span class="tag">Pe</span></label>
+          <label class="chip"><input type="checkbox" id="sx_incid"><span class="box"></span>Asymptomatic, incidental finding</label>
+        </div>
+        <div class="sub">Signs</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="ex_dvt"><span class="box"></span>Unilateral leg swelling + deep-vein tenderness <span class="tag">W G P Y</span></label>
+          <label class="chip"><input type="checkbox" id="ex_jvd"><span class="box"></span>Elevated JVP</label>
+          <label class="chip"><input type="checkbox" id="ex_cool"><span class="box"></span>Cool, mottled extremities</label>
+          <label class="chip"><input type="checkbox" id="ex_olig"><span class="box"></span>Oliguria</label>
+        </div>
+        <div class="sub">Gestalt</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="g_likely"><span class="box"></span>PE is the most likely diagnosis <span class="tag">W Y</span></label>
+          <label class="chip"><input type="checkbox" id="g_low"><span class="box"></span>Gestalt pretest probability &lt;15% <span class="tag">P</span></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Hemodynamics and perfusion</h2><div class="hint">Decides D and E categories</div></div><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="sub">Blood pressure course</div>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="bp" id="bp_stable" value="stable" checked><span class="box"></span>Normotensive throughout</label>
+          <label class="chip"><input type="radio" name="bp" id="bp_trans" value="transient"><span class="box"></span>Transient / fluid-responsive hypotension</label>
+          <label class="chip"><input type="radio" name="bp" id="bp_pers" value="persistent"><span class="box"></span>Persistent SBP &lt;90 or vasopressors</label>
+          <label class="chip"><input type="radio" name="bp" id="bp_refr" value="refractory"><span class="box"></span>Refractory shock (SCAI D–E)</label>
+          <label class="chip"><input type="radio" name="bp" id="bp_arrest" value="arrest"><span class="box"></span>Cardiac arrest</label>
+        </div>
+        <div class="sub">End-organ hypoperfusion</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="lab_lac"><span class="box"></span>Lactate ≥2 mmol/L</label>
+          <label class="chip"><input type="checkbox" id="lab_crrise"><span class="box"></span>Rising creatinine / end-organ dysfunction</label>
+        </div>
+        <p class="hint">Cool extremities and oliguria above also count as hypoperfusion.</p>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Gas exchange and ABG</h2><div class="hint">A–a gradient, P/F, R modifier</div></div><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="fields">
+          <div class="field"><label for="ph">pH</label><div class="in"><input id="ph" type="number" inputmode="decimal" step="0.01"></div></div>
+          <div class="field"><label for="paco2">PaCO₂</label><div class="in"><input id="paco2" type="number" inputmode="numeric"><span class="u">mmHg</span></div></div>
+          <div class="field"><label for="pao2">PaO₂</label><div class="in"><input id="pao2" type="number" inputmode="numeric"><span class="u">mmHg</span></div></div>
+          <div class="field"><label for="fio2">FiO₂</label><div class="in"><input id="fio2" type="number" inputmode="numeric" value="21"><span class="u">%</span></div></div>
+        </div>
+        <div class="sub">Respiratory support</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="o2hi"><span class="box"></span>O₂ &gt;6 L/min, NRB or HFNC</label>
+          <label class="chip"><input type="checkbox" id="ppv"><span class="box"></span>NIV or invasive ventilation</label>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>ECG</h2><div class="hint">RV strain pattern supports, does not define, the category</div></div><span class="count" id="cnt_ecg"></span><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="e_tach"><span class="box"></span>Sinus tachycardia</label>
+          <label class="chip"><input type="checkbox" id="e_s1q3t3"><span class="box"></span>S1Q3T3</label>
+          <label class="chip"><input type="checkbox" id="e_rbbb"><span class="box"></span>New RBBB (complete/incomplete)</label>
+          <label class="chip"><input type="checkbox" id="e_twi"><span class="box"></span>T-wave inversion V1–V4</label>
+          <label class="chip"><input type="checkbox" id="e_rad"><span class="box"></span>Right axis deviation</label>
+          <label class="chip"><input type="checkbox" id="e_ppulm"><span class="box"></span>P pulmonale</label>
+          <label class="chip"><input type="checkbox" id="e_af"><span class="box"></span>New AF / flutter</label>
+          <label class="chip"><input type="checkbox" id="e_avr"><span class="box"></span>ST elevation in aVR</label>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Echo / CT and clot burden</h2><div class="hint">Any RV finding = abnormal RV <span class="tag">Bo</span></div></div><span class="count" id="cnt_rv"></span><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="sub">RV size and function</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="rv_ratio"><span class="box"></span>RV/LV ≥1.0 (CT or echo)</label>
+          <label class="chip"><input type="checkbox" id="rv_tapse"><span class="box"></span>TAPSE &lt;16 mm</label>
+          <label class="chip"><input type="checkbox" id="rv_mcc"><span class="box"></span>McConnell sign</label>
+          <label class="chip"><input type="checkbox" id="rv_6060"><span class="box"></span>60/60 sign</label>
+          <label class="chip"><input type="checkbox" id="rv_dsign"><span class="box"></span>Septal flattening (D-sign)</label>
+          <label class="chip"><input type="checkbox" id="rv_thrombus"><span class="box"></span>Right-heart thrombus (clot in transit)</label>
+        </div>
+        <div class="sub">Most proximal clot</div>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="clot" id="cl_sub" value="sub"><span class="box"></span>Subsegmental only</label>
+          <label class="chip"><input type="radio" name="clot" id="cl_seg" value="seg" checked><span class="box"></span>Segmental / lobar</label>
+          <label class="chip"><input type="radio" name="clot" id="cl_main" value="main"><span class="box"></span>Main PA / saddle</label>
+          <label class="chip"><input type="checkbox" id="dvt_us"><span class="box"></span>Concomitant DVT on ultrasound</label>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Biomarkers and D-dimer</h2><div class="hint">Troponin and BNP split C1 / C2 / C3</div></div><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="lab_trop"><span class="box"></span>Troponin elevated <span class="tag">Bo</span></label>
+          <label class="chip"><input type="checkbox" id="lab_bnp"><span class="box"></span>BNP / NT-proBNP elevated</label>
+        </div>
+        <div class="fields">
+          <div class="field"><label for="ddimer">D-dimer</label><div class="in"><input id="ddimer" type="number" inputmode="numeric"><span class="u">ng/mL FEU</span></div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Predisposing history</h2><div class="hint">Probability, drug choice, duration</div></div><span class="count" id="cnt_hx"></span><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="sub">VTE risk factors</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="h_vte"><span class="box"></span>Prior DVT / PE <span class="tag">W G P</span></label>
+          <label class="chip"><input type="checkbox" id="h_surg"><span class="box"></span>Surgery, trauma or fracture ≤4 wk <span class="tag">W G P</span></label>
+          <label class="chip"><input type="checkbox" id="h_immob"><span class="box"></span>Immobilized ≥3 days <span class="tag">W</span></label>
+          <label class="chip"><input type="checkbox" id="h_cancer"><span class="box"></span>Active cancer <span class="tag">W G Pe Bl</span></label>
+          <label class="chip"><input type="checkbox" id="h_lumen"><span class="box"></span>Luminal GI / GU cancer</label>
+          <label class="chip"><input type="checkbox" id="h_estr"><span class="box"></span>Estrogen / hormone use <span class="tag">P</span></label>
+          <label class="chip"><input type="checkbox" id="h_preg"><span class="box"></span>Pregnant or ≤6 wk postpartum <span class="tag">H</span></label>
+          <label class="chip"><input type="checkbox" id="h_travel"><span class="box"></span>Long-haul travel</label>
+          <label class="chip"><input type="checkbox" id="h_obes"><span class="box"></span>Obesity</label>
+          <label class="chip"><input type="checkbox" id="h_thromb"><span class="box"></span>Inherited thrombophilia</label>
+          <label class="chip"><input type="checkbox" id="h_aps"><span class="box"></span>Antiphospholipid syndrome</label>
+        </div>
+        <div class="sub">Comorbidities</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="h_hf"><span class="box"></span>Chronic heart failure <span class="tag">Pe</span></label>
+          <label class="chip"><input type="checkbox" id="h_lung"><span class="box"></span>Chronic lung disease <span class="tag">Pe</span></label>
+          <label class="chip"><input type="checkbox" id="h_liver"><span class="box"></span>Severe liver disease <span class="tag">H</span></label>
+          <label class="chip"><input type="checkbox" id="h_hit"><span class="box"></span>History of HIT <span class="tag">H</span></label>
+        </div>
+        <div class="sub">Disposition modifiers</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="h_onac"><span class="box"></span>PE while on anticoagulation <span class="tag">H</span></label>
+          <label class="chip"><input type="checkbox" id="h_ivpain"><span class="box"></span>Pain needing IV analgesia &gt;24 h <span class="tag">H</span></label>
+          <label class="chip"><input type="checkbox" id="h_social"><span class="box"></span>Medical or social reason to admit <span class="tag">H</span></label>
+        </div>
+      </div>
+    </details>
+
+    <details class="block" open>
+      <summary><div><h2>Bleeding risk</h2><div class="hint">Lysis contraindications, PE-CH, BACS, VTE-BLEED</div></div><span class="count" id="cnt_bl"></span><span class="chev">▶</span></summary>
+      <div class="body">
+        <div class="sub">Absolute contraindications to thrombolysis</div>
+        <div class="chips">
+          <label class="chip abs"><input type="checkbox" id="b_ich"><span class="box"></span>Prior intracranial hemorrhage</label>
+          <label class="chip abs"><input type="checkbox" id="b_lesion"><span class="box"></span>Intracranial neoplasm / AVM</label>
+          <label class="chip abs"><input type="checkbox" id="b_stroke3"><span class="box"></span>Ischemic stroke &lt;3 months</label>
+          <label class="chip abs"><input type="checkbox" id="b_neuro"><span class="box"></span>Recent brain or spinal surgery</label>
+          <label class="chip abs"><input type="checkbox" id="b_headtr"><span class="box"></span>Head trauma with injury &lt;3 wk</label>
+          <label class="chip abs"><input type="checkbox" id="b_active"><span class="box"></span>Active bleeding / bleeding diathesis</label>
+          <label class="chip abs"><input type="checkbox" id="b_dissect"><span class="box"></span>Suspected aortic dissection</label>
+        </div>
+        <div class="sub">Relative contraindications</div>
+        <div class="chips">
+          <label class="chip rel"><input type="checkbox" id="r_stroke_old"><span class="box"></span>Ischemic stroke &gt;3 months</label>
+          <label class="chip rel"><input type="checkbox" id="r_surg3"><span class="box"></span>Major surgery &lt;3 wk</label>
+          <label class="chip rel"><input type="checkbox" id="r_intbleed"><span class="box"></span>Internal bleeding &lt;4 wk</label>
+          <label class="chip rel"><input type="checkbox" id="r_puncture"><span class="box"></span>Non-compressible vascular puncture</label>
+          <label class="chip rel"><input type="checkbox" id="r_cpr"><span class="box"></span>Traumatic or prolonged CPR</label>
+          <label class="chip rel"><input type="checkbox" id="r_plt"><span class="box"></span>Platelets &lt;100k / coagulopathy</label>
+          <label class="chip rel"><input type="checkbox" id="r_oac"><span class="box"></span>On oral anticoagulant</label>
+          <label class="chip rel"><input type="checkbox" id="r_pud"><span class="box"></span>Active peptic ulcer</label>
+          <label class="chip rel"><input type="checkbox" id="r_dementia"><span class="box"></span>Dementia</label>
+          <label class="chip rel"><input type="checkbox" id="r_endo"><span class="box"></span>Endocarditis</label>
+          <label class="chip rel"><input type="checkbox" id="r_cirrh"><span class="box"></span>Advanced cirrhosis</label>
+        </div>
+        <p class="hint">Age, BP &gt;180/110 and pregnancy are taken from the fields above.</p>
+        <div class="sub">Bleeding score items</div>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" id="bh_major"><span class="box"></span>Recent major bleeding <span class="tag">BACS</span></label>
+          <label class="chip"><input type="checkbox" id="bh_any"><span class="box"></span>History of bleeding <span class="tag">VTE-BLEED</span></label>
+          <label class="chip"><input type="checkbox" id="pc_cva"><span class="box"></span>Prior stroke with residual deficit <span class="tag">PE-CH</span></label>
+          <label class="chip"><input type="checkbox" id="pc_pvd"><span class="box"></span>Peripheral vascular disease <span class="tag">PE-CH</span></label>
+          <label class="chip"><input type="checkbox" id="pc_mi"><span class="box"></span>Prior MI <span class="tag">PE-CH</span></label>
+        </div>
+      </div>
+    </details>
+  </form>
+
+  <aside class="results" id="results" aria-live="polite"></aside>
+  </div>
+
+  <p class="foot">Educational point-of-care support built on the pathway in <a href="https://aliaraghimd.org/2026/10/11/pulmonary-embolism-2026-practical-pathway/" target="_blank" rel="noopener">Pulmonary Embolism in 2026: Too Many Scores, One Practical Pathway</a> and the 2026 AHA/ACC/ACCP/ACEP/CHEST/SCAI/SHM/SIR/SVM/SVN acute PE guideline (Creager MA et al., JACC 2026). Category boundaries follow that pathway; where the guideline leaves a gap, the console takes the more conservative reading and says so. Doses are typical adult regimens and must be checked against your institutional protocol, renal and hepatic function, and drug labeling. It does not replace clinical judgment or PERT consultation. For what each score measures and how accurate it is, open the <a href="#guide">Score guide</a>.</p>
+  </div>
+  <div id="view-guide" class="guide" hidden></div>
+  <div id="view-calc" class="guide" hidden></div>
+</div>
+
+<div class="dock" id="dock"></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const on=id=>{const e=$(id);return !!(e&&e.checked)};
+const num=id=>{const e=$(id);if(!e||e.value==='')return NaN;const v=parseFloat(e.value);return isFinite(v)?v:NaN};
+const radio=n=>{const e=document.querySelector('input[name="'+n+'"]:checked');return e?e.value:null};
+const fin=Number.isFinite;
+const r1=x=>Math.round(x*10)/10;
+
+const CATS=[
+ ['A','Subclinical','Incidental, asymptomatic PE'],
+ ['B1','Low severity · subsegmental','Symptomatic, low severity score, subsegmental clot only'],
+ ['B2','Low severity · larger vessels','Symptomatic, low severity score, segmental or more proximal clot'],
+ ['C1','Elevated severity','Elevated severity score, normal RV and biomarkers'],
+ ['C2','Elevated severity · RV or biomarker','Abnormal RV or one abnormal biomarker'],
+ ['C3','Elevated severity · RV and biomarker','Abnormal RV and at least one abnormal biomarker'],
+ ['D1','Incipient failure · transient hypotension','Brief or fluid-responsive hypotension, perfusion preserved'],
+ ['D2','Incipient failure · normotensive shock','Hypoperfusion despite preserved blood pressure'],
+ ['E1','Cardiopulmonary failure · cardiogenic shock','Persistent or recurrent hypotension with shock'],
+ ['E2','Refractory shock or cardiac arrest','Shock despite support (SCAI D–E) or arrest']
+];
+
+function gather(){
+  const s={};
+  s.phase=radio('phase')||'confirmed';
+  s.sex=radio('sex')||'M';
+  ['age','wt','cr','hb','hr','sbp','dbp','rr','spo2','temp','ph','paco2','pao2','fio2','ddimer'].forEach(k=>s[k]=num(k));
+  if(!fin(s.fio2))s.fio2=21;
+  document.querySelectorAll('#f input[type=checkbox]').forEach(e=>s[e.id]=e.checked);
+  s.bp=radio('bp')||'stable';
+  s.clot=radio('clot')||'seg';
+  return s;
+}
+
+function compute(s){
+  const o={missing:[]};
+  // renal
+  o.crcl=(fin(s.age)&&fin(s.wt)&&fin(s.cr)&&s.cr>0)?((140-s.age)*s.wt/(72*s.cr))*(s.sex==='F'?0.85:1):NaN;
+  const hr=s.hr, sbp=s.sbp, spo2=s.spo2;
+  o.symptomatic=s.sx_dysp||s.sx_pleur||s.sx_hemop||s.sx_sync||s.sx_legpain||s.sx_ams;
+
+  // Wells
+  let w=0;
+  if(s.ex_dvt)w+=3; if(s.g_likely)w+=3; if(fin(hr)&&hr>100)w+=1.5;
+  if(s.h_surg||s.h_immob)w+=1.5; if(s.h_vte)w+=1.5; if(s.sx_hemop)w+=1; if(s.h_cancer)w+=1;
+  o.wells=w; o.wellsTier=w>6?'high':(w>=2?'moderate':'low'); o.wellsTwo=w>4?'PE likely':'PE unlikely';
+
+  // simplified revised Geneva
+  let g=0;
+  if(fin(s.age)&&s.age>65)g++; if(s.h_vte)g++; if(s.h_surg)g++; if(s.h_cancer)g++;
+  if(s.sx_legpain)g++; if(s.sx_hemop)g++; if(fin(hr)){if(hr>=95)g+=2;else if(hr>=75)g+=1;}
+  if(s.ex_dvt)g++;
+  o.geneva=g; o.genevaTier=g>=5?'high':(g>=2?'intermediate':'low');
+
+  // PERC
+  const perc=[];
+  if(!fin(s.age)||s.age>=50)perc.push(fin(s.age)?'age ≥50':'age missing');
+  if(!fin(hr)||hr>=100)perc.push(fin(hr)?'HR ≥100':'HR missing');
+  if(!fin(spo2)||spo2<95)perc.push(fin(spo2)?'SpO₂ <95%':'SpO₂ missing');
+  if(s.ex_dvt)perc.push('unilateral leg swelling'); if(s.sx_hemop)perc.push('hemoptysis');
+  if(s.h_surg)perc.push('recent surgery/trauma'); if(s.h_vte)perc.push('prior VTE'); if(s.h_estr)perc.push('hormone use');
+  o.perc=perc;
+
+  // YEARS
+  o.years=(s.ex_dvt?1:0)+(s.sx_hemop?1:0)+(s.g_likely?1:0);
+
+  // PESI
+  if(fin(s.age)){
+    let p=s.age; if(s.sex==='M')p+=10; if(s.h_cancer)p+=30; if(s.h_hf)p+=10; if(s.h_lung)p+=10;
+    if(fin(hr)&&hr>=110)p+=20; if(fin(sbp)&&sbp<100)p+=30; if(fin(s.rr)&&s.rr>=30)p+=20;
+    if(fin(s.temp)&&s.temp<36)p+=20; if(s.sx_ams)p+=60; if(fin(spo2)&&spo2<90)p+=20;
+    o.pesi=p; o.pesiClass=p<=65?'I':p<=85?'II':p<=105?'III':p<=125?'IV':'V';
+  } else {o.pesi=NaN;o.pesiClass='—';}
+  ['hr','sbp','spo2','rr','temp'].forEach(k=>{if(!fin(s[k]))o.missing.push(k)});
+
+  // sPESI
+  let sp=0; const spItems=[];
+  if(fin(s.age)&&s.age>80){sp++;spItems.push('age >80');}
+  if(s.h_cancer){sp++;spItems.push('cancer');}
+  if(s.h_hf||s.h_lung){sp++;spItems.push('cardiopulmonary disease');}
+  if(fin(hr)&&hr>=110){sp++;spItems.push('HR ≥110');}
+  if(fin(sbp)&&sbp<100){sp++;spItems.push('SBP <100');}
+  if(fin(spo2)&&spo2<90){sp++;spItems.push('SpO₂ <90%');}
+  o.spesi=sp; o.spItems=spItems;
+
+  // RV, biomarkers
+  o.rvItems=[]; if(s.rv_ratio)o.rvItems.push('RV/LV ≥1.0'); if(s.rv_tapse)o.rvItems.push('TAPSE <16 mm');
+  if(s.rv_mcc)o.rvItems.push('McConnell'); if(s.rv_6060)o.rvItems.push('60/60'); if(s.rv_dsign)o.rvItems.push('D-sign');
+  o.rvAbn=o.rvItems.length>0;
+  o.bio=(s.lab_trop?1:0)+(s.lab_bnp?1:0);
+
+  // Bova
+  let b=0; if(fin(sbp)&&sbp>=90&&sbp<=100)b+=2; if(s.lab_trop)b+=2; if(o.rvAbn)b+=2; if(fin(hr)&&hr>=110)b+=1;
+  o.bova=b; o.bovaStage=b<=2?'I':b<=4?'II':'III';
+
+  // hypoperfusion and respiratory
+  o.hypoItems=[]; if(s.lab_lac)o.hypoItems.push('lactate ≥2'); if(s.ex_cool)o.hypoItems.push('cool extremities');
+  if(s.ex_olig)o.hypoItems.push('oliguria'); if(s.lab_crrise)o.hypoItems.push('end-organ dysfunction');
+  o.hypoperf=o.hypoItems.length>0;
+  o.unstable=s.bp!=='stable'||o.hypoperf;
+  o.vent=fin(s.ph)&&fin(s.paco2)&&s.ph<7.35&&s.paco2>45;
+  o.rItems=[];
+  if(fin(spo2)&&spo2<90)o.rItems.push('SpO₂ '+spo2+'%');
+  if(fin(s.pao2)&&s.pao2<60)o.rItems.push('PaO₂ '+s.pao2);
+  if(fin(s.rr)&&s.rr>=30)o.rItems.push('RR '+s.rr);
+  if(s.o2hi)o.rItems.push('high-flow O₂'); if(s.ppv)o.rItems.push('positive-pressure ventilation');
+  if(o.vent)o.rItems.push('ventilatory failure');
+  o.R=o.rItems.length>0;
+
+  // ABG
+  if(fin(s.pao2)&&fin(s.paco2)){
+    o.aa=s.fio2/100*713 - s.paco2/0.8 - s.pao2;
+    o.aaExp=fin(s.age)?s.age/4+4:NaN;
+    o.pf=s.pao2/(s.fio2/100);
+  }
+
+  // Category
+  const why=[]; let idx;
+  if(s.bp==='arrest'){idx=9;why.push('cardiac arrest');}
+  else if(s.bp==='refractory'){idx=9;why.push('refractory shock');}
+  else if(s.bp==='persistent'){idx=8;why.push('persistent hypotension');o.hypoItems.forEach(x=>why.push(x));}
+  else if(o.hypoperf){idx=7;why.push(s.bp==='transient'?'transient hypotension':'normotensive');o.hypoItems.forEach(x=>why.push(x));}
+  else if(s.bp==='transient'){idx=6;why.push('transient hypotension, perfusion preserved');}
+  else{
+    o.lowScore=(o.spesi===0)||(fin(o.pesi)&&o.pesi<=85);
+    const scoreTxt=fin(o.pesi)?('sPESI '+o.spesi+' · PESI '+o.pesi+' ('+o.pesiClass+')'):('sPESI '+o.spesi);
+    why.push(scoreTxt);
+    if(o.lowScore&&!o.rvAbn&&o.bio===0){
+      if(s.sx_incid&&!o.symptomatic){idx=0;why.push('incidental, asymptomatic');}
+      else{idx=s.clot==='sub'?1:2;why.push(s.clot==='sub'?'subsegmental':'segmental or larger');}
+    } else {
+      if(o.rvAbn&&o.bio>=1)idx=5; else if(o.rvAbn||o.bio>=1)idx=4; else idx=3;
+      o.rvItems.forEach(x=>why.push(x));
+      if(s.lab_trop)why.push('troponin ↑'); if(s.lab_bnp)why.push('BNP ↑');
+      if(o.lowScore&&(o.rvAbn||o.bio>0))o.upgraded=true;
+    }
+    if(s.sx_incid&&o.symptomatic)o.incidConflict=true;
+  }
+  o.idx=idx; o.cat=CATS[idx]; o.code=CATS[idx][0]+(o.R?'-R':''); o.why=why;
+  o.letter=CATS[idx][0][0];
+
+  // Hestia
+  const hes=[];
+  if(o.unstable)hes.push('hemodynamically unstable'); if(idx>=6)hes.push('may need reperfusion');
+  if(s.b_active)hes.push('active bleeding'); if(o.R)hes.push('O₂ need likely >24 h');
+  if(s.h_onac)hes.push('PE on anticoagulation'); if(s.h_ivpain)hes.push('IV analgesia');
+  if(s.h_social)hes.push('medical/social reason'); if(fin(o.crcl)&&o.crcl<30)hes.push('CrCl <30');
+  if(s.h_liver)hes.push('severe liver disease'); if(s.h_preg)hes.push('pregnancy'); if(s.h_hit)hes.push('HIT history');
+  o.hestia=hes;
+
+  // Bleeding
+  o.absCI=[['b_ich','prior ICH'],['b_lesion','intracranial lesion'],['b_stroke3','stroke <3 mo'],['b_neuro','brain/spine surgery'],['b_headtr','head trauma'],['b_active','active bleeding'],['b_dissect','aortic dissection']].filter(x=>s[x[0]]).map(x=>x[1]);
+  const rel=[['r_stroke_old','stroke >3 mo'],['r_surg3','surgery <3 wk'],['r_intbleed','internal bleeding <4 wk'],['r_puncture','non-compressible puncture'],['r_cpr','traumatic CPR'],['r_plt','coagulopathy / low platelets'],['r_oac','on oral anticoagulant'],['r_pud','peptic ulcer'],['r_dementia','dementia'],['r_endo','endocarditis'],['r_cirrh','cirrhosis']].filter(x=>s[x[0]]).map(x=>x[1]);
+  if(fin(s.age)&&s.age>75)rel.push('age >75');
+  if((fin(sbp)&&sbp>180)||(fin(s.dbp)&&s.dbp>110))rel.push('BP >180/110');
+  if(s.h_preg)rel.push('pregnancy / postpartum');
+  o.relCI=rel;
+  let pc=0; if(s.pc_pvd)pc++; if(fin(s.age)&&s.age>65)pc++; if(s.pc_cva)pc+=5; if(s.pc_mi)pc++;
+  o.pech=pc; o.pechRisk=pc>=5?'≈18%':pc===0?'≈1.2%':pc===1?'≈2.9%':pc===2?'≈3.4%':'>3.4%';
+  o.bacs=[]; if(s.bh_major)o.bacs.push('recent major bleeding'); if(fin(s.age)&&s.age>75)o.bacs.push('age >75');
+  if(s.h_cancer)o.bacs.push('active cancer'); if(s.sx_sync)o.bacs.push('syncope');
+  let vb=0; if(s.h_cancer)vb+=2; if(s.sex==='M'&&fin(sbp)&&sbp>=140)vb+=1;
+  if(fin(s.hb)&&(s.sex==='M'?s.hb<13:s.hb<12))vb+=1.5; if(s.bh_any||s.bh_major)vb+=1.5;
+  if(fin(s.age)&&s.age>=60)vb+=1.5; if(fin(o.crcl)&&o.crcl>=30&&o.crcl<=60)vb+=1.5;
+  o.vtebleed=vb;
+  o.noAC=s.b_active;
+
+  // provocation
+  if(s.h_cancer||s.h_aps)o.prov='persistent';
+  else if(s.h_surg)o.prov='major transient';
+  else if(s.h_immob||s.h_estr||s.h_preg||s.h_travel)o.prov='minor transient';
+  else o.prov='unprovoked';
+  return o;
+}
+
+/* ---------- treatment logic ---------- */
+function anticoag(s,o){
+  const wt=s.wt, crcl=o.crcl, L=o.letter, idx=o.idx;
+  const enox=fin(wt)?(fin(crcl)&&crcl<30?('Enoxaparin '+Math.round(wt)+' mg SC q24h (1 mg/kg daily, CrCl <30)'):('Enoxaparin '+Math.round(wt)+' mg SC q12h (1 mg/kg)')):'Enoxaparin 1 mg/kg SC q12h (q24h if CrCl <30)';
+  const ufh=fin(wt)?('UFH '+Math.round(80*wt).toLocaleString()+' U IV bolus, then '+Math.round(18*wt).toLocaleString()+' U/h (80 U/kg, 18 U/kg/h), titrate to anti-Xa/aPTT'):'UFH 80 U/kg IV bolus, then 18 U/kg/h, titrate to anti-Xa/aPTT';
+  const apix='Apixaban 10 mg PO BID × 7 days, then 5 mg BID';
+  const riva='Rivaroxaban 15 mg PO BID × 21 days, then 20 mg daily with food';
+  const r={};
+  if(o.noAC){
+    r.agent='Hold anticoagulation';r.why='Active bleeding or bleeding diathesis selected.';
+    r.dose='Retrievable IVC filter; start anticoagulation as soon as bleeding is controlled, then retrieve the filter.';
+    return r;
+  }
+  if(s.h_hit){
+    r.agent='Non-heparin anticoagulant';r.why='History of HIT: avoid UFH and LMWH.';
+    r.dose='Argatroban 2 mcg/kg/min IV (start 0.5–1 in hepatic dysfunction or critical illness), or fondaparinux 5 / 7.5 / 10 mg SC daily for <50 / 50–100 / >100 kg if CrCl ≥30';
+    return r;
+  }
+  if(s.h_preg){
+    r.agent='Weight-based LMWH';r.why='Pregnancy: DOACs and warfarin are avoided. Continue through pregnancy and ≥6 weeks postpartum (≥3 months total).';
+    r.dose=(idx>=5?ufh+'  ·  switch from LMWH if reperfusion or delivery is imminent\n':'')+enox;
+    return r;
+  }
+  if(idx>=6){
+    r.agent='Unfractionated heparin infusion';r.why='D–E: short half-life and reversibility while reperfusion, procedures or ECMO are on the table.';
+    r.dose=ufh; return r;
+  }
+  if(fin(crcl)&&crcl<15){
+    r.agent='Unfractionated heparin';r.why='CrCl <15 mL/min: avoid LMWH and most DOACs.';
+    r.dose=ufh+'\nOral phase: warfarin (INR 2–3); apixaban only with specialist input'; return r;
+  }
+  if(L==='C'){
+    r.agent=idx===5?'LMWH (UFH if advanced therapy likely)':'LMWH';
+    r.why='C: admit; LMWH preferred over UFH (Class 1). Transition to an oral agent once stable.';
+    r.dose=enox+(idx===5?'\nIf PERT plans an intervention: '+ufh:''); return r;
+  }
+  // A/B
+  if(s.h_aps){r.agent='LMWH bridged to warfarin';r.why='Antiphospholipid syndrome (especially triple-positive): DOACs are inferior.';r.dose=enox+'\nWarfarin overlap ≥5 days and until INR 2–3 for 24 h';return r;}
+  if(s.h_liver){r.agent='LMWH';r.why='Severe liver disease: DOACs are not recommended (Child-Pugh B–C).';r.dose=enox;return r;}
+  r.agent='DOAC';
+  r.why=s.h_lumen?'Luminal GI/GU cancer: apixaban or LMWH preferred (lower GI/GU bleeding than edoxaban or rivaroxaban).':(s.h_cancer?'Cancer-associated PE: apixaban, edoxaban, rivaroxaban or LMWH.':'DOAC preferred over warfarin (Class 1). Single-drug start, no parenteral lead-in.');
+  r.dose=apix+(s.h_lumen?'':'\nor '+riva)+(fin(crcl)&&crcl<30?'\nCrCl '+Math.round(crcl)+': limited data below 30, apixaban preferred; avoid rivaroxaban <15':'');
+  return r;
+}
+
+function disposition(s,o){
+  const L=o.letter, idx=o.idx;
+  if(idx===0)return ['Home treatment','No admission needed. Anticoagulate as for symptomatic PE unless isolated subsegmental clot favors surveillance.'];
+  if(L==='B'){
+    if(o.hestia.length===0)return ['Home or early discharge','Hestia negative. Outpatient treatment is reasonable (Class 2a) with follow-up in days.'];
+    return ['Short admission, then early discharge','Hestia positive: '+o.hestia.join(', ')+'.'];
+  }
+  if(idx===3)return ['Admit · ward with telemetry','Measure troponin and BNP if not done; echo preferred for RV assessment.'];
+  if(idx===4)return ['Admit · telemetry / step-down','Watch for progression: lactate, shock index, oxygen requirement.'];
+  if(idx===5)return ['Admit · step-down or ICU','Highest-risk normotensive group. Serial lactate and perfusion checks; low threshold to escalate.'];
+  if(L==='D')return ['ICU','Incipient failure. Early reperfusion decision with PERT.'];
+  return ['ICU · resuscitation','Norepinephrine first line; add vasopressin or dobutamine for low output. Avoid large fluid boluses. Avoid intubation and deep sedation unless unavoidable (Class 3: Harm).'];
+}
+
+function therapies(s,o){
+  const idx=o.idx, abs=o.absCI.length>0, rel=o.relCI.length>0;
+  const rows=[];
+  // systemic lysis
+  let st, note;
+  if(idx<=4){st=['harm','Harm · Class 3'];note='Systemic lysis increases bleeding without benefit in A–C2.';}
+  else if(idx===5){st=['unc','Uncertain'];note='Role unclear in C3. Reserve for deterioration, individualized with PERT.';}
+  else if(idx<=7){st=['may','May consider'];note='D1–D2: weigh against bleeding risk, anatomy and local expertise.';}
+  else {st=['yes','Reasonable'];note=idx===9&&s.bp==='arrest'?'Arrest: alteplase 50 mg IV bolus; may repeat in 15 min. Continue CPR 60–90 min after lysis.':'Alteplase 100 mg IV over 2 h (10 mg bolus + 90 mg). Reduced-dose 50 mg if relative contraindication.';}
+  if(idx>=5&&abs){st=['ci','Contraindicated'];note='Absolute contraindication: '+o.absCI.join(', ')+'.'+(idx>=8?' In extremis this may be overridden only when no alternative exists.':'')+' Favor mechanical options.';}
+  else if(idx>=5&&rel){note+=' Relative contraindications: '+o.relCI.join(', ')+'. Consider reduced dose or a catheter-based approach.';}
+  rows.push(['Systemic thrombolysis',st,note]);
+  // CDL
+  if(idx<=4){st=['no','Not recommended'];note='No role below C3.';}
+  else if(idx===5){st=['unc','Uncertain'];note='Selected C3 patients with deterioration; trials (e.g. HI-PEITHO) ongoing.';}
+  else if(idx<=7){st=['may','May consider'];note='Lower lytic dose (typically ≈ 8–24 mg alteplase over 6–24 h).';}
+  else {st=['yes','Reasonable'];note='When anatomy and team allow rapid deployment.';}
+  if(idx>=5&&abs){st=['unc','Caution'];note='Still delivers a lytic; prefer mechanical thrombectomy.';}
+  rows.push(['Catheter-directed lysis',st,note]);
+  // MT
+  if(idx<=4){st=['no','Not recommended'];note='No role below C3.';}
+  else if(idx===5){st=['unc','Uncertain'];note='Selected C3 with deterioration; avoids lytic exposure.';}
+  else if(idx<=7){st=['may','May consider'];note='Attractive when bleeding risk is high.';}
+  else {st=['yes','Reasonable'];note='Fast debulking without lytic.';}
+  if(idx>=5&&(abs||rel)){st=['pref','Preferred if intervening'];note='Avoids fibrinolytic exposure in a patient with '+(abs?'absolute':'relative')+' lysis contraindications.';}
+  rows.push(['Mechanical thrombectomy',st,note]);
+  // surgery
+  if(idx<=4){st=['no','Not indicated'];note=s.rv_thrombus?'Right-heart thrombus present: discuss with PERT and cardiac surgery.':'—';}
+  else if(idx===5){st=['no','Not routine'];note='Consider only for clot in transit or failed therapy.';}
+  else if(idx<=7){st=['may','May consider'];note='When lysis is contraindicated or has failed and surgical expertise is strong.';}
+  else if(idx===8){st=['yes','Reasonable'];note='Especially with lysis contraindication or clot in transit.';}
+  else {st=['unc','Second line'];note='Not preferred over VA-ECMO in refractory shock or arrest.';}
+  if(s.rv_thrombus&&idx>=3&&idx<9){st=['may','Consider'];note='Right-heart thrombus (clot in transit): surgical embolectomy or thrombectomy; urgent PERT.';}
+  rows.push(['Surgical embolectomy',st,note]);
+  // ECMO
+  if(idx===9){st=['yes','Reasonable'];note='VA-ECMO where resources and expertise exist; bridge to reperfusion or recovery.';}
+  else if(idx===8){st=['may','Standby'];note='Alert ECMO team if shock worsens despite therapy.';}
+  else {st=['no','Not indicated'];note='—';}
+  rows.push(['VA-ECMO / MCS',st,note]);
+  // IVC filter
+  if(o.noAC){st=['pref','Indicated'];note='Absolute contraindication to anticoagulation. Retrievable filter; retrieve once anticoagulation starts.';}
+  else {st=['harm','Not routine · Class 3'];note='Routine filter in anticoagulated patients is harmful.';}
+  rows.push(['IVC filter',st,note]);
+  return rows;
+}
+
+function oralPhase(s,o){
+  if(s.h_preg)return 'LMWH for the whole course; switch to DOAC or warfarin postpartum (warfarin if breastfeeding).';
+  if(s.h_aps)return 'Warfarin, INR 2–3. Avoid DOACs in antiphospholipid syndrome.';
+  if(s.h_liver)return 'LMWH or warfarin. DOACs not recommended in severe liver disease.';
+  if(fin(o.crcl)&&o.crcl<15)return 'Warfarin (INR 2–3); apixaban only with specialist input.';
+  if(s.h_lumen)return 'Apixaban or LMWH (luminal GI/GU cancer).';
+  if(s.h_cancer)return 'Apixaban, edoxaban, rivaroxaban or LMWH.';
+  return 'DOAC (apixaban or rivaroxaban; dabigatran or edoxaban after ≥5 days parenteral). Edoxaban 30 mg if CrCl 15–50 or weight ≤60 kg.';
+}
+function duration(s,o){
+  const p=o.prov;
+  if(p==='major transient')return ['3 months','Provoked by a major transient factor (surgery, trauma, fracture). Stop after 3 months if the factor has resolved.'];
+  if(p==='minor transient')return ['3–6 months','Minor transient provoker. Reassess at 3 months; extend if the factor persists.'];
+  if(p==='persistent')return ['Extended, no planned stop','Persistent risk factor ('+(s.h_cancer?'active cancer':'antiphospholipid syndrome')+'). Review annually.'];
+  return ['≥3 months, then usually extended','Unprovoked. Extended therapy favored if bleeding risk is acceptable; reduced-dose apixaban 2.5 mg BID or rivaroxaban 10 mg daily after 6 months.'];
+}
+
+/* ---------- render ---------- */
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const GL={'Wells':'wells','Geneva (simpl.)':'geneva','PERC':'perc','YEARS items':'years','sPESI':'spesi','PESI':'pesi','Bova':'bova','Hestia':'hestia','PE-CH':'pech','BACS items':'bacs','VTE-BLEED':'vtebleed','Lysis · absolute':'lysis','Lysis · relative':'lysis'};
+function tile(name,val,band,cls){const g=GL[name];return '<div class="tile '+(cls||'')+'"><span class="tn">'+(g?'<a class="tlink" href="#guide-'+g+'">'+name+'</a>':name)+'</span><span class="tv">'+val+'</span><span class="tb">'+band+'</span></div>';}
+
+function renderVerdict(s,o){
+  const c=o.cat, v='var(--c'+o.idx+')';
+  let h='<div class="card verdict" id="verdict" style="--cat:'+v+'"><h3>'+(s.phase==='suspected'?'Provisional category · applies once PE is confirmed':'2026 AHA/ACC acute PE category')+'</h3>';
+  h+='<div class="vhead"><div class="vcode">'+c[0]+(o.R?'<span class="r">-R</span>':'')+'</div><div><div class="vname">'+esc(c[1])+'</div><div class="vmeaning">'+esc(c[2])+(o.R?' · respiratory modifier':'')+'</div></div></div>';
+  h+='<div class="why">'+o.why.map(x=>'<span>'+esc(x)+'</span>').join('')+(o.R?'<span>R: '+esc(o.rItems.join(', '))+'</span>':'')+'</div>';
+  h+='<div class="ladder" role="img" aria-label="Category '+c[0]+' on the A to E2 scale">'+CATS.map((k,i)=>'<div class="rung'+(i===o.idx?' on':'')+'" style="--rc:var(--c'+i+')"><i></i><b>'+k[0]+'</b></div>').join('')+'</div>';
+  h+='<div class="ladder-axis"><span>lower risk</span><span>higher risk</span></div>';
+  if(o.upgraded)h+='<div class="note">Severity score is low, but '+(o.rvAbn?'the RV is abnormal':'a biomarker is abnormal')+'. Classified as C rather than B, which makes the patient unsuitable for early discharge. This is the conservative reading of a gap in the framework.</div>';
+  if(o.incidConflict)h+='<div class="note">“Incidental” was ticked together with symptoms, so category A was not used.</div>';
+  if(o.letter!=='A'&&o.letter!=='B')h+='<div class="note info"><b>Activate PERT</b> where available (Class 1 for C–E).</div>';
+  h+='</div>';
+  return h;
+}
+
+function renderPlan(s,o){
+  const ac=anticoag(s,o), dp=disposition(s,o), du=duration(s,o);
+  let h='<div class="card" id="plan"><h3>'+(s.phase==='suspected'?'Treatment if PE is confirmed':'Treatment plan')+'</h3><div class="plan">';
+  h+='<div class="prow"><div class="k">Disposition</div><div class="v"><strong>'+esc(dp[0])+'</strong><small>'+esc(dp[1])+'</small></div></div>';
+  h+='<div class="prow"><div class="k">Initial anti&shy;coagulation</div><div class="v"><strong>'+esc(ac.agent)+'</strong><small>'+esc(ac.why)+'</small><div class="dose">'+esc(ac.dose).replace(/\n/g,'<br>')+'</div></div></div>';
+  h+='<div class="prow"><div class="k">Oral phase</div><div class="v">'+esc(oralPhase(s,o))+'</div></div>';
+  h+='<div class="prow"><div class="k">Duration</div><div class="v"><strong>'+esc(du[0])+'</strong><small>'+esc(du[1])+(o.prov==='unprovoked'||o.prov==='persistent'?' VTE-BLEED '+o.vtebleed+(o.vtebleed>=2?' (high bleeding risk on extended therapy).':' (low).'):'')+'</small></div></div>';
+  if(o.idx===1&&!s.dvt_us&&!s.h_cancer)h+='<div class="prow"><div class="k">Subsegmental</div><div class="v"><small>Isolated subsegmental PE without DVT or cancer: clinical surveillance with repeat leg ultrasound is an option to discuss instead of anticoagulation (CHEST).</small></div></div>';
+  h+='</div></div>';
+  return h;
+}
+
+function renderTherapy(s,o){
+  const rows=therapies(s,o);
+  let h='<div class="card"><h3>Advanced therapy for '+o.cat[0]+'</h3><table class="tx"><tbody>';
+  rows.forEach(r=>{h+='<tr><td>'+r[0]+'</td><td><span class="st '+r[1][0]+'">'+r[1][1]+'</span><small>'+esc(r[2])+'</small></td></tr>';});
+  h+='</tbody></table>';
+  if(s.rv_thrombus)h+='<div class="note crit">Right-heart thrombus: high early mortality. Urgent PERT regardless of category.</div>';
+  h+='</div>';
+  return h;
+}
+
+function renderBleed(s,o){
+  let h='<div class="card"><h3>Bleeding risk</h3><div class="tiles">';
+  h+=tile('Lysis · absolute',o.absCI.length,o.absCI.length?esc(o.absCI.join(', ')):'none',o.absCI.length?'r':'g');
+  h+=tile('Lysis · relative',o.relCI.length,o.relCI.length?esc(o.relCI.join(', ')):'none',o.relCI.length>1?'r':o.relCI.length?'w':'g');
+  h+=tile('PE-CH',o.pech,'ICH risk after lysis '+o.pechRisk,o.pech>=5?'r':o.pech>=2?'w':'g');
+  h+=tile('BACS items',o.bacs.length+'/4',o.bacs.length?esc(o.bacs.join(', ')):'none present',o.bacs.length>=2?'r':o.bacs.length?'w':'g');
+  h+=tile('VTE-BLEED',o.vtebleed,o.vtebleed>=2?'high risk on extended AC':'low risk on extended AC',o.vtebleed>=2?'w':'g');
+  h+='</div><p class="hint" style="margin-top:10px">PE-CH: PVD 1, age &gt;65 1, prior MI 1, prior stroke with residual deficit 5. BACS counts its four predictors (recent major bleeding, age &gt;75, active cancer, syncope); see Jara-Palomares, ERJ 2020 for weighted points. VTE-BLEED ≥2 = high risk.</p></div>';
+  return h;
+}
+
+function renderScores(s,o){
+  let h='<div class="card"><h3>Severity and disposition scores</h3><div class="tiles">';
+  h+=tile('sPESI',o.spesi,o.spesi===0?'low · 30-d mortality ≈1%':'elevated · '+esc(o.spItems.join(', ')),o.spesi===0?'g':'w');
+  h+=tile('PESI',fin(o.pesi)?o.pesi:'—',fin(o.pesi)?'class '+o.pesiClass+(o.pesi<=85?' · low':' · elevated'):'needs age',fin(o.pesi)?(o.pesi<=85?'g':o.pesi>105?'r':'w'):'');
+  h+=tile('Bova',o.bova,'stage '+o.bovaStage+(o.bovaStage==='III'?' · high complication risk':o.bovaStage==='II'?' · intermediate':' · low'),o.bovaStage==='III'?'r':o.bovaStage==='II'?'w':'g');
+  h+=tile('Hestia',o.hestia.length,o.hestia.length?'not for outpatient':'outpatient eligible',o.hestia.length?'w':'g');
+  h+=tile('CrCl',fin(o.crcl)?Math.round(o.crcl):'—',fin(o.crcl)?'mL/min, Cockcroft-Gault':'needs age, weight, Cr',fin(o.crcl)?(o.crcl<30?'r':o.crcl<60?'w':'g'):'');
+  h+='</div>';
+  if(o.missing.length)h+='<p class="hint" style="margin-top:10px">Missing '+o.missing.join(', ')+': those items score as normal.</p>';
+  h+='</div>';
+  return h;
+}
+
+function renderDx(s,o){
+  let h='<div class="card" id="dx"><h3>Diagnostic pathway · pretest probability</h3>';
+  if(o.unstable){
+    h+='<div class="note crit" style="margin-top:0"><b>Unstable path.</b> Skip routine scoring. Bedside echo for RV dilation; CTPA once safe to move. If the RV is dilated and imaging is impossible, treat as PE.</div>';
+  }
+  h+='<div class="tiles">';
+  h+=tile('Wells',o.wells,o.wellsTier+' · '+o.wellsTwo,o.wellsTier==='high'?'r':o.wellsTier==='moderate'?'w':'g');
+  h+=tile('Geneva (simpl.)',o.geneva,o.genevaTier+(o.geneva<=2?' · PE unlikely':' · PE likely'),o.genevaTier==='high'?'r':o.genevaTier==='intermediate'?'w':'g');
+  h+=tile('PERC',o.perc.length+'/8',s.g_low?(o.perc.length?'positive · test':'negative · no testing'):'only if gestalt <15%',s.g_low?(o.perc.length?'w':'g'):'');
+  h+=tile('YEARS items',o.years+'/3','D-dimer cutoff '+(o.years===0?'1000':'500'),o.years?'w':'g');
+  h+='</div>';
+  if(!o.unstable){
+    let rec;
+    if(s.g_low&&o.perc.length===0)rec='<div class="note ok">PERC negative with low gestalt: PE excluded without D-dimer. Look for another diagnosis.</div>';
+    else if(o.wellsTier==='high')rec='<div class="note crit">High probability: go straight to CTPA (V/Q SPECT if contrast unsafe). Start anticoagulation while waiting if bleeding risk is low.</div>';
+    else rec='<div class="note info">Low or moderate probability: high-sensitivity D-dimer with an adjusted cutoff.</div>';
+    h+=rec;
+    const age=s.age, dd=s.ddimer;
+    const aa=fin(age)&&age>50?age*10:500;
+    const pegedCut=o.wells<2?1000:(o.wells<=6?500:null);
+    const yearsCut=o.years===0?1000:500;
+    const verdict=c=>c===null?'<span class="st no">Imaging</span>':!fin(dd)?'<span class="st no">enter D-dimer</span>':(dd<c?'<span class="st yes">Excluded</span>':'<span class="st unc">CTPA</span>');
+    h+='<div style="margin-top:12px">';
+    h+='<div class="dd-row"><span><a class="tlink" href="#guide-ddimer">Age-adjusted</a>'+(fin(age)?'':' (needs age)')+'</span><span class="cut">&lt;'+aa+'</span>'+verdict(aa)+'</div>';
+    h+='<div class="dd-row"><span>YEARS ('+o.years+' item'+(o.years===1?'':'s')+')</span><span class="cut">&lt;'+yearsCut+'</span>'+verdict(yearsCut)+'</div>';
+    h+='<div class="dd-row"><span><a class="tlink" href="#guide-peged">PEGeD</a> (Wells '+o.wellsTier+')</span><span class="cut">'+(pegedCut?'&lt;'+pegedCut:'—')+'</span>'+verdict(pegedCut)+'</div>';
+    h+='</div>';
+    if(fin(dd))h+='<p class="hint" style="margin-top:6px">D-dimer '+dd+' ng/mL FEU. Use one strategy consistently.</p>';
+  }
+  const extras=[];
+  if(s.h_preg)extras.push('Pregnancy: leg symptoms → compression ultrasound first; pregnancy-adapted YEARS; chest X-ray then V/Q or CTPA.');
+  if(s.h_cancer)extras.push('Active cancer: D-dimer is often elevated at baseline; many patients go directly to imaging.');
+  if(fin(o.crcl)&&o.crcl<30)extras.push('CrCl <30: consider V/Q SPECT instead of contrast CT.');
+  if(extras.length)h+='<ul class="list" style="margin-top:12px">'+extras.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  h+='<p class="hint" style="margin-top:10px">Accuracy of each test: <a class="tlink" href="#guide-ctpa">CTPA</a> · <a class="tlink" href="#guide-vq">V/Q and when to use it</a> · <a class="tlink" href="#guide-cus">leg ultrasound</a></p>';
+  h+='</div>';
+  return h;
+}
+
+function renderFindings(s,o){
+  const items=[];
+  if(fin(o.aa)){
+    const elev=fin(o.aaExp)?o.aa>o.aaExp:o.aa>15;
+    let t='A–a gradient '+Math.round(o.aa)+' mmHg'+(fin(o.aaExp)?' (expected ≤'+Math.round(o.aaExp)+')':'')+(elev?', elevated':', normal')+'. P/F '+Math.round(o.pf)+'.';
+    if(fin(s.ph)&&s.ph>7.45&&s.paco2<35)t+=' Acute respiratory alkalosis, typical of PE.';
+    if(o.vent)t+=' Hypercapnic acidosis: ventilatory failure, a late and ominous sign.';
+    if(!elev)t+=' A normal gradient does not exclude PE.';
+    items.push(['ABG',t]);
+  }
+  const strain=['e_s1q3t3','e_rbbb','e_twi','e_rad','e_ppulm'].filter(k=>s[k]).length;
+  const ecg=[];
+  if(s.e_tach)ecg.push('sinus tachycardia');
+  if(strain)ecg.push(strain+' RV-strain sign'+(strain>1?'s':''));
+  if(s.e_twi)ecg.push('TWI V1–V4 tracks RV dysfunction');
+  if(s.e_af)ecg.push('new AF/flutter');
+  if(s.e_avr)ecg.push('ST↑ aVR suggests severe RV ischemia');
+  if(ecg.length)items.push(['ECG',ecg.join('; ')+'. '+(strain>=2?'Pattern supports RV strain; confirm with echo.':'Insensitive for PE; use to support, not to exclude.')]);
+  if(o.rvAbn||s.rv_thrombus){
+    let t=o.rvAbn?'RV abnormal: '+o.rvItems.join(', ')+'.':'';
+    if(s.rv_mcc||s.rv_6060)t+=' McConnell or 60/60 sign is fairly specific for acute PE.';
+    if(s.rv_thrombus)t+=' Clot in transit present.';
+    items.push(['Echo/CT',t.trim()]);
+  }
+  if(s.clot==='main'&&s.phase==='confirmed')items.push(['Clot','Main PA or saddle clot. Location alone does not set the category; hemodynamics, RV and biomarkers do.']);
+  if(!items.length)return '';
+  return '<div class="card"><h3>Bedside findings</h3><dl class="kv">'+items.map(i=>'<dt>'+i[0]+'</dt><dd>'+esc(i[1])+'</dd>').join('')+'</dl></div>';
+}
+
+function renderFollow(){
+  return '<div class="card"><h3>Follow-up</h3><ul class="list"><li>Ask about dyspnea and exercise limitation at every visit for at least 1 year.</li><li>Persistent symptoms at 3–6 months: echo, then V/Q scan to screen for CTEPD / CTEPH.</li><li>Reassess bleeding risk and the indication before stopping or extending anticoagulation.</li></ul></div>';
+}
+
+function counts(s){
+  const set=(id,n)=>{const e=$(id);e.textContent=n?n+' selected':'';e.hidden=!n;};
+  set('cnt_sx',['sx_dysp','sx_pleur','sx_hemop','sx_sync','sx_legpain','sx_ams','sx_incid','ex_dvt','ex_jvd','ex_cool','ex_olig','g_likely','g_low'].filter(k=>s[k]).length);
+  set('cnt_ecg',['e_tach','e_s1q3t3','e_rbbb','e_twi','e_rad','e_ppulm','e_af','e_avr'].filter(k=>s[k]).length);
+  set('cnt_rv',['rv_ratio','rv_tapse','rv_mcc','rv_6060','rv_dsign','rv_thrombus'].filter(k=>s[k]).length);
+  set('cnt_hx',Object.keys(s).filter(k=>k.startsWith('h_')&&s[k]).length);
+  set('cnt_bl',Object.keys(s).filter(k=>/^(b_|r_|bh_|pc_)/.test(k)&&s[k]).length);
+}
+
+function render(){
+  const s=gather(), o=compute(s);
+  counts(s);
+  let html='';
+  if(s.phase==='suspected'){
+    html+=renderDx(s,o)+renderVerdict(s,o)+renderPlan(s,o)+renderTherapy(s,o)+renderBleed(s,o)+renderScores(s,o)+renderFindings(s,o);
+  } else {
+    html+=renderVerdict(s,o)+renderPlan(s,o)+renderTherapy(s,o)+renderBleed(s,o)+renderScores(s,o)+renderFindings(s,o)+renderDx(s,o)+renderFollow();
+  }
+  $('results').innerHTML=html;
+  const d=$('dock');
+  d.style.setProperty('--cat','var(--c'+o.idx+')');
+  d.innerHTML='<span class="dc">'+o.code+'</span><span class="dn">'+esc(o.cat[1])+'<small>'+(s.phase==='suspected'?'Wells '+o.wells+' · '+o.wellsTier:'sPESI '+o.spesi+' · Bova '+o.bova)+'</small></span><a href="#results">Plan ↓</a>';
+}
+
+const EXAMPLE={age:68,wt:92,cr:1.1,hb:13.8,hr:118,sbp:104,dbp:68,rr:26,spo2:89,temp:37.1,ph:7.47,paco2:30,pao2:58,fio2:21,ddimer:3200,
+  checks:['sx_dysp','sx_sync','ex_dvt','g_likely','e_tach','e_s1q3t3','e_twi','rv_ratio','rv_tapse','lab_trop','lab_bnp','h_obes','dvt_us'],
+  radios:['ph_c','sx_m','bp_stable','cl_seg']};
+
+function clearForm(){
+  $('f').reset();
+  $('fio2').value='21';
+  ['ph_c','sx_m','bp_stable','cl_seg'].forEach(id=>$(id).checked=true);
+  $('exflag').hidden=true;
+  render();
+}
+function loadExample(){
+  $('f').reset();
+  Object.keys(EXAMPLE).forEach(k=>{if(k!=='checks'&&k!=='radios'&&$(k))$(k).value=EXAMPLE[k];});
+  EXAMPLE.checks.forEach(id=>$(id).checked=true);
+  EXAMPLE.radios.forEach(id=>$(id).checked=true);
+  $('exflag').hidden=false;
+  render();
+}
+$('f').addEventListener('input',render);
+$('f').addEventListener('change',render);
+$('f').addEventListener('submit',e=>e.preventDefault());
+$('btnClear').addEventListener('click',clearForm);
+$('btnExample').addEventListener('click',loadExample);
+/* ---------- score guide ---------- */
+const GROUPS={
+  prob:['Pretest probability','var(--gp)'],
+  dd:['D-dimer strategies','var(--gd)'],
+  img:['Imaging','var(--gi)'],
+  sev:['Severity and prognosis','var(--gs)'],
+  disp:['Disposition','var(--gh)'],
+  bleed:['Bleeding risk','var(--gb)']
+};
+const GUIDE=[
+{id:'wells',grp:'prob',name:'Wells criteria for PE',short:'Wells',
+ q:'How likely is PE before testing, and should I start with D-dimer or go straight to CTPA?',
+ use:['Hemodynamically stable adult with suspected PE','Emergency department, ward or clinic','The 3-tier version drives the PEGeD D-dimer thresholds'],
+ items:[['Clinical signs of DVT (leg swelling, pain on deep-vein palpation)','+3'],['PE is the most likely diagnosis','+3'],['Heart rate >100','+1.5'],['Immobilized ≥3 days or surgery in the previous 4 weeks','+1.5'],['Prior DVT or PE','+1.5'],['Hemoptysis','+1'],['Malignancy (treated within 6 months or palliative)','+1']],
+ tiers:[['<2','Low','≈1.3% PE'],['2–6','Moderate','≈16%'],['>6','High','≈38%'],['≤4','PE unlikely','≈12%'],['>4','PE likely','≈37%']],
+ stats:[['Sensitivity','≈60%','cutoff >4','weak'],['Specificity','≈80%','cutoff >4','weak'],['LR+','≈3.0','cutoff >4','weak'],['LR−','≈0.5','cutoff >4','weak']],
+ ev:['Derivation (Wells 2001, PE prevalence 9.5%): PE in 1.3% / 16.2% / 37.5% of low / moderate / high tiers, implying tier LRs of ≈0.13 / 1.8 / 5.7.','Christopher study (JAMA 2006, n=3,306): Wells ≤4 plus normal D-dimer → 0.5% VTE at 3 months without imaging.','A lower cutoff (≥2) raises sensitivity to ≈84% at specificity ≈58% (pooled, Lucassen 2011).'],
+ lim:['“PE most likely diagnosis” is subjective, carries 3 points, and drives much of the score.','Interobserver agreement is only moderate.','Never rules PE out alone: always paired with D-dimer or imaging.','Less validated in inpatients, pregnancy and active cancer.'],
+ pearl:'Use the 3-tier version with PEGeD and the 2-tier version with a fixed or age-adjusted cutoff. Choose one strategy and apply it consistently.',
+ src:'Wells PS et al., Ann Intern Med 2001 · van Belle A et al., JAMA 2006 · Lucassen W et al., Ann Intern Med 2011'},
+
+{id:'geneva',grp:'prob',name:'Revised and simplified Geneva score',short:'Geneva',
+ q:'A fully objective alternative to Wells for pretest probability.',
+ use:['Stable suspected PE when you want a rule without a gestalt item','Settings where junior clinicians score the patient','Pregnancy-adapted Geneva is used in some pregnancy pathways'],
+ items:[['Age >65','+1'],['Prior DVT or PE','+1'],['Surgery or lower-limb fracture within 1 month','+1'],['Active malignancy','+1'],['Unilateral lower-limb pain','+1'],['Hemoptysis','+1'],['Heart rate 75–94 / ≥95','+1 / +2'],['Pain on deep-vein palpation and unilateral edema','+1']],
+ itemsNote:'Simplified version shown; the revised (original) version weights the same items 1–5 points.',
+ tiers:[['0–1','Low','≈8% PE'],['2–4','Intermediate','≈29%'],['≥5','High','≈64–74%'],['≤2','PE unlikely','2-tier use']],
+ stats:[['LR low tier','≈0.3','vs 23% baseline','mod'],['LR intermediate','≈1.3','','weak'],['LR high tier','≈9.5','','mod'],['Sens / spec','tier-based','single-cutoff values vary','weak']],
+ ev:['Revised Geneva (Le Gal 2006): PE in ≈8% / 28% / 74% of low / intermediate / high tiers, overall prevalence 23%. Tier LRs above are derived from these.','Simplified Geneva (Klok 2008) performs the same as the revised version.','Head-to-head studies show accuracy similar to Wells.'],
+ lim:['Derived in European emergency departments with a higher PE prevalence than many US settings.','Heart rate carries heavy weight, so tachycardia from other causes inflates the score.','Few patients fall in the high tier.'],
+ pearl:'Geneva is the better choice when you distrust your own gestalt. It cannot be gamed by writing “PE most likely”.',
+ src:'Le Gal G et al., Ann Intern Med 2006 · Klok FA et al., Arch Intern Med 2008'},
+
+{id:'perc',grp:'prob',name:'PERC rule',short:'PERC',
+ q:'Can I stop the workup without even ordering a D-dimer?',
+ use:['Only when gestalt pretest probability is already <15%','Young, low-risk ED patients with chest pain or dyspnea','Not a pretest-probability tool: it is a rule-out tool'],
+ items:[['Age ≥50','any = positive'],['Heart rate ≥100',''],['SpO₂ <95% on room air',''],['Unilateral leg swelling',''],['Hemoptysis',''],['Surgery or trauma ≤4 weeks requiring general anesthesia',''],['Prior DVT or PE',''],['Hormone use (OCP, HRT, estrogen)','']],
+ itemsNote:'All eight absent = PERC negative.',
+ stats:[['Sensitivity','97%','pooled','strong'],['Specificity','22%','pooled','weak'],['LR+','≈1.2','','weak'],['LR−','0.17','pooled','mod']],
+ ev:['Meta-analysis (Singh 2012, ≈14,000 patients): sensitivity 97%, specificity 22%, negative LR 0.17.','PROPER cluster RCT (Freund JAMA 2018, n=1,916): PERC strategy had 0.1% 3-month VTE, fewer CTPAs (10% vs 13%) and shorter ED stays.'],
+ lim:['Only valid in low-prevalence settings: in a higher-prevalence European cohort ≈5% of PERC-negative patients had PE.','A negative LR of 0.17 only works if the starting probability is low.','Not for pregnancy, inpatients, or patients already on anticoagulation.'],
+ pearl:'A single positive item does not mean PE is likely. It just means the next step is a D-dimer.',
+ src:'Kline JA et al., J Thromb Haemost 2004 · Singh B et al., Ann Emerg Med 2012 · Freund Y et al., JAMA 2018 · Hugli O et al., J Thromb Haemost 2011'},
+
+{id:'ddimer',grp:'dd',name:'High-sensitivity D-dimer and the age-adjusted cutoff',short:'D-dimer',
+ q:'Does a normal D-dimer exclude PE in this low- or moderate-probability patient?',
+ use:['Low or moderate probability (Wells ≤6, or “PE unlikely”)','Age-adjusted cutoff (age × 10 ng/mL FEU) for patients older than 50','Never in high-probability patients: go to imaging'],
+ items:[['Standard cutoff','500 ng/mL FEU'],['Age-adjusted cutoff, age >50','age × 10'],['Example: 78 years old','<780']],
+ itemsNote:'FEU vs DDU: a DDU result is roughly half the FEU value. Check your lab’s units before applying any cutoff.',
+ stats:[['Sensitivity','95–97%','ELISA / immunoturbidimetric','strong'],['Specificity','≈40%','<10% at age ≥80, 500 cutoff','weak'],['LR+','≈1.6','','weak'],['LR−','≈0.08–0.1','','strong']],
+ ev:['ADJUST-PE (Righini JAMA 2014, n=3,346): with the age-adjusted cutoff, 3-month VTE was 0.3% among patients with D-dimer between 500 and the adjusted cutoff.','In patients ≥75, imaging-free exclusion rose from 6.4% to 29.7%.'],
+ lim:['Rises with age, pregnancy, cancer, infection, surgery, trauma and hospitalization, so specificity collapses in these groups.','Assay-specific: qualitative or lower-sensitivity assays are only safe in low-probability patients.','Useless as a rule-in test (LR+ ≈1.6).'],
+ pearl:'Do not stack strategies. Use the age-adjusted cutoff, YEARS or PEGeD, not two at once.',
+ src:'Righini M et al. (ADJUST-PE), JAMA 2014 · 2026 AHA/ACC acute PE guideline'},
+
+{id:'years',grp:'dd',name:'YEARS algorithm',short:'YEARS',
+ q:'Can I use a higher D-dimer cutoff when no YEARS item is present?',
+ use:['Stable suspected PE, including pregnancy (pregnancy-adapted YEARS)','Runs in parallel with D-dimer testing for every patient','Popular in Europe; reduces CTPA use'],
+ items:[['Clinical signs of DVT','item'],['Hemoptysis','item'],['PE is the most likely diagnosis','item'],['0 items: PE excluded if D-dimer','<1000'],['≥1 item: PE excluded if D-dimer','<500'],['Otherwise','CTPA']],
+ stats:[['3-mo VTE, excluded','0.61%','failure rate','strong'],['CTPA avoided','48%','of patients','strong'],['vs Wells strategy','−14%','absolute fewer CTPAs','mod'],['Sens / spec','—','management study, not reported','weak']],
+ ev:['YEARS (van der Hulle Lancet 2017, n=3,465): 0.61% 3-month VTE among patients in whom PE was ruled out.','Pregnancy-adapted YEARS (Artemis, van der Pol NEJM 2019, n=498): 0.21% failure; CTPA avoided in 39% overall and 65% in the first trimester.'],
+ lim:['Reported as a failure rate, not sensitivity or specificity.','Contains the same subjective “PE most likely” item as Wells.','Not tested in unstable patients or those already anticoagulated.','Avoid combining with an age-adjusted cutoff.'],
+ pearl:'In pregnancy with leg symptoms, do compression ultrasound first. A proximal DVT means treat, with no chest imaging needed.',
+ src:'van der Hulle T et al., Lancet 2017 · van der Pol LM et al., NEJM 2019'},
+
+{id:'peged',grp:'dd',name:'PEGeD',short:'PEGeD',
+ q:'Can the D-dimer cutoff move with the Wells tier?',
+ use:['Stable outpatients and ED patients scored with the 3-tier Wells','Most useful in low-probability patients whose D-dimer lands between 500 and 999'],
+ items:[['Wells low (<2): PE excluded if D-dimer','<1000'],['Wells moderate (2–6): PE excluded if D-dimer','<500'],['Wells high (>6)','CTPA, no D-dimer']],
+ stats:[['3-mo VTE, excluded','0.05%','1 of 1,325','strong'],['CTPA use','34%','vs 52% with usual care','strong'],['Sens / spec','—','management study','weak'],['Prevalence','7.4%','study population','weak']],
+ ev:['PEGeD (Kearon NEJM 2019, n=2,017): only 1 VTE in 1,325 patients managed without imaging.','Chest imaging fell by about a third compared with a standard 500 cutoff.'],
+ lim:['Validated in Canadian centers with low PE prevalence.','Depends on the subjective Wells item.','Not tested with an age-adjusted cutoff on top.'],
+ pearl:'PEGeD gives the biggest gain in younger, low-probability patients; age-adjusted D-dimer gives the biggest gain in the elderly.',
+ src:'Kearon C et al., NEJM 2019'},
+
+{id:'ctpa',grp:'img',name:'CT pulmonary angiography',short:'CTPA',
+ q:'Is there PE, and how big is the right ventricle?',
+ use:['First-line imaging when D-dimer is positive or probability is high','Shows alternative diagnoses and RV/LV ratio in one study'],
+ items:[['Positive CT with high clinical probability','PPV 96%'],['Positive CT with low clinical probability','PPV 58%'],['Negative CT with low clinical probability','NPV 96%'],['Negative CT with high clinical probability','NPV 60%']],
+ itemsNote:'Agreement between clinical probability and CT is what makes the result trustworthy (PIOPED II).',
+ stats:[['Sensitivity','83%','PIOPED II; higher with modern scanners','mod'],['Specificity','96%','','strong'],['LR+','≈21','','strong'],['LR−','≈0.18','','mod']],
+ ev:['PIOPED II (Stein NEJM 2006): sensitivity 83%, specificity 96%; adding CT venography raised sensitivity to 90%.','Current ≥64-slice scanners exceed 90% sensitivity for segmental and larger clot.','RV/LV ≥1.0 on CT predicts adverse outcomes and counts as an abnormal RV in the A–E framework.'],
+ lim:['Iodinated contrast: allergy and kidney injury concerns.','Breast radiation dose matters in young women and pregnancy.','Isolated subsegmental findings are often over-called.','Motion and bolus-timing artifacts cause indeterminate studies.'],
+ pearl:'When CT and clinical probability disagree, do not stop. Add leg ultrasound, V/Q, or repeat imaging.',
+ src:'Stein PD et al. (PIOPED II), NEJM 2006'},
+
+{id:'vq',grp:'img',name:'Ventilation/perfusion (V/Q) scan',short:'V/Q',
+ q:'When is V/Q a better choice than CTPA?',
+ use:['Chest X-ray is normal (V/Q reads poorly over consolidation, effusion or edema)','Planar or SPECT; SPECT is far less often nondiagnostic'],
+ vq:{when:['Contrast allergy with prior anaphylaxis','Severe kidney impairment (eGFR <30) or AKI','Pregnancy with a normal chest X-ray (lower maternal breast dose)','Young women, where breast radiation matters','CTPA nondiagnostic, technically poor, or discordant with clinical probability','Screening for CTEPH at 3–6 months: V/Q is the test of choice, and a normal scan essentially excludes it'],
+     not:['Abnormal chest X-ray: consolidation, effusion, edema','Significant COPD or interstitial lung disease','Unstable patient who needs an answer now','When an alternative diagnosis must be shown','Off-hours, where V/Q is often unavailable']},
+ stats:[['Sensitivity','≈96%','SPECT','strong'],['Specificity','≈96%','SPECT (range 91–98%)','strong'],['LR+','≈24','SPECT','strong'],['LR−','≈0.04','SPECT','strong']],
+ ev:['Planar PIOPED (1990): a high-probability scan had sensitivity 41% and specificity 97% (LR+ ≈14). A normal scan effectively excludes PE. About two-thirds of planar scans were nondiagnostic.','Anderson (JAMA 2007): a V/Q-based strategy was non-inferior to CTPA for 3-month VTE (0.4% vs 1.0%).','CTEPH screening: V/Q sensitivity 96–97% vs ≈51% for CTPA (Tunariu 2007).'],
+ lim:['Planar intermediate- and low-probability reads are nondiagnostic and need further testing.','No alternative diagnosis and no RV assessment.','Limited availability in many hospitals.'],
+ pearl:'A normal perfusion scan rules out PE as reliably as a negative CTPA.',
+ src:'PIOPED Investigators, JAMA 1990 · Anderson DR et al., JAMA 2007 · Tunariu N et al., J Nucl Med 2007 · EANM V/Q guideline 2019'},
+
+{id:'cus',grp:'img',name:'Compression ultrasound of the legs',short:'Leg ultrasound',
+ q:'Can a leg ultrasound replace chest imaging?',
+ use:['Leg symptoms in a patient with suspected PE','Pregnancy (first test when leg symptoms are present)','Contrast contraindicated, or patient too unstable to travel'],
+ items:[['Proximal DVT found','Treat as VTE'],['No DVT','Does not exclude PE']],
+ stats:[['Sensitivity','≈41%','for PE','weak'],['Specificity','≈96%','','strong'],['LR+','≈10','','strong'],['LR−','≈0.6','','weak']],
+ ev:['Meta-analysis (Da Costa Rodrigues 2016): sensitivity ≈41%, specificity ≈96% for PE.','A positive proximal study is enough to start anticoagulation without chest imaging.'],
+ lim:['A negative study barely changes the probability of PE.','Distal (calf) DVT findings are less specific.'],
+ pearl:'Use it to rule in, never to rule out.',
+ src:'Da Costa Rodrigues J et al., J Thromb Haemost 2016'},
+
+{id:'echo',grp:'img',name:'Echocardiography and RV assessment',short:'Echo',
+ q:'Is the RV failing, and is PE a plausible cause of this shock?',
+ use:['Unstable patient who cannot go to CT','Severity staging: abnormal RV separates C1 from C2–C3 and feeds Bova','Echo is preferred over CT for RV assessment in categories C–E'],
+ items:[['RV/LV ≥1.0','abnormal'],['TAPSE <16 mm','abnormal'],['McConnell sign','specific'],['60/60 sign','specific'],['Septal flattening (D-sign)','abnormal'],['Right-heart thrombus','urgent PERT']],
+ stats:[['Sensitivity','≈53%','RV dysfunction, for PE','weak'],['Specificity','≈83%','','mod'],['LR+','≈3.1','','weak'],['LR−','≈0.57','','weak']],
+ ev:['Meta-analysis (Fields 2017): RV dysfunction has sensitivity ≈53% and specificity ≈83% for PE.','McConnell sign is highly specific (≈97%) but insensitive (≈22%).','In shock, a normal RV makes PE an unlikely cause.'],
+ lim:['Not a diagnostic test in stable patients.','Chronic pulmonary hypertension and RV infarction mimic acute RV strain.','Operator-dependent.'],
+ pearl:'In shock with a dilated RV and no other explanation, treat as PE if imaging is not possible.',
+ src:'Fields JM et al., Acad Emerg Med 2017 · 2026 AHA/ACC acute PE guideline'},
+
+{id:'pesi',grp:'sev',name:'Pulmonary Embolism Severity Index (PESI)',short:'PESI',
+ q:'How likely is death at 30 days, and is this low severity (B) or elevated (C)?',
+ use:['Every confirmed PE once the patient is normotensive','PESI class I–II defines low severity in the A–E framework'],
+ items:[['Age','+ age in years'],['Male sex','+10'],['Cancer','+30'],['Chronic heart failure','+10'],['Chronic lung disease','+10'],['Heart rate ≥110','+20'],['SBP <100','+30'],['Respiratory rate ≥30','+20'],['Temperature <36 °C','+20'],['Altered mental status','+60'],['SpO₂ <90%','+20']],
+ tiers:[['≤65','Class I','0–1.6% death'],['66–85','Class II','1.7–3.5%'],['86–105','Class III','3.2–7.1%'],['106–125','Class IV','4.0–11.4%'],['>125','Class V','10–24.5%']],
+ stats:[['Low-risk share','≈50%','class I–II','weak'],['Outpatient RCT','0.6%','90-day death, class I–II','strong'],['Outpatient RCT','0.6%','recurrent VTE','strong'],['Sens / spec','—','reported as mortality by class','weak']],
+ ev:['Derivation (Aujesky 2005, n=10,354): 30-day mortality by class as shown.','Outpatient RCT (Aujesky Lancet 2011): class I–II patients treated at home had 0.6% recurrent VTE and 0.6% mortality at 90 days.'],
+ lim:['Eleven items; slow to calculate at the bedside.','Age dominates the score in older patients.','No RV or biomarker data.'],
+ pearl:'PESI and sPESI agree most of the time. Use sPESI for speed and PESI when you need a finer grade.',
+ src:'Aujesky D et al., Am J Respir Crit Care Med 2005 · Aujesky D et al., Lancet 2011'},
+
+{id:'spesi',grp:'sev',name:'Simplified PESI (sPESI)',short:'sPESI',
+ q:'Is this patient in the low-severity group with ≈1% 30-day mortality?',
+ use:['Fast severity screen for every confirmed PE','sPESI 0 is low severity (category B); ≥1 is elevated (category C)'],
+ items:[['Age >80','+1'],['Cancer','+1'],['Chronic cardiopulmonary disease','+1'],['Heart rate ≥110','+1'],['SBP <100','+1'],['SpO₂ <90%','+1']],
+ tiers:[['0','Low','≈1.0% 30-day death'],['≥1','Elevated','≈10.9%']],
+ stats:[['Sensitivity','≈96%','for 30-day death','strong'],['Specificity','≈33%','','weak'],['LR+','≈1.4','','weak'],['LR−','≈0.12','','mod']],
+ ev:['Derivation (Jiménez 2010): 30-day mortality 1.0% if sPESI 0 vs 10.9% if ≥1. Sensitivity and specificity above are derived from that cohort.','Discrimination is equal to the full PESI with 6 items instead of 11.'],
+ lim:['Low specificity: most patients score ≥1.','A score of 0 with an abnormal RV or biomarker is a gap in the A–E framework; the console upgrades these to C.'],
+ pearl:'sPESI is a rule-out tool for death. It is good at finding who is safe, not at finding who will deteriorate.',
+ src:'Jiménez D et al., Arch Intern Med 2010'},
+
+{id:'bova',grp:'sev',name:'Bova score',short:'Bova',
+ q:'Among normotensive patients, who will deteriorate in the next 30 days?',
+ use:['Confirmed, normotensive PE with elevated severity (category C)','Needs echo or CT RV assessment and troponin'],
+ items:[['SBP 90–100 mmHg','+2'],['Elevated cardiac troponin','+2'],['RV dysfunction (echo or CT)','+2'],['Heart rate ≥110','+1']],
+ tiers:[['0–2','Stage I','4.2% complications'],['3–4','Stage II','10.8%'],['>4','Stage III','29.2%']],
+ stats:[['Stage I','4.2%','PE complications','strong'],['Stage II','10.8%','','mod'],['Stage III','29.2%','','risk'],['Stage III death','15.5%','PE-related, 30 days','risk']],
+ ev:['External validation (Fernández Chest 2015): 30-day PE-related complications 4.2% / 10.8% / 29.2% and PE-related mortality 1.7% / 5.0% / 15.5% for stages I–III.','Bova stage III corresponds roughly to category C3 with borderline blood pressure.'],
+ lim:['Only for normotensive patients.','Troponin thresholds differ between assays.','Reported as complication rates rather than sensitivity and specificity.'],
+ pearl:'Stage III patients belong in a monitored bed with PERT involved, even when the blood pressure looks fine.',
+ src:'Bova C et al., Eur Respir J 2014 · Fernández C et al., Chest 2015'},
+
+{id:'bio',grp:'sev',name:'Troponin and BNP / NT-proBNP',short:'Biomarkers',
+ q:'Is there myocardial injury or RV strain at the biochemical level?',
+ use:['Every hospitalized PE (categories C–E)','Splits C1 (both normal) from C2 and C3'],
+ items:[['Troponin above assay 99th percentile','abnormal'],['BNP >100 pg/mL or NT-proBNP >600 pg/mL','abnormal (common cutoffs)']],
+ stats:[['Troponin ↑','OR ≈5','short-term death','mod'],['BNP / NT-proBNP ↑','OR ≈6–10','early death','mod'],['Normal values','NPV ≈95–99%','adverse outcome','strong'],['Sens / spec','—','varies by assay','weak']],
+ ev:['Meta-analysis (Becattini 2007): elevated troponin raises the odds of short-term death about 5-fold.','Meta-analysis (Klok 2008): elevated natriuretic peptides carry similar or higher risk; normal values are reassuring.'],
+ lim:['Assay-dependent cutoffs.','Chronic kidney disease and heart failure raise baseline values.','Positive predictive value for death is low on its own.'],
+ pearl:'Biomarkers matter most in combination: abnormal RV plus at least one biomarker defines C3.',
+ src:'Becattini C et al., Circulation 2007 · Klok FA et al., Am J Respir Crit Care Med 2008'},
+
+{id:'aha',grp:'sev',name:'2026 AHA/ACC A–E clinical categories',short:'A–E',
+ q:'What treatment intensity does this confirmed PE need?',
+ use:['Every confirmed PE','Replaces “massive / submassive” and the ESC low / intermediate / high scheme in US practice'],
+ items:[['A · Subclinical','incidental'],['B1 / B2 · Low severity score','subseg / larger'],['C1 · Elevated score, RV and labs normal','C1'],['C2 · Abnormal RV or one biomarker','C2'],['C3 · Abnormal RV and ≥1 biomarker','C3'],['D1 · Transient hypotension','D1'],['D2 · Normotensive shock','D2'],['E1 · Cardiogenic shock','E1'],['E2 · Refractory shock or arrest','E2'],['-R modifier · hypoxemia or ventilatory failure','any']],
+ stats:[['A–C2','Harm','systemic lysis, Class 3','risk'],['C3','Uncertain','advanced therapy','mod'],['D1–D2','May consider','lysis, CDL, MT, surgery','mod'],['E1–E2','Reasonable','reperfusion; E2 VA-ECMO','strong']],
+ ev:['Four questions assign the category: shock or hypotension? low severity score? abnormal RV? abnormal troponin or BNP?','PERT activation is recommended for C–E (Class 1).','DOAC over warfarin and LMWH over UFH are Class 1 recommendations.'],
+ lim:['New framework; outcome data by sub-category are still being collected.','Low score with abnormal RV or biomarkers is not explicitly addressed.'],
+ pearl:'Probability picks the test; the A–E category picks the treatment.',
+ src:'Creager MA et al., 2026 AHA/ACC acute PE guideline, JACC 2026 · Dudzinski DM et al., Guideline-at-a-Glance, JACC 2026'},
+
+{id:'hestia',grp:'disp',name:'Hestia criteria',short:'Hestia',
+ q:'Can this patient be treated at home?',
+ use:['Confirmed PE in categories A–B being considered for discharge','Any “yes” means admit'],
+ items:[['Hemodynamically unstable','yes = admit'],['Thrombolysis or embolectomy needed',''],['Active bleeding or high bleeding risk',''],['O₂ needed >24 h to keep SpO₂ >90%',''],['PE diagnosed while on anticoagulation',''],['Severe pain needing IV analgesia >24 h',''],['Medical or social reason to admit >24 h',''],['CrCl <30 mL/min',''],['Severe liver impairment',''],['Pregnancy',''],['History of HIT','']],
+ stats:[['3-mo recurrence','2.0%','Hestia-negative outpatients','strong'],['3-mo death','1.0%','','strong'],['Major bleeding','0.7%','','strong'],['Sens / spec','—','not a diagnostic test','weak']],
+ ev:['Hestia study (Zondag 2011, n=297 outpatients): recurrent VTE 2.0%, death 1.0%, major bleeding 0.7% at 3 months.','HOME trial (Roy 2018): Hestia and sPESI selected similar proportions for home care with similar 30-day adverse events.','HOT-PE (Barco 2020): outpatient rivaroxaban after Hestia-type screening had 0.6% recurrence.'],
+ lim:['Several items are subjective (social reasons, pain).','Does not include RV or biomarker data.'],
+ pearl:'Hestia catches practical barriers that sPESI misses. Many centers require both to be negative.',
+ src:'Zondag W et al., J Thromb Haemost 2011 · Roy PM et al., Eur Heart J 2018 · Barco S et al., Eur Heart J 2020'},
+
+{id:'lysis',grp:'bleed',name:'Systemic thrombolysis: bleeding risk and contraindications',short:'Lysis risk',
+ q:'What does systemic lysis cost in bleeding?',
+ use:['Any patient being considered for systemic thrombolysis (C3 selected, D–E)','Review absolute and relative contraindications before dosing'],
+ items:[['Absolute: prior ICH, intracranial lesion, ischemic stroke <3 mo, brain/spine surgery, head trauma, active bleeding, aortic dissection','do not give'],['Relative: age >75, BP >180/110, surgery <3 wk, internal bleeding <4 wk, oral anticoagulant, pregnancy, traumatic CPR, dementia','weigh']],
+ stats:[['Major bleeding','9.2%','vs 3.4% anticoagulation','risk'],['Intracranial','1.5%','vs 0.2%','risk'],['Age >65','12.9%','major bleeding','risk'],['NNH','≈18','major bleed','mod']],
+ ev:['Meta-analysis (Chatterjee JAMA 2014, 16 RCTs): thrombolysis lowered mortality but raised major bleeding (9.2% vs 3.4%) and ICH (1.5% vs 0.2%).','PEITHO (Meyer NEJM 2014): hemorrhagic stroke 2.0% vs 0.2% in intermediate-risk PE, with no mortality benefit.'],
+ lim:['Contraindication lists come from expert consensus and were never validated as a score.','In arrest or E2 shock, absolute contraindications may be overridden when no alternative exists.'],
+ pearl:'With any contraindication, mechanical thrombectomy or surgery avoids the lytic altogether.',
+ src:'Chatterjee S et al., JAMA 2014 · Meyer G et al. (PEITHO), NEJM 2014'},
+
+{id:'pech',grp:'bleed',name:'PE-CH score',short:'PE-CH',
+ q:'What is the risk of intracranial hemorrhage if I give systemic lysis?',
+ use:['Before systemic thrombolysis for PE'],
+ items:[['Prior stroke with residual deficit','+5'],['Age >65','+1'],['Peripheral vascular disease','+1'],['Prior myocardial infarction','+1']],
+ tiers:[['0','','≈1.2% ICH'],['1','','≈2.9%'],['2','','≈3.4%'],['≥5','','≈18%']],
+ stats:[['Score 0','1.2%','ICH','mod'],['Score 1','2.9%','ICH','mod'],['Score 2','3.4%','ICH','risk'],['Score ≥5','18%','ICH','risk']],
+ ev:['Derived from a large US administrative database of patients with PE treated with thrombolysis.'],
+ lim:['Based on billing codes rather than clinical data.','Limited external validation.','Scores of 3–4 are not reported separately.'],
+ pearl:'A prior stroke with residual deficit alone puts the ICH risk near 1 in 5.',
+ src:'PE-CH derivation, Thromb Haemost 2017 · IBCC (EMCrit) summary'},
+
+{id:'bacs',grp:'bleed',name:'BACS score',short:'BACS',
+ q:'What is the risk of major bleeding within 30 days of systemic lysis?',
+ use:['Before systemic thrombolysis for PE'],
+ items:[['Recent major Bleeding','item'],['Age >75','item'],['Active Cancer','item'],['Syncope at presentation','item']],
+ itemsNote:'The console counts items present. Weighted points and risk tiers are in the original paper.',
+ stats:[['Items','4','B · A · C · S','weak'],['Outcome','30 days','major bleeding after lysis','weak'],['Cohort','RIETE','derivation','weak'],['Sens / spec','—','see original','weak']],
+ ev:['Derived in the RIETE registry and validated in an external cohort of thrombolysed PE patients (Jara-Palomares, ERJ 2020).'],
+ lim:['Not validated for catheter-directed therapy.','Moderate discrimination, like most bleeding scores.'],
+ pearl:'Syncope predicts bleeding as well as severity; a syncopal patient deserves a careful contraindication review.',
+ src:'Jara-Palomares L et al., Eur Respir J 2020'},
+
+{id:'vtebleed',grp:'bleed',name:'VTE-BLEED',short:'VTE-BLEED',
+ q:'Is extended anticoagulation too risky for bleeding?',
+ use:['After the first month of treatment, when deciding on extended therapy','Unprovoked PE or a persistent risk factor'],
+ items:[['Active cancer','+2'],['Male with uncontrolled hypertension (SBP ≥140)','+1'],['Anemia (Hb <13 men, <12 women)','+1.5'],['History of bleeding','+1.5'],['Age ≥60','+1.5'],['Renal dysfunction (CrCl 30–60)','+1.5']],
+ tiers:[['<2','Low','continue if indicated'],['≥2','High','reconsider or reduce dose']],
+ stats:[['C-statistic','≈0.7','derivation and validation','mod'],['High vs low','≈4–6×','major bleeding hazard','risk'],['Cutoff','≥2','high risk','weak'],['Sens / spec','—','not reported here','weak']],
+ ev:['Derived in RE-COVER and validated in Hokusai-VTE and other cohorts (Klok 2016 onward).'],
+ lim:['Modest discrimination.','Not designed for the acute phase or for lysis decisions.','Weigh against recurrence risk; a high score is not by itself a reason to stop.'],
+ pearl:'For high-score patients who still need extended therapy, consider reduced-dose apixaban 2.5 mg BID or rivaroxaban 10 mg daily after 6 months.',
+ src:'Klok FA et al., Eur Respir J 2016'}
+];
+
+function statBox(st){return '<div class="gs '+(st[3]||'')+'"><span class="l">'+esc(st[0])+'</span><span class="v">'+esc(st[1])+'</span>'+(st[2]?'<span class="n">'+esc(st[2])+'</span>':'')+'</div>';}
+function ptsTable(rows,cls){return '<table class="pts '+(cls||'')+'"><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';}
+
+function buildGuide(){
+  let h='<div class="gintro"><h2>PE score guide</h2><p>What each tool answers, when to use it, and how much it moves probability. Probability picks the test; the A–E category picks the treatment.</p>';
+  h+='<div class="lrscale"><div><h4>Likelihood ratio, positive result</h4>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--ok)"></i>Large shift</span><b>&gt;10</b></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--warn)"></i>Moderate</span><b>5–10</b></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--muted)"></i>Small</span><b>1–5</b></div></div>'
+    +'<div><h4>Likelihood ratio, negative result</h4>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--ok)"></i>Large shift</span><b>&lt;0.1</b></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--warn)"></i>Moderate</span><b>0.1–0.2</b></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--muted)"></i>Small</span><b>0.2–1</b></div></div>'
+    +'<div><h4>Box colors</h4>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--accent)"></i>Use when</span></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--ok)"></i>Evidence</span></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--crit)"></i>Limitations</span></div>'
+    +'<div class="lrrow"><span><i class="dot" style="background:var(--warn)"></i>Pearl</span></div></div></div></div>';
+  h+='<nav class="jump" aria-label="Jump to a score">'+Object.keys(GROUPS).map(g=>'<div class="jgroup" style="--grp:'+GROUPS[g][1]+'"><b>'+GROUPS[g][0]+'</b>'+GUIDE.filter(x=>x.grp===g).map(x=>'<button type="button" data-jump="'+x.id+'">'+esc(x.short)+'</button>').join('')+'</div>').join('')+'</nav>';
+  GUIDE.forEach(x=>{
+    const G=GROUPS[x.grp];
+    h+='<article class="gcard" id="g-'+x.id+'" style="--grp:'+G[1]+'"><header class="ghead"><span class="gtag">'+G[0]+'</span><h2>'+esc(x.name)+'</h2><p class="gq"><b>Answers:</b> '+esc(x.q)+'</p>'+(CM[x.id]?'<p class="gq"><a class="tlink" href="#calc-'+x.id+'">Open the calculator →</a></p>':'')+'</header><div class="gbody">';
+    h+='<div class="box use"><h4>Use when</h4><ul>'+x.use.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div>';
+    if(x.items){
+      h+='<div class="box how"><h4>'+(x.grp==='img'?'Key findings':'Criteria')+'</h4>'+ptsTable(x.items);
+      if(x.itemsNote)h+='<p class="src" style="margin-top:8px">'+esc(x.itemsNote)+'</p>';
+      if(x.tiers)h+='<div class="tierlbl">Interpretation</div>'+ptsTable(x.tiers,'tiers');
+      h+='</div>';
+    }
+    if(x.vq){
+      h+='<div class="box vq wide"><h4>When to consider a V/Q scan</h4><div class="vqgrid"><div><h5>Choose V/Q</h5><ul>'+x.vq.when.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div><div><h5>Choose CTPA instead</h5><ul>'+x.vq.not.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div></div></div>';
+    }
+    h+='<div class="gstats wide">'+x.stats.map(statBox).join('')+'</div>';
+    h+='<div class="box ev"><h4>Evidence</h4><ul>'+x.ev.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div>';
+    h+='<div class="box lim"><h4>Limitations</h4><ul>'+x.lim.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div>';
+    h+='<div class="box pearl wide"><h4>Pearl</h4><p>'+esc(x.pearl)+'</p></div>';
+    h+='<p class="src wide">Sources: '+esc(x.src)+'</p>';
+    h+='</div></article>';
+  });
+  h+='<p class="gnote">Figures marked ≈ are rounded pooled or derivation-cohort values; some likelihood ratios are calculated from published prevalence by tier, as noted on each card. Accuracy depends on the population and prevalence where a tool is used. Check primary sources before teaching from or acting on a specific number. <a class="tlink" href="#console">Back to the console</a></p>';
+  const v=$('view-guide'); v.innerHTML=h;
+  v.addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(!b)return;const el=$('g-'+b.dataset.jump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});});
+  guideBuilt=true;
+}
+let guideBuilt=false;
+
+/* ---------- calculators ---------- */
+// field: ['yn',key,label,pts,{sub,nop}] | ['sel',key,label,[[label,pts],...],{sub,nop}] | ['num',key,label,unit,{sub}]
+const CALCS=[
+{id:'wells',grp:'prob',name:'Wells criteria for PE',q:'Pretest probability of PE in a stable patient.',
+ f:[['yn','dvt','Clinical signs and symptoms of DVT',3,{sub:'Leg swelling and pain on palpation of deep veins'}],['yn','likely','PE is the #1 diagnosis or equally likely',3],['yn','hr','Heart rate >100',1.5],['yn','immob','Immobilization ≥3 days or surgery in the previous 4 weeks',1.5],['yn','vte','Previous DVT or PE',1.5],['yn','hemop','Hemoptysis',1],['yn','cancer','Malignancy with treatment within 6 months or palliative',1]],
+ calc:(v,s)=>{
+  if(s<2)return{score:s,tier:'Low probability',tone:'g',interp:'PE in ≈1.3% of this tier in the derivation cohort. Two-tier: PE unlikely (≈12%).',
+    next:'If your gestalt is also below 15%, apply PERC. Otherwise order a high-sensitivity D-dimer: with PEGeD, PE is excluded below 1000 ng/mL.',links:[['PERC','#calc-perc'],['PEGeD','#calc-peged']]};
+  if(s<=6)return{score:s,tier:'Moderate probability',tone:'w',interp:'PE in ≈16% of this tier. Two-tier: '+(s>4?'PE likely (≈37%).':'PE unlikely (≈12%).'),
+    next:'Order a high-sensitivity D-dimer. PEGeD excludes PE below 500 ng/mL'+(s<=4?'; because the two-tier result is “PE unlikely”, the age-adjusted cutoff is also valid.':'.')+' If positive, go to CTPA.',links:s<=4?[['PEGeD','#calc-peged'],['Age-adjusted D-dimer','#calc-ddimer']]:[['PEGeD','#calc-peged']]};
+  return{score:s,tier:'High probability',tone:'r',interp:'PE in ≈38% of this tier. Two-tier: PE likely.',
+    next:'Skip the D-dimer and go straight to CTPA (V/Q if contrast is unsafe). Start anticoagulation while waiting if bleeding risk is low.',links:[['CTPA or V/Q?','#guide-vq']]};
+ }},
+{id:'geneva',grp:'prob',name:'Simplified revised Geneva score',q:'Objective pretest probability with no gestalt item.',
+ f:[['yn','age','Age >65',1],['yn','vte','Previous DVT or PE',1],['yn','surg','Surgery under general anesthesia or lower-limb fracture within 1 month',1],['yn','cancer','Active malignancy',1,{sub:'Solid or hematologic, active or considered cured <1 year'}],['yn','legpain','Unilateral lower-limb pain',1],['yn','hemop','Hemoptysis',1],['sel','hr','Heart rate',[['<75',0],['75–94',1],['≥95',2]]],['yn','palp','Pain on deep-vein palpation and unilateral edema',1]],
+ calc:(v,s)=>{
+  const two=s<=2?'PE unlikely':'PE likely';
+  if(s<=1)return{score:s,tier:'Low probability',tone:'g',interp:'PE in ≈8% of this tier. Two-tier: '+two+'.',next:'Order a D-dimer with the age-adjusted cutoff. If gestalt is below 15%, PERC can stop the workup first.',links:[['Age-adjusted D-dimer','#calc-ddimer'],['PERC','#calc-perc']]};
+  if(s<=4)return{score:s,tier:'Intermediate probability',tone:'w',interp:'PE in ≈29% of this tier. Two-tier: '+two+'.',next:'Order a high-sensitivity D-dimer'+(s<=2?' with the age-adjusted cutoff':'')+'. If positive, go to CTPA.',links:[['Age-adjusted D-dimer','#calc-ddimer']]};
+  return{score:s,tier:'High probability',tone:'r',interp:'PE in ≈64–74% of this tier. Two-tier: PE likely.',next:'Go straight to CTPA (V/Q if contrast is unsafe). Do not use D-dimer to exclude PE.',links:[['CTPA or V/Q?','#guide-vq']]};
+ }},
+{id:'perc',grp:'prob',name:'PERC rule',q:'Rule out PE without testing when gestalt is already low.',
+ f:[['yn','gate','My gestalt pretest probability is below 15%',0,{nop:1,sub:'Required: PERC is invalid otherwise'}],['yn','age','Age ≥50',1,{nop:1}],['yn','hr','Heart rate ≥100',1,{nop:1}],['yn','sat','SpO₂ <95% on room air',1,{nop:1}],['yn','leg','Unilateral leg swelling',1,{nop:1}],['yn','hemop','Hemoptysis',1,{nop:1}],['yn','surg','Surgery or trauma ≤4 weeks requiring general anesthesia',1,{nop:1}],['yn','vte','Prior DVT or PE',1,{nop:1}],['yn','horm','Hormone use (OCP, HRT or estrogen)',1,{nop:1}]],
+ calc:(v,s)=>{
+  if(!v.gate)return{score:'—',unit:'',tier:'PERC does not apply',tone:'n',interp:'PERC is only valid when your gestalt probability is already below 15%. Applied to higher-risk patients it misses PE.',next:'Estimate pretest probability with Wells or Geneva instead.',links:[['Wells','#calc-wells'],['Geneva','#calc-geneva']]};
+  if(s===0)return{score:'0',unit:'of 8',tier:'PERC negative',tone:'g',interp:'With low gestalt, the chance of PE is below 2% (negative LR 0.17). PROPER trial: 0.1% VTE at 3 months.',next:'No D-dimer or imaging is needed for PE. Look for another diagnosis.',links:[['About PERC','#guide-perc']]};
+  return{score:String(s),unit:'of 8',tier:'PERC positive',tone:'w',interp:'PE cannot be excluded at the bedside. A positive PERC does not mean PE is likely.',next:'Order a high-sensitivity D-dimer and use an adjusted cutoff.',links:[['Age-adjusted D-dimer','#calc-ddimer'],['PEGeD','#calc-peged']]};
+ }},
+{id:'years',grp:'dd',name:'YEARS algorithm',q:'D-dimer cutoff that depends on three clinical items. Also validated in pregnancy.',
+ f:[['yn','dvt','Clinical signs of DVT',1,{nop:1}],['yn','hemop','Hemoptysis',1,{nop:1}],['yn','likely','PE is the most likely diagnosis',1,{nop:1}],['num','dd','D-dimer','ng/mL FEU']],
+ calc:(v,s)=>{
+  const cut=s?500:1000, preg='In pregnancy with leg symptoms, do compression ultrasound first; a proximal DVT means treat without chest imaging.';
+  if(!fin(v.dd))return{score:'<'+cut,unit:'ng/mL cutoff',tier:s+' YEARS item'+(s===1?'':'s'),tone:'n',interp:'With '+(s?'one or more items':'no items')+', PE is excluded if the D-dimer is below '+cut+' ng/mL FEU.',next:'Enter the D-dimer to finish the algorithm.',note:preg,links:[]};
+  if(v.dd<cut)return{score:'<'+cut,unit:'ng/mL cutoff',tier:'PE excluded',tone:'g',interp:'D-dimer '+v.dd+' is below '+cut+'. In the YEARS study, 3-month VTE was 0.61% after exclusion.',next:'No imaging needed. Look for another diagnosis.',note:preg,links:[['About YEARS','#guide-years']]};
+  return{score:'≥'+cut,unit:'ng/mL cutoff',tier:'CTPA indicated',tone:'w',interp:'D-dimer '+v.dd+' is at or above '+cut+'. PE cannot be excluded.',next:'Proceed to CTPA, or V/Q if contrast is unsafe or the patient is pregnant with a normal chest X-ray.',note:preg,links:[['CTPA or V/Q?','#guide-vq']]};
+ }},
+{id:'peged',grp:'dd',name:'PEGeD',q:'D-dimer cutoff based on the 3-tier Wells result.',
+ f:[['sel','tier','Wells pretest probability',[['Low (<2)',0],['Moderate (2–6)',0],['High (>6)',0]],{nop:1,sub:'Not sure? Use the Wells calculator first.'}],['num','dd','D-dimer','ng/mL FEU']],
+ calc:(v)=>{
+  if(v.tier===2)return{score:'—',unit:'',tier:'Go to imaging',tone:'r',interp:'High clinical probability: D-dimer cannot exclude PE.',next:'Order CTPA (V/Q if contrast is unsafe). Start anticoagulation while waiting if bleeding risk is low.',links:[['CTPA or V/Q?','#guide-vq']]};
+  const cut=v.tier===0?1000:500;
+  if(!fin(v.dd))return{score:'<'+cut,unit:'ng/mL cutoff',tier:(v.tier?'Moderate':'Low')+' probability',tone:'n',interp:'PE is excluded if the D-dimer is below '+cut+' ng/mL FEU.',next:'Enter the D-dimer to see the result.',links:[['Wells','#calc-wells']]};
+  if(v.dd<cut)return{score:'<'+cut,unit:'ng/mL cutoff',tier:'PE excluded',tone:'g',interp:'D-dimer '+v.dd+' is below '+cut+'. PEGeD: 0.05% VTE at 3 months after exclusion.',next:'No imaging needed. Look for another diagnosis.',links:[['About PEGeD','#guide-peged']]};
+  return{score:'≥'+cut,unit:'ng/mL cutoff',tier:'CTPA indicated',tone:'w',interp:'D-dimer '+v.dd+' is at or above '+cut+'.',next:'Proceed to CTPA (V/Q if contrast is unsafe).',links:[['CTPA or V/Q?','#guide-vq']]};
+ }},
+{id:'ddimer',grp:'dd',name:'Age-adjusted D-dimer',q:'Higher cutoff for patients older than 50 with low or moderate probability.',
+ f:[['sel','prob','Clinical probability',[['Low / PE unlikely',0],['Moderate',0],['High / PE likely',0]],{nop:1}],['num','age','Age','years'],['num','dd','D-dimer','value'],['sel','units','D-dimer units',[['ng/mL FEU',0],['ng/mL DDU',0]],{nop:1,sub:'DDU values are about half of FEU'}]],
+ calc:(v)=>{
+  if(v.prob===2)return{score:'—',unit:'',tier:'Do not use D-dimer',tone:'r',interp:'In high-probability patients a normal D-dimer does not safely exclude PE.',next:'Order CTPA (V/Q if contrast is unsafe).',links:[['CTPA or V/Q?','#guide-vq']]};
+  if(!fin(v.age))return{score:'—',unit:'',tier:'Enter age',tone:'n',interp:'Cutoff is 500 ng/mL FEU up to age 50, then age × 10.',next:'Enter age and D-dimer.',links:[]};
+  const feu=v.age>50?v.age*10:500, cut=v.units===1?feu/2:feu, u=v.units===1?'DDU':'FEU';
+  const base={score:'<'+cut,unit:'ng/mL '+u+' cutoff'};
+  if(!fin(v.dd))return Object.assign(base,{tier:'Cutoff for age '+v.age,tone:'n',interp:v.age>50?'Age × 10 = '+feu+' ng/mL FEU'+(v.units===1?' ('+cut+' DDU)':'')+'.':'Standard cutoff applies at age 50 or younger.',next:'Enter the D-dimer to see the result.',links:[]});
+  if(v.dd<cut)return Object.assign(base,{tier:'PE excluded',tone:'g',interp:'D-dimer '+v.dd+' is below '+cut+'. ADJUST-PE: 0.3% 3-month VTE among patients excluded by the adjusted cutoff.',next:'No imaging needed. Look for another diagnosis.',links:[['About D-dimer','#guide-ddimer']]});
+  return Object.assign(base,{tier:'CTPA indicated',tone:'w',interp:'D-dimer '+v.dd+' is at or above '+cut+'.',next:'Proceed to CTPA (V/Q if contrast is unsafe or kidney function is poor).',links:[['CTPA or V/Q?','#guide-vq']]});
+ }},
+{id:'spesi',grp:'sev',name:'Simplified PESI (sPESI)',q:'30-day mortality risk in confirmed PE; separates category B from C.',
+ f:[['yn','age','Age >80',1],['yn','cancer','History of cancer',1],['yn','cp','Chronic cardiopulmonary disease',1,{sub:'Heart failure or chronic lung disease'}],['yn','hr','Heart rate ≥110',1],['yn','sbp','Systolic BP <100',1],['yn','sat','SpO₂ <90%',1]],
+ calc:(v,s)=>{
+  if(s===0)return{score:s,tier:'Low severity',tone:'g',interp:'30-day mortality ≈1.0%. If the RV and biomarkers are normal this is AHA/ACC category B.',next:'Check Hestia for home treatment, then a DOAC with early follow-up. If an RV or biomarker abnormality is found, treat as category C.',links:[['Hestia','#calc-hestia'],['Console','#console']]};
+  return{score:s,tier:'Elevated severity',tone:'w',interp:'30-day mortality ≈10.9%. AHA/ACC category C or higher.',next:'Admit and start LMWH. Assess RV size by echo or CT plus troponin and BNP to grade C1–C3, then calculate Bova. Involve PERT.',links:[['Bova','#calc-bova'],['Console','#console']]};
+ }},
+{id:'pesi',grp:'sev',name:'Pulmonary Embolism Severity Index (PESI)',q:'Graded 30-day mortality, classes I–V.',
+ f:[['num','age','Age','years'],['sel','sex','Sex',[['Female',0],['Male',10]]],['yn','cancer','History of cancer',30],['yn','hf','Chronic heart failure',10],['yn','lung','Chronic lung disease',10],['yn','hr','Heart rate ≥110',20],['yn','sbp','Systolic BP <100',30],['yn','rr','Respiratory rate ≥30',20],['yn','temp','Temperature <36 °C',20],['yn','ams','Altered mental status',60],['yn','sat','SpO₂ <90%',20]],
+ calc:(v,s)=>{
+  if(!fin(v.age))return{score:'—',unit:'',tier:'Enter age',tone:'n',interp:'PESI starts from age in years, then adds the other items.',next:'Enter age to see the class.',links:[]};
+  const t=v.age+s, C=t<=65?['I','0–1.6%','g']:t<=85?['II','1.7–3.5%','g']:t<=105?['III','3.2–7.1%','w']:t<=125?['IV','4.0–11.4%','r']:['V','10–24.5%','r'];
+  const low=t<=85;
+  return{score:t,tier:'Class '+C[0]+(low?' · low severity':' · elevated severity'),tone:C[2],chip:'Class '+C[0],interp:'30-day mortality '+C[1]+' in the derivation cohort.',
+    next:low?'Low severity: category B if RV and biomarkers are normal. Check Hestia; outpatient treatment is reasonable (Class 2a).':'Elevated severity: category C or higher. Admit, assess RV and biomarkers, calculate Bova, involve PERT.',
+    links:low?[['Hestia','#calc-hestia']]:[['Bova','#calc-bova'],['Console','#console']]};
+ }},
+{id:'bova',grp:'sev',name:'Bova score',q:'30-day risk of PE-related complications in normotensive PE.',
+ f:[['yn','sbp','Systolic BP 90–100 mmHg',2,{sub:'Normotensive patients only'}],['yn','trop','Elevated cardiac troponin',2],['yn','rv','RV dysfunction on echo or CT',2],['yn','hr','Heart rate ≥110',1]],
+ calc:(v,s)=>{
+  if(s<=2)return{score:s,tier:'Stage I · low risk',tone:'g',interp:'30-day PE-related complications ≈4.2%, PE-related death ≈1.7%.',next:'Standard monitoring and anticoagulation. If sPESI is also 0 and Hestia is negative, early discharge may be possible.',links:[['Hestia','#calc-hestia']]};
+  if(s<=4)return{score:s,tier:'Stage II · intermediate risk',tone:'w',interp:'30-day complications ≈10.8%, PE-related death ≈5.0%.',next:'Telemetry or step-down bed. Discuss with PERT; repeat lactate and vitals.',links:[['Console','#console']]};
+  return{score:s,tier:'Stage III · high risk',tone:'r',interp:'30-day complications ≈29.2%, PE-related death ≈15.5%. Roughly matches category C3.',next:'Monitored bed (step-down or ICU), PERT now, and a plan for rescue reperfusion if the patient deteriorates. Review bleeding risk in advance.',links:[['PE-CH','#calc-pech'],['Console','#console']]};
+ }},
+{id:'hestia',grp:'disp',name:'Hestia criteria',q:'Is outpatient treatment safe? Any “yes” means admit.',
+ f:[['yn','unst','Hemodynamically unstable',1,{nop:1,sub:'SBP <100 with HR >100, ICU-level care, or physician judgment'}],['yn','lys','Thrombolysis or embolectomy needed',1,{nop:1}],['yn','bleed','Active bleeding or high bleeding risk',1,{nop:1}],['yn','o2','Oxygen needed >24 h to keep SpO₂ >90%',1,{nop:1}],['yn','onac','PE diagnosed while on anticoagulation',1,{nop:1}],['yn','pain','Severe pain needing IV analgesia >24 h',1,{nop:1}],['yn','soc','Medical or social reason for admission >24 h',1,{nop:1}],['yn','crcl','Creatinine clearance <30 mL/min',1,{nop:1}],['yn','liver','Severe liver impairment',1,{nop:1}],['yn','preg','Pregnant',1,{nop:1}],['yn','hit','History of HIT',1,{nop:1}]],
+ calc:(v,s)=>{
+  if(s===0)return{score:'0',unit:'of 11',tier:'Eligible for home treatment',tone:'g',interp:'Hestia study: 3-month recurrence 2.0%, death 1.0%, major bleeding 0.7%.',next:'Start a DOAC (apixaban or rivaroxaban, no parenteral lead-in), arrange follow-up within a week, and give return precautions.',links:[['Console','#console']]};
+  return{score:String(s),unit:'of 11',tier:'Admit',tone:'w',interp:s+' criterion'+(s>1?'a':'')+' present. Outpatient treatment is not recommended.',next:'Treat in hospital and reassess daily; discharge once the criteria resolve.',links:[['sPESI','#calc-spesi']]};
+ }},
+{id:'pech',grp:'bleed',name:'PE-CH score',q:'Intracranial hemorrhage risk if systemic thrombolysis is given.',
+ f:[['yn','cva','Prior stroke with residual deficit',5],['yn','age','Age >65',1],['yn','pvd','Peripheral vascular disease',1],['yn','mi','Prior myocardial infarction',1]],
+ calc:(v,s)=>{
+  const risk=s>=5?'≈18%':s===0?'≈1.2%':s===1?'≈2.9%':s===2?'≈3.4%':'above 3.4% (not reported separately)';
+  const tone=s>=3?'r':s>=1?'w':'g';
+  return{score:s,tier:'ICH risk '+risk.replace(' (not reported separately)',''),tone,chip:s+' pts',interp:'Estimated intracranial hemorrhage risk after systemic lysis: '+risk+'.',
+    next:s>=3?'High ICH risk. Unless the patient is in category E, prefer mechanical thrombectomy or a catheter-based approach over systemic lysis. Review all contraindications.':'Review absolute and relative contraindications. Systemic lysis is reasonable in category E and may be considered in D.',
+    links:[['Lysis contraindications','#guide-lysis']]};
+ }},
+{id:'vtebleed',grp:'bleed',name:'VTE-BLEED',q:'Bleeding risk on extended anticoagulation after the first month.',
+ f:[['yn','cancer','Active cancer',2],['yn','htn','Male with uncontrolled hypertension (SBP ≥140)',1],['yn','anemia','Anemia (Hb <13 men, <12 women)',1.5],['yn','bleed','History of bleeding',1.5],['yn','age','Age ≥60',1.5],['yn','renal','Renal dysfunction (CrCl 30–60)',1.5]],
+ calc:(v,s)=>{
+  if(s<2)return{score:s,tier:'Low bleeding risk',tone:'g',interp:'Extended anticoagulation carries a lower major-bleeding risk.',next:'If PE was unprovoked or a risk factor persists, extended therapy is favored. Review yearly.',links:[['About VTE-BLEED','#guide-vtebleed']]};
+  return{score:s,tier:'High bleeding risk',tone:'w',interp:'About 4–6× the major-bleeding hazard of low-score patients.',next:'Weigh against recurrence risk. Treat modifiable factors (blood pressure, anemia). If extended therapy is still needed, consider apixaban 2.5 mg BID or rivaroxaban 10 mg daily after 6 months.',links:[['About VTE-BLEED','#guide-vtebleed']]};
+ }}
+];
+const CM={}; CALCS.forEach(c=>CM[c.id]=c);
+const fmtPts=p=>p===0?'0':(p>0?'+':'')+p;
+
+function fieldHTML(c,f){
+  const [type,key,label,a,o]=f; const opt=o||{}; const nm='c_'+c.id+'_'+key;
+  const lab='<div class="cl">'+esc(label)+(opt.sub?'<small>'+esc(opt.sub)+'</small>':'')+'</div>';
+  if(type==='yn')return '<div class="crow">'+lab+'<div class="seg" role="radiogroup" aria-label="'+esc(label)+'">'
+    +'<label><input type="radio" id="'+nm+'_0" name="'+nm+'" value="0" checked>No'+(opt.nop?'':'<span class="p">0</span>')+'</label>'
+    +'<label><input type="radio" id="'+nm+'_1" name="'+nm+'" value="1">Yes'+(opt.nop?'':'<span class="p">'+fmtPts(a)+'</span>')+'</label></div></div>';
+  if(type==='sel')return '<div class="crow sel">'+lab+'<div class="seg" role="radiogroup" aria-label="'+esc(label)+'">'
+    +a.map((x,i)=>'<label><input type="radio" id="'+nm+'_'+i+'" name="'+nm+'" value="'+i+'"'+(i===0?' checked':'')+'>'+esc(x[0])+(opt.nop?'':'<span class="p">'+fmtPts(x[1])+'</span>')+'</label>').join('')+'</div></div>';
+  return '<div class="crow"><label class="cl" for="'+nm+'">'+esc(label)+(opt.sub?'<small>'+esc(opt.sub)+'</small>':'')+'</label><div class="cnum"><input id="'+nm+'" type="number" inputmode="decimal"><span class="u">'+esc(a)+'</span></div></div>';
+}
+function readCalc(c){
+  const v={}; let s=0;
+  c.f.forEach(f=>{
+    const [type,key,,a]=f, nm='c_'+c.id+'_'+key;
+    if(type==='num'){v[key]=num(nm);return;}
+    const r=document.querySelector('input[name="'+nm+'"]:checked'), i=r?parseInt(r.value,10):0;
+    if(type==='yn'){v[key]=i===1;if(i===1)s+=a;}
+    else {v[key]=i;s+=a[i][1];}
+  });
+  return [v,Math.round(s*10)/10];
+}
+function updateCalc(id){
+  const c=CM[id], [v,s]=readCalc(c), r=c.calc(v,s);
+  const tone=r.tone||'n';
+  $('cr-'+id).innerHTML='<div class="crbox '+tone+'"><div class="crtop"><span class="crn">'+esc(r.score)+'</span><span class="cru">'+esc(r.unit===undefined?'points':r.unit)+'</span></div><div class="crtier">'+esc(r.tier)+'</div><p class="crint">'+esc(r.interp)+'</p></div>'
+    +'<div class="crnext"><h4>Next step</h4><p>'+esc(r.next)+'</p>'+(r.note?'<p class="cnote">'+esc(r.note)+'</p>':'')
+    +(r.links&&r.links.length?'<div class="crlinks">'+r.links.map(l=>'<a href="'+l[1]+'">'+esc(l[0])+' →</a>').join('')+'</div>':'')+'</div>';
+  const chip=$('cc-'+id); chip.textContent=r.chip||(String(r.score)+(r.unit&&r.unit.indexOf('of')===0?' '+r.unit:''));
+  chip.className='cchip '+tone;
+}
+let calcBuilt=false;
+function buildCalc(){
+  let h='<div class="gintro"><h2>Calculators</h2><p>Enter findings one score at a time. Each result gives a short interpretation and the next step in the pathway, with links to the next calculator. Every calculator opens with all items set to “No”.</p></div>';
+  h+='<nav class="jump" aria-label="Jump to a calculator">'+Object.keys(GROUPS).filter(g=>CALCS.some(c=>c.grp===g)).map(g=>'<div class="jgroup" style="--grp:'+GROUPS[g][1]+'"><b>'+GROUPS[g][0]+'</b>'+CALCS.filter(c=>c.grp===g).map(c=>'<button type="button" data-cjump="'+c.id+'">'+esc(GUIDE.find(x=>x.id===c.id)?GUIDE.find(x=>x.id===c.id).short:c.name)+'</button>').join('')+'</div>').join('')+'</nav>';
+  CALCS.forEach(c=>{
+    const G=GROUPS[c.grp];
+    h+='<article class="gcard" id="c-'+c.id+'" data-calc="'+c.id+'" style="--grp:'+G[1]+'"><header class="ghead chead"><div><span class="gtag">'+G[0]+'</span><h2>'+esc(c.name)+'</h2><p class="gq">'+esc(c.q)+'</p>'+(GUIDE.some(x=>x.id===c.id)?'<p class="glinks"><a class="tlink" href="#guide-'+c.id+'">Evidence and limitations →</a></p>':'')+'</div><span class="cchip" id="cc-'+c.id+'" aria-live="polite"></span></header>';
+    h+='<div class="cbody"><div class="cin">'+c.f.map(f=>fieldHTML(c,f)).join('')+'<button type="button" class="creset" data-reset="'+c.id+'">Reset</button></div><div class="cres" id="cr-'+c.id+'" aria-live="polite"></div></div></article>';
+  });
+  h+='<p class="gnote">Calculators are for education and bedside support. Results depend on accurate inputs and on the population each score was validated in. <a class="tlink" href="#console">Open the full console</a> to combine everything into an A–E category and a treatment plan.</p>';
+  const v=$('view-calc'); v.innerHTML=h;
+  const upd=e=>{const card=e.target.closest('[data-calc]');if(card)updateCalc(card.dataset.calc);};
+  v.addEventListener('input',upd); v.addEventListener('change',upd);
+  v.addEventListener('click',e=>{
+    const j=e.target.closest('[data-cjump]');
+    if(j){const el=$('c-'+j.dataset.cjump);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return;}
+    const r=e.target.closest('[data-reset]');
+    if(r){const id=r.dataset.reset;$('c-'+id).querySelectorAll('input').forEach(i=>{if(i.type==='number')i.value='';else i.checked=/_0$/.test(i.id);});updateCalc(id);}
+  });
+  CALCS.forEach(c=>updateCalc(c.id));
+  calcBuilt=true;
+}
+
+function route(){
+  const h=(location.hash||'').slice(1);
+  const view=h.indexOf('guide')===0?'guide':h.indexOf('calc')===0?'calc':'console';
+  $('view-console').hidden=view!=='console'; $('view-guide').hidden=view!=='guide'; $('view-calc').hidden=view!=='calc'; $('dock').hidden=view!=='console';
+  ['console','guide','calc'].forEach(k=>$('tab_'+k).setAttribute('aria-current',k===view?'page':'false'));
+  let el=null;
+  if(view==='guide'){if(!guideBuilt)buildGuide();const id=h.slice(6);el=id?$('g-'+id):null;}
+  if(view==='calc'){if(!calcBuilt)buildCalc();const id=h.slice(5);el=id?$('c-'+id):null;}
+  if(el)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));
+  else if(view!=='console'||h==='console'||h==='')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+window.__pe={gather,compute,anticoag,therapies,GUIDE};
+loadExample();
+route();
+})();
+</script>
+
+</body></html>
