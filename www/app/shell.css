@@ -1,0 +1,8 @@
+/* App chrome added around every tool: a back bar on tool pages. Kept minimal so the tools look as published. */
+.pocapp-bar{all:initial;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;
+  padding:10px 16px;background:#1d2b42;color:#fff;font:600 15px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  position:relative;z-index:50}
+.pocapp-bar a{all:unset;cursor:pointer;color:#fff;display:inline-flex;align-items:center;gap:6px;padding:4px 0;-webkit-tap-highlight-color:transparent}
+.pocapp-bar a:focus-visible{outline:2px solid #8fd3dc;outline-offset:2px;border-radius:4px}
+.pocapp-bar .pocapp-n{margin-left:auto;font-weight:500;font-size:12px;letter-spacing:.08em;opacity:.75}
+@media print{.pocapp-bar{display:none}}

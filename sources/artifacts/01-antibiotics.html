@@ -1,0 +1,498 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Gram-Negative Resistance Navigator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one-column bedside tool — question card → result card, then coverage grid and memory hooks */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --ink:#14212b; --muted:#56656f; --line:#d9e1e5;
+  --accent:#0d5c75; --accent-soft:#e1eff3;
+  --ok:#1d7a46; --ok-soft:#e2f3e8; --no:#b4c0c6; --warn:#9a5a00; --warn-soft:#fbefd9; --bad:#a3262a;
+  --clsA:#2a62b8; --clsB:#8a6d1f; --clsC:#6b4fa3; --clsD:#a3462a;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f161b; --surface:#16212a; --ink:#e4ecf0; --muted:#97a8b2; --line:#2a3944;
+  --accent:#5fb7d3; --accent-soft:#163240;
+  --ok:#5cc98a; --ok-soft:#163626; --no:#3a4a55; --warn:#e7ac4f; --warn-soft:#3a2c14; --bad:#ef7b7e;
+  --clsA:#7aa7ee; --clsB:#d6b55a; --clsC:#b39be0; --clsD:#e8906f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161b; --surface:#16212a; --ink:#e4ecf0; --muted:#97a8b2; --line:#2a3944;
+  --accent:#5fb7d3; --accent-soft:#163240;
+  --ok:#5cc98a; --ok-soft:#163626; --no:#3a4a55; --warn:#e7ac4f; --warn-soft:#3a2c14; --bad:#ef7b7e;
+  --clsA:#7aa7ee; --clsB:#d6b55a; --clsC:#b39be0; --clsD:#e8906f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1{font-size:1.75rem;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:1.25rem;margin:0 0 4px;text-wrap:balance}
+h3{font-size:1rem;margin:0}
+p{margin:0}
+.sub{color:var(--muted);max-width:65ch}
+.lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.mono{font-family:var(--f-mono);font-size:.85em}
+header{display:flex;flex-direction:column;gap:8px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}
+.strip div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.88rem}
+.strip b{display:block;color:var(--accent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.85rem}
+.crumbs button{background:none;border:none;color:var(--accent);font:inherit;cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+.crumbs span{color:var(--muted)}
+.q{font-size:1.15rem;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.opt{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:2px}
+.opt:hover{border-color:var(--accent)}
+.opt:focus-visible,.crumbs button:focus-visible,.reset:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt b{font-size:1rem}
+.opt small{color:var(--muted);font-size:.85rem}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:1px 7px;border-radius:999px;border:1.5px solid currentColor;margin-right:6px;vertical-align:1px}
+.A{color:var(--clsA)}.B{color:var(--clsB)}.C{color:var(--clsC)}.D{color:var(--clsD)}
+.res{display:flex;flex-direction:column;gap:14px}
+.tier{border-left:4px solid var(--line);padding:4px 0 4px 14px;display:flex;flex-direction:column;gap:8px}
+.tier.pref{border-color:var(--ok)}.tier.alt{border-color:var(--warn)}.tier.res2{border-color:var(--bad)}
+.tier .lbl{color:inherit}
+.tier.pref .lbl{color:var(--ok)}.tier.alt .lbl{color:var(--warn)}.tier.res2 .lbl{color:var(--bad)}
+.drug{display:flex;flex-direction:column;gap:1px}
+.drug .n{font-weight:700}
+.drug .br{color:var(--accent);font-weight:400}
+.drug .d{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.pearls{background:var(--accent-soft);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.pearls ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
+.reset{align-self:flex-start;background:var(--accent);color:var(--surface);border:none;border-radius:8px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.gridwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:.88rem}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.75rem;letter-spacing:.04em;color:var(--muted);vertical-align:bottom}
+td.y span{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ok);color:var(--surface);line-height:22px;font-weight:700}
+td.n span{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--no)}
+td.r span{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--bad);color:var(--surface);line-height:22px;font-weight:700}
+tbody tr:last-child td{border-bottom:none}
+.yr{color:var(--muted);font-family:var(--f-mono);font-size:.75rem}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.hook .big{font-weight:700;color:var(--accent);font-size:1.02rem}
+.hook p{font-size:.9rem}
+.ambler{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.amb{background:var(--surface);border:1px solid var(--line);border-top:4px solid currentColor;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.amb p{color:var(--ink);font-size:.88rem}
+.amb h3{color:currentColor}
+footer{font-size:.8rem;color:var(--muted);display:flex;flex-direction:column;gap:6px;max-width:75ch}
+.tabs{display:flex;gap:4px;border-bottom:2px solid var(--line);flex-wrap:wrap}
+.tab{background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:10px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left}
+.tab small{font-weight:400;font-size:.78rem}
+.tab[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.tab:focus-visible,.src:focus-visible,.mech:focus-visible,.jump:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.view{display:flex;flex-direction:column;gap:28px}
+.h1chk{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+.h1chk ol{margin:6px 0 0;padding-left:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 24px;font-size:.9rem}
+.step{display:flex;flex-direction:column;gap:10px}
+.step-h{display:flex;align-items:baseline;gap:10px}
+.step-n{font-family:var(--f-mono);font-weight:600;color:var(--accent);font-size:.85rem}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.src{background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:left;display:flex;flex-direction:column}
+.src small{font-weight:400;color:var(--muted);font-size:.78rem}
+.src[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.emp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+@media (max-width:760px){.emp{grid-template-columns:1fr}}
+.risk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.rgrp{display:flex;flex-direction:column;gap:6px}
+.rgrp label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer;line-height:1.35}
+.rgrp input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:var(--accent)}
+.rgrp .lbl.e{color:var(--clsA)}.rgrp .lbl.p{color:var(--clsC)}.rgrp .lbl.c{color:var(--bad)}
+.shock{border-top:1px solid var(--line);padding-top:12px}
+.shock label{font-weight:700}
+.out{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;position:sticky;top:max(12px,env(safe-area-inset-top,0px))}
+@media (max-width:760px){.out{position:static}}
+.tierbadge{align-self:flex-start;font-weight:700;font-size:.85rem;padding:4px 10px;border-radius:999px;border:1.5px solid currentColor}
+.t-low{color:var(--ok)}.t-esbl{color:var(--clsA)}.t-pa{color:var(--clsC)}.t-both{color:var(--warn)}.t-cr{color:var(--bad)}
+.freq{font-size:.88rem;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.or{font-size:.75rem;font-weight:700;color:var(--muted);letter-spacing:.08em}
+.combo{display:flex;flex-direction:column;gap:6px;padding:8px 0}
+.combo .plus{font-weight:700;color:var(--muted);font-size:.8rem}
+.mechs{display:flex;flex-direction:column;gap:6px}
+.mech{text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit;font-size:.88rem;color:var(--ink);cursor:pointer}
+.mech[aria-pressed="true"]{border-color:var(--bad)}
+.alert{background:var(--warn-soft);border-radius:10px;padding:10px 14px;font-size:.88rem}
+.alert b{color:var(--warn)}
+.jump{align-self:flex-start;background:none;border:1.5px solid var(--accent);color:var(--accent);border-radius:8px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer}
+.note{font-size:.88rem}
+@media (prefers-reduced-motion:no-preference){.res,.opts{animation:in .18s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+</style>
+
+<div class="wrap">
+<header>
+  <span class="lbl">ICU bedside · NEJM 2026 review (Tamma) + IDSA 2026 guidance</span>
+  <h1>Gram-Negative Resistance Navigator</h1>
+  <p class="sub">Two stages: pick an empiric regimen in the first hour from the source and the patient's risk factors, then narrow it once cultures or rapid PCR name the organism or enzyme. Doses assume normal renal function.</p>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Stage">
+  <button class="tab" role="tab" id="tab-empiric" data-v="empiric" aria-selected="true">Hour 1 · Empiric<small>Source → risk → regimen</small></button>
+  <button class="tab" role="tab" id="tab-directed" data-v="directed" aria-selected="false">Lab back · Directed<small>Organism / gene → drug</small></button>
+</nav>
+
+<div class="view" id="v-empiric">
+  <div class="h1chk">
+    <span class="lbl">Every patient, first hour</span>
+    <ol>
+      <li>Blood cultures ×2 and site cultures, without delaying the first dose past 1 h.</li>
+      <li>Search the chart for prior isolates and colonization flags. This is the strongest predictor you have.</li>
+      <li>Ask micro for rapid ID/resistance PCR on positive bottles (results ~1 h after growth).</li>
+      <li>Full first dose; extended infusions start after it.</li>
+      <li>Plan source control now: drain, debride, remove devices.</li>
+      <li>Reassess at 48–72 h and narrow with the Directed tab.</li>
+    </ol>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">STEP 1</span><h2>Suspected source</h2></div>
+    <div class="srcs" id="srcs"></div>
+  </div>
+
+  <div class="step">
+    <div class="step-h"><span class="step-n">STEP 2–3</span><h2>Resistance risk → empiric regimen</h2></div>
+    <p class="sub">Tick what applies. The regimen updates as you go; the highest tier wins.</p>
+    <div class="emp">
+      <div class="risk" id="risk"></div>
+      <div class="out" id="out" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="v-directed" hidden>
+<p class="sub">Start from what the lab gives you: a rapid molecular result (CTX-M, KPC, NDM, VIM, IMP, OXA) or a phenotype.</p>
+
+<div class="strip" aria-label="Before choosing the drug">
+  <div><b>Source control first</b>Drain, debride, pull the line.</div>
+  <div><b>Extended infusion</b>Most β-lactams below run over 2–3 h.</div>
+  <div><b>Duration is unchanged</b>Resistance alone never lengthens therapy.</div>
+  <div><b>Mono beats combo</b>For DTR-PA, adding FQ/AG/polymyxin or inhaled drugs shows no survival gain.</div>
+</div>
+
+<section class="panel" aria-live="polite">
+  <div class="crumbs" id="crumbs"></div>
+  <div id="stage"></div>
+</section>
+
+<section>
+  <h2>Who covers what</h2>
+  <p class="sub" style="margin-bottom:12px">The IV β-lactams from the review's Figure 2. Green = expected in vitro activity. Red ★ = active, but held in reserve.</p>
+  <div class="gridwrap"><table>
+    <thead><tr><th>Agent (brand) <span class="yr">FDA year</span></th><th>ESBL<br><span class="tag A">A</span>CTX-M</th><th>KPC<br><span class="tag A">A</span></th><th>NDM · VIM · IMP<br><span class="tag B">B</span>zinc</th><th>OXA-48<br><span class="tag D">D</span></th><th>DTR<br>P. aeruginosa</th><th>CRAB</th></tr></thead>
+    <tbody id="grid"></tbody>
+  </table></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+  <h2>Four enzyme families, one rule each</h2>
+  <div class="ambler">
+    <div class="amb A"><span class="tag A">Class A · serine</span><h3>CTX-M (ESBL) and KPC</h3><p>ESBL → carbapenem. KPC → any of the "-bactams" (avi, vabor, rele).</p></div>
+    <div class="amb B"><span class="tag B">Class B · zinc</span><h3>NDM, VIM, IMP</h3><p>Metal enzymes ignore every serine inhibitor. They can't touch aztreonam, so give aztreonam + avibactam.</p></div>
+    <div class="amb C"><span class="tag C">Class C · serine</span><h3>AmpC, PDC, ADC</h3><p>Chromosomal workhorses of Enterobacter, Pseudomonas, Acinetobacter. Inactivate pip-tazo and ceftazidime.</p></div>
+    <div class="amb D"><span class="tag D">Class D · serine</span><h3>OXA-48 and OXA-23</h3><p>OXA-48 (Klebsiella/E. coli) → avibactam. OXA-23 (Acinetobacter, &gt;90% of CRAB) → sulbactam backbone.</p></div>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:12px">
+  <h2>Memory hooks</h2>
+  <div class="hooks">
+    <div class="hook"><span class="big">"Avi skips B"</span><p>Avibactam inhibits classes A, C and D. It does nothing against B (metallo). So Avycaz covers KPC and OXA-48 but not NDM/VIM.</p></div>
+    <div class="hook"><span class="big">"Vabor and Rele are KPC-only clubs"</span><p>Vaborbactam (Vabomere) and relebactam (Recarbrio) are class A tools. Useless for OXA-48 and MBLs.</p></div>
+    <div class="hook"><span class="big">"Metal can't bite aztreonam"</span><p>MBLs spare aztreonam, but co-carried ESBL/AmpC destroy it. Avibactam shields it. That is the whole logic of Emblaveo, or Avycaz + aztreonam given together.</p></div>
+    <div class="hook"><span class="big">"Iron and Zid: two keys to every door"</span><p>Cefiderocol (Fetroja) sneaks in via iron transporters; cefepime-zidebactam hits PBPs plus β-lactamase. The only agents for VIM-Pseudomonas. Keep them in reserve.</p></div>
+    <div class="hook"><span class="big">"MERINO: Mero wins"</span><p>Pip-tazo lost to meropenem on mortality in ESBL bacteremia. Invasive ESBL = carbapenem first, then oral FQ or TMP-SMX when stable.</p></div>
+    <div class="hook"><span class="big">"Tolo for Pseudo"</span><p>Ceftolozane-tazobactam (Zerbaxa) was built for Pseudomonas. With Avycaz, resistance emerges on therapy in ≥20%: re-send cultures and test every new isolate.</p></div>
+    <div class="hook"><span class="big">"CRAB needs a SUL"</span><p>Sulbactam is the backbone. Xacduro + imipenem or meropenem. Fallback: high-dose Unasyn (≥9 g sulbactam/day) plus one more active drug.</p></div>
+    <div class="hook"><span class="big">"Tissue-cyclines miss blood and urine"</span><p>Tigecycline and eravacycline spread into tissue. Low serum and urine levels: poor for bacteremia and UTI.</p></div>
+    <div class="hook"><span class="big">US numbers to anchor</span><p>CTX-M &gt;95% of ESBLs · KPC ~80% of US carbapenemases (falling) · NDM up 461% (2019–23) · OXA-48 ~5% of CRE · CRE &lt;2% of Enterobacterales.</p></div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p><b>Empiric tab:</b> the risk tiers, prevalence figures, travel data and reserve agents come from the NEJM review. The site-specific backbones (pneumonia, intra-abdominal, urinary, skin, bone, CNS) are not in that paper. They follow standard empiric frameworks: IDSA/ATS HAP-VAP, SIS/IDSA intra-abdominal, IDSA cUTI 2025 and IDSA meningitis guidance. Your local antibiogram overrides both. If local ceftriaxone resistance in E. coli/Klebsiella is high (≥20% is common; &gt;40% in some US regions per the review), treat septic shock from a urinary or abdominal source as ESBL-risk.</p>
+  <p><b>Directed tab:</b> built from Tamma PD, N Engl J Med 2026;395:1728-43 (Table 2, Figure 2), which draws on the IDSA 2026 AMR gram-negative guidance. The coverage grid is redrawn from Figure 2; confirm against the original and your local antibiogram. Brand names are US unless noted; cefepime-zidebactam and tebipenem brands are not confirmed here.</p>
+  <p>† Reserve agent: active, but used only when resistance or toxicity rules out preferred options.</p>
+</footer>
+</div>
+
+<script>
+const D = { // drugs: name, brand, dose
+ mero:["Meropenem","Merrem","1 g IV q8h (extended infusion reasonable)"],
+ imi:["Imipenem-cilastatin","Primaxin","500 mg IV q6h or 1 g IV q8h"],
+ erta:["Ertapenem","Invanz","1 g IV q24h"],
+ fepenm:["Cefepime-enmetazobactam","Exblifep","2 g / 0.5 g IV q8h over 2 h"],
+ cipro:["Ciprofloxacin","Cipro","400 mg IV q8h or 750 mg PO q12h"],
+ levo:["Levofloxacin","Levaquin","750 mg IV/PO q24h"],
+ tmp:["TMP-SMX","Bactrim","8–15 mg/kg/day (TMP) IV/PO, divided q8–12h"],
+ tmpu:["TMP-SMX","Bactrim DS","160 mg TMP PO q12h × 3 days"],
+ nitro:["Nitrofurantoin","Macrobid","100 mg PO q12h × 5 days"],
+ gepo:["Gepotidacin","Blujepa","1.5 g PO q12h × 5 days"],
+ pivm:["Pivmecillinam","Pivya","370 mg PO q8h × 3 days"],
+ sulo:["Sulopenem etzadroxil–probenecid","Orlynvah","500/500 mg PO q12h × 5 days"],
+ agsd:["Aminoglycoside, single dose","amikacin · gentamicin · tobramycin","Amikacin 15 mg/kg IV ×1, or gent/tobra 5 mg/kg IV ×1"],
+ fosfo:["Fosfomycin oral","Monurol","3 g PO ×1"],
+ fosfoiv:["Fosfomycin IV","not US-marketed (Contepo pending)","6 g IV q8h"],
+ tebi:["Tebipenem HBr †","oral carbapenem; brand not confirmed","600 mg PO q6h × 5 days"],
+ piptz:["Piperacillin-tazobactam","Zosyn","4.5 g IV q6h over ≥3 h"],
+ cza:["Ceftazidime-avibactam","Avycaz","2 g / 0.5 g IV q8h over 3 h"],
+ mvb:["Meropenem-vaborbactam","Vabomere","2 g / 2 g IV q8h over 3 h"],
+ atmavi:["Aztreonam-avibactam","Emblaveo","Load 2 g / 0.67 g over 3 h, then 1.5 g / 0.5 g IV q6h over 3 h"],
+ fepzid:["Cefepime-zidebactam †","brand not confirmed (Zaynich in India)","3 g IV q8h over 1 h"],
+ fdc:["Cefiderocol","Fetroja","2 g IV q8h over 3 h"],
+ fdcR:["Cefiderocol †","Fetroja","2 g IV q8h over 3 h"],
+ erav:["Eravacycline","Xerava","1 mg/kg IV q12h"],
+ tige:["Tigecycline","Tygacil","200 mg IV ×1, then 100 mg IV q12h"],
+ ctt:["Ceftolozane-tazobactam","Zerbaxa","2 g / 1 g IV q8h over 1 h (pneumonia dose)"],
+ sud:["Sulbactam-durlobactam","Xacduro","1 g / 1 g IV q6h over 3 h + imipenem or meropenem (over 3 h)"],
+ ams:["High-dose ampicillin-sulbactam","Unasyn","9 g IV q8h over 4 h, or 27 g/24 h continuous (≥9 g sulbactam/day)"],
+ mino:["Minocycline","Minocin IV","200 mg IV/PO q12h"],
+ pmb:["Polymyxin B","generic","Load 2–2.5 mg/kg, then 1.25–1.5 mg/kg q12h"],
+ tigeC:["Tigecycline","Tygacil","200 mg IV ×1, then 100 mg IV q12h"],
+ imiR:["Imipenem-cilastatin †","Primaxin","500 mg IV q6h or 1 g IV q8h"],
+ meroR:["Meropenem †","Merrem","1 g IV q8h"],
+ ertaR:["Ertapenem †","Invanz","1 g IV q24h"],
+ fepenmR:["Cefepime-enmetazobactam †","Exblifep","2 g / 0.5 g IV q8h over 2 h"],
+};
+
+const T = {
+ root:{q:"What did micro or rapid PCR show?",opts:[
+  ["esbl","ESBL-producing Enterobacterales","CTX-M detected, or ceftriaxone-R / carbapenem-S","A"],
+  ["cre","Carbapenem-resistant Enterobacterales","R to ≥1 carbapenem","A"],
+  ["pa","DTR Pseudomonas aeruginosa","R to all traditional β-lactams incl. carbapenems + FQs",""],
+  ["crab","Carbapenem-resistant Acinetobacter","CRAB, usually OXA-23",""]]},
+ esbl:{q:"Where is the infection?",opts:[
+  ["esbl_cys","Uncomplicated cystitis","Bladder symptoms only, no fever"],
+  ["esbl_cuti","Complicated UTI / pyelonephritis","Systemic signs or abnormal urinary tract"],
+  ["esbl_inv","Invasive infection","Bacteremia, intra-abdominal, pneumonia, other"]]},
+ cre:{q:"Which carbapenemase gene was detected?",opts:[
+  ["kpc","KPC","Class A · most common in the US (~80%)","A"],
+  ["mbl","NDM, VIM or IMP","Class B metallo-β-lactamase (zinc)","B"],
+  ["oxa","OXA-48-like","Class D · ~5% of US CRE, rising","D"],
+  ["none","None detected / not tested","Non-carbapenemase CRE (porin loss + ESBL/AmpC)"]]},
+ pa:{q:"Is VIM (or another MBL) detected or strongly suspected?",opts:[
+  ["pa_std","No / not tested","The usual US situation"],
+  ["pa_vim","Yes, VIM-positive","Rare in US; think travel, artificial-tears outbreak","B"]]},
+};
+
+const R = {
+ esbl_cys:{t:"ESBL Enterobacterales · uncomplicated cystitis",pref:["nitro","tmpu","agsd","gepo","pivm","sulo"],alt:["fosfo","cipro","levo","fepenmR","ertaR","tebi"],
+  pearls:["Nitrofurantoin and TMP-SMX are the preferred workhorses.","Save the oral carbapenems (sulopenem, tebipenem) for when nothing else works."]},
+ esbl_cuti:{t:"ESBL Enterobacterales · complicated UTI (7 days)",pref:["erta","fepenm","cipro","levo","tmp","meroR","imiR"],alt:["fosfoiv","piptz"],
+  pearls:["Start empiric therapy as you would for bacteremia.","Step down to an oral FQ or TMP-SMX once susceptible and clinically stable.","Pip-tazo is an alternative here only, never for invasive ESBL disease."]},
+ esbl_inv:{t:"ESBL Enterobacterales · invasive infection (≥7 days)",pref:["mero","imi"],alt:["fepenm","cipro","levo","tmp"],
+  pearls:["MERINO: pip-tazo had higher mortality than meropenem. Carbapenem first.","Oral FQ or TMP-SMX step-down once stable, guided by susceptibility and site.","Ertapenem is a common outpatient option but is not listed as preferred for invasive disease."]},
+ kpc:{t:"KPC-producing Enterobacterales",tag:"A",pref:["cza","mvb"],alt:["atmavi"],res:["fepzid","fdcR"],alt2:["erav","tige"],
+  pearls:["KPC is class A: avibactam, vaborbactam and relebactam all work.","Tetracycline derivatives are last-line here: poor serum and urine levels.","Polymyxins are displaced: worse outcomes, more nephrotoxicity."]},
+ mbl:{t:"Metallo-β-lactamase Enterobacterales (NDM, VIM, IMP)",tag:"B",pref:["atmavi","fepzid","fdc"],alt2:["erav","tige"],
+  pearls:["No Emblaveo? Give Avycaz 2 g/0.5 g q8h over 3 h PLUS aztreonam (Azactam) 2 g q8h over 3 h, at the same time.","Avycaz, Vabomere and Recarbrio alone fail: their inhibitors can't block zinc enzymes.","IMP producers often stay susceptible to older agents. Read the AST before escalating."]},
+ oxa:{t:"OXA-48-like Enterobacterales",tag:"D",pref:["cza"],alt:["atmavi"],res:["fepzid","fdcR"],alt2:["erav","tige"],
+  pearls:["Avibactam covers class D. Vaborbactam and relebactam do not.","Avycaz dosing: 2 g/0.5 g IV q8h over 3 h.","Dominant carbapenemase in Europe, North Africa and the Middle East. Ask about travel and hospitalization abroad."]},
+ none:{t:"CRE without a carbapenemase gene",pref:["cza","mvb"],res:["fepzid","fdcR"],alt2:["erav","tige"],
+  pearls:["Usually porin loss (OmpK35/36) plus ESBL or AmpC. Therapy follows the AST.","TMP-SMX, FQs or aminoglycosides are fine if susceptible, weighing site and severity.","Reserve cefiderocol and cefepime-zidebactam for resistance or toxicity."]},
+ pa_std:{t:"DTR Pseudomonas aeruginosa",pref:["cza","ctt"],res:["fepzid","fdcR"],
+  pearls:["β-lactam monotherapy. Combinations and inhaled antibiotics for VAP add no survival benefit.","Resistance emerges on Zerbaxa or Avycaz in ≥20%: test the index isolate and every later isolate.","Ask the lab for Recarbrio (imipenem-relebactam) susceptibility too; it is active against many DTR-PA."]},
+ pa_vim:{t:"VIM-producing Pseudomonas aeruginosa",tag:"B",pref:["fdc","fepzid"],
+  pearls:["These two are the only β-lactams active against VIM-Pseudomonas.","Do not cover VIM empirically in the US unless confirmed or strongly suspected.","VIM-PA mortality exceeds 30%. Get ID involved early."]},
+ crab:{t:"Carbapenem-resistant Acinetobacter baumannii",pref:["sud"],alt:["ams"],combo:["mino","pmb","tigeC","fdc"],
+  pearls:["Sulbactam is the backbone. Durlobactam protects it from OXA-23.","Imipenem or meropenem is added to Xacduro to hit additional PBPs.","If Xacduro is delayed, start high-dose Unasyn plus ≥1 combo drug, then switch.","CRAB VAP or bacteremia mortality in the ICU exceeds 40%."]},
+};
+
+const stage=document.getElementById('stage'),crumbs=document.getElementById('crumbs');
+let path=['root'];
+const label=k=>{for(const n of Object.values(T))for(const o of n.opts)if(o[0]===k)return o[1];return 'Start'};
+function drugHTML(k){const d=D[k];return `<div class="drug"><span class="n">${d[0]} <span class="br">(${d[1]})</span></span><span class="d">${d[2]}</span></div>`}
+function tier(cls,lbl,list){return list&&list.length?`<div class="tier ${cls}"><span class="lbl">${lbl}</span>${list.map(drugHTML).join('')}</div>`:''}
+function render(){
+  crumbs.innerHTML=path.map((k,i)=>i<path.length-1?`<button data-i="${i}">${label(k)}</button><span>›</span>`:`<span>${label(k)}</span>`).join('');
+  const k=path[path.length-1];
+  if(T[k]){
+    stage.innerHTML=`<p class="q">${T[k].q}</p><div class="opts">${T[k].opts.map(o=>`<button class="opt" data-k="${o[0]}"><b>${o[3]?`<span class="tag ${o[3]}">${o[3]}</span>`:''}${o[1]}</b><small>${o[2]}</small></button>`).join('')}</div>`;
+  } else {
+    const r=R[k];
+    stage.innerHTML=`<div class="res"><h2>${r.tag?`<span class="tag ${r.tag}">Class ${r.tag}</span>`:''}${r.t}</h2>
+      ${tier('pref','Preferred',r.pref)}
+      ${tier('alt','Alternative',r.alt)}
+      ${r.combo?tier('alt','Plus at least one of',r.combo):''}
+      ${tier('res2','Reserve †  (only if resistance or toxicity rules out the above)',r.res)}
+      ${tier('alt','Last line · poor serum & urine levels',r.alt2)}
+      <div class="pearls"><span class="lbl">Bedside pearls</span><ul>${r.pearls.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+      <button class="reset" id="reset">Start over</button></div>`;
+    document.getElementById('reset').onclick=()=>{path=['root'];render()};
+  }
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{path.push(b.dataset.k);render()});
+  crumbs.querySelectorAll('button').forEach(b=>b.onclick=()=>{path=path.slice(0,+b.dataset.i+1);render()});
+}
+render();
+
+const G=[ // ESBL,KPC,MBL,OXA,PA,CRAB  y/n/r
+ ["Cefepime-enmetazobactam (Exblifep)",2024,"ynnnnn"],
+ ["Ceftolozane-tazobactam (Zerbaxa)",2014,"ynnnyn"],
+ ["Ceftazidime-avibactam (Avycaz)",2015,"yynyyn"],
+ ["Meropenem-vaborbactam (Vabomere)",2017,"yynnnn"],
+ ["Cefiderocol (Fetroja)",2019,"rrrrrr"],
+ ["Imipenem-relebactam (Recarbrio)",2020,"yynnyn"],
+ ["Sulbactam-durlobactam (Xacduro)",2023,"nnnnny"],
+ ["Aztreonam-avibactam (Emblaveo)",2025,"yyyynn"],
+ ["Cefepime-zidebactam",2026,"rrrrrn"],
+];
+/* ---------- EMPIRIC (hour 1) ---------- */
+Object.assign(D,{
+ ctx:["Ceftriaxone","Rocephin","1–2 g IV q24h"],
+ ctxM:["Ceftriaxone","Rocephin","2 g IV q12h (meningitic dose)"],
+ fep:["Cefepime","Maxipime","2 g IV q8h; extend infusions after the first dose"],
+ piptzE:["Piperacillin-tazobactam","Zosyn","4.5 g IV q6h, infused over ≥3 h"],
+ meroE:["Meropenem","Merrem","1 g IV q8h (extended infusion reasonable)"],
+ meroM:["Meropenem","Merrem","2 g IV q8h (meningitic dose)"],
+ ertaE:["Ertapenem","Invanz","1 g IV q24h · no Pseudomonas coverage"],
+ metro:["Metronidazole","Flagyl","500 mg IV q8h"],
+ vanc:["Vancomycin","Vancocin","Load 20–35 mg/kg, then AUC-guided"],
+ lzd:["Linezolid","Zyvox","600 mg IV q12h"],
+ clinda:["Clindamycin","Cleocin","900 mg IV q8h (toxin suppression)"],
+ azi:["Azithromycin","Zithromax","500 mg IV q24h"],
+ amp:["Ampicillin","generic","2 g IV q4h"],
+ amk:["Amikacin, single dose","generic","15–20 mg/kg IV ×1"],
+ ciproE:["Ciprofloxacin","Cipro","400 mg IV q8h"],
+ dex:["Dexamethasone","Decadron","0.15 mg/kg IV q6h, with or before the first antibiotic"],
+ atm:["Aztreonam","Azactam","2 g IV q8h over 3 h, given at the same time as Avycaz"],
+ sudM:["Sulbactam-durlobactam + meropenem","Xacduro + Merrem","1 g/1 g IV q6h over 3 h, plus meropenem over 3 h"],
+});
+
+const SRC={
+ resp:{n:"Respiratory",s:"CAP, HAP, VAP, empyema",
+  freq:"Resistant GN is uncommon in community pneumonia without risk factors. In HAP/VAP, P. aeruginosa, Klebsiella and Acinetobacter lead. The review puts ICU mortality from CRAB VAP or bacteremia above 40%.",
+  add:{t:"MRSA risk (prior MRSA, necrotizing or post-influenza pneumonia, ventilated HAP): add one",d:["vanc","lzd"]},
+  crNote:"Do not rely on tigecycline or eravacycline as the backbone: serum levels are low.",
+  low:{o:[["ctx","azi"]],n:"Community-onset without risk factors."},
+  esbl:{o:[["meroE"]],n:"Add azithromycin if community-onset. Ertapenem lacks Pseudomonas coverage, so meropenem is the safer carbapenem for ICU pneumonia."},
+  pa:{o:[["fep"],["piptzE"]],sec:["amk","ciproE"]},
+  both:{o:[["meroE"]],sec:["amk"]}},
+ abd:{n:"Intra-abdominal",s:"Perforation, abscess, cholangitis",
+  freq:"Enterobacterales plus anaerobes, with or without enterococci. ESBL is the usual cause of failure in community-onset disease; healthcare-associated infection adds Pseudomonas and resistant enterococci.",
+  add:{t:"Healthcare-associated or post-op with cefepime or a carbapenem: enterococcal coverage",d:["amp","vanc"]},
+  crNote:"Avycaz, Emblaveo, Zerbaxa and Fetroja lack reliable anaerobic coverage, so add metronidazole. Vabomere and Xacduro + meropenem cover anaerobes.",
+  low:{o:[["ctx","metro"],["ertaE"]],n:"Mild-to-moderate community-onset. Source control is the main treatment."},
+  esbl:{o:[["ertaE"],["meroE"]],n:"Ertapenem if stable, meropenem if critically ill. Both cover anaerobes, so no metronidazole is needed."},
+  pa:{o:[["piptzE"],["fep","metro"]],n:"Pip-tazo covers anaerobes and E. faecalis. Cefepime needs metronidazole."},
+  both:{o:[["meroE"]],n:"Meropenem covers anaerobes but not enterococci."}},
+ uti:{n:"Urinary",s:"Pyelonephritis, cUTI, urosepsis",
+  freq:"GN dominates and E. coli leads. ESBL is found in ~20% of US E. coli UTIs, over 40% in some regions. CRE is under 2% of US Enterobacterales infections.",
+  add:{t:"Gram-positive cocci in the urine Gram stain: add",d:["amp","vanc"]},
+  crNote:"Avoid tigecycline and eravacycline: urine levels are too low.",
+  low:{o:[["ctx"]],n:"Use 2 g if severe."},
+  esbl:{o:[["ertaE"],["meroE"]],n:"Ertapenem if stable, meropenem in shock. A once-daily aminoglycoside is a carbapenem-sparing option in stable pyelonephritis with good renal function."},
+  pa:{o:[["fep"],["piptzE"]],n:"Chronic catheter, recent instrumentation or a prior Pseudomonas isolate."},
+  both:{o:[["meroE"]]}},
+ ssti:{n:"Skin & soft tissue",s:"Necrotizing, Fournier, diabetic foot, burns",
+  freq:"Mostly gram-positive. GN matters in necrotizing and perineal infection, severe diabetic foot, burns and surgical sites. Acinetobacter appears in burns and trauma wounds.",
+  add:{t:"Plain cellulitis needs no GN coverage. The regimens here are for severe or necrotizing infection; get the surgeon now.",d:[]},
+  crNote:"Debridement decides the outcome more than the drug.",
+  low:{o:[["vanc","piptzE","clinda"]]},
+  esbl:{o:[["vanc","meroE","clinda"]]},
+  pa:{o:[["vanc","piptzE","clinda"],["vanc","fep","metro","clinda"]],n:"Water exposure, burns, macerated diabetic foot or a prior Pseudomonas isolate."},
+  both:{o:[["vanc","meroE","clinda"]]}},
+ bone:{n:"Bone & joint",s:"Septic arthritis, osteomyelitis, hardware",
+  freq:"S. aureus dominates. GN appears after surgery or with hardware, in diabetic foot osteomyelitis, with IV drug use (Pseudomonas), and in vertebral osteomyelitis seeded from urosepsis.",
+  add:{t:"Stable osteomyelitis without sepsis: get a biopsy or aspirate before antibiotics.",d:[]},
+  crNote:"Infected hardware usually needs removal or washout.",
+  low:{o:[["vanc","ctx"]]},
+  esbl:{o:[["vanc","ertaE"],["vanc","meroE"]],n:"Meropenem if septic."},
+  pa:{o:[["vanc","fep"]],n:"Post-op, hardware, IV drug use or diabetic foot."},
+  both:{o:[["vanc","meroE"]]}},
+ cns:{n:"CNS",s:"Meningitis, ventriculitis, shunt/EVD",
+  freq:"Resistant GN is rare in community meningitis. After neurosurgery, or with an EVD or shunt, GN including Acinetobacter, Pseudomonas and Klebsiella become important.",
+  add:{t:"Listeria risk (age ≥50, immunocompromised, pregnant, alcohol use disorder): add",d:["amp"]},
+  crNote:"Call ID now. CSF data for the new β-lactam combinations are limited; intraventricular aminoglycoside or polymyxin B may be needed. Use maximal doses.",
+  low:{o:[["ctxM","vanc","dex"]],n:"Community-acquired."},
+  esbl:{o:[["meroM","vanc","dex"]],n:"Dexamethasone only for community-acquired meningitis."},
+  pa:{o:[["vanc","fep"],["vanc","meroM"]],n:"Post-neurosurgical, EVD or shunt infection: use meningitic doses and plan device removal."},
+  both:{o:[["vanc","meroM"]]}},
+ blood:{n:"Bloodstream / unknown",s:"Septic shock, source unclear",
+  freq:"Reflects the hidden source. Chart history of prior resistant isolates is the best guide.",
+  add:{t:"Central line, skin source, MRSA history or shock: add",d:["vanc"]},
+  crNote:"Avoid tigecycline and eravacycline in bacteremia: serum levels are low.",
+  low:{o:[["ctx"]],n:"Community-onset without risk factors."},
+  esbl:{o:[["meroE"]]},
+  pa:{o:[["fep"],["piptzE"]],sec:["amk"]},
+  both:{o:[["meroE"]],sec:["amk"]}},
+};
+
+const RISKS=[
+ ["c","Carbapenem resistance",[
+  ["c1","Prior CRE, CRAB or DTR P. aeruginosa (colonization counts)"],
+  ["c2","Hospitalized abroad in the last 12 mo: South Asia, Balkans, Greece, Middle East, North Africa, Latin America"],
+  ["c3","Worsening after ≥48–72 h on a carbapenem, or a CRE/CRAB outbreak on the unit"]]],
+ ["e","ESBL",[
+  ["e1","Prior ESBL organism from any site in the last 12 mo"],
+  ["e2","Travel to South Asia or another high-ESBL region in the last 12 mo"],
+  ["e3","Nursing home / LTAC resident, or hospitalized ≥48 h in the last 90 days"],
+  ["e4","Ceftriaxone-class cephalosporin or fluoroquinolone in the last 90 days"]]],
+ ["p","Pseudomonas / healthcare",[
+  ["p1","Prior P. aeruginosa from any site"],
+  ["p2","Bronchiectasis, cystic fibrosis or other structural lung disease"],
+  ["p3","Hospital-onset ≥5 days, ventilated, or post-operative"],
+  ["p4","Neutropenia, transplant or high-dose steroids"]]],
+ ["b","Both ESBL and Pseudomonas",[
+  ["b1","IV antibiotics in the last 90 days"],
+  ["b2","Chronic urinary catheter, drain, burn or open wound"]]],
+];
+
+const CRM=[
+ ["us","Prior CRE, mechanism unknown, US-acquired",[["cza"]],"Avycaz covers KPC and OXA-48, which together are the large majority of US carbapenemases."],
+ ["kpc","Prior KPC",[["cza"],["mvb"]],""],
+ ["mbl","Prior NDM, VIM or IMP, or hospitalized in South Asia or the Balkans",[["atmavi"],["cza","atm"],["fdc"]],"Avycaz alone fails against metallo-enzymes. If you're unsure whether the risk is KPC or MBL and the patient is in shock, aztreonam-avibactam covers both."],
+ ["oxa","Prior OXA-48, or hospitalized in the Mediterranean, North Africa or Middle East",[["cza"]],"Vabomere and Recarbrio do not cover OXA-48."],
+ ["dtr","Prior DTR P. aeruginosa",[["ctt"],["cza"]],"Choose the agent the prior isolate was susceptible to. Prior VIM-positive isolate: Fetroja."],
+ ["crab","Prior CRAB, or burn / war-wound exposure, or a unit CRAB outbreak",[["sudM"],["ams","pmb"]],"High-dose Unasyn needs a second active agent: minocycline, polymyxin B, tigecycline or cefiderocol."],
+];
+const TIERS={low:["t-low","Low risk · standard regimen"],esbl:["t-esbl","ESBL risk"],pa:["t-pa","Pseudomonas / healthcare risk"],both:["t-both","ESBL + Pseudomonas risk"],cr:["t-cr","Carbapenem-resistance risk"]};
+
+let src='uti', mech='us';
+const checked=new Set(); let shock=false;
+const srcEl=document.getElementById('srcs'),riskEl=document.getElementById('risk'),outEl=document.getElementById('out');
+srcEl.innerHTML=Object.entries(SRC).map(([k,v])=>`<button class="src" data-s="${k}" aria-pressed="${k===src}">${v.n}<small>${v.s}</small></button>`).join('');
+srcEl.querySelectorAll('.src').forEach(b=>b.onclick=()=>{src=b.dataset.s;srcEl.querySelectorAll('.src').forEach(x=>x.setAttribute('aria-pressed',x===b));renderOut()});
+riskEl.innerHTML=RISKS.map(([g,t,items])=>`<div class="rgrp"><span class="lbl ${g==='b'?'p':g}">${t}</span>${items.map(([id,txt])=>`<label for="${id}"><input type="checkbox" id="${id}" data-g="${g}">${txt}</label>`).join('')}</div>`).join('')
+ +`<div class="rgrp shock"><label for="shk"><input type="checkbox" id="shk">Septic shock or rapidly worsening</label></div>`;
+riskEl.querySelectorAll('input[data-g]').forEach(i=>i.onchange=()=>{i.checked?checked.add(i.id):checked.delete(i.id);renderOut()});
+document.getElementById('shk').onchange=e=>{shock=e.target.checked;renderOut()};
+
+function tierNow(){const g=new Set([...checked].map(id=>document.getElementById(id).dataset.g));
+ if(g.has('c'))return'cr';const e=g.has('e')||g.has('b'),p=g.has('p')||g.has('b');return e&&p?'both':e?'esbl':p?'pa':'low'}
+const comboHTML=o=>`<div class="combo">${o.map((k,i)=>(i?'<span class="plus">+</span>':'')+drugHTML(k)).join('')}</div>`;
+const optsHTML=os=>os.map((o,i)=>(i?'<span class="or">— OR —</span>':'')+comboHTML(o)).join('');
+function renderOut(){
+ const S=SRC[src],t=tierNow(),[cls,lab]=TIERS[t];let body='';
+ if(t==='cr'){
+  const m=CRM.find(x=>x[0]===mech);
+  body=`<div class="tier res2"><span class="lbl">What do you know about the resistant organism?</span><div class="mechs">${CRM.map(x=>`<button class="mech" data-m="${x[0]}" aria-pressed="${x[0]===mech}">${x[1]}</button>`).join('')}</div></div>
+   <div class="tier pref"><span class="lbl">Empiric backbone</span>${optsHTML(m[2])}${m[3]?`<p class="note">${m[3]}</p>`:''}</div>
+   <div class="alert"><b>${S.n}:</b> ${S.crNote}</div>`;
+ } else {
+  const r=S[t];
+  body=`<div class="tier pref"><span class="lbl">Empiric GN backbone</span>${optsHTML(r.o)}${r.n?`<p class="note">${r.n}</p>`:''}</div>`;
+  if(r.sec) body+=`<div class="tier alt"><span class="lbl">${shock?'In shock: add one second GN agent':'Second GN agent only in shock or high local resistance'}</span>${r.sec.map(drugHTML).join('<span class="or">— OR —</span>')}<p class="note">This widens first-dose coverage. Stop it once susceptibilities confirm an active β-lactam; combination therapy adds no survival benefit after that.</p></div>`;
+ }
+ if(S.add) body+=`<div class="tier"><span class="lbl">Beyond gram-negatives</span><p class="note">${S.add.t}</p>${S.add.d.map(drugHTML).join('<span class="or">— OR —</span>')}</div>`;
+ if(shock&&t!=='cr'&&!(S[t].sec)) body+=`<div class="alert"><b>Shock:</b> if you are unsure about a risk factor, tick it and move up a tier. A single dose of amikacin (15–20 mg/kg) can widen first-dose GN coverage; stop at 48–72 h.</div>`;
+ outEl.innerHTML=`<span class="tierbadge ${cls}">${lab}</span><h2>${S.n}</h2><p class="freq"><b>Who is likely:</b> ${S.freq}</p>${body}<button class="jump" id="jump">Cultures back? Narrow it in the Directed tab →</button>`;
+ outEl.querySelectorAll('.mech').forEach(b=>b.onclick=()=>{mech=b.dataset.m;renderOut()});
+ document.getElementById('jump').onclick=()=>{location.hash='directed'};
+}
+renderOut();
+
+function route(){const v=location.hash==='#directed'?'directed':'empiric';
+ document.getElementById('v-empiric').hidden=v!=='empiric';document.getElementById('v-directed').hidden=v!=='directed';
+ document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{location.hash=t.dataset.v});
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
+
+document.getElementById('grid').innerHTML=G.map(([n,y,s])=>`<tr><td>${n} <span class="yr">${y}</span></td>${[...s].map(c=>`<td class="${c}"><span aria-label="${c==='n'?'no':'yes'}">${c==='y'?'✓':c==='r'?'★':''}</span></td>`).join('')}</tr>`).join('');
+</script>
+
+</body></html>

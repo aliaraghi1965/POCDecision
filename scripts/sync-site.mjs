@@ -1,0 +1,86 @@
+#!/usr/bin/env node
+// Pulls the published POC Decision pages from aliaraghimd.org into sources/site/.
+// Needs network access to the site. Run it whenever a tool changes on the website,
+// review the diff, then `npm run build`. The build itself never touches the network.
+import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import path from 'node:path';
+import { parseHTML } from 'linkedom';
+import { SITE, SITE_PAGES } from './tools.config.mjs';
+
+const OUT = path.resolve('sources/site');
+const UA = { 'user-agent': 'POCDecisionApp-sync/1.0' };
+
+async function get(url, binary = false) {
+  const r = await fetch(url, { headers: UA, redirect: 'follow' });
+  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  return binary ? Buffer.from(await r.arrayBuffer()) : r.text();
+}
+
+// Styles that belong to WordPress.com chrome, not to the page design.
+const SKIP_STYLE = /jetpack|emoji|admin-bar|likes|gravatar|related-posts|stats/i;
+
+await rm(OUT, { recursive: true, force: true });
+await mkdir(path.join(OUT, 'assets'), { recursive: true });
+const manifest = { site: SITE, syncedAt: new Date().toISOString(), pages: {}, assets: {} };
+
+async function saveAsset(absUrl) {
+  if (manifest.assets[absUrl]) return manifest.assets[absUrl];
+  const u = new URL(absUrl);
+  const ext = path.extname(u.pathname) || '.bin';
+  const name = path.basename(u.pathname, ext).replace(/[^\w-]/g, '_').slice(0, 40) + '-' +
+    createHash('sha1').update(absUrl).digest('hex').slice(0, 8) + ext;
+  await writeFile(path.join(OUT, 'assets', name), await get(absUrl, true));
+  manifest.assets[absUrl] = name;
+  return name;
+}
+
+// Download fonts/images referenced from CSS and point url() at the local copy.
+async function localizeCss(css, baseUrl) {
+  const refs = [...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)];
+  for (const [, , ref] of refs) {
+    if (ref.startsWith('data:') || ref.startsWith('#')) continue;
+    const abs = new URL(ref, baseUrl).href;
+    if (!/\.(woff2?|ttf|otf|svg|png|jpe?g|gif|webp)(\?|$)/i.test(abs)) continue;
+    const name = await saveAsset(abs);
+    css = css.split(ref).join(`__ASSETS__/${name}`);
+  }
+  return css;
+}
+
+for (const page of SITE_PAGES) {
+  const url = SITE + page.path;
+  const html = await get(url);
+  const { document } = parseHTML(html);
+  const content = document.querySelector('.entry-content, .wp-block-post-content');
+  if (!content) throw new Error(`No post content found on ${url}`);
+
+  const css = [];
+  for (const el of document.querySelectorAll('head style, head link[rel="stylesheet"]')) {
+    const id = el.getAttribute('id') || el.getAttribute('href') || '';
+    if (SKIP_STYLE.test(id)) continue;
+    if (el.tagName === 'STYLE') {
+      css.push(`/* ${id || 'inline'} */\n` + await localizeCss(el.textContent, url));
+    } else {
+      const href = new URL(el.getAttribute('href'), url);
+      if (href.host !== new URL(SITE).host) continue;
+      css.push(`/* ${href.pathname} */\n` + await localizeCss(await get(href.href), href.href));
+    }
+  }
+
+  const out = {
+    id: page.id,
+    url,
+    title: (document.querySelector('h1')?.textContent || document.title).trim(),
+    bodyClass: document.body.getAttribute('class') || '',
+    contentClass: content.getAttribute('class') || '',
+    css: css.join('\n\n'),
+    content: content.innerHTML,
+  };
+  await writeFile(path.join(OUT, `${page.id}.json`), JSON.stringify(out, null, 1));
+  manifest.pages[page.id] = { url, bytes: out.content.length, sha256: createHash('sha256').update(out.content).digest('hex') };
+  console.log(`synced ${page.id.padEnd(16)} ${(out.content.length / 1024).toFixed(0)} KB  ${url}`);
+}
+
+await writeFile(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));
+console.log(`\n${Object.keys(manifest.assets).length} assets saved. Now run: npm run build`);

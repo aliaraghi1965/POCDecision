@@ -25,12 +25,6 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run sync
-      - run: npm run build:strict
-      - name: Offline check
-        run: |
-          npm i --no-save playwright@1
-          npx playwright install --with-deps chromium
-          node tests/offline-check.mjs
       - name: Commit to this branch
         if: ${{ inputs.commit_directly }}
         run: |
@@ -49,3 +43,10 @@ jobs:
             Automated snapshot of the POC Decision page and tools 03–06 from aliaraghimd.org.
             Review the diff under `sources/site/` before merging; the apps ship exactly what is here.
           add-paths: sources/site
+      # Checked after saving, so a failing snapshot can still be inspected on the branch or PR.
+      - run: npm run build:strict
+      - name: Offline check
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node tests/offline-check.mjs
