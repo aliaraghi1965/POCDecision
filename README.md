@@ -47,3 +47,10 @@ npm run cap:sync    # build + copy into the android/ and ios/ projects
 
 GitHub Actions builds an Android debug APK and an iOS simulator build on every push
 (`.github/workflows/ci.yml`). iOS builds need macOS, which the GitHub runner provides.
+
+## Trying the Android test app
+
+1. Open the latest *Build apps* run under the repository's **Actions** tab.
+2. Under **Artifacts**, download **ICU-POC-Decision-Android-test** and unzip it.
+3. Copy `ICU-POC-Decision-test.apk` to the phone (or download it there) and open it. Android asks once
+   to allow installs from that app (Files, Chrome or Drive); allow it, then tap **Install**.
