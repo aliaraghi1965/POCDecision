@@ -1,4 +1,4 @@
-# POC Decision app
+# ICU POC Decision app
 
 Offline Android and iOS app for the POC Decision tools published at
 https://aliaraghimd.org/poc-decision/. Built with [Capacitor](https://capacitorjs.com): every tool
@@ -21,7 +21,7 @@ The build only adds what an app needs around the tools:
 
 - the website theme's CSS and the Inter font, saved locally, so pages look as they do on the site;
 - local copies of the Google Fonts the two artifact tools use;
-- a small "‹ POC Decision" back bar on each tool page, and Android back-button handling;
+- a small "‹ ICU POC Decision" back bar on each tool page, and Android back-button handling;
 - links on the home page pointing at the bundled tools, and the "may require a Claude.ai sign-in"
   sentences replaced with "All tools run on this device and work offline";
 - reference links (PubMed, DOI, articles) open in the phone's browser when online.

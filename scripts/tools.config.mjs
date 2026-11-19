@@ -1,4 +1,7 @@
 // Single source of truth for which tools ship in the app and where they come from.
+// App name shown on the home screen, under the app icon and in the back bar (Ali, 2026-11-19).
+export const APP_NAME = 'ICU POC Decision';
+
 export const SITE = process.env.POC_SITE || 'https://aliaraghimd.org';
 
 // Pages pulled from the website by `npm run sync`. "home" is the POC Decision page itself.
@@ -30,6 +33,7 @@ export const TOOLS = [
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
 // when the replacement is '') so the app does not tell people to sign in to Claude.ai.
 export const HOME_TEXT_EDITS = [
+  [/^\s*POC Decision\s*$/, 'ICU POC Decision'], // page title only (exact match)
   [/Tools 01 and 02 open in Claude\.ai and may require a free sign-in\.\s*Tools 03 to 06 run directly on this website without a Claude\.ai account\./, 'All tools run on this device and work offline.'],
   [/Using this tool may require signing in to Claude\.ai\.\s*Sign-up is free\./, ''],
   [/\s*No Claude\.ai sign-in required\./, ''],

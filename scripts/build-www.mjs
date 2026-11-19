@@ -3,7 +3,7 @@
 import { mkdir, writeFile, readFile, rm, cp, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
-import { ARTIFACTS, TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
+import { APP_NAME, ARTIFACTS, TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
 
 const WWW = path.resolve('www');
 const exists = p => access(p).then(() => true, () => false);
@@ -125,7 +125,7 @@ for (const sp of SITE_PAGES) {
   if (isHome) {
     for (const [re, rep] of HOME_TEXT_EDITS) {
       let hits = 0;
-      for (const el of c.querySelectorAll('p, span, em, strong, small, div')) {
+      for (const el of c.querySelectorAll('h1, h2, p, span, em, strong, small, div')) {
         if (el.children.length) continue;
         const txt = el.textContent;
         if (re.test(txt)) { el.textContent = txt.replace(new RegExp(re.source, 'g'), rep).trim(); hits++; }
@@ -134,6 +134,7 @@ for (const sp of SITE_PAGES) {
     }
     for (const el of c.querySelectorAll('p')) if (!el.textContent.trim() && !el.children.length) el.remove();
   }
+  if (isHome) p.title = APP_NAME;
   p.content = c.innerHTML;
   const t = TOOLS.find(t => t.id === sp.id);
   await writeFile(out, sitePage(p, { prefix, toolN: t?.n }));
@@ -142,9 +143,9 @@ for (const sp of SITE_PAGES) {
 
 function placeholder(sp, isHome, prefix) {
   const body = isHome
-    ? `<h1>POC Decision</h1><ul>${TOOLS.map(t => `<li><a href="tools/${t.id}/index.html">${t.n} · ${t.title}</a></li>`).join('')}</ul>`
+    ? `<h1>${APP_NAME}</h1><ul>${TOOLS.map(t => `<li><a href="tools/${t.id}/index.html">${t.n} · ${t.title}</a></li>`).join('')}</ul>`
     : `<h1>Not synced yet</h1><p>Run <code>npm run sync</code> to pull this tool from the website.</p>`;
-  return `<!doctype html><html lang="en"${isHome ? ' data-poc-home' : ' data-poc-tool="?"'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POC Decision</title>${shellHead(prefix)}</head><body style="font-family:system-ui;padding:16px">${body}${shellBody(prefix)}</body></html>`;
+  return `<!doctype html><html lang="en"${isHome ? ' data-poc-home' : ' data-poc-tool="?"'}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${APP_NAME}</title>${shellHead(prefix)}</head><body style="font-family:system-ui;padding:16px">${body}${shellBody(prefix)}</body></html>`;
 }
 
 const manifest = await readFile(path.join(siteDir, 'manifest.json'), 'utf8').then(JSON.parse, () => null);

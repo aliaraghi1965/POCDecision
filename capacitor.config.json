@@ -1,6 +1,6 @@
 {
   "appId": "org.aliaraghimd.pocdecision",
-  "appName": "POC Decision",
+  "appName": "ICU POC Decision",
   "webDir": "www",
   "ios": { "contentInset": "always", "scheme": "POC Decision" },
   "android": { "adjustMarginsForEdgeToEdge": "force", "allowMixedContent": false },

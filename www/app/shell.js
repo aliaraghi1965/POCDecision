@@ -10,7 +10,7 @@
     var bar = document.createElement('nav');
     bar.className = 'pocapp-bar';
     bar.setAttribute('aria-label', 'App');
-    bar.innerHTML = '<a href="../../index.html" aria-label="Back to all tools">&#8249;&nbsp;POC Decision</a>' +
+    bar.innerHTML = '<a href="../../index.html" aria-label="Back to all tools">&#8249;&nbsp;ICU POC Decision</a>' +
       '<span class="pocapp-n">TOOL ' + tool + '</span>';
     document.body.insertBefore(bar, document.body.firstChild);
   }
