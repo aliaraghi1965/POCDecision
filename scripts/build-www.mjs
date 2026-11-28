@@ -20,6 +20,8 @@ const FONTS = [
   ['JetBrains Mono', 'jetbrains-mono', [[400, 'normal'], [600, 'normal']]],
   ['IBM Plex Mono', 'ibm-plex-mono', [[400, 'normal'], [500, 'normal'], [600, 'normal']]],
   ['Newsreader', 'newsreader', [[500, 'normal'], [600, 'normal']]],
+  ['Inter', 'inter', [[400, 'normal'], [500, 'normal'], [600, 'normal'], [700, 'normal']]],
+  ['Spectral', 'spectral', [[500, 'normal'], [600, 'normal']]],
 ];
 let fontCss = '/* Bundled copies of the Google Fonts the artifact tools load online. */\n';
 for (const [family, pkg, variants] of FONTS) {
@@ -95,8 +97,10 @@ for (const sa of SELF_CONTAINED) {
   let html = await readFile(path.resolve(sa.file), 'utf8');
   const t = TOOLS.find(t => t.id === sa.id);
   if (!t) { warnings.push(`${sa.id}: no TOOLS entry`); continue; }
-  if (/https?:\/\/(fonts\.googleapis|fonts\.gstatic|cdn)/.test(html))
-    warnings.push(`${sa.id}: loads an outside stylesheet or script, so it will not work offline`);
+  html = html.replace(/<link[^>]+fonts\.googleapis\.com[^>]*>/g, m =>
+    m.includes('stylesheet') ? '<link rel="stylesheet" href="../../app/artifact-fonts.css">' : '');
+  const left = html.match(/<(?:link|script)[^>]+https?:\/\/[^>]*>/g);
+  if (left) warnings.push(`${sa.id}: loads outside files, so it will not work offline: ${left.join(' ')}`);
   const before = html;
   // String edits only: the tool's own markup and scripts are left byte-for-byte as published.
   html = html

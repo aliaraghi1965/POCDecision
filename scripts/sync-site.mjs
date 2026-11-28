@@ -95,7 +95,9 @@ for (const page of EMBED_PAGES) {
   if (!m) throw new Error(`No embedded tool found on ${url}`);
   const tool = Buffer.from(m[1], 'base64').toString('utf8');
   if (!/<html[\s>]/i.test(tool)) throw new Error(`Embedded block on ${url} is not an HTML document`);
-  if (/<(?:link|script)[^>]+https?:\/\//i.test(tool)) throw new Error(`Embedded tool on ${url} loads outside files, so it cannot work offline`);
+  // Google Fonts are fine: the build swaps them for the bundled copies. Anything else cannot work offline.
+  const outside = (tool.match(/<(?:link|script)[^>]+https?:\/\/[^>]*>/gi) || []).filter(t => !/fonts\.(googleapis|gstatic)\.com/.test(t));
+  if (outside.length) throw new Error(`Embedded tool on ${url} loads outside files, so it cannot work offline: ${outside.join(' ')}`);
   await writeFile(path.join(EMBED_OUT, `${page.id}.html`), tool);
   manifest.embedded[page.id] = { url, bytes: tool.length, sha256: createHash('sha256').update(tool).digest('hex') };
   console.log(`decoded ${page.id.padEnd(16)} ${(tool.length / 1024).toFixed(0)} KB  ${url}`);
