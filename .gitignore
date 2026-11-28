@@ -7,3 +7,4 @@ www/app/fonts/
 www/app/artifact-fonts.css
 www/build-info.json
 .DS_Store
+dist/
