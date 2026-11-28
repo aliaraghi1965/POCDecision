@@ -16,6 +16,8 @@ no connection and the clinical logic is exactly what is published.
 | 04 COPD (GOLD 2026) | aliaraghimd.org/poc-copd-gold-2026/ | `sources/site/04-copd.json` |
 | 05 Asthma (GINA 2026) | aliaraghimd.org/poc-asthma-gina-2026/ | `sources/site/05-asthma.json` |
 | 06 End-of-Life & Capacity | aliaraghimd.org/poc-end-of-life-capacity/ | `sources/site/06-end-of-life.json` |
+| 07 ARDS & Its Mimics | aliaraghimd.org/poc-ards-mimics/ | `sources/embedded/07-ards-mimics.html` |
+| 08 Polysubstance Intoxication & Withdrawal in the ICU | aliaraghimd.org/poc-polysubstance-icu/ | `standalone/polysubstance-intoxication-icu.html` |
 
 The build only adds what an app needs around the tools:
 
@@ -28,10 +30,17 @@ The build only adds what an app needs around the tools:
 
 ## Updating a tool
 
-- **Website tools (home, 03–06):** run the *Sync tools from the website* workflow in GitHub Actions
+Tools 07 and 08 are single self-contained HTML files (inline CSS and JS, no outside requests), so the
+app bundles the file itself rather than the website page around it. Tool 08's file lives in this
+repository under `standalone/`; tool 07 is published only on the website, where the page carries the
+whole tool as one base64 string, and `npm run sync` decodes it into `sources/embedded/`.
+
+- **Website tools (home, 03–07):** run the *Sync tools from the website* workflow in GitHub Actions
   (it also runs every Monday). It opens a pull request with the new snapshot. Review and merge it.
   Locally: `npm run sync`.
 - **Artifact tools (01–02):** replace the file in `sources/artifacts/` with the artifact's current HTML.
+- **Repository tools (08):** edit the file in `standalone/`, then paste the same file into the
+  website page's Custom HTML block so the app and the site stay identical.
 
 Then ship a new app version.
 

@@ -20,6 +20,20 @@ export const ARTIFACTS = [
   { id: '02-pe', url: 'https://claude.ai/artifact/VUhWDKDrG5aknNF4fQdmmb' },
 ];
 
+// Tools written in this repository as one self-contained HTML file (inline CSS and JS, no outside
+// requests). The same file is pasted into a Custom HTML block on the website, so the app and the
+// site ship identical logic. See standalone/README.md.
+export const STANDALONE = [
+  { id: '08-polysubstance', file: 'standalone/polysubstance-intoxication-icu.html' },
+];
+
+// Website pages that embed a whole self-contained tool as one base64 string inside a Custom HTML
+// block. `npm run sync` decodes that string into sources/embedded/<id>.html, so the app bundles the
+// tool itself rather than the page around it, and it works offline like any other bundled tool.
+export const EMBED_PAGES = [
+  { id: '07-ards-mimics', path: '/poc-ards-mimics/' },
+];
+
 // Every tool in home-page order, with the link(s) the website uses for it.
 export const TOOLS = [
   { id: '01-antibiotics', n: '01', title: 'Empirical Antibiotic Therapy', links: ['claude.ai/artifact/8HaAPj3iMwuN6cBxVwbcp2'] },
@@ -28,12 +42,14 @@ export const TOOLS = [
   { id: '04-copd', n: '04', title: 'COPD: Stable Disease, Exacerbations, Oxygen & NIV', links: ['aliaraghimd.org/poc-copd-gold-2026'] },
   { id: '05-asthma', n: '05', title: 'Asthma: Diagnosis, Outpatient, Acute Care & Biologics', links: ['aliaraghimd.org/poc-asthma-gina-2026'] },
   { id: '06-end-of-life', n: '06', title: 'End-of-Life Decisions & Decision-Making Capacity', links: ['aliaraghimd.org/poc-end-of-life-capacity'] },
+  { id: '07-ards-mimics', n: '07', title: 'ARDS & Its Mimics', links: ['aliaraghimd.org/poc-ards-mimics'] },
+  { id: '08-polysubstance', n: '08', title: 'Polysubstance Intoxication & Withdrawal in the ICU', links: ['aliaraghimd.org/poc-polysubstance-icu'] },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
 // when the replacement is '') so the app does not tell people to sign in to Claude.ai.
 export const HOME_TEXT_EDITS = [
-  [/Tools 01 and 02 open in Claude\.ai and may require a free sign-in\.\s*Tools 03 to 06 run directly on this website without a Claude\.ai account\./, 'All tools run on this device and work offline.'],
+  [/Tools 01 and 02 open in Claude\.ai and may require a free sign-in\.\s*Tools 03 to \d\d run directly on this website without a Claude\.ai account\./, 'All tools run on this device and work offline.'],
   [/Using this tool may require signing in to Claude\.ai\.\s*Sign-up is free\./, ''],
   [/\s*No Claude\.ai sign-in required\./, ''],
   // The page title "POC Decision" becomes APP_NAME (see build-www.mjs).

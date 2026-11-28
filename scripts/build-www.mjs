@@ -3,7 +3,7 @@
 import { mkdir, writeFile, readFile, rm, cp, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
-import { APP_NAME, ARTIFACTS, TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
+import { APP_NAME, ARTIFACTS, STANDALONE, EMBED_PAGES, TOOLS, SITE_PAGES, HOME_TEXT_EDITS } from './tools.config.mjs';
 
 const WWW = path.resolve('www');
 const exists = p => access(p).then(() => true, () => false);
@@ -76,6 +76,37 @@ for (const a of ARTIFACTS) {
   await mkdir(path.join(WWW, 'tools', a.id), { recursive: true });
   await writeFile(path.join(WWW, 'tools', a.id, 'index.html'), html);
   built[a.id] = 'artifact snapshot';
+}
+
+// ---------- single-file tools: written in this repo, or decoded from the website by `npm run sync`
+const SELF_CONTAINED = [
+  ...STANDALONE.map(t => ({ id: t.id, file: t.file, source: `repo file ${t.file}` })),
+  ...EMBED_PAGES.map(t => ({ id: t.id, file: `sources/embedded/${t.id}.html`, source: `decoded from ${t.path}`, synced: true })),
+];
+for (const sa of SELF_CONTAINED) {
+  if (sa.synced && !await exists(path.resolve(sa.file))) {
+    warnings.push(`${sa.id}: not synced yet (run npm run sync)`);
+    const t0 = TOOLS.find(t => t.id === sa.id);
+    await mkdir(path.join(WWW, 'tools', sa.id), { recursive: true });
+    await writeFile(path.join(WWW, 'tools', sa.id, 'index.html'), placeholder({ id: sa.id }, false, '../../'));
+    built[sa.id] = 'PLACEHOLDER';
+    continue;
+  }
+  let html = await readFile(path.resolve(sa.file), 'utf8');
+  const t = TOOLS.find(t => t.id === sa.id);
+  if (!t) { warnings.push(`${sa.id}: no TOOLS entry`); continue; }
+  if (/https?:\/\/(fonts\.googleapis|fonts\.gstatic|cdn)/.test(html))
+    warnings.push(`${sa.id}: loads an outside stylesheet or script, so it will not work offline`);
+  const before = html;
+  // String edits only: the tool's own markup and scripts are left byte-for-byte as published.
+  html = html
+    .replace(/<html[^>]*>/, `<html lang="en" data-poc-tool="${t.n}">`)
+    .replace('</head>', shellHead('../../') + '</head>')
+    .replace(/<\/body>(?![\s\S]*<\/body>)/, shellBody('../../') + '</body>');
+  if (html === before) warnings.push(`${sa.id}: app shell could not be injected`);
+  await mkdir(path.join(WWW, 'tools', sa.id), { recursive: true });
+  await writeFile(path.join(WWW, 'tools', sa.id, 'index.html'), html);
+  built[sa.id] = sa.source;
 }
 
 // ---------- home + tools 03–06: website snapshots ----------
