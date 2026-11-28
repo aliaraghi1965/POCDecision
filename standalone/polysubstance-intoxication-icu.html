@@ -884,7 +884,7 @@ function route(){
 }
 root.addEventListener("click",function(e){
   var a=e.target.closest("a"); if(!a||!root.contains(a)) return;
-  if(a.dataset.v){e.preventDefault(); history.replaceState(null,"","#"+a.dataset.v); show(a.dataset.v); var t=tabsTop(); if(window.scrollY>t) window.scrollTo({top:t,behavior:"smooth"}); return}
+  if(a.dataset.v){e.preventDefault(); try{history.replaceState(null,"","#"+a.dataset.v)}catch(err){} show(a.dataset.v); var t=tabsTop(); if(window.scrollY>t) window.scrollTo({top:t,behavior:"smooth"}); return}
   if(a.dataset.jump){e.preventDefault(); var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
 });
 window.addEventListener("hashchange",route);
