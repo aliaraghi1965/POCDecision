@@ -1,35 +1,42 @@
 {
   "site": "https://aliaraghimd.org",
-  "syncedAt": "2026-11-19T14:55:18.553Z",
+  "syncedAt": "2026-11-28T20:07:53.600Z",
   "pages": {
     "home": {
       "url": "https://aliaraghimd.org/poc-decision/",
-      "bytes": 25129,
-      "sha256": "4dd1e9f9124c07800174500135d398a5067c88ea8af9d34cd247436fc2c20604"
+      "bytes": 82391,
+      "sha256": "fd1b43eb3d21f9493359c10ec69d7879ca476145120ce0359e712108f13157b3"
     },
     "03-peep": {
       "url": "https://aliaraghimd.org/poc-peep-optimization-obese-ards/",
-      "bytes": 11923,
-      "sha256": "7a9029d808f0e671c4e0faeece027e4bbe280672ba1d0568046cf21ea61f8b54"
+      "bytes": 62236,
+      "sha256": "c1e11b597fdf09513315fed5f28bae9e66f738c5b19468d216cfaf4fa6474116"
     },
     "04-copd": {
       "url": "https://aliaraghimd.org/poc-copd-gold-2026/",
-      "bytes": 135684,
-      "sha256": "fee54121f11bd724ddc77a6dd173fa96cee7c2e615aea25448914ae837fb73c1"
+      "bytes": 185908,
+      "sha256": "497ad3fb9476a540be2a3a87f4dd5da74edd566a220539212fef4bcbb3e8ea30"
     },
     "05-asthma": {
       "url": "https://aliaraghimd.org/poc-asthma-gina-2026/",
-      "bytes": 141196,
-      "sha256": "4b6fb8feeb53f6ca4238650e9bc2b9472e0f1d517c06537abb0b9b2ce851d18a"
+      "bytes": 191431,
+      "sha256": "32b7159774a2f8a1b8b1020e1be382523edff9d59f9a658de0ccdaeb55628912"
     },
     "06-end-of-life": {
       "url": "https://aliaraghimd.org/poc-end-of-life-capacity/",
-      "bytes": 99123,
-      "sha256": "ddc82c8f9f06f7cfe72bb11c53930e80564648d32de9b18efb6d264878233043"
+      "bytes": 149349,
+      "sha256": "b9eae78e18d80e5c3137584f32c01c321fae8a4805630a3bcc5f10e4e993da7b"
     }
   },
   "assets": {
     "https://aliaraghimd.org/wp-content/themes/assembler/assets/fonts/inter/InterVariable.woff2": "InterVariable-6f82a0d4.woff2",
     "https://aliaraghimd.org/wp-content/themes/assembler/assets/fonts/inter/InterVariable-Italic.woff2": "InterVariable-Italic-2c2b41e7.woff2"
+  },
+  "embedded": {
+    "07-ards-mimics": {
+      "url": "https://aliaraghimd.org/poc-ards-mimics/",
+      "bytes": 104969,
+      "sha256": "b9003399e76000d79c1c9b97d8b941d5a06d2a8088cdd953513490f107c6a640"
+    }
   }
 }
