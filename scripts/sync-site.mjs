@@ -93,13 +93,30 @@ for (const page of EMBED_PAGES) {
   const html = await get(url);
   const m = html.match(/srcdoc\s*=\s*d\(\s*"([A-Za-z0-9+/=]{1000,})"\s*\)/);
   if (!m) throw new Error(`No embedded tool found on ${url}`);
-  const tool = Buffer.from(m[1], 'base64').toString('utf8');
+  let tool = Buffer.from(m[1], 'base64').toString('utf8');
   if (!/<html[\s>]/i.test(tool)) throw new Error(`Embedded block on ${url} is not an HTML document`);
   // Google Fonts are fine: the build swaps them for the bundled copies. Anything else cannot work offline.
   const outside = (tool.match(/<(?:link|script)[^>]+https?:\/\/[^>]*>/gi) || []).filter(t => !/fonts\.(googleapis|gstatic)\.com/.test(t));
   if (outside.length) throw new Error(`Embedded tool on ${url} loads outside files, so it cannot work offline: ${outside.join(' ')}`);
+  // Images live in the website's media library. Save them next to the tool and point at the copies,
+  // so the bundled tool shows its radiology and pathology pictures with no connection.
+  const imgDir = path.join(EMBED_OUT, `${page.id}-img`);
+  await rm(imgDir, { recursive: true, force: true });
+  const imgs = [...new Set((tool.match(/https?:\/\/[^"'` )]+\.(?:jpe?g|png|webp|gif|svg)/gi) || []))];
+  if (imgs.length) await mkdir(imgDir, { recursive: true });
+  let imgBytes = 0;
+  for (const src of imgs) {
+    const name = path.basename(new URL(src).pathname).replace(/[^\w.-]/g, '_');
+    const bytes = await get(src, true);
+    imgBytes += bytes.length;
+    await writeFile(path.join(imgDir, name), bytes);
+    tool = tool.split(src).join(`img/${name}`);
+  }
+  const stillOutside = tool.match(/(?:src|href)\s*=\s*["']https?:\/\/[^"']+\.(?:jpe?g|png|webp|gif|svg)/i);
+  if (stillOutside) throw new Error(`Embedded tool on ${url} still points at an outside image: ${stillOutside[0]}`);
   await writeFile(path.join(EMBED_OUT, `${page.id}.html`), tool);
-  manifest.embedded[page.id] = { url, bytes: tool.length, sha256: createHash('sha256').update(tool).digest('hex') };
+  if (imgs.length) console.log(`         ${String(imgs.length).padStart(2)} images  ${(imgBytes / 1024 / 1024).toFixed(1)} MB  -> sources/embedded/${page.id}-img/`);
+  manifest.embedded[page.id] = { url, bytes: tool.length, images: imgs.length, sha256: createHash('sha256').update(tool).digest('hex') };
   console.log(`decoded ${page.id.padEnd(16)} ${(tool.length / 1024).toFixed(0)} KB  ${url}`);
 }
 

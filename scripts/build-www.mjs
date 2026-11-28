@@ -110,6 +110,8 @@ for (const sa of SELF_CONTAINED) {
   if (html === before) warnings.push(`${sa.id}: app shell could not be injected`);
   await mkdir(path.join(WWW, 'tools', sa.id), { recursive: true });
   await writeFile(path.join(WWW, 'tools', sa.id, 'index.html'), html);
+  const imgDir = path.resolve(`sources/embedded/${sa.id}-img`);
+  if (await exists(imgDir)) await cp(imgDir, path.join(WWW, 'tools', sa.id, 'img'), { recursive: true });
   built[sa.id] = sa.source;
 }
 
