@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARDS &amp; Its Mimics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical, exact, calm — a bedside reference card, not a brochure.
+   IDEA: a journal-article "clinical decision support" figure set: tabs = six chapters.
+   PICTURE: real CT and histology per condition, openly licensed.
+   COLOUR and TYPE: white, ink #14110f, ultramarine #1d2bd8, cool grey; night #0d0e18. Spectral + Inter.
+   LAYOUT: one reading column with wide figures; tabs as a wrapping row; algorithms as stepped flows. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf3);--mut:light-dark(#5b5f6b,#a3a7b8);--line:light-dark(#dfe1e7,#262a3d);--soft:light-dark(#f4f5f8,#151829);--acc:light-dark(#1d2bd8,#8d97ff);--accs:light-dark(#e8eaff,#1b2050);--warn:light-dark(#a3260f,#ff9a85);--warns:light-dark(#fff0ec,#2c1714);--ok:light-dark(#0b6b4f,#6fd8b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px;margin:30px 0 10px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:3px solid var(--ink);padding:34px 0 22px}
+.src{color:var(--mut);font-size:14px;margin-top:10px;max-width:70ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;padding:10px 0}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--line)}
+.tabs a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+section.page{display:none;padding:30px 0 60px}section.page.on{display:block}
+.lede{font-size:18px;max-width:72ch;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;margin-top:26px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.facts{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.facts li{padding:10px 0;border-bottom:1px solid var(--line)}
+.facts li>b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.figs{display:grid;gap:16px}
+figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
+figure .ph{aspect-ratio:4/3;background:#0b0b0d;display:grid;place-items:center;position:relative;cursor:zoom-in}
+.gh{font-size:14px;color:var(--mut);margin:14px 0 8px;font-weight:600}
+.zoom{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.9);display:none;place-items:center;padding:20px;cursor:zoom-out}.zoom.on{display:grid}.zoom img{max-width:100%;max-height:100%}
+figure .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+figure .ph svg{width:100%;height:100%;display:block}
+figure .fb{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;gap:8px;padding:16px;overflow:hidden;color:#e9e9ee;background:#14151c;font-size:14px}
+figure .fb a{color:#aab2ff;font-weight:600}
+figure.broken .fb{display:flex}figure.broken img{display:none}
+figcaption{padding:10px 14px 12px;font-size:14px;color:var(--mut)}
+figcaption b{color:var(--ink)}
+.twofig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow>li{position:relative;padding:14px 16px 14px 56px;border:1px solid var(--line);border-radius:10px;margin-bottom:22px;background:var(--bg)}
+.flow>li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:13px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.flow>li:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-22px;width:2px;height:22px;background:var(--acc)}
+.flow b.q{display:block;margin-bottom:4px}
+.br{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.br div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.br div strong{display:block;color:var(--acc)}
+.rx{border-left:4px solid var(--acc);background:var(--accs);border-radius:0 10px 10px 0;padding:14px 18px;margin:8px 0}
+.rx p{margin:6px 0}
+.alert{border-left:4px solid var(--warn);background:var(--warns);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);margin-right:6px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{font-weight:700;background:var(--soft)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.links div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.links h4{margin:0 0 8px;font-size:15px}
+.links ul{margin:0;padding-left:18px;font-size:14.5px}.links li{margin:6px 0}
+.checker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--soft)}
+@media(max-width:760px){.checker{grid-template-columns:minmax(0,1fr)}}
+.clues{display:grid;gap:6px}
+.clues label{display:flex;gap:10px;align-items:flex-start;min-height:40px;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.clues input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:9px 0;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--acc);transition:width .3s}
+.bar span.t{background:var(--bg);border-radius:7px;border:1px solid var(--line)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+button{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:600}
+.small{font-size:13px;color:var(--mut)}
+footer{border-top:3px solid var(--ink);padding:22px 0 40px;font-size:13.5px;color:var(--mut)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+
+.trunk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin:18px 0 8px}
+.gate{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:12px 14px;background:var(--bg);font-size:14.5px}
+.gate b{display:block;font-size:13px;color:var(--acc);margin-bottom:2px}
+.start{border:2px solid var(--ink);border-radius:12px;padding:14px 18px;margin-top:20px;font-size:15.5px}
+.down{text-align:center;color:var(--acc);font-size:22px;line-height:1;margin:6px 0}
+.lanes{margin-top:10px;font-size:13.5px;line-height:1.45}
+.lane{display:grid;grid-template-columns:96px repeat(5,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.lane.hd{position:sticky;top:64px;z-index:2;background:var(--bg);padding:6px 0;font-weight:700;font-size:13px;color:var(--mut)}
+.lane>div{position:relative;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--soft)}
+.lane.hd>div{border:0;background:none;padding:0 10px}
+.lane>div.ent{background:var(--ec);border-color:var(--ec);color:#fff;font-weight:700;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.lane>div.ent a{color:#fff;font-size:12.5px;font-weight:600}
+.lane:not(.hd)>div:not(:first-child):not(:last-child)::after{content:"";position:absolute;right:-9px;top:50%;width:8px;height:8px;border-top:2px solid var(--ec);border-right:2px solid var(--ec);transform:translateY(-50%) rotate(45deg);z-index:1}
+.lane>div.tx{background:var(--accs);border-color:transparent}
+.lane>div b{color:var(--ink)}
+@media(max-width:980px){.lane.hd{display:none}.lane{grid-template-columns:minmax(0,1fr);gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.lane>div{border:0;border-radius:0;border-top:1px solid var(--line)}.lane>div::before{content:attr(data-s);display:block;font-size:12px;font-weight:700;color:var(--ec);margin-bottom:2px}.lane>div.ent::before{display:none}.lane>div::after{display:none!important}}
+dl.abbr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:4px 22px;font-size:14px;margin:0;border-top:1px solid var(--line);padding-top:10px}
+dl.abbr div{display:flex;gap:8px;padding:3px 0}dl.abbr dt{font-weight:700;min-width:5.5em;flex:none}dl.abbr dd{margin:0;color:var(--mut)}
+
+.gates{display:grid;gap:14px}
+.gq{border:1px solid var(--line);border-top:4px solid var(--acc);border-radius:10px;padding:10px 14px 14px;margin:0;background:var(--bg)}
+.gq.done{border-top-color:var(--ok)}
+.gq legend{display:flex;align-items:center;gap:10px;font-weight:700;padding:0 6px;font-size:15.5px}
+.gn{width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+.gq.done .gn{background:var(--ok)}
+.gs{font-size:12.5px;font-weight:600;color:var(--ok)}
+.gq label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:14.5px;border:1px solid transparent}
+.gq label:hover{background:var(--soft)}
+.gq label:has(input:checked){background:var(--accs);border-color:var(--acc)}
+.gq input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.res{margin-top:14px;border:2px dashed var(--line);border-radius:12px;padding:14px 18px}
+.res.on{border:2px solid var(--ec,var(--acc));background:var(--soft)}
+.res h4{margin:0 0 6px;font-family:Spectral,Georgia,serif;font-size:24px}
+.res .why{font-size:14px;color:var(--mut);margin:4px 0 10px}
+.res .acts{display:flex;flex-wrap:wrap;gap:10px}
+.res a.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:8px;background:var(--ec,var(--acc));color:#fff;font-weight:600;text-decoration:none}
+.lane.hit>div{box-shadow:0 0 0 3px var(--ec)}
+@keyframes fl{0%{transform:scale(1)}40%{transform:scale(1.01)}100%{transform:scale(1)}}
+.lane.hit{animation:fl .6s ease 2}
+@media(prefers-reduced-motion:reduce){.lane.hit{animation:none}}
+
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:14px}
+.calc{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.calc h4{margin:0 0 10px;font-family:Spectral,Georgia,serif;font-size:21px}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mut)}
+.fields input,.fields select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--soft);color:var(--ink);width:100%}
+.out{margin:12px 0;padding:12px 14px;border-radius:10px;background:var(--accs);font-size:15px}
+.out .big{font-family:Spectral,Georgia,serif;font-size:clamp(24px,3vw,30px);font-weight:600;line-height:1.1;margin-right:8px}
+.out .flag{display:block;font-size:13.5px;margin-top:4px;color:var(--warn);font-weight:600}
+.out .okf{color:var(--ok)}
+.meta{font-size:13.5px;margin:0}.meta dt{font-weight:700;margin-top:8px}.meta dd{margin:2px 0 0;color:var(--mut)}
+.tests td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tests td:first-child{font-weight:700}
+.bayes{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft);margin-top:12px}
+@media(max-width:760px){.bayes{grid-template-columns:minmax(0,1fr)}}
+.bayes select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.bayes input[type=range]{width:100%;accent-color:var(--acc)}
+.post{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.post div{background:var(--bg);border-radius:10px;padding:10px 12px;border:1px solid var(--line)}
+.post b{display:block;font-family:Spectral,Georgia,serif;font-size:28px}
+
+.sg-step{border:1px solid var(--line);border-radius:12px;margin-top:16px;overflow:hidden}
+.sg-step>h4{margin:0;padding:12px 16px;background:var(--soft);display:flex;gap:10px;align-items:center;font-size:16px}
+.sg-body{padding:12px 16px 16px}
+.sg-grp{margin:10px 0 4px;font-size:13px;font-weight:700;color:var(--mut)}
+.sg-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:6px}
+.sg-opts label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);cursor:pointer;font-size:14.5px}
+.sg-opts label:has(input:checked){background:var(--accs);border-color:var(--acc)}
+.sg-opts input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.dxs{display:flex;flex-wrap:wrap;gap:8px}
+.dx{border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);font-weight:700;font-size:14.5px;cursor:pointer;min-height:44px;color:var(--ink)}
+.dx[aria-pressed=true]{border-color:var(--acc);background:var(--accs)}
+.dx small{display:block;font-weight:500;color:var(--mut);font-size:12.5px}
+.tcard{border:1px solid var(--line);border-radius:12px;margin-top:14px;overflow:hidden}
+.tcard h5{margin:0;padding:10px 14px;font-size:16px;font-family:Spectral,Georgia,serif;background:var(--accs)}
+.tcard .why{padding:8px 14px 0;font-size:13.5px;color:var(--mut)}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 96px 96px 82px 82px;gap:8px;padding:9px 14px;border-top:1px solid var(--line);align-items:start;font-size:14px}
+.trow.hd{font-size:12px;font-weight:700;color:var(--mut);border-top:0}
+.trow .n{font-variant-numeric:tabular-nums;font-weight:700;text-align:right;white-space:nowrap;font-size:13.5px}
+.trow .n.na{color:var(--mut);font-weight:500}
+.trow>div>b{display:block}.trow span.s{display:block;color:var(--mut);font-size:13px}
+@media(max-width:640px){.trow{grid-template-columns:repeat(4,minmax(0,1fr))}.trow>div:first-child{grid-column:1/-1}.trow.hd{display:none}.trow .n{white-space:normal;font-size:12.5px;overflow-wrap:anywhere}.trow .n::before{content:attr(data-l);display:block;font-size:11px;color:var(--mut);font-weight:600;text-align:right}}
+
+.pn{display:inline-block;font-family:Inter,sans-serif;font-size:12px;font-weight:700;background:var(--acc);color:#fff;border-radius:99px;padding:2px 9px;margin-right:8px;vertical-align:2px}
+.dx .pn{display:block;width:max-content;margin:0 0 4px}
+.tcard h5{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.pact{margin-left:auto;display:flex;gap:8px;align-items:center;font-family:Inter,sans-serif;font-size:13px;font-weight:600}
+.phide{min-height:32px;padding:4px 10px;font-size:13px}
+.tcard{scroll-margin-top:80px}
+@keyframes fl2{0%{box-shadow:0 0 0 4px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+.tcard.flash{animation:fl2 1.4s ease}
+@media(prefers-reduced-motion:reduce){.tcard.flash{animation:none;outline:3px solid var(--acc)}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="wrap">
+<h1>ARDS and its five mimics</h1>
+<p class="src">Point-of-care decision tool. The framework of mimics follows Calfee &amp; McAuley, <i>N Engl J Med</i> 2026;395:2027-42 (DOI 10.1056/NEJMra2601172). Each management section cites the current society guideline or best available evidence for that condition.</p>
+</div></header>
+<nav><div class="wrap"><div class="tabs" id="tabs"></div></div></nav>
+<main class="wrap" id="main"></main><div class="zoom" id="zoom" role="dialog" aria-label="Enlarged image"><img alt=""></div>
+<footer><div class="wrap">
+<p>For use by licensed clinicians as decision support, not a substitute for clinical judgment. Verify doses against local formularies and the cited guidelines. Images: Wikimedia Commons, used under each file's Creative Commons / public-domain licence (author and licence on each linked file page). Click any image to enlarge it.</p>
+<p>Ali Araghi, MD · aliaraghimd.org · POC Decision · updated November 2026</p>
+</div></footer>
+
+<script>
+window.IMG={"cop_rh":"img/ards-mimics-cop-rh.jpg","ards_cxr":"img/ards-mimics-ards-cxr.jpg","ards_ct2":"img/ards-mimics-ards-ct2.jpg","ards_hm":"img/ards-mimics-ards-hm.jpg","ards_dad":"img/ards-mimics-ards-dad.jpg","dah_ct":"img/ards-mimics-dah-ct.jpg","dah_path":"img/ards-mimics-dah-path.jpg","dah_bal":"img/ards-mimics-dah-bal.jpg","dah_chronic":"img/ards-mimics-dah-chronic.jpg","aep_ct":"img/ards-mimics-aep-ct.jpg","aep_cxr":"img/ards-mimics-aep-cxr.jpg","aep_path":"img/ards-mimics-aep-path.jpg","aip_ct":"img/ards-mimics-aip-ct.jpg","aip_path":"img/ards-mimics-aip-path.jpg","aip_dad":"img/ards-mimics-aip-dad.jpg","ipf_ct":"img/ards-mimics-ipf-ct.jpg","ipf_ct2":"img/ards-mimics-ipf-ct2.jpg","ipf_path":"img/ards-mimics-ipf-path.jpg","ipf_uip":"img/ards-mimics-ipf-uip.jpg","cop_ct":"img/ards-mimics-cop-ct.jpg","cop_path":"img/ards-mimics-cop-path.jpg","cop_masson":"img/ards-mimics-cop-masson.jpg"};
+{
+const C='https://commons.wikimedia.org/wiki/';
+const img=(f,w=720)=>C+'Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
+const pm=q=>'https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q);
+const rp=q=>'https://radiopaedia.org/search?lang=us&q='+encodeURIComponent(q)+'&scope=cases';
+
+const photo=(file,src,cap,credit,alt)=>`<figure><div class="ph"><img loading="lazy" alt="${alt}" src="${(window.IMG||{})[src]||('img/'+src+'.jpg')}"></div><figcaption><b>${cap}</b> ${credit} <a href="${C}File:${encodeURIComponent(file.replace(/ /g,'_'))}" target="_blank" rel="noopener">Source &amp; licence ↗</a></figcaption></figure>`;
+const gal=(ct,path)=>`<h4 class="gh">Imaging</h4><div class="twofig">${ct}</div><h4 class="gh">Pathology</h4><div class="twofig">${path}</div>`;
+const flow=steps=>`<ol class="flow">${steps.map(s=>`<li><b class="q">${s.q}</b>${s.t||''}${s.b?`<div class="br">${s.b.map(x=>`<div><strong>${x[0]}</strong>${x[1]}</div>`).join('')}</div>`:''}</li>`).join('')}</ol>`;
+const facts=a=>`<ul class="facts">${a.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul>`;
+const refs=a=>`<div class="links"><div><h4>Guidelines &amp; key references</h4><ul>${a.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul></div></div>`;
+
+/* ---------- content ---------- */
+const P=[
+{id:'ards',tab:'ARDS',title:'Acute respiratory distress syndrome',
+lede:'Acute, diffuse, inflammatory lung injury: noncardiogenic pulmonary edema with hypoxemia and bilateral opacities, within 1 week of a known insult (pneumonia, nonpulmonary sepsis, aspiration; less often trauma, transfusion, pancreatitis). LUNG-SAFE: about 10% of ICU patients, with mortality 35% (mild) to 46% (severe).',
+facts:[['Berlin definition (2012)','Onset ≤1 week · bilateral opacities on CXR/CT · not fully explained by cardiac failure or fluid overload · PaO₂/FiO₂ ≤300 on PEEP/CPAP ≥5. Mild 201–300 · moderate 101–200 · severe ≤100.'],['Global definition (2024)','Adds lung ultrasound (bilateral B-lines/consolidation), SpO₂/FiO₂ ≤315 (SpO₂ ≤97%), and non-intubated patients on HFNO ≥30 L/min or NIV/CPAP ≥5. Resource-limited settings: no oxygen or PPV required. Not yet fully validated.'],['Pathology','Diffuse alveolar damage with hyaline membranes is the classic correlate, but many autopsied ARDS patients lack DAD, and not all DAD meets ARDS criteria.'],['Recognition gap','Clinicians recognized ARDS in only 51% of mild and 79% of severe cases in LUNG-SAFE.']],
+figs:()=>gal(photo('Covid19-Pneumonie 55M - CT axial - 001.jpg','ards_ct2','CT, viral pneumonia–associated ARDS pattern.','Bilateral ground glass with dense dependent (posterior) consolidation. Hellerhoff, CC BY-SA 4.0.','Axial CT with bilateral ground glass and dependent consolidation')+photo('ARDS.png','ards_cxr','CXR, ARDS.','Diffuse bilateral airspace opacities. James Heilman MD, CC BY-SA 3.0.','Chest radiograph of ARDS'),photo('Hyaline membranes - intermed mag.jpg','ards_hm','Diffuse alveolar damage, exudative phase.','Hyaline membranes lining alveolar ducts, H&E. Nephron, CC BY-SA 3.0.','Histology of hyaline membranes')+photo('Histopathology of diffuse alveolar damage.jpg','ards_dad','DAD with prominent hyaline membranes.','H&E ×200 (COVID-19 autopsy). Mohanty SK et al., CC BY 4.0.','Histology of diffuse alveolar damage')),
+algo:[{q:'Bilateral opacities + acute hypoxemia (P/F ≤300 or S/F ≤315)',t:'Confirm timing (≤7 days from insult or new/worsening symptoms) and that opacities are not just effusion, atelectasis or nodules.'},
+{q:'Exclude a cardiogenic cause',t:'Echocardiography in most cases (required if no risk factor); BNP and lung ultrasound help. Cardiogenic and noncardiogenic edema can coexist, but the main driver must be noncardiogenic.'},
+{q:'Is there a clear precipitant?',b:[['Yes','Pneumonia, sepsis, aspiration, trauma, transfusion, pancreatitis → treat the cause (early targeted antimicrobials, source control) and start lung-protective care.'],['No or atypical','No risk factor, subacute course, hemoptysis, eosinophilia, known ILD, migratory opacities → work through the mimics (tool below).']]},
+{q:'Bronchoscopy with BAL if the cause is still unclear',t:'Cultures and PCR for infection; serial aliquots for hemorrhage; cell differential (eosinophils >25% → AEP; lymphocytosis → OP, HP, drug); hemosiderin stain.'},
+{q:'Lung biopsy only rarely',t:'Surgical biopsy can be considered if the diagnosis stays uncertain, but it is high-risk in critical illness and no evidence shows it improves outcomes.'}],
+rx:`<div class="rx"><p><span class="tag">Do — all severities</span> Low tidal volume 6 mL/kg PBW with plateau pressure ≤30 cmH₂O (ARDSNet; strong recommendation in ATS and ESICM guidelines).</p><p><span class="tag">Do — after shock resolves</span> Neutral-to-negative fluid balance (FACTT: more ventilator-free days, no excess renal/CV harm).</p></div>
+<div class="rx"><p><span class="tag">Moderate–severe</span> Higher PEEP without prolonged recruitment maneuvers when P/F &lt;200 (ATS 2024, conditional). Keep Pplat ≤30. Driving pressure ≤15 cmH₂O is associated with better outcomes but has not been tested prospectively (PRACTICAL ongoing).</p><p><span class="tag">P/F &lt;150</span> Prone positioning ≥16 h/day (PROSEVA). Consider neuromuscular blockade for dyssynchrony, refractory hypoxemia or barotrauma risk, kept short (ACURASYS vs ROSE; ATS 2024 conditional, early severe ARDS).</p><p><span class="tag">Refractory</span> VV-ECMO for refractory hypoxemia or acidosis after optimized ventilation, proning and NMB, at an ECMO centre using an EOLIA-like strategy (ATS 2024 conditional in selected severe ARDS; ESICM 2023 recommends).</p></div>
+<div class="rx"><p><span class="tag">Glucocorticoids</span> ATS 2024 and SCCM 2024 suggest corticosteroids for ARDS (conditional, moderate certainty). The NEJM review still counts them as an area of controversy. Risks: hyperglycemia, delirium, infection, ICU-acquired weakness. Trial regimen: dexamethasone 20 mg IV daily ×5 days, then 10 mg ×5 days (DEXA-ARDS). In COVID-19 ARDS, dexamethasone is standard (RECOVERY). GuARDS is under way.</p><p><span class="tag">Non-intubated</span> HFNO or NIV; RENOVATE found HFNO noninferior to NIV. Weigh patient self-inflicted lung injury against the risks of intubation. Awake proning is guideline-supported in COVID-19; non-COVID trials are ongoing.</p></div>
+<div class="alert"><b>Avoid:</b> inhaled nitric oxide (except as a temporary rescue for life-threatening hypoxemia), sustained high-pressure recruitment maneuvers, HFOV, and routine ECCO₂R to lower tidal volume further (no benefit, possible harm). APRV and personalized PEEP remain investigational.</div>`,
+extra:'ardsExtra'},
+{id:'dah',tab:'DAH',title:'Diffuse alveolar hemorrhage',
+lede:'Bleeding from the alveolar microcirculation into the airspaces. Classic triad: hemoptysis, falling hemoglobin, diffuse opacities, but hemoptysis is absent in up to a third of patients. Key point: DAH is a syndrome, and treatment depends on which of three histologic patterns lies underneath.',
+facts:[['Pulmonary capillaritis','ANCA-associated vasculitis (GPA, MPA), anti-GBM disease, SLE, antiphospholipid syndrome, other connective tissue disease. Often pulmonary-renal syndrome.'],['Bland hemorrhage','Coagulopathy, anticoagulants or antiplatelets, thrombocytopenia, mitral stenosis or raised LA pressure, some drugs.'],['DAH with DAD','Hematopoietic stem cell transplant (peri-engraftment), cocaine inhalation, cytotoxic drugs, infection. Overlaps with ARDS.'],['Red flags','Hb drop ≥1.5–2 g/dL without another source, new kidney injury with active urinary sediment, sinus or skin vasculitis, recent HSCT.']],
+figs:()=>gal(photo('Diffuse alveolaere Haemorrhagie unter INR Entgleisung 78W - CT - 001.jpg','dah_ct','CT, diffuse alveolar hemorrhage.','Supratherapeutic INR (bland DAH): diffuse bilateral ground glass and consolidation; axial, coronal and sagittal. Hellerhoff, CC BY-SA 4.0.','CT of diffuse alveolar hemorrhage'),photo('Acute intra-alveolar hemorrhage (7471755688).jpg','dah_path','Acute intra-alveolar hemorrhage.','Alveoli filled with red cells, H&E. Yale Rosen, CC BY-SA 2.0.','Histology of acute alveolar hemorrhage')+photo('Siderophages in BAL -- very high mag.jpg','dah_bal','BAL: hemosiderin-laden macrophages.','More than 20% siderophages supports DAH; they take about 48–72 h to form. Librepath, CC BY-SA 3.0.','BAL cytology of siderophages')+photo('Pulmonary haemorrhage - intermed mag.jpg','dah_chronic','Subacute or recurrent hemorrhage.','Sheets of hemosiderin-laden alveolar macrophages, H&E. Nephron, CC BY-SA 3.0.','Histology of hemosiderin-laden macrophages')),
+algo:[{q:'Suspect DAH',t:'Diffuse opacities + Hb drop ± hemoptysis, especially with kidney injury, vasculitic features, coagulopathy, recent HSCT or cocaine use.'},
+{q:'Bronchoscopy: sequential BAL from one subsegment',t:'Progressively bloodier return on serial aliquots confirms DAH. Siderophages >20% support it but can be absent early. Send cultures and PCR to rule out infection; endobronchial inspection excludes a focal source.'},
+{q:'Same-day serology and kidney screen',t:'MPO/PR3-ANCA, anti-GBM, ANA, dsDNA, C3/C4, antiphospholipid antibodies, creatinine, urinalysis with microscopy (RBC casts), CBC, coagulation profile, CK, hepatitis/HIV as indicated. Kidney or skin biopsy can confirm vasculitis but must not delay treatment.'},
+{q:'Classify the mechanism',b:[['Capillaritis','Positive ANCA/anti-GBM, active sediment, systemic features → immunosuppression now.'],['Bland','Coagulopathy, drug or cardiac cause → correct the cause.'],['DAD-associated','HSCT, cocaine or drug → supportive care ± corticosteroids.']]}],
+rx:`<div class="rx"><p><span class="tag">Everyone</span> Lung-protective ventilation; stop and reverse anticoagulants and antiplatelets; correct platelets and coagulopathy; transfuse; treat infection. VV-ECMO has been used as a bridge in refractory cases.</p></div>
+<div class="rx"><p><span class="tag">ANCA vasculitis (KDIGO 2024)</span> Glucocorticoids plus rituximab or cyclophosphamide. Typical start: IV methylprednisolone 500–1000 mg daily ×3 days, then a reduced-dose oral taper (PEXIVAS regimen). Rituximab is preferred in younger patients, frail older adults and relapsing disease. Avacopan can be used as a steroid-sparing agent.</p><p><span class="tag">Plasma exchange</span> KDIGO 2024 practice point: <i>consider</i> PLEX for DAH with hypoxemia, SCr &gt;3.4 mg/dL, dialysis, or rapidly rising creatinine. The 2021 ACR/VF guideline conditionally recommends <i>against routine</i> PLEX for GPA/MPA with DAH. PEXIVAS showed no mortality benefit, so decide case by case with the vasculitis team.</p></div>
+<div class="rx"><p><span class="tag">Anti-GBM disease</span> Urgent PLEX (daily or alternate days until anti-GBM is undetectable, about 14 days) plus cyclophosphamide and glucocorticoids.</p><p><span class="tag">SLE or APS</span> Pulse corticosteroids ± cyclophosphamide or rituximab ± PLEX. Treat APS-related DAH with the rheumatology team.</p><p><span class="tag">HSCT-related</span> Corticosteroids are commonly used, but evidence is limited and prognosis is poor.</p></div>
+<div class="alert">Starting high-dose steroids before cultures, BAL and serology are sent makes the diagnosis harder. Send everything first, then treat without delay.</div>`,
+refs:[['KDIGO 2024 ANCA-associated vasculitis guideline (full PDF)','https://kdigo.org/wp-content/uploads/2024/05/KDIGO-2024-ANCA-Vasculitis-Guideline.pdf'],['KDIGO 2024 AAV: top 10 takeaways for clinicians','https://kdigo.org/wp-content/uploads/2024/01/KDIGO-2024-AAV-Guideline-Top-10-Takeaways-for-Clinicians-1.pdf'],['2021 ACR/Vasculitis Foundation guideline for ANCA-associated vasculitis',pm('2021 American College of Rheumatology Vasculitis Foundation guideline management of antineutrophil cytoplasmic antibody-associated vasculitis')],['PEXIVAS trial (NEJM 2020)',pm('Plasma exchange and glucocorticoids in severe ANCA-associated vasculitis PEXIVAS')],['Recent reviews: diffuse alveolar hemorrhage',pm('diffuse alveolar hemorrhage review')],['Radiopaedia: DAH imaging cases',rp('diffuse alveolar haemorrhage')]]},
+{id:'aep',tab:'AEP',title:'Acute eosinophilic pneumonia',
+lede:'A febrile illness of days to weeks with severe hypoxemia that mimics ARDS or severe pneumonia, in a young, previously healthy patient, often after <i>new or resumed</i> smoking or vaping. It responds dramatically to corticosteroids and rarely relapses.',
+facts:[['Diagnostic criteria (modified Philit)','(1) Acute febrile respiratory illness &lt;1 month; (2) bilateral diffuse infiltrates; (3) BAL eosinophils &gt;25% or eosinophilic pneumonia on biopsy; (4) no infection, drug or other known cause.'],['Triggers','Recent change in smoking habit (median ~17 days before onset in Rhee 2013), e-cigarettes, cannabis, inhaled dust or smoke; drugs such as daptomycin and minocycline.'],['Blood eosinophils','Often <b>normal</b> at presentation and rise days later. A normal count does not rule AEP out; BAL is the test.'],['Severity','58% of 137 patients had acute respiratory failure (Rhee 2013), yet mortality is rare with treatment.']],
+figs:()=>gal(photo('Acute Eosinophilic Pneumonia (2).jpg','aep_ct','CT, acute eosinophilic pneumonia.','Multifocal ground glass and consolidation with septal thickening and small bilateral effusions. Beenish Fayyaz, CC BY 4.0.','CT of acute eosinophilic pneumonia')+photo('Acute Eosinophilic Pneumonia (1).jpg','aep_cxr','CXR on admission, same patient.','Bilateral diffuse reticular and airspace opacities. Beenish Fayyaz, CC BY 4.0.','Chest radiograph of acute eosinophilic pneumonia'),photo('Charcot-Leyden crystals - Lung (50841896987).jpg','aep_path','Eosinophil-rich lung inflammation.','Dense eosinophils with Charcot–Leyden crystals, H&E. AEP biopsy typically shows acute or organizing DAD with interstitial and alveolar eosinophils. Wikimedia Commons.','Histology of eosinophilic lung inflammation with Charcot-Leyden crystals')),
+algo:[{q:'Clinical suspicion',t:'Young patient, fever, acute hypoxemic failure, bilateral opacities, recent smoking or vaping change or new drug, poor response to antibiotics.'},
+{q:'BAL with cell differential',t:'Eosinophils >25% (often 40–60%) is diagnostic in context. Send bacterial, fungal, AFB and viral studies plus Pneumocystis.'},
+{q:'Exclude secondary eosinophilic lung disease',t:'Drug review (DRESS), parasites (Strongyloides serology, stool O&P, travel history), fungal (ABPA/coccidioidomycosis), EGPA (ANCA, asthma, sinus, neuropathy), hypereosinophilic syndrome.'},
+{q:'Classify',b:[['AEP','Under 1 month, no asthma, severe hypoxemia, effusions common, no relapse.'],['Chronic EP','Over 2–4 weeks, asthma common, blood eosinophilia, peripheral “photographic negative of edema” opacities, relapses.']]}],
+rx:`<div class="rx"><p><span class="tag">Corticosteroids</span> With respiratory failure: methylprednisolone 60–125 mg IV every 6 h until improvement (often within 24–72 h), then prednisone 40–60 mg/day tapered. <b>Total of 2 weeks is enough</b>: in Rhee et al. (ERJ 2013), 2 weeks matched 4 weeks even in respiratory failure. Milder cases: prednisone 30–40 mg/day.</p><p><span class="tag">Trigger</span> Smoking or vaping cessation and removal of the offending drug or exposure. Recurrence is rare unless re-exposed.</p></div>
+<div class="alert">Before high-dose steroids, consider empiric ivermectin (200 µg/kg ×1–2 days) if there is any Strongyloides exposure risk, to prevent hyperinfection.</div>`,
+refs:[['Rhee CK et al. Clinical characteristics and corticosteroid treatment of AEP. Eur Respir J 2013;41:402-9','https://doi.org/10.1183/09031936.00221811'],['Philit F et al. Idiopathic AEP: study of 22 patients. AJRCCM 2002',pm('Philit idiopathic acute eosinophilic pneumonia 22 patients')],['Recent reviews: acute eosinophilic pneumonia',pm('acute eosinophilic pneumonia review')],['Radiopaedia: AEP imaging cases',rp('acute eosinophilic pneumonia')]]},
+{id:'aip',tab:'AIP',title:'Acute interstitial pneumonia',
+lede:'“Idiopathic ARDS” (Hamman–Rich syndrome): rapidly progressive respiratory failure with diffuse alveolar damage on histology and <i>no</i> identifiable cause. It is one of the acute or subacute idiopathic interstitial pneumonias in the ATS/ERS 2013 classification, and a diagnosis of exclusion.',
+facts:[['Presentation','Viral-like prodrome (fever, myalgia, cough) for 1–3 weeks, then progressive dyspnea; usually no prior lung disease; mean age ~50.'],['Must be absent','Infection, sepsis, aspiration, drugs, CTD (check CK, myositis panel, ANA, RF/CCP), known ILD. If any of these is present, it is ARDS or AE-ILD, not AIP.'],['Pathology','DAD, uniform in time: exudative phase (hyaline membranes) to organizing phase (fibroblast proliferation, type II hyperplasia).'],['Prognosis','Mortality often >50%. Survivors may recover, relapse, or progress to fibrosis.']],
+figs:()=>gal(photo('Acute interstitial pneumonitis 1.png','aip_ct','CXR, acute interstitial pneumonia.','Low lung volumes, bilateral opacities and bibasilar dependent consolidation. Minisberg003, CC BY-SA 4.0. No openly licensed AIP CT exists; on CT, AIP looks like ARDS (diffuse ground glass, dependent consolidation, later traction bronchiectasis).','Chest radiograph of acute interstitial pneumonia'),photo('Acute interstitial pneumonia (AIP) Idiopathic DAD.jpg','aip_path','AIP: organizing-phase DAD.','Interstitial fibroblastic proliferation with myxoid matrix, H&E. Yale Rosen, CC BY-SA 2.0.','Histology of organizing diffuse alveolar damage in AIP')+photo('Acute diffuse alveolar damage.jpg','aip_dad','Acute DAD with hyaline membranes.','The exudative phase that precedes organization, H&E. Yale Rosen, CC BY-SA 2.0.','Histology of acute diffuse alveolar damage')),
+algo:[{q:'ARDS picture with no precipitant',t:'No pneumonia, sepsis, aspiration, trauma, transfusion or drug; echo excludes a cardiogenic cause.'},
+{q:'Exclude infection exhaustively',t:'Respiratory viral PCR, BAL cultures, Pneumocystis, fungal markers, Legionella/Mycoplasma, CMV in immunocompromised patients.'},
+{q:'Exclude CTD, drug and occult ILD',t:'ANA, ENA, RF, anti-CCP, CK/aldolase, myositis-specific antibodies (anti-MDA5, anti-synthetase), ANCA; detailed drug history (including checkpoint inhibitors); review prior imaging for pre-existing fibrosis (→ AE-ILD).'},
+{q:'BAL to exclude other mimics',t:'Eosinophils (AEP), bloody serial returns (DAH), lymphocytosis (OP/HP). AIP BAL is nonspecific and often neutrophilic.'},
+{q:'Histology if it will change management',t:'Transbronchial cryobiopsy or surgical biopsy showing DAD confirms the diagnosis, but weigh the procedural risk.'}],
+rx:`<div class="rx"><p><span class="tag">Supportive care</span> Treat as ARDS: lung-protective ventilation, conservative fluids, proning and ECMO as appropriate.</p><p><span class="tag">Corticosteroids</span> High-dose methylprednisolone (e.g., 250–1000 mg/day ×3 days, then taper) is widely used. Its benefit is <b>unproven</b> (case series only), and no guideline makes a recommendation.</p><p><span class="tag">Selected cases</span> Early lung-transplant referral for eligible patients; open goals-of-care discussion given the high mortality.</p></div>`,
+refs:[['ATS/ERS 2013 update of the international classification of idiopathic interstitial pneumonias',pm('An official American Thoracic Society/European Respiratory Society statement update of the international multidisciplinary classification of the idiopathic interstitial pneumonias 2013')],['Recent reviews: acute interstitial pneumonia',pm('acute interstitial pneumonia Hamman-Rich review')],['Radiopaedia: AIP imaging cases',rp('acute interstitial pneumonia')]]},
+{id:'aeipf',tab:'AE-IPF',title:'Acute exacerbation of pulmonary fibrosis',
+lede:'An acute, clinically significant respiratory deterioration with new widespread alveolar abnormality in a patient with IPF (or another fibrotic ILD). It occurs in about 5–10% of IPF patients per year, is the leading cause of IPF hospitalization, and carries high short-term mortality.',
+facts:[['2016 International Working Group definition','(1) Previous or concurrent IPF diagnosis; (2) acute worsening, typically &lt;1 month; (3) CT: new bilateral ground glass and/or consolidation on a UIP background; (4) not fully explained by cardiac failure or fluid overload.'],['Triggered vs idiopathic','Infection, aspiration, surgery or bronchoscopy, and drugs can trigger an AE. A triggered AE is still an AE, so look for and treat the trigger.'],['Pathology','DAD superimposed on UIP (honeycombing, fibroblastic foci).'],['Outcome','Hospital mortality around 50%, and much higher with invasive ventilation.']],
+figs:()=>gal(photo('HR tomography of the chest of an IPF patient 1.jpg','ipf_ct','HRCT, IPF (the UIP background).','Basal subpleural honeycombing and reticulation. In an acute exacerbation, new bilateral ground glass is superimposed on this pattern. IPFeditor, CC BY-SA 3.0.','HRCT of idiopathic pulmonary fibrosis')+photo('CT scan in usual interstitial pneumonia (UIP).jpg','ipf_ct2','CT, UIP pattern.','Reticulation, architectural distortion, honeycombing and traction bronchiectasis. Yale Rosen, CC BY-SA 2.0.','CT of usual interstitial pneumonia'),photo('Honeycomb change.jpg','ipf_path','Honeycomb change, surgical biopsy.','UIP architecture, H&E. An acute exacerbation adds hyaline membranes or organizing DAD (see the ARDS and AIP tabs). Mutleysmith, public domain.','Histology of honeycomb change')+photo('Usual interstitial pneumonia (1).JPG','ipf_uip','Usual interstitial pneumonia.','Fibrosis with temporal heterogeneity, H&E. KGH, GFDL/CC BY-SA.','Histology of usual interstitial pneumonia')),
+algo:[{q:'Known or suspected fibrotic ILD + acute worsening',t:'Check prior CTs: is there a UIP or fibrotic pattern? A first presentation can be an AE of previously undiagnosed IPF.'},
+{q:'HRCT or CTPA',t:'New bilateral ground glass/consolidation on fibrosis. CTPA excludes PE; also look for pneumothorax and focal pneumonia.'},
+{q:'Exclude alternative or concurrent causes',t:'Echo and BNP (heart failure), respiratory viral PCR, sputum/blood cultures, procalcitonin, Pneumocystis in immunosuppressed patients, drug review. Bronchoscopy only if it will change management, because the procedure itself can trigger AE.'},
+{q:'Classify',b:[['Definite / suspected AE','IWG criteria met (suspected if data incomplete).'],['Not AE','PE, pneumothorax, HF or effusion alone → treat that cause.']]}],
+rx:`<div class="rx"><p><span class="tag">Supportive care</span> Oxygen or HFNO; continue antifibrotics (nintedanib or pirfenidone); empiric antibiotics until infection is excluded; VTE prophylaxis.</p><p><span class="tag">Corticosteroids</span> Pulse methylprednisolone (500–1000 mg/day ×3 days) or ~1 mg/kg/day prednisone equivalent, then taper, is the most common practice. It rests on a <b>weak</b> recommendation (2011 ATS/ERS/JRS/ALAT IPF guideline; not re-addressed since). Observational meta-analyses conflict, and some associate steroids with higher mortality, so use them deliberately and taper early.</p></div>
+<div class="alert"><b>Avoid cyclophosphamide.</b> EXAFIP (Lancet Respir Med 2022): adding IV cyclophosphamide to steroids increased 3-month mortality, 45% vs 31%. <b>Mechanical ventilation:</b> outcomes are poor. Discuss goals of care early. Reserve ventilation or ECMO for reversible triggers or as a bridge to transplant in listed or eligible patients.</div>`,
+refs:[['Collard HR et al. Acute exacerbation of IPF: International Working Group report. AJRCCM 2016',pm('Acute exacerbation of idiopathic pulmonary fibrosis an international working group report Collard 2016')],['ATS/ERS/JRS/ALAT 2022 guideline: IPF update and progressive pulmonary fibrosis',pm('Idiopathic pulmonary fibrosis (an update) and progressive pulmonary fibrosis in adults official ATS/ERS/JRS/ALAT clinical practice guideline 2022')],['EXAFIP: cyclophosphamide in AE-IPF (NCT02460588)','https://clinicaltrials.gov/study/NCT02460588'],['Recent reviews: acute exacerbation of IPF',pm('acute exacerbation idiopathic pulmonary fibrosis review')],['Radiopaedia: AE-IPF imaging cases',rp('acute exacerbation idiopathic pulmonary fibrosis')]]},
+{id:'cop',tab:'COP',title:'Cryptogenic organizing pneumonia',
+lede:'Intra-alveolar plugs of granulation tissue (Masson bodies) with no identifiable cause. Usually <i>subacute</i> (weeks to months) and labeled “pneumonia that won’t clear despite antibiotics”. A minority, including acute fibrinous OP, presents fulminantly and meets ARDS criteria.',
+facts:[['Presentation','Flu-like illness, cough, dyspnea, fever, weight loss over weeks; several failed antibiotic courses; crackles; raised CRP/ESR.'],['Secondary OP first','CTD (especially myositis or anti-synthetase, RA), drugs (amiodarone, checkpoint inhibitors, nitrofurantoin, methotrexate), post-infection, radiation (breast RT), HSCT, aspiration. “Cryptogenic” only after these are excluded.'],['BAL','Lymphocytosis (often 20–40%) with a low CD4/CD8 ratio, plus modest neutrophils and eosinophils; cultures negative.'],['Course','Excellent steroid response, but relapse occurs in up to a third or more of patients during taper.']],
+figs:()=>gal(photo('CT BOOP.jpg','cop_ct','CT, biopsy-proven organizing pneumonia.','Bilateral peribronchovascular and peripheral consolidation. MBq, CC BY-SA 3.0.','CT of organizing pneumonia')+photo('Chest CT with reversed halo sign.jpg','cop_rh','Reversed halo (atoll) sign.','Central ground glass with a consolidative rim (arrows); biopsy-proven OP. Carrillo JA et al., CC BY 4.0.','CT reversed halo sign'),photo('Organizing pneumonia -- intermed mag.jpg','cop_path','Organizing pneumonia.','Intra-alveolar plugs of loose fibroblastic tissue, H&E. Nephron, CC BY-SA 3.0.','Histology of organizing pneumonia')+photo('Organizing pneumonia - Masson body (6984890881).jpg','cop_masson','Masson body.','Polypoid fibroblastic plug covered by type II pneumocytes, H&E. Yale Rosen, CC BY-SA 2.0.','Histology of Masson body')),
+algo:[{q:'Subacute course + consolidation that does not respond to antibiotics',t:'Peripheral, migratory or reversed-halo opacities on CT. Compare serial imaging.'},
+{q:'Search for a secondary cause',t:'Full drug and radiation history; CTD serologies (ANA, RF, CCP, myositis/anti-synthetase panel, CK); prior infection.'},
+{q:'Bronchoscopy',t:'BAL (cultures to exclude infection, lymphocytosis). Transbronchial or cryobiopsy showing OP confirms the diagnosis; exclude lymphoma and adenocarcinoma, which can look similar on CT.'},
+{q:'Classify',b:[['Typical COP','Subacute, multifocal, steroid-responsive.'],['Fulminant OP / AFOP','ARDS-like; intra-alveolar fibrin balls; worse prognosis.'],['Secondary OP','Treat the cause (stop the drug, treat the CTD) plus steroids.']]}],
+rx:`<div class="rx"><p><span class="tag">Standard</span> Prednisone 0.75–1 mg/kg/day (max ~60 mg) for 4–8 weeks, tapered over 6–12 months in total; recheck CT during the taper. Practice is based on expert consensus and cohort data; no RCT-based guideline exists.</p><p><span class="tag">Severe or ARDS-like</span> IV methylprednisolone 500–1000 mg/day ×3 days, then oral taper.</p><p><span class="tag">Relapse</span> Usually responds to raising the dose again. For frequent relapses, consider a steroid-sparing agent (azathioprine, mycophenolate) or a macrolide for mild disease (low-level evidence).</p></div>`,
+refs:[['ATS/ERS 2013 classification of idiopathic interstitial pneumonias',pm('An official American Thoracic Society/European Respiratory Society statement update of the international multidisciplinary classification of the idiopathic interstitial pneumonias 2013')],['Recent reviews: cryptogenic organizing pneumonia',pm('cryptogenic organizing pneumonia review')],['Radiopaedia: COP imaging cases',rp('cryptogenic organising pneumonia')]]}
+];
+
+/* ---------- ARDS page extras ---------- */
+const CMP=[['ARDS','≤7 d after insult','Pneumonia, sepsis, aspiration','Diffuse or focal, dependent gradient','Neutrophilic, cultures may be positive','DAD (not always)','Uncertain benefit'],
+['DAH','Hours–days','Hb drop, hemoptysis, kidney injury','Central GGO, subpleural sparing','Serially bloodier; siderophages >20%','Capillaritis / bland / DAD','Capillaritis: yes, plus immunosuppression'],
+['AEP','<1 month','New smoking or vaping, young, febrile','GGO + septal lines + effusions','Eosinophils >25%','Eosinophilic infiltrate + DAD','Dramatic; 2 weeks'],
+['AIP','1–3 wk prodrome','None (exclusion)','Diffuse GGO + dependent consolidation','Nonspecific / neutrophilic','DAD','Unproven'],
+['AE-IPF','<1 month','Known or occult UIP','New GGO on honeycombing','Nonspecific','DAD on UIP','Weak recommendation; avoid CYC'],
+['COP','Weeks–months','Failed antibiotics, migratory','Peripheral or peribronchovascular, reversed halo','Lymphocytosis, low CD4/CD8','Masson bodies','Excellent; relapses']];
+const CLUES=[
+['nr','Clear precipitant (pneumonia, sepsis, aspiration, trauma, transfusion)',{ARDS:4}],
+['hb','Hemoglobin drop ≥1.5 g/dL or hemoptysis',{DAH:4}],
+['kid','AKI with hematuria / RBC casts, or positive ANCA / anti-GBM',{DAH:4}],
+['smk','New or resumed smoking or vaping, or new drug, in a young patient',{AEP:4}],
+['eff','Septal lines + bilateral effusions; BAL eosinophils >25%',{AEP:5}],
+['ild','Known fibrotic ILD or honeycombing on CT',{'AE-IPF':5}],
+['sub','Subacute course (weeks), failed antibiotics',{COP:3,AEP:1}],
+['per','Peripheral / migratory consolidation or reversed halo',{COP:4}],
+['lym','BAL lymphocytosis with low CD4/CD8',{COP:3}],
+['pro','Viral-like prodrome, no risk factor, workup negative',{AIP:3,AEP:1}],
+['bld','BAL returns progressively bloodier',{DAH:5}],
+['hsct','Recent stem-cell transplant, cocaine or coagulopathy',{DAH:3,ARDS:1}]];
+const NAMES=['ARDS','DAH','AEP','AIP','AE-IPF','COP'];
+const LINKS={g:[['ATS 2024: update on management of adult ARDS (AJRCCM 2024;209:24-36)','https://doi.org/10.1164/rccm.202311-2011ST'],['ESICM 2023: definition, phenotyping and respiratory support (ICM 2023;49:727-59)','https://doi.org/10.1007/s00134-023-07050-7'],['SCCM 2024 focused update: corticosteroids in sepsis, ARDS and CAP (CCM 2024;52:e219-33)','https://doi.org/10.1097/CCM.0000000000006172'],['SCCM guideline summary page with recommendations','https://sccm.org/clinical-resources/guidelines/guidelines/use-of-corticosteroids-in-sepsis-ards-cap'],['Matthay et al. A new global definition of ARDS (AJRCCM 2024;209:37-47)',pm('A new global definition of acute respiratory distress syndrome Matthay 2024')]],
+r:[['Calfee CS, McAuley DF. Acute respiratory distress syndrome. N Engl J Med 2026;395:2027-42','https://doi.org/10.1056/NEJMra2601172'],['Meyer NJ, Gattinoni L, Calfee CS. ARDS. Lancet 2021',pm('Meyer Gattinoni Calfee acute respiratory distress syndrome Lancet 2021')],['ARDS subphenotypes and precision medicine (reviews)',pm('acute respiratory distress syndrome subphenotypes precision medicine review')],['All ARDS reviews from the past year (PubMed)','https://pubmed.ncbi.nlm.nih.gov/?term=acute+respiratory+distress+syndrome&filter=pubt.review&filter=datesearch.y_1']],
+t:[['GuARDS: dexamethasone vs usual care in moderate–severe non-COVID ARDS (ISRCTN15076735)','https://www.isrctn.com/ISRCTN15076735'],['PRACTICAL platform: driving-pressure-limited ventilation, stratified by elastance (NCT05440851)','https://clinicaltrials.gov/study/NCT05440851'],['PANTHER: simvastatin or baricitinib by inflammatory subphenotype (ISRCTN81435672)','https://www.isrctn.com/ISRCTN81435672'],['PANTHER, US arm (NCT07779642)','https://clinicaltrials.gov/study/NCT07779642'],['PEGASUS: lung-ultrasound-guided personalized ventilation (NCT05492344)','https://clinicaltrials.gov/study/NCT05492344'],['Awake prone positioning in non-COVID AHRF (ISRCTN63784375)','https://www.isrctn.com/ISRCTN63784375'],['All recruiting ARDS trials on ClinicalTrials.gov','https://clinicaltrials.gov/search?cond=ARDS&aggFilters=status:rec']]};
+const ul=a=>`<ul>${a.map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join('')}</ul>`;
+const ardsExtra=`<h3>Which mimic? Bedside clue check</h3>
+<p class="small">Tick what fits. The bars show how strongly each condition is supported, as a prompt for what to test next. This is not a validated score.</p>
+<div class="checker"><div class="clues" id="clues">${CLUES.map(c=>`<label><input type="checkbox" value="${c[0]}"><span>${c[1]}</span></label>`).join('')}</div>
+<div><div id="bars"></div><p id="lead" class="small" style="margin-top:12px"></p><button id="reset" type="button">Clear</button></div></div>
+<h3>Side-by-side differentiation</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Condition</th><th>Tempo</th><th>Key clue</th><th>CT pattern</th><th>BAL</th><th>Histology</th><th>Steroid response</th></tr></thead><tbody>${CMP.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+<h3>Current guidelines, reviews and ongoing trials</h3>
+<div class="links"><div><h4>Published guidelines</h4>${ul(LINKS.g)}</div><div><h4>Current review articles</h4>${ul(LINKS.r)}</div><div><h4>Ongoing trials</h4>${ul(LINKS.t)}</div></div>`;
+
+
+/* ---------- Diagnostic approach page ---------- */
+const ST=['1 · Presentation: time frame and signs','2 · Most suggestive imaging','3 · BAL','4 · Confirm','5 · Treatment'];
+const LN=[
+{n:'ARDS',id:'ards',c:'#1d2bd8',s:['<b>Hours to ≤7 days</b> after a known insult: pneumonia, sepsis, aspiration, trauma, transfusion, pancreatitis. Fever and shock come from the precipitant.',
+'Bilateral opacities with a <b>gravity-dependent gradient</b>: anterior ground glass, dorsal consolidation with air bronchograms. Diffuse or focal. LUS: B-lines with pleural irregularity and subpleural consolidation.',
+'<b>Neutrophilic</b>; cultures or PCR often identify the pathogen. No eosinophilia; returns not progressively bloody.',
+'Berlin or Global definition met; echo shows hypoxemia is not mainly cardiogenic; precipitant identified.',
+'Treat the cause. LTVV 6 mL/kg PBW, Pplat ≤30; conservative fluids after shock; prone if P/F &lt;150; higher PEEP if moderate–severe; selective NMB; VV-ECMO if refractory. Corticosteroids: conditional (ATS and SCCM 2024).']},
+{n:'DAH',id:'dah',c:'#a3260f',s:['<b>Hours to days.</b> Hemoptysis (absent in up to a third), <b>Hb drop</b>, AKI with hematuria, sinus or skin vasculitis, coagulopathy or anticoagulants, HSCT, cocaine.',
+'Diffuse or <b>central</b> ground glass and consolidation with <b>subpleural sparing</b>; crazy paving after 2–3 days; centrilobular nodules in capillaritis.',
+'<b>Progressively bloodier</b> serial aliquots; siderophages &gt;20% (after 48–72 h).',
+'ANCA (MPO/PR3), anti-GBM, ANA/dsDNA, C3/C4, aPL, UA with microscopy, creatinine, coagulation; kidney or skin biopsy if feasible.',
+'Supportive care; reverse coagulopathy. Capillaritis: pulse MP + RTX or CYC (KDIGO 2024); consider PLEX if hypoxemic. Anti-GBM: PLEX + CYC + GC.']},
+{n:'AEP',id:'aep',c:'#7a3fb0',s:['<b>Under 1 month</b> (usually days). Young, febrile, <b>new or resumed smoking or vaping</b>, new drug or inhalational exposure; no asthma.',
+'Ground glass + <b>smooth septal thickening</b> + <b>small bilateral effusions</b> ± consolidation.',
+'<b>Eosinophils &gt;25%</b> (often 40–60%). Blood eosinophils may be normal at onset.',
+'Exclude infection, drugs (DRESS), parasites (Strongyloides), fungi (ABPA), EGPA (ANCA), HES.',
+'MP 60–125 mg IV q6h until better, then prednisone taper; <b>2 weeks in total</b>. Stop the trigger. Ivermectin first if there is Strongyloides risk.']},
+{n:'AIP',id:'aip',c:'#4a5568',s:['<b>1–3-week viral-like prodrome</b>, then rapid respiratory failure. No precipitant and no prior lung disease.',
+'Same as ARDS: diffuse ground glass + dependent consolidation; <b>traction bronchiectasis</b> in the organizing phase.',
+'Nonspecific, often neutrophilic; <b>microbiology negative</b>; no eosinophilia; returns not bloody.',
+'Diagnosis of exclusion: full infection work-up, CTD and myositis serologies, drug history, prior imaging; biopsy shows DAD.',
+'Supportive ARDS care. High-dose steroids are commonly used but unproven. Early transplant referral if eligible; goals-of-care discussion.']},
+{n:'AE-IPF',id:'aeipf',c:'#0b6b4f',s:['<b>Under 1 month</b> of worsening in <b>known or occult fibrotic ILD</b>; velcro crackles, clubbing; sometimes after infection, surgery or bronchoscopy.',
+'<b>New</b> bilateral ground glass or consolidation <b>superimposed on UIP</b> (basal subpleural honeycombing, traction bronchiectasis).',
+'Nonspecific; done mainly to exclude infection, and only if it will change management (bronchoscopy can trigger AE).',
+'IWG 2016 criteria; CTPA (PE), echo and BNP (HF); viral PCR and cultures.',
+'Supportive care; continue antifibrotics; steroids (weak recommendation); <b>avoid CYC</b> (EXAFIP). MV or ECMO only as a bridge or for a reversible trigger.']},
+{n:'COP',id:'cop',c:'#b06a00',s:['<b>Weeks to months.</b> Flu-like illness, cough, weight loss, <b>failed antibiotic courses</b>. Rarely fulminant (AFOP).',
+'<b>Peripheral or peribronchovascular</b> patchy consolidation, <b>migratory</b>; <b>reversed halo</b>; perilobular pattern.',
+'<b>Lymphocytosis</b> (20–40%) with low CD4/CD8 and mixed cellularity; cultures negative.',
+'Exclude secondary OP (drugs, CTD, radiation, infection). TBB or cryobiopsy showing Masson bodies; exclude lymphoma and adenocarcinoma.',
+'Prednisone 0.75–1 mg/kg for 4–8 weeks, tapered over 6–12 months in total; pulse MP if severe. Relapses respond to re-escalation.']}];
+const GT=[
+{t:'Presentation: time frame and signs',o:[
+['DAH','Hours to days, with hemoptysis or a hemoglobin drop, kidney injury, vasculitic features, coagulopathy, recent HSCT or cocaine use.'],
+['COP','Weeks to months of flu-like illness, cough and weight loss that persist despite one or more antibiotic courses.'],
+['ARDS','Onset within 7 days of a clear insult: pneumonia, sepsis, aspiration, trauma, transfusion or pancreatitis.'],
+['AE-IPF','Less than a month of worsening in a patient with known or suspected fibrotic ILD (velcro crackles, clubbing).'],
+['AEP','Less than a month of fever and hypoxemia in a young patient after new or resumed smoking or vaping, or a new drug.'],
+['AIP','A 1–3-week viral-like prodrome, then rapid respiratory failure with no precipitant and no prior lung disease.']]},
+{t:'Most suggestive imaging',o:[
+['AEP','Ground glass with smooth interlobular septal thickening and small bilateral pleural effusions.'],
+['ARDS','Bilateral opacities with a gravity-dependent gradient: anterior ground glass, dorsal consolidation with air bronchograms.'],
+['COP','Peripheral or peribronchovascular patchy consolidation that migrates between scans, or a reversed-halo sign.'],
+['DAH','Central ground glass and consolidation with subpleural sparing, or crazy paving after a few days.'],
+['AIP','Diffuse ARDS-like ground glass with dependent consolidation and early traction bronchiectasis, without a precipitant.'],
+['AE-IPF','New bilateral ground glass or consolidation on a background of basal subpleural honeycombing.']]},
+{t:'Bronchoalveolar lavage',o:[
+['COP','Lymphocytosis (about 20–40%) with a low CD4/CD8 ratio and mixed cellularity; cultures negative.'],
+['DAH','Each serial aliquot returns bloodier, and siderophages exceed 20% of macrophages.'],
+['AE-IPF','Bronchoscopy deferred because of underlying fibrosis, or nonspecific BAL with negative microbiology.'],
+['ARDS','Neutrophil-predominant BAL with an organism on culture or PCR.'],
+['AIP','Nonspecific, often neutrophilic BAL with negative microbiology and no eosinophilia or blood.'],
+['AEP','Eosinophils above 25% of BAL cells.']]}];
+const GW=[1,1,1.5];
+const approach=`<section class="page" id="p-approach" aria-labelledby="h-approach"><h2 id="h-approach">Diagnostic approach</h2>
+<p class="lede">One pathway for all six entities: start from the presentation (time frame and signs), narrow with the most suggestive imaging, then BAL, then branch to the confirmatory work-up and treatment.</p>
+<div class="start"><b>Entry point:</b> acute hypoxemia (P/F ≤300 or S/F ≤315) with bilateral opacities. First exclude a hydrostatic cause (echo, BNP, LUS, fluid balance) and other look-alikes (effusion, atelectasis, PE on CTPA).</div>
+<div class="down" aria-hidden="true">↓</div>
+<p class="small" style="margin:18px 0 6px">Tick every sentence that fits your patient in each of the three gates (one or more per gate). When all three gates have an answer, the tool jumps to the most likely entity.</p>
+<div class="gates" id="gates">${GT.map((g,gi)=>`<fieldset class="gq" data-g="${gi}"><legend><span class="gn">${gi+1}</span>${g.t}<span class="gs" aria-live="polite"></span></legend>${g.o.map(o=>`<label><input type="checkbox" data-e="${o[0]}" data-g="${gi}"><span>${o[1]}</span></label>`).join('')}</fieldset>`).join('')}</div>
+<div class="res" id="res" aria-live="polite"><p class="small">Answer gates 1–3 to see the most likely entity.</p></div>
+<div class="gate" style="margin-top:14px"><b>Gate 4 · Confirm, then treat</b>Serology, exclusion of secondary causes and, rarely, biopsy (row 4 of the pathway below). Send all samples <i>before</i> high-dose steroids, then start them without delay.</div>
+<div class="down" aria-hidden="true">↓</div>
+<div class="lanes"><div class="lane hd"><div>Entity</div>${ST.map(s=>`<div>${s}</div>`).join('')}</div>
+${LN.map(l=>`<div class="lane" id="lane-${l.id}" style="--ec:${l.c}"><div class="ent">${l.n}<a href="#${l.id}">Open page →</a></div>${l.s.map((x,i)=>`<div data-s="${ST[i]}"${i===4?' class="tx"':''}>${x}</div>`).join('')}</div>`).join('')}</div>
+<div class="alert"><b>Overlap is common.</b> DAH can complicate ARDS, AE-IPF can be triggered by infection, and fulminant OP meets ARDS criteria. These cues raise or lower probability; none is pathognomonic alone. When the cues disagree, follow the BAL and the serology.</div></section>`;
+
+/* ---------- abbreviations ---------- */
+const AB={'AAV':'ANCA-associated vasculitis','ABPA':'allergic bronchopulmonary aspergillosis','ACR':'American College of Rheumatology','AE':'acute exacerbation','AE-IPF':'acute exacerbation of idiopathic pulmonary fibrosis','AEP':'acute eosinophilic pneumonia','AFB':'acid-fast bacilli','AFOP':'acute fibrinous and organizing pneumonia','AIP':'acute interstitial pneumonia','AKI':'acute kidney injury','ALAT':'Latin American Thoracic Association','ANA':'antinuclear antibody','ANCA':'antineutrophil cytoplasmic antibody','APRV':'airway pressure release ventilation','APS':'antiphospholipid syndrome','aPL':'antiphospholipid antibodies','ARDS':'acute respiratory distress syndrome','ATS':'American Thoracic Society','BAL':'bronchoalveolar lavage','BNP':'B-type natriuretic peptide','CBC':'complete blood count','CCP':'cyclic citrullinated peptide','CD4/CD8':'helper/cytotoxic T-cell ratio','CK':'creatine kinase','CMV':'cytomegalovirus','COP':'cryptogenic organizing pneumonia','CPAP':'continuous positive airway pressure','CRP':'C-reactive protein','CT':'computed tomography','CTD':'connective tissue disease','CTPA':'CT pulmonary angiography','CV':'cardiovascular','CXR':'chest radiograph','CYC':'cyclophosphamide','DAD':'diffuse alveolar damage','DAH':'diffuse alveolar hemorrhage','DOI':'digital object identifier','DRESS':'drug reaction with eosinophilia and systemic symptoms','ECCO₂R':'extracorporeal CO₂ removal','ECMO':'extracorporeal membrane oxygenation','EGPA':'eosinophilic granulomatosis with polyangiitis','ENA':'extractable nuclear antigens','EP':'eosinophilic pneumonia','ERS':'European Respiratory Society','ESICM':'European Society of Intensive Care Medicine','ESR':'erythrocyte sedimentation rate','FiO₂':'fraction of inspired oxygen','GBM':'glomerular basement membrane','GC':'glucocorticoids','GPA':'granulomatosis with polyangiitis','H&E':'hematoxylin and eosin stain','Hb':'hemoglobin','HES':'hypereosinophilic syndrome','HF':'heart failure','HFNO':'high-flow nasal oxygen','HFOV':'high-frequency oscillatory ventilation','HIV':'human immunodeficiency virus','HP':'hypersensitivity pneumonitis','HRCT':'high-resolution CT','HSCT':'hematopoietic stem cell transplantation','ICU':'intensive care unit','ILD':'interstitial lung disease','INR':'international normalized ratio','IPF':'idiopathic pulmonary fibrosis','IV':'intravenous','IWG':'International Working Group','JRS':'Japanese Respiratory Society','KDIGO':'Kidney Disease: Improving Global Outcomes','LA':'left atrial','LTVV':'low-tidal-volume ventilation','LUS':'lung ultrasound','MP':'methylprednisolone','MPA':'microscopic polyangiitis','MPO':'myeloperoxidase','MV':'mechanical ventilation','NIV':'noninvasive ventilation','NMB':'neuromuscular blockade','O&P':'ova and parasites','OP':'organizing pneumonia','P/F':'PaO₂/FiO₂ ratio','PaO₂':'arterial partial pressure of oxygen','PBW':'predicted body weight','PCR':'polymerase chain reaction','PE':'pulmonary embolism','PEEP':'positive end-expiratory pressure','PLEX':'plasma exchange','Pplat':'plateau pressure','PPV':'positive-pressure ventilation','PR3':'proteinase 3','RA':'rheumatoid arthritis','RBC':'red blood cell','RCT':'randomized controlled trial','RF':'rheumatoid factor','RT':'radiotherapy','RTX':'rituximab','S/F':'SpO₂/FiO₂ ratio','SCCM':'Society of Critical Care Medicine','SCr':'serum creatinine','SLE':'systemic lupus erythematosus','SpO₂':'peripheral oxygen saturation','TBB':'transbronchial biopsy','UA':'urinalysis','UIP':'usual interstitial pneumonia','VF':'Vasculitis Foundation','VTE':'venous thromboembolism','VV-ECMO':'venovenous ECMO','dsDNA':'double-stranded DNA','C3/C4':'complement components 3 and 4','AHRF':'acute hypoxemic respiratory failure','IIP':'idiopathic interstitial pneumonia','PPF':'progressive pulmonary fibrosis','RV':'right ventricle','Sn':'sensitivity','Sp':'specificity','+LR':'positive likelihood ratio','−LR':'negative likelihood ratio','PPV':'positive predictive value','AUROC':'area under the ROC curve','CI':'confidence interval','Crs':'respiratory-system compliance','ΔP':'driving pressure (Pplat − PEEP)','OI':'oxygenation index','OSI':'oxygen saturation index','VR':'ventilatory ratio','PaCO₂':'arterial partial pressure of CO₂','LIS':'Lung Injury Score (Murray)','LIPS':'Lung Injury Prediction Score','Vt':'tidal volume','IIF':'indirect immunofluorescence','FEIA':'fluorescence enzyme immunoassay','ELISA':'enzyme-linked immunosorbent assay','IgG':'immunoglobulin G','IgM':'immunoglobulin M','MDA5':'melanoma differentiation-associated gene 5','RP-ILD':'rapidly progressive ILD','DM':'dermatomyositis','GBM':'glomerular basement membrane','HCV':'hepatitis C virus','PTU':'propylthiouracil','ED':'emergency department','NEJM':'New England Journal of Medicine','EOLIA':'ECMO to Rescue Lung Injury in Severe ARDS trial','CESAR':'Conventional ventilation or ECMO for Severe Adult Respiratory failure trial','ARDSNet':'ARDS Network','NTD':'neglected tropical diseases','HEp-2':'human epithelial type 2 cells','MSA':'myositis-specific antibodies','MAA':'myositis-associated antibodies','MCTD':'mixed connective tissue disease','SSc':'systemic sclerosis','LIP':'lymphocytic interstitial pneumonia','NSIP':'nonspecific interstitial pneumonia','PAH':'pulmonary arterial hypertension','RNP':'ribonucleoprotein','SSA':'Sjögren syndrome antigen A (Ro)','SSB':'Sjögren syndrome antigen B (La)','β2GPI':'beta-2 glycoprotein I','EULAR':'European Alliance of Associations for Rheumatology','IIM':'idiopathic inflammatory myopathy','n/r':'not reported','ASyS':'antisynthetase syndrome'};
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&');
+function addAbbr(sec){const t=sec.textContent;const keys=Object.keys(AB).filter(k=>new RegExp('(?<![A-Za-z0-9])'+esc(k)+'(?![A-Za-z0-9])').test(t)).sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'}));
+ if(!keys.length)return;sec.insertAdjacentHTML('beforeend',`<h3>Abbreviations</h3><dl class="abbr">${keys.map(k=>`<div><dt>${k}</dt><dd>${AB[k]}</dd></div>`).join('')}</dl>`)}
+
+
+/* ---------- Calculators & tests page ---------- */
+const CALCS=[
+{id:'pbw',t:'Predicted body weight and tidal volume',f:[['sex','Sex','sel',['Male','Female']],['ht','Height (cm)','num',175]],
+ run:v=>{const pbw=(v.sex==='Female'?45.5:50)+0.91*(v.ht-152.4);if(!(pbw>0))return'';return`<span class="big">${pbw.toFixed(1)} kg</span>PBW<span class="flag okf">Vt 4 mL/kg = ${Math.round(pbw*4)} mL · 6 mL/kg = ${Math.round(pbw*6)} mL · 8 mL/kg = ${Math.round(pbw*8)} mL</span>`},
+ use:'At intubation and every ventilator check in ARDS or at risk of it. Set Vt to 6 mL/kg PBW (range 4–8) with Pplat ≤30 cmH₂O.',
+ lim:'Uses height, not actual weight; measure height, don’t estimate it. Recent data suggest the formulas may overestimate lung size in older, shorter, female or non-White patients, giving more injurious ventilation (NEJM 2026 review).',
+ acc:'Not a diagnostic test (no Sn/Sp). The 6 mL/kg strategy cut mortality by 9 percentage points vs 12 mL/kg (ARDSNet).'},
+{id:'ox',t:'Oxygenation: P/F, S/F and severity',f:[['pao2','PaO₂ (mmHg)','num',70],['spo2','SpO₂ (%)','num',92],['fio2','FiO₂ (%)','num',60],['peep','PEEP / CPAP (cmH₂O)','num',10]],
+ run:v=>{const f=v.fio2/100;if(!(f>=.21&&f<=1))return'Enter FiO₂ between 21 and 100%.';const pf=v.pao2/f,sf=v.spo2/f;let o='';
+  if(v.pao2>0){const s=pf<=100?'severe':pf<=200?'moderate':pf<=300?'mild':'not ARDS range';o+=`<span class="big">P/F ${Math.round(pf)}</span>Berlin: ${s}`}
+  if(v.spo2>0){o+=v.spo2<=97?`<span class="flag okf">S/F ${Math.round(sf)} → Global (intubated): ${sf<=148?'severe':sf<=235?'moderate':sf<=315?'mild':'above ARDS threshold'}</span>`:`<span class="flag">SpO₂ &gt;97%: S/F is not valid. Lower FiO₂ or use PaO₂.</span>`}
+  if(v.peep<5)o+=`<span class="flag">PEEP/CPAP &lt;5 cmH₂O: Berlin severity grading needs PEEP ≥5 (Global: HFNO ≥30 L/min also qualifies).</span>`;return o},
+ use:'To meet the oxygenation criterion and grade ARDS severity; S/F when no arterial gas is available (Global definition) or for continuous monitoring.',
+ lim:'P/F varies with FiO₂ and PEEP, so record both. S/F is unreliable above SpO₂ 97% and with poor perfusion, dyshemoglobinemia or dark skin pigmentation (pulse-oximeter bias). Berlin severity predicts mortality only modestly.',
+ acc:'In ventilated patients (Bass et al., Crit Care 2015): S/F ≤315 detected P/F ≤300 with Sn 83%, Sp 50% (very wide CI); S/F ≤235 detected P/F ≤200 with Sn 70%, Sp 90%. Rice 2007 derived the 315 and 235 thresholds.'},
+{id:'mech',t:'Driving pressure and compliance',f:[['vt','Tidal volume (mL)','num',420],['pplat','Plateau pressure (cmH₂O)','num',26],['peep2','PEEP (cmH₂O)','num',10]],
+ run:v=>{const dp=v.pplat-v.peep2;if(!(dp>0))return'Pplat must exceed PEEP.';const c=v.vt/dp;let o=`<span class="big">ΔP ${dp} cmH₂O</span>Crs ${c.toFixed(0)} mL/cmH₂O`;
+  if(dp>15)o+=`<span class="flag">ΔP &gt;15: associated with higher mortality; consider lower Vt or re-titrate PEEP.</span>`;else o+=`<span class="flag okf">ΔP ≤15 cmH₂O.</span>`;if(v.pplat>30)o+=`<span class="flag">Pplat &gt;30 cmH₂O: above the lung-protective limit.</span>`;return o},
+ use:'At every ventilator check in passive patients. Measure Pplat with a 0.5–1 s end-inspiratory hold.',
+ lim:'Valid only without patient effort; active breathing underestimates the true transpulmonary stress. Chest-wall stiffness (obesity, abdominal hypertension) inflates both values; esophageal pressure separates lung from chest wall. No prospective trial has yet shown benefit from targeting ΔP (PRACTICAL ongoing).',
+ acc:'Prognostic, not diagnostic. In a pooled analysis of ARDS trials (Amato, NEJM 2015), ΔP was the ventilation variable most strongly associated with survival.'},
+{id:'oi',t:'Oxygenation index (OI / OSI)',f:[['fio2b','FiO₂ (%)','num',60],['mpaw','Mean airway pressure (cmH₂O)','num',18],['pao2b','PaO₂ (mmHg)','num',70],['spo2b','SpO₂ (%, for OSI)','num',92]],
+ run:v=>{let o='';if(v.pao2b>0)o+=`<span class="big">OI ${(v.fio2b*v.mpaw/v.pao2b).toFixed(1)}</span>`;if(v.spo2b>0&&v.spo2b<=97)o+=`<span class="flag okf">OSI ${(v.fio2b*v.mpaw/v.spo2b).toFixed(1)}</span>`;return o||'Enter PaO₂ or SpO₂.'},
+ use:'To track oxygenation while accounting for how much airway pressure is applied, e.g. during PEEP titration, proning or ECMO evaluation. Standard in pediatric ARDS severity grading.',
+ lim:'Mean airway pressure must be read from the ventilator. Adult severity cut-offs are not standardized.',
+ acc:'Not a diagnostic test; no Sn/Sp.'},
+{id:'vr',t:'Ventilatory ratio (dead-space surrogate)',f:[['ve','Minute ventilation (L/min)','num',10],['paco2','PaCO₂ (mmHg)','num',50],['pbw2','PBW (kg)','num',70]],
+ run:v=>{const r=(v.ve*1000*v.paco2)/(v.pbw2*100*37.5);if(!(r>0))return'';return`<span class="big">VR ${r.toFixed(2)}</span>${r>2?'<span class="flag">VR &gt;2: high dead space / impaired CO₂ clearance.</span>':'<span class="flag okf">Normal is about 1.</span>'}`},
+ use:'Bedside estimate of dead space and ventilation efficiency in ventilated ARDS. Use the PBW from the first calculator.',
+ lim:'Affected by CO₂ production (fever, overfeeding) and by intrinsic PEEP. A surrogate, not a measured dead-space fraction.',
+ acc:'Prognostic: higher VR is independently associated with mortality in ARDS (Sinha et al., 2019). No Sn/Sp.'},
+{id:'lis',t:'Murray Lung Injury Score',f:[['q','CXR quadrants with opacity (0–4)','num',4],['pf2','P/F (mmHg)','num',90],['pe3','PEEP (cmH₂O)','num',14],['cr','Compliance (mL/cmH₂O)','num',25]],
+ run:v=>{const a=Math.min(4,Math.max(0,Math.round(v.q)));const b=v.pf2>=300?0:v.pf2>=225?1:v.pf2>=175?2:v.pf2>=100?3:4;const c=v.pe3<=5?0:v.pe3<=8?1:v.pe3<=11?2:v.pe3<=14?3:4;const d=v.cr>=80?0:v.cr>=60?1:v.cr>=40?2:v.cr>=20?3:4;const s=(a+b+c+d)/4;
+  return`<span class="big">LIS ${s.toFixed(2)}</span>(${a}+${b}+${c}+${d})/4<span class="flag${s>=3?'':' okf'}">${s>=3?'≥3: severe lung injury, the CESAR threshold for ECMO-centre referral.':s>2.5?'>2.5: severe lung injury.':s>0?'0.1–2.5: mild-to-moderate lung injury.':'No lung injury.'}</span>`},
+ use:'To quantify severity and support ECMO-centre referral (CESAR used LIS ≥3 or uncompensated hypercapnia with pH &lt;7.20).',
+ lim:'CXR quadrant scoring is subjective; components are averaged with equal weight; has largely been replaced by Berlin severity for diagnosis.',
+ acc:'Not a diagnostic test; no Sn/Sp.'},
+{id:'eolia',t:'VV-ECMO screen (EOLIA entry criteria)',f:[['c1','P/F <50 for >3 h','chk'],['c2','P/F <80 for >6 h','chk'],['c3','pH <7.25 with PaCO₂ ≥60 mmHg for >6 h','chk'],['opt','Already optimized: FiO₂ ≥80%, Vt 6 mL/kg, PEEP ≥10, proning and NMB considered','chk']],
+ run:v=>{const any=v.c1||v.c2||v.c3;return any?(v.opt?'<span class="big">Meets EOLIA criteria</span><span class="flag">Contact the ECMO centre now (ATS 2024 conditional; ESICM 2023 recommends in selected severe ARDS).</span>':'<span class="big">Criterion met</span><span class="flag">Optimize first: proning, PEEP, NMB; reassess.</span>'):'<span class="flag okf">No EOLIA criterion ticked.</span>'},
+ use:'Severe ARDS on optimized ventilation, to decide on a timely call to an ECMO centre.',
+ lim:'Trial entry criteria, not a mandate. Exclusions include more than 7 days on mechanical ventilation, irreversible comorbidity and contraindication to anticoagulation; outcomes depend on centre volume.',
+ acc:'Not a diagnostic test; no Sn/Sp.'}];
+
+/* sn/sp as [low,high] in % */
+const TESTS=[
+['S/F ≤315','P/F ≤300 (oxygenation criterion)','No arterial gas available; Global definition',[83,83],[50,50],'Very wide CI (Sp 1–99%); invalid if SpO₂ >97%','Bass, Crit Care 2015','https://doi.org/10.1186/s13054-015-0995-5'],
+['S/F ≤235','P/F ≤200 (moderate–severe)','Grading severity without a gas',[70,70],[90,90],'Small single-centre ventilated cohort','Bass, Crit Care 2015','https://doi.org/10.1186/s13054-015-0995-5'],
+['LUS: bilateral interstitial syndrome (≥3 fields)','Radiographic ARDS criterion','Global definition when CXR/CT is unavailable',[80,80],[62,62],'Operator-dependent; cannot separate ARDS from cardiogenic edema on B-lines alone','Bass, Crit Care 2015','https://doi.org/10.1186/s13054-015-0995-5'],
+['LUS: pleural-line abnormalities','ARDS vs cardiogenic edema','Bilateral B-lines and the cause is uncertain',[100,100],[75,75],'58 patients, single centre; spared areas (100% vs 0%) are even more discriminating but unvalidated','Copetti, Cardiovasc Ultrasound 2008','https://pubmed.ncbi.nlm.nih.gov/18442425/'],
+['BNP <100 pg/mL','ARDS (vs cardiogenic edema)','Supporting a noncardiogenic cause in the ICU',[27.3,27.3],[95.2,95.2],'Rises in sepsis, AKI and RV strain; poor sensitivity. Does not replace echo','Levitt, Crit Care 2008','https://doi.org/10.1186/cc6764'],
+['LIPS ≥4','Later ARDS in hospitalized at-risk patients','Screening for ARDS-prevention studies or bundles',[90.3,90.3],[30.9,30.9],'Low PPV (17%); weaker outside the ED derivation cohort (original AUROC 0.80)','Soto et al., hospitalized validation cohort','https://pmc.ncbi.nlm.nih.gov/articles/PMC5431079'],
+['BAL siderophages ≥20%','DAH','Suspected DAH with bilateral opacities',[92,92],[100,100],'Need about 36–72 h to appear; single small cohort; positive in any alveolar bleeding','Redalyc cohort (Perls stain), n=90','https://www.redalyc.org/journal/535/53574785004/53574785004.pdf'],
+['BAL eosinophils >25%','AEP','Febrile hypoxemia with bilateral opacities, recent smoking change',null,null,'Part of the diagnostic criteria, so accuracy cannot be estimated independently; also high in CEP, EGPA, drugs, parasites','Philit criteria; Rhee, ERJ 2013','https://doi.org/10.1183/09031936.00221811'],
+['PR3-ANCA (immunoassay)','GPA/MPA (AAV)','DAH or pulmonary-renal syndrome',[79.8,86.6],[96.8,98.3],'Range across assay platforms; false positives with infection (endocarditis), drugs, cocaine-levamisole','Guchelaar, Autoimmun Rev 2021','https://pubmed.ncbi.nlm.nih.gov/33197574'],
+['MPO-ANCA (immunoassay)','AAV (mainly MPA)','DAH or pulmonary-renal syndrome',[58.1,58.1],[95.6,95.6],'Lower sensitivity; drug-induced (hydralazine, PTU) positives','Guchelaar, Autoimmun Rev 2021','https://pubmed.ncbi.nlm.nih.gov/33197574'],
+['c-ANCA (IIF)','AAV','Only if immunoassay is unavailable',[75.2,75.2],[98.4,98.4],'2017 consensus: screen with PR3/MPO immunoassay, not IIF','Guchelaar, Autoimmun Rev 2021','https://pubmed.ncbi.nlm.nih.gov/33197574'],
+['Anti-GBM (chemiluminescence)','Anti-GBM disease','DAH with AKI or active sediment, urgently',[95.6,95.6],[99.6,99.6],'Rare seronegative disease; about a third of patients are double-positive with ANCA','QUANTA Flash GBM study','https://www.pubmed.gov/21562146/'],
+['ANA ≥1:80 (HEp-2 IIF)','SLE','DAH or ILD with systemic features',[97.9,97.9],[19.4,19.4],'Excellent rule-out, poor rule-in; Sp measured against SLE-mimicking diseases','Leuchten 2018 (Sn); Aringer cohort (Sp)','https://ard.bmj.com/content/82/8/e193.full.pdf'],
+['Anti-dsDNA IgG','SLE','After a positive ANA',[75,75],[93,93],'Sensitivity varies widely by assay; FEIA pooled Sp 94.7%','Single-centre study; Autoimmun Rev 2021 meta (Sp)','https://pmc.ncbi.nlm.nih.gov/articles/PMC6180986/table/tab5'],
+['Low C3 and/or C4','SLE','Supporting active lupus',[81,81],[59,59],'Nonspecific; also low in sepsis, cryoglobulinemia and liver disease','Single-centre study','https://pmc.ncbi.nlm.nih.gov/articles/PMC6180986/table/tab5'],
+['Anti-CCP','RA (RA-ILD, RA-associated OP)','OP or fibrotic ILD with arthritis',[67,67],[95,95],'Lower sensitivity in early RA (57%)','Nishimura, Ann Intern Med 2007','https://www.pubmed.gov/17548411/'],
+['IgM rheumatoid factor','RA','Screening alongside anti-CCP',[69,69],[85,85],'Positive in Sjögren, HCV, endocarditis and older age','Nishimura, Ann Intern Med 2007','https://www.pubmed.gov/17548411/'],
+['Anti-MDA5','RP-ILD in dermatomyositis','Rapidly progressive ILD with skin signs or amyopathic DM (an AIP and ARDS mimic)',[83,83],[86,86],'Pooled from mostly Asian cohorts; titres vary by platform','Li, Oncotarget 2017','https://doi.org/10.18632/oncotarget.19050'],
+['Strongyloides IgG ELISA','Strongyloides infection','Before high-dose steroids if any exposure risk',[92.3,92.3],[97.4,97.4],'Sp falls to about 63–77% with other helminths; reduced Sn when immunosuppressed. Treat empirically if steroids are urgent','Bisoffi, PLoS NTD 2014','https://pubmed.ncbi.nlm.nih.gov/24427320/']];
+const pct=a=>a?(a[0]===a[1]?a[0]+'%':a[0]+'–'+a[1]+'%'):'—';
+const lr=(sn,sp,pos)=>{if(!sn)return'—';const f=(s,p)=>pos?(p>=100?Infinity:s/(100-p)):(100-s)/p;const v=[f(sn[0],sp[0]),f(sn[1],sp[1])].sort((a,b)=>a-b).map(x=>x===Infinity?'∞':x===0?'0':x<1?x.toFixed(2):x.toFixed(1));return v[0]===v[1]?v[0]:v[0]+'–'+v[1]};
+const field=(c,x)=>x[2]==='sel'?`<label>${x[1]}<select data-k="${x[0]}">${x[3].map(o=>`<option>${o}</option>`).join('')}</select></label>`:x[2]==='chk'?`<label style="flex-direction:row;align-items:flex-start;gap:8px;grid-column:1/-1;color:var(--ink);font-weight:500"><input type="checkbox" data-k="${x[0]}" style="width:20px;min-height:20px;margin-top:2px;accent-color:var(--acc)">${x[1]}</label>`:`<label>${x[1]}<input type="number" inputmode="decimal" step="any" data-k="${x[0]}" value="${x[3]}"></label>`;
+const calcPage=`<section class="page" id="p-calc" aria-labelledby="h-calc"><h2 id="h-calc">ARDS calculators and tests</h2>
+<p class="lede">Bedside calculators for ventilated patients and the serologic and other tests used to separate ARDS from its mimics. Each entry gives when to use it, its limitations and its published accuracy. Likelihood ratios are calculated from the cited sensitivity and specificity.</p>
+<h3>Calculators</h3><div class="cgrid">${CALCS.map(c=>`<div class="calc" data-c="${c.id}"><h4>${c.t}</h4><div class="fields">${c.f.map(x=>field(c,x)).join('')}</div><div class="out" aria-live="polite"></div><dl class="meta"><dt>When to use</dt><dd>${c.use}</dd><dt>Limitations</dt><dd>${c.lim}</dd><dt>Accuracy</dt><dd>${c.acc}</dd></dl></div>`).join('')}</div>
+<h3>Diagnostic tests: accuracy and likelihood ratios</h3>
+<p class="small">+LR = Sn ÷ (1 − Sp); −LR = (1 − Sn) ÷ Sp. Rule of thumb: +LR above 10 or −LR below 0.1 shifts probability a lot; 2–5 or 0.2–0.5 only modestly. Figures depend on assay, threshold and population, so check your laboratory’s own cut-offs.</p>
+<div class="scroll"><table class="stack tests"><thead><tr><th>Test</th><th>Target condition</th><th>When to use</th><th>Sn</th><th>Sp</th><th>+LR</th><th>−LR</th><th>Limitations</th><th>Source</th></tr></thead><tbody>
+${TESTS.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td class="n">${pct(t[3])}</td><td class="n">${pct(t[4])}</td><td class="n">${lr(t[3],t[4],1)}</td><td class="n">${lr(t[3],t[4],0)}</td><td>${t[5]}</td><td><a href="${t[7]}" target="_blank" rel="noopener">${t[6]}</a></td></tr>`).join('')}</tbody></table></div>
+<h3>Post-test probability</h3>
+<div class="bayes"><div><label class="small" for="bt">Test</label><select id="bt">${TESTS.map((t,i)=>t[3]?`<option value="${i}">${t[0]} → ${t[1]}</option>`:'').join('')}</select>
+<p style="margin:14px 0 4px"><label for="bp">Pre-test probability: <b id="bpv">20%</b></label></p><input type="range" id="bp" min="1" max="99" value="20"><p class="small">Your clinical estimate before the result, e.g. from the gates on the Diagnostic approach page. Ranges use the midpoint of the published Sn and Sp.</p></div>
+<div class="post"><div>If positive<b id="ppos">—</b></div><div>If negative<b id="pneg">—</b></div></div></div>
+<div class="alert">Echocardiography, CT pattern and BAL cell counts have no single pooled Sn/Sp for these comparisons; interpret them with the clinical picture. A negative serology never excludes treatment when the presentation is fulminant.</div></section>`;
+
+/* ---------- Serology guide ---------- */
+/* T: id -> [name, Sn[lo,hi]|null, Sp[lo,hi]|null, comment, source, url] */
+const ST_T={
+ana:['ANA by HEp-2 IIF (≥1:80)',[97.9,97.9],[19.4,19.4],'For SLE: a negative result nearly rules SLE out; a positive one proves little. Ask the lab to report the pattern (homogeneous, speckled, nucleolar, centromere, <b>cytoplasmic</b>).','Leuchten 2018; Aringer cohort','https://ard.bmj.com/content/82/8/e193.full.pdf'],
+cyto:['Anti-cytoplasmic staining on HEp-2 IIF',[72,72],[89,89],'Screen for antisynthetase antibodies. <b>ANA was positive in only 50% of antisynthetase patients</b>, so a negative ANA does not exclude myositis-ILD.','Aggarwal, J Rheumatol 2016','https://www.jrheum.org/content/jrheum/early/2016/11/24/jrheum.160618.full-text.pdf'],
+pr3:['PR3-ANCA (immunoassay)',[79.8,86.6],[96.8,98.3],'Target: GPA/MPA. Order with MPO as the first-line ANCA screen (2017 consensus). False positives: endocarditis, drugs, cocaine-levamisole.','Guchelaar, Autoimmun Rev 2021','https://pubmed.ncbi.nlm.nih.gov/33197574'],
+mpo:['MPO-ANCA (immunoassay)',[58.1,58.1],[95.6,95.6],'Target: AAV, mainly MPA. High titres also occur in hydralazine-, PTU- or minocycline-induced vasculitis.','Guchelaar, Autoimmun Rev 2021','https://pubmed.ncbi.nlm.nih.gov/33197574'],
+mpoe:['MPO-ANCA in suspected EGPA',[30,35],null,'Only 30–35% of EGPA patients are MPO-positive, so a negative result does not exclude EGPA. Specificity for EGPA vs eosinophilic mimics is not established.','International EGPA ANCA consensus','https://lirias.kuleuven.be/3070742'],
+gbm:['Anti-GBM (chemiluminescence)',[95.6,95.6],[99.6,99.6],'STAT with ANCA in any DAH with kidney involvement; about a third of patients are double-positive.','QUANTA Flash GBM evaluation','https://www.pubmed.gov/21562146/'],
+dsdna:['Anti-dsDNA',[57,75],[93,97],'Target: SLE. Range across assays; also tracks lupus nephritis activity.','Review table; single-centre study','https://pmc.ncbi.nlm.nih.gov/articles/PMC1237162/table/t2'],
+sm:['Anti-Sm',[25.9,25.9],[99,99],'Target: SLE. Low sensitivity but near-diagnostic when positive; useful when anti-dsDNA is negative.','Clin Exp Rheumatol 2017','https://www.clinexprheumatol.org/abstract.asp?a=10916'],
+c3c4:['Low C3 and/or C4',[81,81],[59,59],'Target: active SLE. Also low in sepsis, cryoglobulinemia and liver disease.','Single-centre study','https://pmc.ncbi.nlm.nih.gov/articles/PMC6180986/table/tab5'],
+apl:['Antiphospholipid panel (lupus anticoagulant, anticardiolipin, anti-β2GPI)',null,null,'For APS-related DAH. Accuracy depends on persistence (repeat at ≥12 weeks) and on anticoagulant interference with the lupus-anticoagulant assay; no pooled Sn/Sp for this setting.','2023 ACR/EULAR APS criteria',pm('2023 ACR EULAR antiphospholipid syndrome classification criteria')],
+ccp:['Anti-CCP',[67,67],[95,95],'Target: RA (RA-ILD, RA-associated OP). The most specific RA marker.','Nishimura, Ann Intern Med 2007','https://www.pubmed.gov/17548411/'],
+rf:['IgM rheumatoid factor',[69,69],[85,85],'Target: RA. Also positive in Sjögren, HCV, endocarditis and older age.','Nishimura, Ann Intern Med 2007','https://www.pubmed.gov/17548411/'],
+msa:['Extended myositis panel (MSA/MAA line immunoassay, including Ro52)',[68.2,68.2],[94,94],'Target: inflammatory myopathy. Includes Jo-1, PL-7, PL-12, EJ, OJ, MDA5, Mi-2, TIF1γ, NXP2, SAE and Ro52. Non-Jo-1 synthetases are less reliably detected than Jo-1.','PMAT myositis study','https://pmc.ncbi.nlm.nih.gov/articles/PMC8699835'],
+jo1:['Anti-Jo-1 alone',[19.7,19.7],[100,100],'Target: inflammatory myopathy. Highly specific but misses most synthetase-ILD, so order the full panel.','PMAT myositis study','https://pmc.ncbi.nlm.nih.gov/articles/PMC8699835'],
+mda5:['Anti-MDA5',[83,83],[86,86],'Target: rapidly progressive ILD in dermatomyositis. An emergency: check ferritin and start combination immunosuppression early.','Li, Oncotarget 2017','https://doi.org/10.18632/oncotarget.19050'],
+ck:['CK and aldolase',null,null,'Normal in amyopathic DM and in many synthetase-ILD presentations, so a normal value does not exclude myositis-ILD.','—',''],
+scl70:['Anti-Scl-70 (topoisomerase I)',[34,34],[99.6,99.6],'Target: SSc, especially diffuse with ILD.','Spencer-Green, Am J Med 1997','https://pmc.ncbi.nlm.nih.gov/articles/PMC165038/table/T4'],
+aca:['Anti-centromere',[65,65],[99.9,99.9],'Target: limited cutaneous SSc (PAH risk; less ILD).','Review table','https://pmc.ncbi.nlm.nih.gov/articles/PMC1237162/table/t2'],
+rnap:['Anti-RNA polymerase III',[5.7,5.7],[100,100],'Target: diffuse SSc with renal-crisis risk. Prevalence varies widely by region (about 2–22%).','Line-blot study, Clin Rheumatol 2023','https://doi.org/10.1007/s10067-022-06487-3'],
+ssa:['Anti-Ro/SSA',[8,70],[87,87],'Target: Sjögren (also SLE, subacute cutaneous lupus). Ro52 alone is nonspecific but flags worse myositis-ILD.','Review table','https://pmc.ncbi.nlm.nih.gov/articles/PMC1237162/table/t2'],
+ssb:['Anti-La/SSB',[16,40],[94,94],'Target: Sjögren. Isolated SSB without SSA has little diagnostic value.','Review table','https://pmc.ncbi.nlm.nih.gov/articles/PMC1237162/table/t2'],
+rnp:['Anti-U1-RNP',null,null,'Target: MCTD. High titre is required by every MCTD criterion set (so Sn ≈100% by definition), but it is found in up to 30% of SLE: poor specificity alone.','MCTD criteria (Alarcón-Segovia, Kasukawa)','https://pubmed.ncbi.nlm.nih.gov/29796907/'],
+ua:['Urinalysis with microscopy + creatinine',null,null,'Dysmorphic RBCs or RBC casts signal glomerulonephritis (pulmonary-renal syndrome). Cheap, fast, repeat daily.','—',''],
+eos:['Blood eosinophils + total IgE',null,null,'Eosinophils above 1.5 × 10⁹/L, or above 10%, support EGPA or eosinophilic pneumonia. Steroids suppress them, so draw before dosing.','—','']};
+const BASE=['ana','pr3','mpo','ccp','rf','msa','ck','ua'];
+const DX={
+aav:{n:'ANCA vasculitis (GPA/MPA)',t:['pr3','mpo','ua','gbm'],w:'Order PR3 and MPO immunoassays the same day. Do not wait for results or a kidney biopsy before treating a rapidly deteriorating patient (KDIGO 2024).'},
+gbm:{n:'Anti-GBM disease',t:['gbm','pr3','mpo','ua'],w:'Pulmonary-renal syndrome, often in young men or smokers. Test ANCA too, because double positivity changes the prognosis.'},
+egpa:{n:'EGPA',t:['eos','mpoe','pr3','ua'],w:'Adult-onset asthma, nasal polyps and eosinophilia with vasculitic features (neuropathy, purpura, cardiac).'},
+sle:{n:'SLE',t:['ana','dsdna','sm','c3c4','apl','ua'],w:'Start with ANA: negative makes SLE very unlikely. If positive, add dsDNA, Sm and complement.'},
+aps:{n:'Antiphospholipid syndrome',t:['apl','ana'],w:'DAH with thrombosis or thrombocytopenia. Draw before starting anticoagulation if possible.'},
+asys:{n:'Antisynthetase / myositis-ILD',t:['msa','cyto','jo1','ck','ana'],w:'ILD with mechanic’s hands, arthritis, Raynaud or fever. ANA may be negative, so order the myositis panel.'},
+mda5:{n:'Anti-MDA5 dermatomyositis (RP-ILD)',t:['mda5','msa','ck'],w:'Rapidly progressive ILD with Gottron papules, skin ulcers or palmar papules; CK is often normal. Treat as an emergency.'},
+ra:{n:'Rheumatoid arthritis',t:['ccp','rf'],w:'Inflammatory hand arthritis with OP or fibrotic ILD; RA-ILD can precede joint disease.'},
+ssc:{n:'Systemic sclerosis',t:['ana','scl70','aca','rnap'],w:'Raynaud, puffy fingers, sclerodactyly, GERD. Ask for the ANA pattern (nucleolar or centromere).'},
+sjo:{n:'Sjögren disease',t:['ssa','ssb','ana','rf'],w:'Sicca, parotid swelling; lung disease is often LIP, OP or NSIP.'},
+mctd:{n:'Mixed connective tissue disease',t:['rnp','ana'],w:'Overlap of lupus, scleroderma and myositis features with puffy hands and Raynaud.'}};
+const SQ=[
+{g:'Tempo',type:'radio',o:[['t1','Hyperacute or acute: hours to days',{aav:2,gbm:2,sle:1,mda5:1,aps:1}],['t2','Subacute: weeks to a few months',{asys:2,mda5:2,egpa:1,aav:1,sle:1}],['t3','Chronic ILD with acute worsening',{ssc:2,ra:2,sjo:1,asys:1,mctd:1}]]},
+{g:'History and exposures',o:[['h1','Hemoptysis or a hemoglobin drop (suspected DAH)',{aav:3,gbm:3,sle:2,aps:1}],['h2','Adult-onset asthma, nasal polyps or blood eosinophilia',{egpa:4}],['h3','Recurrent thrombosis, pregnancy loss or livedo reticularis',{aps:4,sle:1}],['h4','Hydralazine, PTU, minocycline or levamisole-cut cocaine',{aav:2,sle:1}],['h5','Dry eyes and mouth or parotid swelling',{sjo:4}]]},
+{g:'Kidney and ENT',o:[['k1','AKI, hematuria or RBC casts',{aav:3,gbm:3,sle:2}],['k2','Chronic sinusitis, nasal crusting, otitis, saddle nose or cavitating nodules',{aav:4}]]},
+{g:'Skin, joints and muscle',o:[['s1','Palpable purpura or mononeuritis multiplex',{aav:2,egpa:2}],['s2','Malar rash, photosensitivity, oral ulcers, serositis or cytopenias',{sle:4,mctd:1}],['s3','Mechanic’s hands, hiker’s feet or fever with ILD',{asys:4}],['s4','Proximal weakness or a raised CK',{asys:3,mda5:1,mctd:1}],['s5','Gottron papules, heliotrope rash, skin ulcers or palmar papules',{mda5:4,asys:1}],['s6','Symmetric inflammatory hand arthritis',{ra:3,asys:1,sle:1,mctd:1}],['s7','Raynaud, puffy fingers or sclerodactyly',{ssc:3,mctd:3,asys:1}],['s8','Telangiectasia, digital ulcers, GERD or dysphagia',{ssc:3}]]}];
+const tr=id=>{const t=ST_T[id];const sn=t[1],sp=t[2];const v=(x,l)=>x?`<div class="n" data-l="${l}">${pct(x)}</div>`:`<div class="n na" data-l="${l}">n/r</div>`;const L=(pos,l)=>sn&&sp?`<div class="n" data-l="${l}">${lr(sn,sp,pos)}</div>`:`<div class="n na" data-l="${l}">—</div>`;
+ return`<div class="trow"><div><b>${t[0]}</b><span class="s">${t[3]}${t[5]?` <a href="${t[5]}" target="_blank" rel="noopener">${t[4]} ↗</a>`:''}</span></div>${v(sn,'Sn')}${v(sp,'Sp')}${L(1,'+LR')}${L(0,'−LR')}</div>`};
+const thd=`<div class="trow hd"><div>Test</div><div class="n">Sn</div><div class="n">Sp</div><div class="n">+LR</div><div class="n">−LR</div></div>`;
+const PN=Object.fromEntries(Object.keys(DX).map((k,i)=>[k,i+2]));
+const seroPage=`<section class="page" id="p-sero" aria-labelledby="h-sero"><h2 id="h-sero">Serology guide: vasculitis and CTD in ILD or ARDS</h2>
+<p class="lede">Which antibodies to order, and when. Step 1: tick the tempo and every clinical clue present. Step 2: the suspected diagnoses rank themselves. Step 3: the indicated tests appear, each with sensitivity, specificity and likelihood ratios in front of it.</p>
+<div class="alert"><b>Order order:</b> in suspected DAH or pulmonary-renal syndrome, send ANCA (PR3/MPO), anti-GBM, urinalysis and creatinine <i>the same day</i>, before steroids if possible, but never delay treatment for results. Send everything else on the same draw.</div>
+<div class="sg-step"><h4><span class="gn">1</span>Clinical history, signs and tempo</h4><div class="sg-body" id="sgq">${SQ.map((q,qi)=>`<div class="sg-grp">${q.g}</div><div class="sg-opts">${q.o.map(o=>`<label><input type="${q.type||'checkbox'}" name="sg${qi}" value="${o[0]}"><span>${o[1]}</span></label>`).join('')}</div>`).join('')}<p style="margin-top:12px"><button type="button" id="sgclr">Clear all</button></p></div></div>
+<div class="sg-step"><h4><span class="gn">2</span>Suspected diagnoses</h4><div class="sg-body"><p class="small" id="sgnote">Tick clues in step 1. Tap a diagnosis to jump to its test panel.</p><div class="dxs" id="sgdx"></div></div></div>
+<div class="sg-step"><h4><span class="gn">3</span>Indicated tests</h4><div class="sg-body">
+<div class="tcard" id="sgp-base"><h5><span class="pn">Panel 1</span>Baseline panel for any unexplained ILD or ARDS-like presentation</h5><p class="why">The ATS/ERS/JRS/ALAT IPF guideline recommends routine serologic screening for CTD in new ILD. The exact panel below reflects common expert practice; add anti-GBM if there is DAH or kidney involvement.</p>${thd}${BASE.map(tr).join('')}</div>
+<div id="sgtests"></div>
+<p class="small" style="margin-top:12px">n/r = not reported as a pooled value for this use. LRs are calculated from the cited Sn and Sp, with ranges where assays differ. Sensitivity and specificity depend on assay, titre cut-off and comparison group, so check your laboratory’s reference ranges. Use the post-test probability tool on the Calculators &amp; tests tab to apply these numbers to your patient.</p></div></div></section>`;
+/* ---------- render ---------- */
+const TABS=[P[0],{id:'approach',tab:'Diagnostic approach'},{id:'sero',tab:'Serology guide'},...P.slice(1),{id:'calc',tab:'Calculators & tests'}];
+document.getElementById('tabs').innerHTML=TABS.map(p=>`<a href="#${p.id}" data-id="${p.id}">${p.tab}</a>`).join('');
+document.getElementById('main').innerHTML=P.map(p=>`<section class="page" id="p-${p.id}" aria-labelledby="h-${p.id}">
+<h2 id="h-${p.id}">${p.title}</h2><p class="lede">${p.lede}</p>
+<h3>Synopsis</h3>${facts(p.facts)}<h3>Chest imaging and pathology</h3>${p.figs()}
+<h3>Diagnostic algorithm</h3>${flow(p.algo)}
+<h3>Treatment, by current guidance</h3>${p.rx}
+${p.extra==='ardsExtra'?ardsExtra:''}
+${p.refs?'<h3>Guidelines and references</h3>'+refs(p.refs):''}
+</section>`).join('');
+document.getElementById('p-ards').insertAdjacentHTML('afterend',approach);
+document.getElementById('p-approach').insertAdjacentHTML('afterend',seroPage);
+document.getElementById('main').insertAdjacentHTML('beforeend',calcPage);
+document.querySelectorAll('section.page').forEach(addAbbr);
+
+const FR=(()=>{try{return window.frameElement&&parent.document?window.frameElement:null}catch(e){return null}})();
+const HW=FR?parent:window;
+function show(want,user){const id=(want||(HW.location.hash||'#ards').slice(1));const ok=TABS.some(p=>p.id===id)?id:'ards';
+  document.querySelectorAll('section.page').forEach(s=>s.classList.toggle('on',s.id==='p-'+ok));
+  document.querySelectorAll('#tabs a').forEach(a=>a.toggleAttribute('aria-current',false)||a.dataset.id===ok&&a.setAttribute('aria-current','page'));
+  if(user){try{HW.history.replaceState(null,'','#'+ok)}catch(e){}if(FR)FR.scrollIntoView({block:'start'});else window.scrollTo({top:0})}}
+document.addEventListener('click',e=>{if(e.defaultPrevented)return;const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(TABS.some(t=>t.id===id)){e.preventDefault();show(id,true)}});
+HW.addEventListener('hashchange',()=>show());show();
+if(FR){const fit=()=>{FR.style.height=document.documentElement.scrollHeight+'px'};new ResizeObserver(fit).observe(document.body);fit()}
+
+const box=document.getElementById('clues');
+function score(){const on=[...box.querySelectorAll('input:checked')].map(i=>i.value);const s=Object.fromEntries(NAMES.map(n=>[n,0]));
+  for(const c of CLUES)if(on.includes(c[0]))for(const k in c[2])s[k]+=c[2][k];
+  const mx=Math.max(1,...Object.values(s));
+  document.getElementById('bars').innerHTML=NAMES.map(n=>`<div class="bar"><span>${n}</span><span class="t"><i style="width:${s[n]/mx*100}%"></i></span><em>${s[n]}</em></div>`).join('');
+  const top=NAMES.filter(n=>s[n]===mx&&s[n]>0);const id={ARDS:'ards',DAH:'dah',AEP:'aep',AIP:'aip','AE-IPF':'aeipf',COP:'cop'};
+  document.getElementById('lead').innerHTML=on.length?'Leading consideration: '+top.map(n=>`<a href="#${id[n]}">${n}</a>`).join(', ')+'. Open its page for the confirmatory work-up.':'No clues ticked yet.';}
+
+{const G=document.getElementById('gates'),RS=document.getElementById('res');let shown='';
+const C2=Object.fromEntries(LN.map(l=>[l.n,l]));
+G.addEventListener('change',()=>{
+ const on=[...G.querySelectorAll('input:checked')];const s=Object.fromEntries(LN.map(l=>[l.n,0]));const per=[0,0,0];
+ for(const i of on){const g=+i.dataset.g;per[g]++;s[i.dataset.e]+=GW[g]}
+ G.querySelectorAll('.gq').forEach((f,g)=>{f.classList.toggle('done',per[g]>0);f.querySelector('.gs').textContent=per[g]?'✓ answered':''});
+ document.querySelectorAll('.lane.hit').forEach(x=>x.classList.remove('hit'));
+ if(per.some(n=>!n)){RS.className='res';RS.style.removeProperty('--ec');RS.innerHTML=`<p class="small">${per.filter(n=>n).length} of 3 gates answered. Tick at least one sentence in each gate.</p>`;shown='';return}
+ const mx=Math.max(...Object.values(s)),top=LN.filter(l=>s[l.n]===mx),rank=LN.filter(l=>s[l.n]>0&&s[l.n]<mx).sort((a,b)=>s[b.n]-s[a.n]);
+ const lead=top[0];RS.className='res on';RS.style.setProperty('--ec',lead.c);
+ const agree=[0,1,2].filter(g=>[...G.querySelectorAll(`input[data-g="${g}"]:checked`)].some(i=>top.some(t=>t.n===i.dataset.e))).length;
+ RS.innerHTML=`<h4>Most likely: ${top.map(t=>t.n).join(' or ')}</h4><p class="why">Supported by ${agree} of 3 gates (score ${mx} of a possible 3.5; the BAL gate weighs 1.5×).${rank.length?' Also consider: '+rank.map(l=>`${l.n} (${s[l.n]})`).join(', ')+'.':''}${top.length>1?' The gates are split, so let BAL, serology or biopsy decide.':''}</p>
+ <div class="acts">${top.map(t=>`<a class="btn" style="--ec:${t.c}" href="#${t.id}">Open the ${t.n} page →</a>`).join('')}<button type="button" id="gclr">Start over</button></div>`;
+ document.getElementById('gclr').onclick=()=>{G.querySelectorAll('input').forEach(i=>i.checked=false);G.dispatchEvent(new Event('change'));G.scrollIntoView({behavior:'smooth',block:'start'})};
+ top.forEach(t=>document.getElementById('lane-'+t.id).classList.add('hit'));
+ const key=top.map(t=>t.n).join();if(key!==shown){shown=key;const ln=document.getElementById('lane-'+lead.id);setTimeout(()=>ln.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'}),350)}
+});}
+
+document.querySelectorAll('.calc').forEach(el=>{const c=CALCS.find(x=>x.id===el.dataset.c);const go=()=>{const v={};el.querySelectorAll('[data-k]').forEach(i=>v[i.dataset.k]=i.type==='checkbox'?i.checked:i.tagName==='SELECT'?i.value:parseFloat(i.value));el.querySelector('.out').innerHTML=c.run(v)||'Enter values.'};el.addEventListener('input',go);go()});
+{const bt=document.getElementById('bt'),bp=document.getElementById('bp');const go=()=>{const t=TESTS[+bt.value],p=bp.value/100;document.getElementById('bpv').textContent=bp.value+'%';const sn=(t[3][0]+t[3][1])/200,sp=(t[4][0]+t[4][1])/200;const o=p/(1-p);const lp=sp>=1?Infinity:sn/(1-sp),ln=(1-sn)/sp;const f=x=>x===Infinity?'≈100%':(x/(1+x)*100).toFixed(x/(1+x)<.01?1:0)+'%';document.getElementById('ppos').textContent=f(o*lp);document.getElementById('pneg').textContent=f(o*ln)};bt.addEventListener('change',go);bp.addEventListener('input',go);go()}
+
+{const Q=document.getElementById('sgq'),D=document.getElementById('sgdx'),TT=document.getElementById('sgtests');const shown=new Set();let auto=true;
+ const render=()=>{const on=[...Q.querySelectorAll('input:checked')].map(i=>i.value);const s=Object.fromEntries(Object.keys(DX).map(k=>[k,0]));
+  for(const q of SQ)for(const o of q.o)if(on.includes(o[0]))for(const k in o[2])s[k]+=o[2][k];
+  const rank=Object.keys(DX).filter(k=>s[k]>0).sort((a,b)=>s[b]-s[a]);
+  if(auto){shown.clear();rank.filter(k=>s[k]>=Math.max(3,s[rank[0]]*0.5)).slice(0,4).forEach(k=>shown.add(k))}
+  const list=rank.length?rank:Object.keys(DX);
+  document.getElementById('sgnote').textContent=rank.length?'Ranked by how many clues point to each; the strongest panels open automatically. Tap any diagnosis to jump to its numbered test panel.':'No clues ticked yet. All diagnoses are listed for reference; tap one to jump to its test panel.';
+  D.innerHTML=`<button type="button" class="dx" data-k="base" aria-pressed="true"><span class="pn">Panel 1</span>Baseline panel<small>always order</small></button>`+list.map(k=>`<button type="button" class="dx" data-k="${k}" aria-pressed="${shown.has(k)}"><span class="pn">Panel ${PN[k]}</span>${DX[k].n}${s[k]?`<small>score ${s[k]}</small>`:''}</button>`).join('');
+  TT.innerHTML=[...shown].sort((a,b)=>PN[a]-PN[b]).map(k=>`<div class="tcard" id="sgp-${k}"><h5><span class="pn">Panel ${PN[k]}</span>${DX[k].n}<span class="pact"><a href="#sero" data-top>↑ Diagnoses</a><button type="button" class="phide" data-hide="${k}">Hide</button></span></h5><p class="why">${DX[k].w}</p>${thd}${DX[k].t.map(tr).join('')}</div>`).join('')};
+ Q.addEventListener('change',()=>{auto=true;render()});
+ const jump=k=>{const el=document.getElementById('sgp-'+k);if(!el)return;el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')};
+ D.addEventListener('click',e=>{const b=e.target.closest('.dx');if(!b)return;const k=b.dataset.k;if(k!=='base'&&!shown.has(k)){auto=false;shown.add(k);render()}jump(k)});
+ TT.addEventListener('click',e=>{const hb=e.target.closest('[data-hide]');if(hb){auto=false;shown.delete(hb.dataset.hide);render();return}if(e.target.closest('[data-top]')){e.preventDefault();D.scrollIntoView({behavior:'smooth',block:'center'})}});
+ document.getElementById('sgclr').addEventListener('click',()=>{Q.querySelectorAll('input').forEach(i=>i.checked=false);auto=true;render()});
+ render()}
+box.addEventListener('change',score);
+const z=document.getElementById('zoom');document.getElementById('main').addEventListener('click',e=>{const i=e.target.closest('.ph img');if(i){z.querySelector('img').src=i.src;z.querySelector('img').alt=i.alt;if(FR){const r=FR.getBoundingClientRect();Object.assign(z.style,{position:'absolute',top:Math.max(0,-r.top)+'px',bottom:'auto',height:parent.innerHeight+'px'})}z.classList.add('on')}});z.addEventListener('click',()=>z.classList.remove('on'));document.addEventListener('keydown',e=>{if(e.key==='Escape')z.classList.remove('on')});document.getElementById('reset').addEventListener('click',()=>{box.querySelectorAll('input').forEach(i=>i.checked=false);score()});score();
+}
+</script>
+</body>
+</html>

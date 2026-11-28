@@ -16,6 +16,8 @@ no connection and the clinical logic is exactly what is published.
 | 04 COPD (GOLD 2026) | aliaraghimd.org/poc-copd-gold-2026/ | `sources/site/04-copd.json` |
 | 05 Asthma (GINA 2026) | aliaraghimd.org/poc-asthma-gina-2026/ | `sources/site/05-asthma.json` |
 | 06 End-of-Life & Capacity | aliaraghimd.org/poc-end-of-life-capacity/ | `sources/site/06-end-of-life.json` |
+| 07 ARDS & Its Mimics | aliaraghimd.org/poc-ards-mimics/ | `sources/embedded/07-ards-mimics.html` |
+| 08 Polysubstance Intoxication & Withdrawal in the ICU | aliaraghimd.org/poc-polysubstance-icu/ | `standalone/polysubstance-intoxication-icu.html` |
 
 The build only adds what an app needs around the tools:
 
@@ -28,10 +30,17 @@ The build only adds what an app needs around the tools:
 
 ## Updating a tool
 
-- **Website tools (home, 03–06):** run the *Sync tools from the website* workflow in GitHub Actions
+Tools 07 and 08 are single self-contained HTML files (inline CSS and JS, no outside requests), so the
+app bundles the file itself rather than the website page around it. Tool 08's file lives in this
+repository under `standalone/`; tool 07 is published only on the website, where the page carries the
+whole tool as one base64 string, and `npm run sync` decodes it into `sources/embedded/`.
+
+- **Website tools (home, 03–07):** run the *Sync tools from the website* workflow in GitHub Actions
   (it also runs every Monday). It opens a pull request with the new snapshot. Review and merge it.
   Locally: `npm run sync`.
 - **Artifact tools (01–02):** replace the file in `sources/artifacts/` with the artifact's current HTML.
+- **Repository tools (08):** edit the file in `standalone/`, then paste the same file into the
+  website page's Custom HTML block so the app and the site stay identical.
 
 Then ship a new app version.
 
@@ -48,9 +57,20 @@ npm run cap:sync    # build + copy into the android/ and ios/ projects
 GitHub Actions builds an Android debug APK and an iOS simulator build on every push
 (`.github/workflows/ci.yml`). iOS builds need macOS, which the GitHub runner provides.
 
-## Trying the Android test app
+## Installing the app on a phone
 
-1. Open the latest *Build apps* run under the repository's **Actions** tab.
-2. Under **Artifacts**, download **ICU-POC-Decision-Android-test** and unzip it.
-3. Copy `ICU-POC-Decision-test.apk` to the phone (or download it there) and open it. Android asks once
-   to allow installs from that app (Files, Chrome or Drive); allow it, then tap **Install**.
+Run the *Publish the Android app* workflow in GitHub Actions with a tag such as `android-2026-11-28`.
+It runs the offline check, builds the APK and attaches it to a GitHub release, so the download link
+stays the same for every build:
+
+https://github.com/aliaraghi1965/POCDecision/releases/latest/download/ICU-POC-Decision.apk
+
+That link works for anyone only while the repository is public. On the phone: open the link,
+download the file and open it; Android asks once to allow installs from the app you downloaded with.
+
+The APK is signed with Android's debug key, which is generated fresh on each build runner, so a new
+build may refuse to install over an older one. If that happens, uninstall the old app first. Giving
+the repository its own signing key (two repository secrets) would remove that step.
+
+iPhones cannot install an app from a link. Distributing the iOS build needs TestFlight through your
+Apple developer account; the workflow currently builds it for the simulator only.
