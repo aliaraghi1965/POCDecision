@@ -57,9 +57,20 @@ npm run cap:sync    # build + copy into the android/ and ios/ projects
 GitHub Actions builds an Android debug APK and an iOS simulator build on every push
 (`.github/workflows/ci.yml`). iOS builds need macOS, which the GitHub runner provides.
 
-## Trying the Android test app
+## Installing the app on a phone
 
-1. Open the latest *Build apps* run under the repository's **Actions** tab.
-2. Under **Artifacts**, download **ICU-POC-Decision-Android-test** and unzip it.
-3. Copy `ICU-POC-Decision-test.apk` to the phone (or download it there) and open it. Android asks once
-   to allow installs from that app (Files, Chrome or Drive); allow it, then tap **Install**.
+Run the *Publish the Android app* workflow in GitHub Actions with a tag such as `android-2026-11-28`.
+It runs the offline check, builds the APK and attaches it to a GitHub release, so the download link
+stays the same for every build:
+
+https://github.com/aliaraghi1965/POCDecision/releases/latest/download/ICU-POC-Decision.apk
+
+That link works for anyone only while the repository is public. On the phone: open the link,
+download the file and open it; Android asks once to allow installs from the app you downloaded with.
+
+The APK is signed with Android's debug key, which is generated fresh on each build runner, so a new
+build may refuse to install over an older one. If that happens, uninstall the old app first. Giving
+the repository its own signing key (two repository secrets) would remove that step.
+
+iPhones cannot install an app from a link. Distributing the iOS build needs TestFlight through your
+Apple developer account; the workflow currently builds it for the simulator only.
