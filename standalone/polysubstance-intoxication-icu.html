@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polysubstance Intoxication in the ICU</title>
+<meta name="description" content="POC Decision: ICU management of alcohol, opioid, stimulant, sedative, cannabinoid, hallucinogen and polysubstance intoxication and withdrawal, with counseling and bedside calculators.">
+<style>
+body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#psu{--navy:#1d2b42;--navy2:#2b3d5c;--teal:#0d7a84;--teal-l:#e3f3f4;--bg:#f3f5f8;--card:#fff;--line:#dde3ec;--ink:#1c2533;--mute:#5b6779;--blue:#2f6fd1;--blue-l:#eaf1fd;--green:#1d8a4c;--green-l:#e8f6ee;--red:#c53434;--red-l:#fdeded;--amber:#b87d00;--amber-l:#fff5dc;--violet:#5a4fa8;--violet-l:#efedfa;--grey-l:#eef1f5;--r:10px}
+#psu,#psu *{box-sizing:border-box}
+#psu{max-width:1240px;margin:0 auto;padding:16px 0 0;font-family:inherit;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5}
+#psu h1,#psu h2,#psu h3,#psu h4{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:normal;text-transform:none}
+#psu p{margin:0 0 8px}
+#psu a{color:var(--teal)}
+#psu .kicker{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0 16px 10px}
+#psu .safety{background:#FFF8E8;border-left:5px solid #D69A2D;padding:14px 16px;border-radius:8px;margin:0 16px 18px;font-size:14px;line-height:1.6;color:#5B4A20}
+#psu .top{background:var(--navy);color:#fff;padding:18px 20px 14px;border-radius:12px 12px 0 0}
+#psu .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+#psu .top h1{font-size:1.55rem;color:#fff}
+#psu .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+#psu .badge{background:#e8b300;color:#1d2b42;font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+#psu .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#psu .ctabs .wrap{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#psu .ctabs a{color:#cfd8e6;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.93rem}
+#psu .ctabs a:hover{color:#fff}
+#psu .ctabs a.on{color:#fff;border-bottom-color:#e8b300}
+#psu .cmain{padding:18px 16px 40px}
+#psu [hidden]{display:none!important}
+#psu .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+#psu .chips{position:sticky;top:46px;z-index:10;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#psu .chips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:.84rem;color:var(--navy2);text-decoration:none}
+#psu .chips a:hover{border-color:var(--teal);color:var(--teal)}
+#psu .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;margin-bottom:14px;scroll-margin-top:110px}
+#psu .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#psu .card h3{font-size:.98rem;margin:12px 0 6px;font-family:inherit;font-weight:700;color:var(--navy2)}
+#psu .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem/1 sans-serif;flex:none}
+#psu .c-neuro{border-left:5px solid var(--violet)}#psu .c-neuro .step{background:var(--violet)}
+#psu .c-sx{border-left:5px solid var(--blue)}#psu .c-sx .step{background:var(--blue)}
+#psu .c-mx{border-left:5px solid var(--teal)}
+#psu .c-av{border-left:5px solid var(--red)}#psu .c-av .step{background:var(--red)}
+#psu .c-mof{border-left:5px solid var(--amber)}#psu .c-mof .step{background:var(--amber)}
+#psu .c-rp{border-left:5px solid var(--green)}#psu .c-rp .step{background:var(--green)}
+#psu .c-ref{border-left:5px solid var(--navy2)}#psu .c-ref .step{background:var(--navy2)}
+#psu ul{padding-left:20px;margin:4px 0 8px}#psu li{margin:3px 0}
+#psu .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px}
+@media (max-width:820px){#psu .two{grid-template-columns:1fr}}
+#psu .box{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.93rem;border:1px solid var(--line);background:var(--grey-l)}
+#psu .box.warn{background:var(--red-l);border-color:#f2c4c4}
+#psu .box.tip{background:var(--teal-l);border-color:#bfe3e6}
+#psu .box.amb{background:var(--amber-l);border-color:#f0dc9f}
+#psu .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#psu table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 8px}
+#psu table.mini td,#psu table.mini th{border-bottom:1px solid var(--line);text-align:left;padding:6px 7px;vertical-align:top}
+#psu table.mini th{background:var(--grey-l);font-weight:700}
+#psu .refs{padding-left:22px;font-size:.88rem}
+#psu .refs li{margin:5px 0}
+#psu .src{font-size:.78rem;color:var(--mute)}
+#psu .script{margin:6px 0;padding:6px 11px;border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic;font-size:.94rem}
+#psu details{margin-top:6px}#psu summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:.92rem}
+/* calculators */
+#psu .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+@media (max-width:420px){#psu .cgrid{grid-template-columns:1fr}}
+#psu .calc{margin-bottom:0}
+#psu .fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#psu .fld label,#psu .fld>span{font-size:.83rem;color:var(--mute);font-weight:600}
+#psu .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px}
+#psu input[type=number],#psu select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%;color:var(--ink)}
+#psu input:focus,#psu select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+#psu .checks{display:grid;gap:2px;margin:4px 0}
+#psu .checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+#psu .checks label:hover{background:var(--grey-l)}
+#psu .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+#psu .out{border-left:5px solid var(--line);background:var(--grey-l);border-radius:8px;padding:9px 12px;margin:10px 0 4px;font-size:.93rem}
+#psu .out b.big{font-size:1.25rem;font-family:Georgia,serif}
+#psu .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#psu .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#psu .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#psu .lv-info{border-left-color:var(--blue);background:var(--blue-l)}
+#psu .btn{font:inherit;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:5px 11px;border-radius:7px;font-weight:600;font-size:.85rem}
+#psu .btn:hover{background:var(--teal-l)}
+#psu .clist label{font-size:.93rem}
+#psu .cfoot{padding:0 16px 40px;color:var(--mute);font-size:.82rem}
+#psu .cfoot .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+#psu .tag{font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:4px;background:#e6e9ef;color:#4a5568;margin-left:4px;white-space:nowrap}
+@media print{#psu .ctabs,#psu .chips{display:none}#psu [hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div id="psu">
+<p class="kicker">POC DECISION · POLYSUBSTANCE INTOXICATION · UPDATED NOVEMBER 2026</p>
+<div class="safety"><strong>Safety first:</strong> Educational clinical decision support for qualified health professionals caring for critically ill patients with intoxication or withdrawal. It does not replace clinical judgment, your poison center (US: 1-800-222-1222), toxicology or addiction medicine consultation, or hospital protocols. Doses are typical adult doses; confirm against your formulary, renal and hepatic function, and local policy. Do not enter identifying patient information.</div>
+
+<div class="top"><div class="wrap">
+  <div>
+    <h1>Polysubstance Intoxication &amp; Withdrawal in the ICU</h1>
+    <p>Alcohol · Opioids · Stimulants · Sedatives · Cannabinoids · Hallucinogens &amp; dissociatives · Other agents · Combinations · Counseling · Calculators</p>
+  </div>
+  <span class="badge">TOXICOLOGY · ICU</span>
+</div></div>
+
+<nav class="ctabs" aria-label="Tool sections"><div class="wrap">
+  <a href="#alcohol" data-v="alcohol">Alcohol</a>
+  <a href="#opioids" data-v="opioids">Opioids</a>
+  <a href="#stimulants" data-v="stimulants">Stimulants</a>
+  <a href="#sedatives" data-v="sedatives">Sedatives &amp; GHB</a>
+  <a href="#cannabis" data-v="cannabis">Cannabis &amp; synthetics</a>
+  <a href="#hallucinogens" data-v="hallucinogens">Hallucinogens &amp; dissociatives</a>
+  <a href="#other" data-v="other">Other agents</a>
+  <a href="#poly" data-v="poly">Polysubstance</a>
+  <a href="#counsel" data-v="counsel">Counseling</a>
+  <a href="#calc" data-v="calc">Calculators</a>
+</div></nav>
+
+<div class="cmain">
+
+<!-- ======================= ALCOHOL ======================= -->
+<section class="view" id="view-alcohol" data-chips="1">
+<p class="intro">Ethanol intoxication, alcohol withdrawal syndrome (AWS), delirium tremens (DT) and the alcohol-related emergencies that bring patients to the ICU. In every intoxicated patient, also check glucose, osmolal and anion gaps, acetaminophen and salicylate levels, and look for head injury.</p>
+
+<div class="card c-neuro" id="alcohol-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li><b>Acute:</b> ethanol is a positive modulator of GABA-A receptors (especially extrasynaptic δ-subunit receptors) and an NMDA glutamate receptor antagonist. Reward comes from dopamine release in the nucleus accumbens, partly through endogenous opioid release (the target of naltrexone).</li>
+<li><b>Chronic use:</b> GABA-A receptors are downregulated and change subunit composition, while NMDA receptors and voltage-gated calcium channels are upregulated.</li>
+<li><b>Withdrawal:</b> removing ethanol unmasks glutamatergic hyperexcitability and a noradrenergic surge from the locus coeruleus. This causes tremor, autonomic hyperactivity, seizures and delirium. <b>Kindling:</b> each withdrawal episode lowers the threshold for the next, so prior seizures or DT predict severe AWS.</li>
+<li><b>Thiamine deficiency</b> impairs pyruvate dehydrogenase and α-ketoglutarate dehydrogenase. Lesions in the mamillary bodies, medial thalamus and periaqueductal grey cause Wernicke encephalopathy and Korsakoff amnesia.</li>
+<li>Other CNS injury: hepatic encephalopathy (ammonia, astrocyte swelling), osmotic demyelination after rapid correction of hyponatremia (beer potomania), Marchiafava-Bignami disease, and subdural hematoma from falls and coagulopathy.</li>
+</ul></div>
+
+<div class="card c-sx" id="alcohol-sx"><h2><span class="step">2</span>Symptoms and timeline</h2>
+<div class="two"><div>
+<h3>Intoxication</h3>
+<ul><li>Disinhibition, dysarthria, ataxia, nystagmus, then stupor, coma, hypoventilation and loss of airway reflexes.</li>
+<li>Hypoglycemia (especially if malnourished), hypothermia, vomiting and aspiration.</li>
+<li>Tolerant patients may look sober at high levels. A patient who does not improve as the level falls (roughly 15–25 mg/dL/h, faster in heavy drinkers) needs a search for another cause: head CT, glucose, toxic alcohols, sepsis, hepatic encephalopathy, postictal state.</li></ul>
+</div><div>
+<h3>Withdrawal (after the last drink)</h3>
+<div class="tblw"><table class="mini"><tr><th>Time</th><th>Features</th></tr>
+<tr><td>6–24 h</td><td>Tremor, anxiety, insomnia, sweating, nausea, tachycardia, hypertension</td></tr>
+<tr><td>12–48 h</td><td>Withdrawal seizures (generalized, often single or a brief cluster); alcoholic hallucinosis with a clear sensorium</td></tr>
+<tr><td>48–96 h</td><td>Delirium tremens: fluctuating delirium, hallucinations, severe autonomic instability, hyperthermia. Can last up to 1–2 weeks</td></tr></table></div>
+</div></div>
+<div class="box amb"><b>Wernicke encephalopathy:</b> the classic triad (confusion, ophthalmoplegia or nystagmus, ataxia) is present in only a minority. Treat on suspicion in any malnourished, alcohol-dependent or vomiting patient with altered mental status.</div>
+</div>
+
+<div class="card c-mx" id="alcohol-mx"><h2><span class="step">3</span>ICU management</h2>
+<h3>Immediate</h3>
+<ul>
+<li>Airway, breathing, circulation; point-of-care glucose. Give dextrose for hypoglycemia without delay, and give thiamine at the same time.</li>
+<li><b>Thiamine:</b> suspected or established Wernicke: 500 mg IV three times daily for 2–3 days, then 250 mg IV daily for 3–5 days. Prophylaxis in at-risk patients: 100–250 mg IV or IM daily. Add folate, a multivitamin, and replace magnesium, phosphate and potassium (low magnesium makes AWS refractory and causes arrhythmias).</li>
+<li>Predict severity with <b>PAWSS</b> (≥4 = high risk of complicated withdrawal). Score with <b>CIWA-Ar</b> if the patient can communicate. In delirious or intubated patients, titrate to a target <b>RASS</b> of 0 to −1. See Calculators.</li>
+</ul>
+<h3>GABAergic treatment (first line)</h3>
+<ul>
+<li><b>Benzodiazepines</b> (ASAM 2020): symptom-triggered dosing when CIWA-Ar ≥10; front-loading for severe AWS or DT. Examples: diazepam 10–20 mg IV every 5–10 min, or lorazepam 2–4 mg IV every 15–20 min, titrated to light sedation. Prefer lorazepam (or oxazepam orally) in advanced liver disease, elderly patients, or when hepatic metabolism is impaired.</li>
+<li><b>Phenobarbital</b> is an accepted alternative or adjunct in settings experienced with it. Common ICU approaches: a single 10 mg/kg (ideal body weight) IV dose over 30 min (Rosenson 2013, given with benzodiazepines), or 10–15 mg/kg lean body weight in divided doses. Keep the total cumulative dose within about 15–20 mg/kg and monitor for respiratory depression, especially when combined with benzodiazepines.</li>
+<li><b>Benzodiazepine-resistant AWS</b> (escalating needs, for example more than 40 mg diazepam or 8 mg lorazepam in an hour without control): add phenobarbital; intubate and use propofol if needed.</li>
+<li><b>Adjuncts only:</b> dexmedetomidine to reduce autonomic hyperactivity and benzodiazepine needs (it does not prevent seizures or DT); ketamine infusion as a GABA-sparing adjunct; haloperidol for hallucinations or agitation only after adequate GABAergic treatment.</li>
+<li><b>Withdrawal seizures:</b> benzodiazepines. Phenytoin and levetiracetam do not prevent recurrent withdrawal seizures. Image the head after a first seizure, a focal seizure, trauma, or a prolonged postictal state.</li>
+</ul>
+<h3>Look for and treat what comes with it</h3>
+<ul>
+<li>Alcoholic ketoacidosis: dextrose-containing fluids, thiamine first, potassium and phosphate. Insulin is usually not needed.</li>
+<li>Toxic alcohol co-ingestion (methanol, ethylene glycol): high osmolal gap and anion gap acidosis. Fomepizole 15 mg/kg IV, and contact the poison center about hemodialysis.</li>
+<li>Hyponatremia: correct by ≤8 mEq/L in 24 h. Alcohol use disorder, malnutrition and hypokalemia all raise the risk of osmotic demyelination.</li>
+<li>Refeeding syndrome: start nutrition slowly and check phosphate, potassium and magnesium daily.</li>
+<li>Alcohol-associated hepatitis (Maddrey discriminant function ≥32 or MELD &gt;20): consider prednisolone 40 mg daily after excluding infection and GI bleeding. Reassess with the Lille score on day 7.</li>
+<li>GI bleeding, pancreatitis, aspiration pneumonia, rhabdomyolysis, hypothermia, and occult trauma.</li>
+</ul>
+</div>
+
+<div class="card c-av" id="alcohol-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li>Antipsychotics, β-blockers, clonidine or dexmedetomidine as <b>monotherapy</b>. They mask signs and do not prevent seizures or DT.</li>
+<li>Delaying glucose in hypoglycemia while waiting for thiamine; give both.</li>
+<li>Phenytoin for withdrawal seizures.</li>
+<li>Gabapentin, carbamazepine or baclofen as the only treatment for severe AWS or DT.</li>
+<li>Long-acting benzodiazepines (diazepam, chlordiazepoxide) in decompensated cirrhosis, where they accumulate.</li>
+<li>Intravenous ethanol infusions.</li>
+<li>Fixed-schedule high-dose benzodiazepines in a patient who is no longer withdrawing, and deep sedation that leads to avoidable intubation.</li>
+<li>Very high cumulative IV lorazepam or diazepam doses: the propylene glycol diluent causes hyperosmolality, lactic acidosis and AKI. Follow the osmolal gap.</li>
+<li>Physical restraints without adequate sedation, and correcting sodium too fast.</li>
+<li>Flumazenil in patients on benzodiazepines for AWS (precipitates seizures).</li>
+</ul></div>
+
+<div class="card c-mof" id="alcohol-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<div class="tblw"><table class="mini"><tr><th>System</th><th>Injury</th></tr>
+<tr><td>Brain</td><td>Wernicke-Korsakoff, seizures, DT, hepatic encephalopathy, cerebral edema in acute liver failure, subdural hematoma, osmotic demyelination</td></tr>
+<tr><td>Lungs</td><td>Aspiration pneumonitis and pneumonia (including <i>Klebsiella</i> and anaerobes), ARDS (chronic alcohol use raises ARDS risk), hypoventilation</td></tr>
+<tr><td>Heart</td><td>Alcohol-associated cardiomyopathy, atrial fibrillation ("holiday heart"), stress cardiomyopathy, QT prolongation with low K and Mg</td></tr>
+<tr><td>Liver and GI</td><td>Alcohol-associated hepatitis, acute-on-chronic liver failure, variceal and Mallory-Weiss bleeding, acute pancreatitis</td></tr>
+<tr><td>Kidneys</td><td>Hepatorenal syndrome, rhabdomyolysis, prerenal AKI</td></tr>
+<tr><td>Metabolic</td><td>Alcoholic ketoacidosis, hypoglycemia, low K, Mg and phosphate, refeeding syndrome, lactic acidosis</td></tr>
+<tr><td>Blood and immune</td><td>Thrombocytopenia, coagulopathy, macrocytic anemia, impaired immunity and sepsis</td></tr></table></div></div>
+
+<div class="card c-rp" id="alcohol-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<p>Offer medication for alcohol use disorder (MAUD) to every patient with moderate or severe AUD before discharge. Fewer than 1 in 10 receive it.</p>
+<div class="tblw"><table class="mini"><tr><th>Drug</th><th>Dose</th><th>Notes</th></tr>
+<tr><td>Naltrexone</td><td>50 mg PO daily, or 380 mg IM every 4 weeks</td><td>Reduces return to heavy drinking. Contraindicated with current or expected opioid use and in acute hepatitis or decompensated liver failure. Can start while still drinking.</td></tr>
+<tr><td>Acamprosate</td><td>666 mg PO three times daily</td><td>Supports abstinence. Safe in liver disease. 333 mg three times daily if CrCl 30–50 mL/min; avoid if CrCl ≤30.</td></tr>
+<tr><td>Gabapentin</td><td>300–600 mg PO three times daily (up to 1,800 mg/day)</td><td>Helps sleep and protracted withdrawal symptoms. Adjust for renal function. Risk of misuse and respiratory depression with opioids.</td></tr>
+<tr><td>Topiramate</td><td>Titrate from 25 mg to 100–150 mg PO twice daily over weeks</td><td>Reduces heavy drinking days. Cognitive slowing, paresthesia, kidney stones, metabolic acidosis.</td></tr>
+<tr><td>Baclofen</td><td>5–10 mg PO three times daily, up to 30–60 mg/day</td><td>An option in cirrhosis (AASLD). Sedation; avoid in renal failure.</td></tr>
+<tr><td>Disulfiram</td><td>250 mg PO daily</td><td>Only for motivated, abstinent patients with supervised dosing. Avoid in cirrhosis, heart disease and psychosis.</td></tr></table></div>
+<p class="src">In the 2023 JAMA meta-analysis (McPheeters), acamprosate (number needed to treat about 11) and oral naltrexone 50 mg (about 18) reduced return to any drinking, and naltrexone also reduced return to heavy drinking (about 11). Combine medication with psychosocial treatment and mutual-help groups.</p></div>
+
+<div class="card c-ref" id="alcohol-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>ASAM Clinical Practice Guideline on Alcohol Withdrawal Management. <i>J Addict Med</i> 2020;14(3S Suppl 1):1-72. <a href="https://doi.org/10.1097/ADM.0000000000000668" target="_blank" rel="noopener">doi:10.1097/ADM.0000000000000668</a></li>
+<li>Steel TL, et al. Research needs for inpatient management of severe alcohol withdrawal syndrome: an official ATS research statement. <i>Am J Respir Crit Care Med</i> 2021;204:e61-e87. <a href="https://doi.org/10.1164/rccm.202108-1845ST" target="_blank" rel="noopener">doi:10.1164/rccm.202108-1845ST</a></li>
+<li>Wood E, et al. Will this hospitalized patient develop severe alcohol withdrawal syndrome? The Rational Clinical Examination systematic review. <i>JAMA</i> 2018;320:825-833. <a href="https://doi.org/10.1001/jama.2018.10574" target="_blank" rel="noopener">doi:10.1001/jama.2018.10574</a></li>
+<li>Maldonado JR, et al. Prospective validation study of the PAWSS in medically ill inpatients. <i>Alcohol Alcohol</i> 2015;50:509-518. <a href="https://doi.org/10.1093/alcalc/agv043" target="_blank" rel="noopener">doi:10.1093/alcalc/agv043</a></li>
+<li>Rosenson J, et al. Phenobarbital for acute alcohol withdrawal: a prospective randomized double-blind placebo-controlled study. <i>J Emerg Med</i> 2013;44:592-598. <a href="https://doi.org/10.1016/j.jemermed.2012.07.056" target="_blank" rel="noopener">doi:10.1016/j.jemermed.2012.07.056</a></li>
+<li>Day E, Daly C. Clinical management of the alcohol withdrawal syndrome. <i>Addiction</i> 2022;117:804-814. <a href="https://doi.org/10.1111/add.15647" target="_blank" rel="noopener">doi:10.1111/add.15647</a></li>
+<li>Sechi G, Serra A. Wernicke's encephalopathy: new clinical settings and recent advances in diagnosis and management. <i>Lancet Neurol</i> 2007;6:442-455. <a href="https://doi.org/10.1016/S1474-4422(07)70104-7" target="_blank" rel="noopener">doi:10.1016/S1474-4422(07)70104-7</a></li>
+<li>Crabb DW, et al. Diagnosis and treatment of alcohol-associated liver diseases: 2019 practice guidance from the AASLD. <i>Hepatology</i> 2020;71:306-333. <a href="https://doi.org/10.1002/hep.30866" target="_blank" rel="noopener">doi:10.1002/hep.30866</a></li>
+<li>Kraut JA, Mullins ME. Toxic alcohols. <i>N Engl J Med</i> 2018;378:270-280. <a href="https://doi.org/10.1056/NEJMra1615295" target="_blank" rel="noopener">doi:10.1056/NEJMra1615295</a></li>
+<li>Reus VI, et al. The APA practice guideline for the pharmacological treatment of patients with alcohol use disorder. <i>Am J Psychiatry</i> 2018;175:86-90. <a href="https://doi.org/10.1176/appi.ajp.2017.1750101" target="_blank" rel="noopener">doi:10.1176/appi.ajp.2017.1750101</a></li>
+<li>McPheeters M, et al. Pharmacotherapy for alcohol use disorder: a systematic review and meta-analysis. <i>JAMA</i> 2023;330:1653-1665. <a href="https://doi.org/10.1001/jama.2023.19761" target="_blank" rel="noopener">doi:10.1001/jama.2023.19761</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= OPIOIDS ======================= -->
+<section class="view" id="view-opioids" data-chips="1" hidden>
+<p class="intro">Heroin, fentanyl and its analogs, nitazenes, prescription opioids, methadone, buprenorphine, tramadol and loperamide. The illicit supply is now mostly fentanyl, often mixed with xylazine, medetomidine, benzodiazepines or stimulants, so treat every opioid overdose as a possible polysubstance exposure.</p>
+
+<div class="card c-neuro" id="opioids-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li>μ-opioid receptor agonism (Gi/o-coupled) hyperpolarizes neurons in the pre-Bötzinger complex and brainstem chemoreceptor areas. This blunts the ventilatory response to CO₂ and hypoxia, so respiratory rate falls before tidal volume.</li>
+<li>Miosis comes from Edinger-Westphal nucleus disinhibition. Reward comes from inhibiting GABA interneurons in the ventral tegmental area, which releases dopamine.</li>
+<li><b>Fentanyl</b> is highly lipophilic, with rapid onset and chest-wall and glottic rigidity at high doses. Carfentanil and nitazenes are far more potent and may need repeated naloxone.</li>
+<li><b>Tolerance and dependence:</b> receptor desensitization and upregulated cAMP signaling. On withdrawal, locus coeruleus noradrenergic rebound causes the withdrawal syndrome, which is why α₂-agonists help.</li>
+<li>Buprenorphine is a high-affinity partial agonist. It has a ceiling on respiratory depression and displaces full agonists, so given too early it precipitates withdrawal.</li>
+<li>Adulterants xylazine and medetomidine are α₂-agonists. Naloxone does not reverse them.</li>
+</ul></div>
+
+<div class="card c-sx" id="opioids-sx"><h2><span class="step">2</span>Symptoms</h2>
+<div class="two"><div>
+<h3>Opioid toxidrome</h3>
+<ul><li>Depressed consciousness, respiratory rate &lt;12/min, miosis, reduced bowel sounds, hypothermia, hypotension and bradycardia late.</li>
+<li>Pupils may not be small with meperidine, tramadol, co-ingested stimulants or anticholinergics, or after hypoxic brain injury.</li></ul>
+<h3>Agent-specific</h3>
+<ul><li><b>Methadone:</b> QT prolongation and torsades; long half-life.</li>
+<li><b>Loperamide (high dose):</b> QRS widening, QT prolongation, ventricular dysrhythmias.</li>
+<li><b>Tramadol, tapentadol:</b> seizures, serotonin toxicity, hypoglycemia.</li>
+<li><b>Fentanyl:</b> "wooden chest" rigidity, very rapid apnea.</li>
+<li><b>Xylazine or medetomidine added:</b> prolonged sedation despite naloxone, bradycardia, hypotension, hyperglycemia, and necrotic wounds (xylazine).</li></ul>
+</div><div>
+<h3>Withdrawal</h3>
+<ul><li>Short-acting opioids: starts 8–24 h after last use, peaks at 36–72 h. Methadone: 36–48 h, lasts up to 2 weeks. Fentanyl stored in fat can prolong it.</li>
+<li>Mydriasis, yawning, lacrimation, rhinorrhea, piloerection, sweating, myalgia, abdominal cramps, vomiting, diarrhea, anxiety, tachycardia.</li>
+<li>Not usually life-threatening, but vomiting causes dehydration, electrolyte loss and aspiration.</li>
+<li><b>Precipitated withdrawal</b> after naloxone or early buprenorphine is abrupt and severe: vomiting, aspiration, catecholamine surge, and occasionally flash pulmonary edema.</li>
+<li>Medetomidine withdrawal (reported since 2024): severe tachycardia, hypertension, agitation and tremor that respond poorly to opioid treatment alone.</li></ul>
+</div></div></div>
+
+<div class="card c-mx" id="opioids-mx"><h2><span class="step">3</span>ICU management</h2>
+<h3>Resuscitation</h3>
+<ul>
+<li><b>Ventilate first:</b> bag-mask ventilation with oxygen. In cardiac arrest, high-quality CPR and standard ACLS take priority over naloxone (AHA 2023).</li>
+<li><b>Naloxone</b> for respiratory depression with a pulse. In opioid-dependent patients titrate 0.04–0.4 mg IV every 2–3 min to a respiratory rate ≥12 and a protected airway, not full wakefulness. Alternatives: 0.4–2 mg IM, or 4 mg intranasal. Escalate toward 10 mg total for suspected fentanyl analogs or nitazenes. If there is no response at that dose, reconsider the diagnosis and intubate.</li>
+<li><b>Naloxone infusion</b> for long-acting or recurrent toxicity: about two-thirds of the effective bolus dose per hour, titrated (see Calculators).</li>
+<li>Observe at least 4–6 h after the last naloxone dose; longer (often 12–24 h) for methadone, extended-release products, buprenorphine in non-tolerant patients, or ongoing infusion.</li>
+<li>Intubate for failure to respond, aspiration, ARDS or ongoing apnea.</li>
+</ul>
+<h3>Work-up</h3>
+<ul>
+<li>ECG (QRS, QTc), glucose, CK, creatinine, liver tests, acetaminophen and salicylate levels (combination products), ethanol, chest imaging, and temperature.</li>
+<li>Standard urine "opiate" immunoassays miss fentanyl, methadone, buprenorphine, tramadol and oxycodone. Request a specific fentanyl assay.</li>
+<li>Check the whole skin for pressure injury, compartment syndrome and injection-site infection. Consider endocarditis, spinal epidural abscess and wound botulism in people who inject drugs.</li>
+<li>Body packers: whole bowel irrigation and surgical consultation; urgent surgery for obstruction or signs of packet rupture.</li>
+</ul>
+<h3>Withdrawal and early treatment (start MOUD in the ICU)</h3>
+<ul>
+<li><b>Buprenorphine:</b> when COWS ≥8–12, give 4–8 mg SL, then repeat to 16–24 mg on day 1. ED studies support high-dose starts (up to 32 mg) in fentanyl users. If withdrawal is not yet present, or the patient is intubated or needs full agonists, use a <b>low-dose (micro-dose) start</b> overlapping with the current opioid.</li>
+<li><b>Methadone:</b> 20–30 mg on day 1 with a further 5–10 mg if needed (total usually ≤40 mg on day 1). Check QTc first; increase slowly because it accumulates over 5 days.</li>
+<li>Adjuncts: clonidine 0.1–0.2 mg every 6–8 h or lofexidine 0.54 mg four times daily (hold for low blood pressure or heart rate), ondansetron, loperamide, NSAIDs, and hydroxyzine.</li>
+<li>Xylazine or medetomidine withdrawal: dexmedetomidine infusion, clonidine or tizanidine in addition to opioid agonist treatment.</li>
+<li>Patients already on buprenorphine or methadone: <b>continue it</b> (confirm the dose with the clinic or the state drug monitoring program). For acute pain, split buprenorphine every 6–8 h and add full agonists and multimodal analgesia.</li>
+<li>Iatrogenic withdrawal after prolonged ICU opioid infusions: wean by about 10–20% per day, or convert to methadone.</li>
+</ul></div>
+
+<div class="card c-av" id="opioids-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li>Large naloxone boluses aimed at full awakening in dependent patients (precipitated withdrawal, vomiting and aspiration, agitation, pulmonary edema).</li>
+<li>Discharging or transferring to an unmonitored bed too early after naloxone.</li>
+<li>Assuming naloxone failure means more naloxone: persistent sedation with normal breathing suggests xylazine, medetomidine, benzodiazepines or another cause.</li>
+<li>Stopping buprenorphine or methadone at admission or before surgery.</li>
+<li>Giving buprenorphine as a standard start before objective withdrawal (precipitated withdrawal, worse with fentanyl).</li>
+<li>Flumazenil in mixed overdoses. Meperidine for pain. Methadone with other QT-prolonging drugs without ECG monitoring.</li>
+<li>Naltrexone in anyone who still needs opioid analgesia, or within 7–10 days of the last opioid.</li>
+<li>Stigmatizing language and discharge without naloxone.</li>
+</ul></div>
+
+<div class="card c-mof" id="opioids-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<div class="tblw"><table class="mini"><tr><th>System</th><th>Injury</th></tr>
+<tr><td>Brain</td><td>Hypoxic-ischemic encephalopathy, delayed post-hypoxic leukoencephalopathy, toxic leukoencephalopathy (inhaled heroin, methadone, fentanyl), cerebellar edema (children), amnestic syndrome with hippocampal injury</td></tr>
+<tr><td>Lungs</td><td>Non-cardiogenic pulmonary edema, aspiration pneumonia, ARDS, septic emboli</td></tr>
+<tr><td>Heart</td><td>Bradycardia, torsades (methadone), wide-QRS dysrhythmia (loperamide), cardiac arrest, endocarditis</td></tr>
+<tr><td>Kidneys and muscle</td><td>Rhabdomyolysis, AKI, compartment syndrome after prolonged immobility</td></tr>
+<tr><td>Liver</td><td>Acetaminophen co-ingestion hepatotoxicity, viral hepatitis</td></tr>
+<tr><td>Skin and soft tissue</td><td>Abscess, necrotizing infection, xylazine wounds, wound botulism</td></tr>
+<tr><td>Other</td><td>Serotonin toxicity (tramadol, methadone or fentanyl with serotonergic drugs), hypothermia, hypoglycemia (tramadol)</td></tr></table></div></div>
+
+<div class="card c-rp" id="opioids-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<p>Medication for opioid use disorder (MOUD) roughly halves all-cause and overdose mortality. Since 2023 any clinician with a DEA Schedule III registration can prescribe buprenorphine (no X-waiver).</p>
+<div class="tblw"><table class="mini"><tr><th>Drug</th><th>Dose</th><th>Notes</th></tr>
+<tr><td>Buprenorphine (± naloxone)</td><td>SL 16–24 mg/day (up to 32 mg). Extended-release injection weekly or monthly.</td><td>First choice for most. Can start in the ICU. Give a bridge prescription until the follow-up visit.</td></tr>
+<tr><td>Methadone</td><td>Titrate to 80–120 mg/day in an opioid treatment program</td><td>For high tolerance or buprenorphine failure. Hospital teams can start or continue it and arrange OTP intake. Monitor QTc.</td></tr>
+<tr><td>Extended-release naltrexone</td><td>380 mg IM every 4 weeks</td><td>Needs 7–10 days without opioids. Once started it works as well as buprenorphine (X:BOT), but more patients fail induction. Overdose risk is high if stopped.</td></tr>
+<tr><td>Naloxone kit</td><td>4 mg intranasal</td><td>Give to every patient and family at discharge, together with fentanyl and xylazine test strips where legal.</td></tr></table></div></div>
+
+<div class="card c-ref" id="opioids-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Lavonas EJ, et al. 2023 American Heart Association focused update on the management of patients with cardiac arrest or life-threatening toxicity due to poisoning. <i>Circulation</i> 2023;148:e149-e184. <a href="https://doi.org/10.1161/CIR.0000000000001161" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001161</a></li>
+<li>Boyer EW. Management of opioid analgesic overdose. <i>N Engl J Med</i> 2012;367:146-155. <a href="https://doi.org/10.1056/NEJMra1202561" target="_blank" rel="noopener">doi:10.1056/NEJMra1202561</a></li>
+<li>The ASAM National Practice Guideline for the Treatment of Opioid Use Disorder: 2020 focused update. <i>J Addict Med</i> 2020;14(2S Suppl 1):1-91. <a href="https://doi.org/10.1097/ADM.0000000000000633" target="_blank" rel="noopener">doi:10.1097/ADM.0000000000000633</a></li>
+<li>Wesson DR, Ling W. The Clinical Opiate Withdrawal Scale (COWS). <i>J Psychoactive Drugs</i> 2003;35:253-259. <a href="https://doi.org/10.1080/02791072.2003.10400007" target="_blank" rel="noopener">doi:10.1080/02791072.2003.10400007</a></li>
+<li>D'Onofrio G, et al. Emergency department-initiated buprenorphine/naloxone treatment for opioid dependence: a randomized clinical trial. <i>JAMA</i> 2015;313:1636-1644. <a href="https://doi.org/10.1001/jama.2015.3474" target="_blank" rel="noopener">doi:10.1001/jama.2015.3474</a></li>
+<li>Herring AA, et al. High-dose buprenorphine induction in the emergency department for treatment of opioid use disorder. <i>JAMA Netw Open</i> 2021;4:e2117128. <a href="https://doi.org/10.1001/jamanetworkopen.2021.17128" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2021.17128</a></li>
+<li>Lee JD, et al. Comparative effectiveness of extended-release naltrexone versus buprenorphine-naloxone for opioid relapse prevention (X:BOT). <i>Lancet</i> 2018;391:309-318. <a href="https://doi.org/10.1016/S0140-6736(17)32812-X" target="_blank" rel="noopener">doi:10.1016/S0140-6736(17)32812-X</a></li>
+<li>Sue KL, et al. Clinical considerations for the management of xylazine overdoses and xylazine-related wounds. <i>Addiction</i> 2024;119:606-608. <a href="https://doi.org/10.1111/add.16388" target="_blank" rel="noopener">doi:10.1111/add.16388</a></li>
+<li>Huo S, et al. Notes from the field: suspected medetomidine withdrawal syndrome among fentanyl-exposed patients, Philadelphia, September 2024–January 2025. <i>MMWR</i> 2025;74:266-268. <a href="https://doi.org/10.15585/mmwr.mm7415a2" target="_blank" rel="noopener">doi:10.15585/mmwr.mm7415a2</a></li>
+<li>SAMHSA. TIP 63: Medications for Opioid Use Disorder. <a href="https://library.samhsa.gov/product/tip-63-medications-opioid-use-disorder/pep21-02-01-002" target="_blank" rel="noopener">library.samhsa.gov</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= STIMULANTS ======================= -->
+<section class="view" id="view-stimulants" data-chips="1" hidden>
+<p class="intro">Cocaine, methamphetamine and other amphetamines, MDMA, synthetic cathinones ("bath salts"), and prescription stimulants. Most of the illicit stimulant supply can contain fentanyl.</p>
+
+<div class="card c-neuro" id="stimulants-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li><b>Cocaine</b> blocks reuptake of dopamine, norepinephrine and serotonin, and blocks fast sodium channels (a class I antiarrhythmic effect causing QRS widening). It also activates platelets and promotes thrombosis.</li>
+<li><b>Amphetamines</b> enter neurons, reverse the monoamine transporters and VMAT2, and cause massive non-vesicular monoamine release (TAAR1 signaling). They last much longer than cocaine (methamphetamine half-life about 10–12 h).</li>
+<li><b>MDMA</b> mainly releases serotonin and causes vasopressin (ADH) release, which leads to hyponatremia. Synthetic cathinones act like amphetamines or cocaine and are often more potent.</li>
+<li>The sympathetic surge causes α-mediated vasoconstriction and coronary vasospasm, β-mediated tachyarrhythmia, and central hyperthermia from heat production plus impaired heat loss. Agitation and muscle activity add heat, acidosis and rhabdomyolysis.</li>
+<li><b>Chronic use:</b> dopamine depletion, reduced striatal D2 receptors, frontal executive dysfunction and psychosis. Methamphetamine is neurotoxic to dopaminergic terminals.</li>
+<li>With alcohol, cocaine forms <b>cocaethylene</b>, which is longer-acting and more cardiotoxic (see Polysubstance).</li>
+</ul></div>
+
+<div class="card c-sx" id="stimulants-sx"><h2><span class="step">2</span>Symptoms</h2>
+<div class="two"><div>
+<h3>Sympathomimetic toxidrome</h3>
+<ul><li>Agitation, anxiety, paranoia, psychosis, tremor, seizures.</li>
+<li>Tachycardia, hypertension, mydriasis, <b>diaphoresis</b> (anticholinergic toxicity is dry), hyperthermia.</li>
+<li>Chest pain, palpitations, headache, focal deficits.</li>
+<li><b>Hyperactive delirium with severe agitation</b>: extreme agitation, hyperthermia, acidosis and risk of sudden cardiac arrest, especially during restraint.</li></ul>
+</div><div>
+<h3>Agent clues</h3>
+<ul><li>MDMA: bruxism, jaw clenching, hyponatremic seizures, serotonin toxicity (clonus, hyperreflexia).</li>
+<li>Smoked cocaine: pneumothorax, pneumomediastinum, alveolar hemorrhage ("crack lung").</li>
+<li>Levamisole-adulterated cocaine: agranulocytosis, retiform purpura, vasculitis.</li></ul>
+<h3>Withdrawal ("crash")</h3>
+<ul><li>Dysphoria, fatigue, hypersomnia, hyperphagia, craving and <b>suicidality</b>; not physiologically dangerous. Methamphetamine psychosis can persist for days to weeks.</li></ul>
+</div></div></div>
+
+<div class="card c-mx" id="stimulants-mx"><h2><span class="step">3</span>ICU management</h2>
+<ul>
+<li><b>Benzodiazepines first</b> for agitation, tachycardia, hypertension and seizures (AHA 2023): lorazepam 2–4 mg IV, diazepam 5–10 mg IV, or midazolam 5 mg IM, repeated every 3–5 min. Large doses may be needed.</li>
+<li><b>Severe agitation</b> not controlled by benzodiazepines: ketamine (1–2 mg/kg IV or 4–5 mg/kg IM), or droperidol or olanzapine as adjuncts. Be ready to intubate.</li>
+<li><b>Hyperthermia</b> (≥40 °C is an emergency): rapid external cooling, preferably ice-water immersion or ice packs with evaporative cooling; sedation; and, if temperature does not respond, intubation and non-depolarizing paralysis. Antipyretics do not work.</li>
+<li><b>Chest pain, ACS and hypertensive emergency:</b> benzodiazepines, aspirin, nitroglycerin, phentolamine 1–5 mg IV, or calcium-channel blockers. Use the standard ACS pathway and prefer catheterization over fibrinolysis.</li>
+<li><b>Wide-QRS tachycardia or cardiac arrest (cocaine):</b> sodium bicarbonate 1–2 mEq/kg IV, repeated to QRS &lt;120 ms with a serum pH no higher than about 7.50–7.55. Then lidocaine 1–1.5 mg/kg IV for persistent ventricular tachycardia.</li>
+<li><b>Seizures:</b> benzodiazepines, then propofol or phenobarbital. Check glucose and sodium.</li>
+<li><b>MDMA hyponatremia</b> with seizures or coma: 3% saline 100–150 mL IV over 10 min, repeated up to 3 times, then fluid restriction.</li>
+<li><b>Rhabdomyolysis:</b> isotonic crystalloid to urine output of about 200–300 mL/h; watch potassium and calcium.</li>
+<li>Serotonin toxicity: benzodiazepines, cooling, and cyproheptadine 12 mg PO or NG, then 2 mg every 2 h while symptoms continue.</li>
+<li>Screen for stroke and intracranial hemorrhage, aortic dissection, mesenteric ischemia, compartment syndrome, and ruptured drug packets (urgent surgery for cocaine packers).</li>
+</ul></div>
+
+<div class="card c-av" id="stimulants-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li><b>Physical restraint without chemical sedation</b>, and especially prone restraint (worsens hyperthermia and acidosis; linked to sudden death).</li>
+<li><b>Succinylcholine</b> in hyperkalemia or rhabdomyolysis. Cocaine is also metabolized by plasma cholinesterase, which prolongs both drugs. Use rocuronium.</li>
+<li>Pure β-blockers (propranolol, metoprolol, esmolol) during acute toxicity because of unopposed α-stimulation. AHA 2023 recommends benzodiazepines and vasodilators instead.</li>
+<li>Antipyretics in place of active cooling.</li>
+<li>Antipsychotics as the only sedative (they lower the seizure threshold, impair heat loss and prolong the QT). Use them only as adjuncts.</li>
+<li>Fibrinolytics in uncontrolled hypertension or without a clear STEMI.</li>
+<li>Free water or hypotonic fluids in MDMA toxicity.</li>
+<li>Class IC antiarrhythmics (flecainide) for cocaine dysrhythmias.</li>
+</ul></div>
+
+<div class="card c-mof" id="stimulants-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<div class="tblw"><table class="mini"><tr><th>System</th><th>Injury</th></tr>
+<tr><td>Brain</td><td>Intracerebral and subarachnoid hemorrhage, ischemic stroke, vasculitis, seizures, PRES, cerebral edema from hyponatremia (MDMA)</td></tr>
+<tr><td>Heart and vessels</td><td>ACS from vasospasm or thrombosis, aortic dissection, myocarditis, stimulant cardiomyopathy (methamphetamine HFrEF), dysrhythmias, pulmonary arterial hypertension (methamphetamine)</td></tr>
+<tr><td>Lungs</td><td>Alveolar hemorrhage, pneumothorax and pneumomediastinum, pulmonary edema, asthma exacerbation</td></tr>
+<tr><td>Kidneys</td><td>Rhabdomyolysis AKI, renal infarction, levamisole vasculitis</td></tr>
+<tr><td>Liver and gut</td><td>Ischemic or hyperthermic hepatitis, acute liver failure (MDMA), mesenteric ischemia, ulcer perforation</td></tr>
+<tr><td>Blood</td><td>DIC with hyperthermia, agranulocytosis (levamisole)</td></tr>
+<tr><td>Muscle and metabolic</td><td>Rhabdomyolysis, compartment syndrome, lactic acidosis, hyperkalemia</td></tr></table></div></div>
+
+<div class="card c-rp" id="stimulants-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<p><b>No FDA-approved medication</b> exists for stimulant use disorder. <b>Contingency management</b> (incentives for negative urine tests) has the strongest evidence, together with CBT and the community reinforcement approach.</p>
+<div class="tblw"><table class="mini"><tr><th>Option</th><th>Evidence</th></tr>
+<tr><td>Bupropion XL 450 mg/day + XR-naltrexone 380 mg IM every 3 weeks</td><td>Methamphetamine use disorder: higher response than placebo in ADAPT-2 (13.6% vs 2.5%), a modest absolute effect.</td></tr>
+<tr><td>Mirtazapine 30 mg nightly</td><td>Reduced methamphetamine use in men who have sex with men (Colfax 2011), with supporting later trials.</td></tr>
+<tr><td>Prescription psychostimulants (extended-release amphetamine, lisdexamfetamine), topiramate, modafinil</td><td>Mixed results in cocaine and methamphetamine trials; specialist use. Treat co-occurring ADHD and depression.</td></tr></table></div>
+<p>Always give naloxone and fentanyl test strips: many stimulant deaths involve fentanyl.</p></div>
+
+<div class="card c-ref" id="stimulants-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Lavonas EJ, et al. 2023 AHA focused update on the management of patients with cardiac arrest or life-threatening toxicity due to poisoning. <i>Circulation</i> 2023;148:e149-e184. <a href="https://doi.org/10.1161/CIR.0000000000001161" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001161</a></li>
+<li>McCord J, et al. Management of cocaine-associated chest pain and myocardial infarction: an AHA scientific statement. <i>Circulation</i> 2008;117:1897-1907. <a href="https://doi.org/10.1161/CIRCULATIONAHA.107.188950" target="_blank" rel="noopener">doi:10.1161/CIRCULATIONAHA.107.188950</a></li>
+<li>Richards JR, et al. Treatment of cocaine cardiovascular toxicity: a systematic review. <i>Clin Toxicol</i> 2016;54:345-364. <a href="https://doi.org/10.3109/15563650.2016.1142090" target="_blank" rel="noopener">doi:10.3109/15563650.2016.1142090</a></li>
+<li>Springer BL. Hyperactive delirium with severe agitation. <i>Emerg Med Clin North Am</i> 2024;42:41-52. <a href="https://doi.org/10.1016/j.emc.2023.06.011" target="_blank" rel="noopener">doi:10.1016/j.emc.2023.06.011</a></li>
+<li>Paulus MP, Stewart JL. Neurobiology, clinical presentation, and treatment of methamphetamine use disorder: a review. <i>JAMA Psychiatry</i> 2020;77:959-966. <a href="https://doi.org/10.1001/jamapsychiatry.2020.0246" target="_blank" rel="noopener">doi:10.1001/jamapsychiatry.2020.0246</a></li>
+<li>Trivedi MH, et al. Bupropion and naltrexone in methamphetamine use disorder (ADAPT-2). <i>N Engl J Med</i> 2021;384:140-153. <a href="https://doi.org/10.1056/NEJMoa2020214" target="_blank" rel="noopener">doi:10.1056/NEJMoa2020214</a></li>
+<li>Colfax GN, et al. Mirtazapine to reduce methamphetamine use: a randomized controlled trial. <i>Arch Gen Psychiatry</i> 2011;68:1168-1175. <a href="https://doi.org/10.1001/archgenpsychiatry.2011.124" target="_blank" rel="noopener">doi:10.1001/archgenpsychiatry.2011.124</a></li>
+<li>Bentzley BS, et al. Comparison of treatments for cocaine use disorder among adults: a systematic review and meta-analysis. <i>JAMA Netw Open</i> 2021;4:e218049. <a href="https://doi.org/10.1001/jamanetworkopen.2021.8049" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2021.8049</a></li>
+<li>Boyer EW, Shannon M. The serotonin syndrome. <i>N Engl J Med</i> 2005;352:1112-1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener">doi:10.1056/NEJMra041867</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= SEDATIVES ======================= -->
+<section class="view" id="view-sedatives" data-chips="1" hidden>
+<p class="intro">Benzodiazepines (including illicit "designer" benzodiazepines such as bromazolam), Z-drugs, barbiturates, GHB and its precursors (GBL, 1,4-butanediol), and gabapentinoids.</p>
+
+<div class="card c-neuro" id="sedatives-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li><b>Benzodiazepines</b> are positive allosteric modulators at the α–γ interface of GABA-A receptors; they increase how often the chloride channel opens. They need endogenous GABA, so they have a ceiling effect when taken alone.</li>
+<li><b>Barbiturates</b> increase how long the channel stays open and, at high doses, open it directly and block AMPA receptors. There is no ceiling, so coma, apnea and cardiovascular collapse can occur.</li>
+<li><b>Z-drugs</b> (zolpidem, zopiclone, eszopiclone) are selective for α1-containing receptors.</li>
+<li><b>GHB</b> acts on GABA-B and GHB receptors with a very steep dose-response curve. GBL and 1,4-butanediol are converted to GHB.</li>
+<li><b>Gabapentinoids</b> bind the α2δ subunit of voltage-gated calcium channels and add to opioid respiratory depression.</li>
+<li>Chronic use downregulates and remodels GABA-A receptors. Abrupt cessation causes glutamatergic hyperexcitability similar to alcohol withdrawal, which can be protracted.</li>
+</ul></div>
+
+<div class="card c-sx" id="sedatives-sx"><h2><span class="step">2</span>Symptoms</h2>
+<div class="two"><div>
+<h3>Intoxication</h3>
+<ul><li><b>Benzodiazepines:</b> drowsiness, slurred speech, ataxia, "coma with near-normal vital signs". Serious respiratory depression mostly occurs with alcohol, opioids, IV dosing or in older patients.</li>
+<li><b>Barbiturates:</b> deep coma, hypothermia, hypotension, myocardial depression, skin bullae; can mimic brain death.</li>
+<li><b>GHB:</b> abrupt coma, bradycardia, vomiting, myoclonus, hypothermia, then sudden awakening (often within 2–6 h) with agitation.</li>
+<li><b>Gabapentinoids:</b> sedation, ataxia, myoclonus; worse in renal failure.</li></ul>
+</div><div>
+<h3>Withdrawal</h3>
+<ul><li>Anxiety, insomnia, tremor, tachycardia, sweating, perceptual disturbances, seizures and delirium.</li>
+<li>Onset: 1–2 days after short-acting benzodiazepines, up to 5–10 days after long-acting ones. Can be life-threatening.</li>
+<li><b>GHB withdrawal</b> starts 1–6 h after the last dose and can progress within hours to severe delirium, hyperthermia and rhabdomyolysis, often needing very high sedative doses.</li>
+<li>Gabapentin and pregabalin withdrawal: agitation, confusion, seizures.</li></ul>
+</div></div></div>
+
+<div class="card c-mx" id="sedatives-mx"><h2><span class="step">3</span>ICU management</h2>
+<ul>
+<li>Airway protection and supportive care are the core of treatment. Look for co-ingestants (opioids, alcohol, acetaminophen), hypothermia, pressure injury and aspiration.</li>
+<li>Get an ECG, CK, glucose, creatinine and osmolal gap (propylene glycol, toxic alcohols).</li>
+<li><b>Flumazenil</b> only in selected cases: reversal of procedural sedation in a benzodiazepine-naïve patient, or an accidental pediatric ingestion. Dose 0.2 mg IV over 30 s, repeated 0.3 then 0.5 mg up to 3 mg. It wears off in about an hour, so watch for re-sedation.</li>
+<li><b>Phenobarbital poisoning:</b> multiple-dose activated charcoal (only with a protected airway and working gut). EXTRIP recommends hemodialysis for severe long-acting barbiturate poisoning (prolonged coma, shock, respiratory depression needing ventilation, or rising levels despite charcoal).</li>
+<li><b>Benzodiazepine withdrawal:</b> restart the home benzodiazepine or switch to a long-acting equivalent (diazepam, chlordiazepoxide, clonazepam), or use phenobarbital. Then taper slowly as an outpatient (see the equivalence table in Calculators).</li>
+<li><b>GHB withdrawal:</b> high-dose benzodiazepines; add phenobarbital, propofol or dexmedetomidine if needed; baclofen 10 mg three times daily can lower benzodiazepine needs. Intubate early if escalating.</li>
+<li><b>Gabapentinoid withdrawal:</b> restart at the previous dose (adjusted for renal function), then taper.</li>
+<li>Patients on long-term benzodiazepines who are admitted for other reasons: continue the usual dose unless there is a reason to stop, to avoid iatrogenic withdrawal.</li>
+</ul></div>
+
+<div class="card c-av" id="sedatives-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li><b>Flumazenil</b> in unknown or mixed overdose, chronic benzodiazepine use, seizure disorder, or with pro-convulsant co-ingestants such as tricyclics, bupropion or tramadol: it can cause seizures that do not respond to benzodiazepines.</li>
+<li>Abrupt discontinuation of long-term benzodiazepines, barbiturates, GHB or gabapentinoids in the ICU.</li>
+<li>Antipsychotics as the main treatment for sedative or GHB withdrawal (lower the seizure threshold).</li>
+<li>Physostigmine for GHB.</li>
+<li>Diagnosing brain death without excluding barbiturates (check levels or allow time for clearance).</li>
+<li>Prescribing opioids and benzodiazepines together without a clear need, and without naloxone.</li>
+<li>Rapid outpatient tapers (more than 25% every 2 weeks).</li>
+</ul></div>
+
+<div class="card c-mof" id="sedatives-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<ul>
+<li><b>Brain:</b> hypoxic injury after apnea, withdrawal seizures and delirium.</li>
+<li><b>Lungs:</b> aspiration pneumonia, ARDS, hypoventilation.</li>
+<li><b>Heart and circulation:</b> hypotension and myocardial depression (barbiturates), bradycardia (GHB).</li>
+<li><b>Muscle and kidneys:</b> rhabdomyolysis and compartment syndrome after a long time on the floor; AKI.</li>
+<li><b>Propylene glycol toxicity</b> from high-dose IV lorazepam, diazepam or phenobarbital: hyperosmolality, lactic acidosis, AKI, hemolysis.</li>
+<li>Hypothermia, pressure injuries, falls and head trauma.</li>
+</ul></div>
+
+<div class="card c-rp" id="sedatives-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<ul>
+<li>There is <b>no FDA-approved medication</b> for sedative-hypnotic use disorder.</li>
+<li><b>Supervised gradual taper</b> (2025 joint clinical practice guideline): reduce by about 5–10% every 2–4 weeks, and typically by no more than 25% every 2 weeks. Switching to a longer-acting benzodiazepine is optional. Pause the taper if withdrawal symptoms are significant.</li>
+<li>Add CBT for insomnia and anxiety. Treat the underlying anxiety disorder with an SSRI or SNRI, and treat sleep disorders.</li>
+<li><b>GHB dependence:</b> baclofen maintenance reduced relapse in a controlled, non-randomized trial (Beurmanjer 2018). Refer to addiction medicine.</li>
+<li>Give naloxone if the patient also uses opioids or buys illicit pills (counterfeit benzodiazepines often contain fentanyl).</li>
+</ul></div>
+
+<div class="card c-ref" id="sedatives-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Brunner E, et al. Joint clinical practice guideline on benzodiazepine tapering: considerations when risks outweigh benefits. <i>J Gen Intern Med</i> 2025;40:2814-2859. <a href="https://doi.org/10.1007/s11606-025-09499-2" target="_blank" rel="noopener">doi:10.1007/s11606-025-09499-2</a></li>
+<li>Soyka M. Treatment of benzodiazepine dependence. <i>N Engl J Med</i> 2017;376:1147-1157. <a href="https://doi.org/10.1056/NEJMra1611832" target="_blank" rel="noopener">doi:10.1056/NEJMra1611832</a></li>
+<li>Penninga EI, et al. Adverse events associated with flumazenil treatment for the management of suspected benzodiazepine intoxication: a systematic review with meta-analyses of randomised trials. <i>Basic Clin Pharmacol Toxicol</i> 2016;118:37-44. <a href="https://doi.org/10.1111/bcpt.12434" target="_blank" rel="noopener">doi:10.1111/bcpt.12434</a></li>
+<li>Mactier R, et al. Extracorporeal treatment for barbiturate poisoning: recommendations from the EXTRIP workgroup. <i>Am J Kidney Dis</i> 2014;64:347-358. <a href="https://doi.org/10.1053/j.ajkd.2014.04.031" target="_blank" rel="noopener">doi:10.1053/j.ajkd.2014.04.031</a></li>
+<li>Busardò FP, Jones AW. GHB pharmacology and toxicology: acute intoxication, concentrations in blood and urine in forensic cases and treatment of the withdrawal syndrome. <i>Curr Neuropharmacol</i> 2015;13:47-70. <a href="https://doi.org/10.2174/1570159X13666141210215423" target="_blank" rel="noopener">doi:10.2174/1570159X13666141210215423</a></li>
+<li>Karila L, et al. Pharmacological treatment of GHB withdrawal syndrome. <i>Curr Addict Rep</i> 2024. <a href="https://doi.org/10.1007/s40429-023-00531-1" target="_blank" rel="noopener">doi:10.1007/s40429-023-00531-1</a></li>
+<li>Beurmanjer H, et al. Baclofen to prevent relapse in GHB-dependent patients: a multicentre, open-label, non-randomized, controlled trial. <i>CNS Drugs</i> 2018;32:437-442. <a href="https://doi.org/10.1007/s40263-018-0516-6" target="_blank" rel="noopener">doi:10.1007/s40263-018-0516-6</a></li>
+<li>Gomes T, et al. Gabapentin, opioids, and the risk of opioid-related death: a population-based nested case-control study. <i>PLoS Med</i> 2017;14:e1002396. <a href="https://doi.org/10.1371/journal.pmed.1002396" target="_blank" rel="noopener">doi:10.1371/journal.pmed.1002396</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= CANNABIS ======================= -->
+<section class="view" id="view-cannabis" data-chips="1" hidden>
+<p class="intro">Cannabis (THC, including high-potency concentrates, edibles and delta-8 THC) and synthetic cannabinoid receptor agonists ("K2", "Spice"). Synthetic cannabinoids are not detected by standard urine drug screens.</p>
+
+<div class="card c-neuro" id="cannabis-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li><b>THC</b> is a partial agonist at CB1 receptors (presynaptic, throughout the cortex, hippocampus, basal ganglia and cerebellum). It reduces GABA and glutamate release and indirectly increases mesolimbic dopamine. CB2 receptors are mainly on immune cells.</li>
+<li><b>Synthetic cannabinoids</b> (for example the MDMB and FUBINACA families) are full, high-efficacy CB1 agonists, often many times more potent than THC, with no cannabidiol to buffer them. This causes seizures, severe agitation, cardiotoxicity and AKI.</li>
+<li><b>Cannabinoid hyperemesis syndrome (CHS):</b> chronic heavy use downregulates CB1 signaling in hypothalamic and gut pathways. The TRPV1 receptor is involved, which explains relief from hot showers and topical capsaicin.</li>
+<li>Chronic use reduces CB1 receptor density, which recovers over about 4 weeks of abstinence. Heavy adolescent use is linked to psychosis risk.</li>
+</ul></div>
+
+<div class="card c-sx" id="cannabis-sx"><h2><span class="step">2</span>Symptoms</h2>
+<div class="two"><div>
+<h3>Cannabis</h3>
+<ul><li>Tachycardia, conjunctival injection, dry mouth, orthostatic hypotension, anxiety and panic, paranoia, acute psychosis.</li>
+<li>Edibles cause delayed (1–3 h) and prolonged effects. Children can develop coma, apnea and seizures.</li>
+<li><b>CHS:</b> recurrent episodes of severe nausea, vomiting and abdominal pain in a long-term heavy user, relieved by hot bathing and resolving with abstinence.</li>
+<li>Withdrawal (days 1–3, peaking at 2–6 days, lasting up to 2–3 weeks): irritability, anxiety, insomnia, vivid dreams, poor appetite, restlessness.</li></ul>
+</div><div>
+<h3>Synthetic cannabinoids</h3>
+<ul><li>Severe agitation, psychosis, seizures, tachycardia, hypertension or hypotension, hyperthermia.</li>
+<li>Myocardial infarction, dysrhythmias, stroke, AKI, rhabdomyolysis, hypokalemia.</li>
+<li>Outbreaks of severe bleeding from products laced with <b>brodifacoum</b> (a long-acting anticoagulant "superwarfarin").</li></ul>
+</div></div></div>
+
+<div class="card c-mx" id="cannabis-mx"><h2><span class="step">3</span>ICU management</h2>
+<ul>
+<li>Supportive care, reassurance and a low-stimulation environment. Benzodiazepines for agitation, anxiety and seizures.</li>
+<li>Children with edible ingestion: airway support and observation until recovery; look for other co-exposures.</li>
+<li><b>CHS:</b> IV fluids and replacement of potassium and magnesium. <b>Haloperidol</b> 0.05–0.1 mg/kg IV (HaVOC trial: better than ondansetron) or <b>droperidol</b> 0.625–2.5 mg IV; check QTc first. Topical capsaicin 0.075–0.1% cream on the abdomen. Benzodiazepines can also help. Check lipase, liver tests and pregnancy status, and exclude surgical causes.</li>
+<li><b>Synthetic cannabinoids:</b> benzodiazepines, active cooling, rhabdomyolysis care, ECG and troponin, and electrolytes.</li>
+<li><b>Check PT/INR</b> in any synthetic cannabinoid user with bleeding. Brodifacoum coagulopathy needs PCC or plasma for active bleeding and <b>high-dose oral vitamin K1</b> (often 50–100 mg/day or more) for weeks to months, guided by INR. Brodifacoum levels can confirm the diagnosis.</li>
+<li>THC vaping with severe hypoxemia: consider EVALI (linked to vitamin E acetate). Systemic steroids are commonly used once infection is excluded.</li>
+</ul></div>
+
+<div class="card c-av" id="cannabis-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li>Opioids for CHS pain: they do not work, and they worsen nausea and gut motility.</li>
+<li>Relying on repeated ondansetron, metoclopramide or repeated CT scans for recurrent CHS.</li>
+<li>Haloperidol or droperidol when the QTc is prolonged or potassium and magnesium are low.</li>
+<li>Assuming a negative urine screen excludes synthetic cannabinoids.</li>
+<li>Discharging synthetic cannabinoid users without checking coagulation, or stopping vitamin K early.</li>
+<li>Physical restraint without sedation during agitation.</li>
+</ul></div>
+
+<div class="card c-mof" id="cannabis-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<ul>
+<li><b>Brain:</b> psychosis, seizures, ischemic stroke and reversible cerebral vasoconstriction (mostly synthetics).</li>
+<li><b>Heart:</b> myocardial infarction, atrial fibrillation, ventricular dysrhythmias, cardiomyopathy.</li>
+<li><b>Kidneys:</b> prerenal AKI from CHS; acute tubular injury from synthetics.</li>
+<li><b>Gut:</b> esophagitis, Mallory-Weiss tear, Boerhaave rupture with intractable vomiting.</li>
+<li><b>Lungs:</b> EVALI, bullous lung disease and pneumothorax with heavy smoking.</li>
+<li><b>Metabolic:</b> hypokalemia, hypophosphatemia, metabolic alkalosis, rhabdomyolysis.</li>
+<li><b>Blood:</b> brodifacoum coagulopathy.</li>
+</ul></div>
+
+<div class="card c-rp" id="cannabis-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<ul>
+<li>There is <b>no FDA-approved medication</b> for cannabis use disorder. First-line treatment is psychosocial: CBT, motivational enhancement and contingency management.</li>
+<li><b>Stopping cannabis is the only definitive treatment for CHS.</b> Tell the patient plainly that symptoms will come back with continued use.</li>
+<li>Options with limited evidence: gabapentin 1,200 mg/day (reduced use and withdrawal in a small RCT), N-acetylcysteine 1,200 mg twice daily (helped adolescents, not adults), and nabiximols (THC/CBD spray) for withdrawal.</li>
+<li>Treat co-occurring anxiety, depression, insomnia and psychosis.</li>
+</ul></div>
+
+<div class="card c-ref" id="cannabis-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Rubio-Tapia A, et al. AGA clinical practice update on diagnosis and management of cannabinoid hyperemesis syndrome: commentary. <i>Gastroenterology</i> 2024;166:930-934. <a href="https://doi.org/10.1053/j.gastro.2024.01.040" target="_blank" rel="noopener">doi:10.1053/j.gastro.2024.01.040</a></li>
+<li>Sorensen CJ, et al. Cannabinoid hyperemesis syndrome: diagnosis, pathophysiology, and treatment, a systematic review. <i>J Med Toxicol</i> 2017;13:71-87. <a href="https://doi.org/10.1007/s13181-016-0595-z" target="_blank" rel="noopener">doi:10.1007/s13181-016-0595-z</a></li>
+<li>Ruberto AJ, et al. Intravenous haloperidol versus ondansetron for cannabis hyperemesis syndrome (HaVOC): a randomized, controlled trial. <i>Ann Emerg Med</i> 2021;77:613-619. <a href="https://doi.org/10.1016/j.annemergmed.2020.08.021" target="_blank" rel="noopener">doi:10.1016/j.annemergmed.2020.08.021</a></li>
+<li>Tait RJ, et al. A systematic review of adverse events arising from the use of synthetic cannabinoids and their associated treatment. <i>Clin Toxicol</i> 2016;54:1-13. <a href="https://doi.org/10.3109/15563650.2015.1110590" target="_blank" rel="noopener">doi:10.3109/15563650.2015.1110590</a></li>
+<li>Kelkar AH, et al. An outbreak of synthetic cannabinoid-associated coagulopathy in Illinois. <i>N Engl J Med</i> 2018;379:1216-1223. <a href="https://doi.org/10.1056/NEJMoa1807652" target="_blank" rel="noopener">doi:10.1056/NEJMoa1807652</a></li>
+<li>Connor JP, et al. Cannabis use and cannabis use disorder. <i>Nat Rev Dis Primers</i> 2021;7:16. <a href="https://doi.org/10.1038/s41572-021-00247-4" target="_blank" rel="noopener">doi:10.1038/s41572-021-00247-4</a></li>
+<li>Mason BJ, et al. A proof-of-concept randomized controlled study of gabapentin: effects on cannabis use, withdrawal and executive function deficits in cannabis-dependent adults. <i>Neuropsychopharmacology</i> 2012;37:1689-1698. <a href="https://doi.org/10.1038/npp.2012.14" target="_blank" rel="noopener">doi:10.1038/npp.2012.14</a></li>
+<li>Layden JE, et al. Pulmonary illness related to e-cigarette use in Illinois and Wisconsin. <i>N Engl J Med</i> 2020;382:903-916. <a href="https://doi.org/10.1056/NEJMoa1911614" target="_blank" rel="noopener">doi:10.1056/NEJMoa1911614</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= HALLUCINOGENS ======================= -->
+<section class="view" id="view-hallucinogens" data-chips="1" hidden>
+<p class="intro">Classic psychedelics (LSD, psilocybin, mescaline, DMT), NBOMe compounds, dissociatives (PCP, ketamine, dextromethorphan) and anticholinergic plants (jimsonweed). MDMA is covered under Stimulants.</p>
+
+<div class="card c-neuro" id="hallucinogens-neuro"><h2><span class="step">1</span>Neuropathobiology</h2>
+<ul>
+<li><b>Classic psychedelics</b> are 5-HT2A agonists on cortical layer V pyramidal neurons. They disrupt thalamocortical filtering, causing perceptual distortion and altered self-awareness. Physiologic toxicity is usually mild.</li>
+<li><b>NBOMe compounds</b> are very potent 5-HT2A agonists with α-adrenergic effects. They cause sympathomimetic toxicity, seizures and deaths at microgram doses (often sold as "LSD").</li>
+<li><b>Dissociatives</b> block NMDA receptors, which causes downstream glutamate surges and dissociation. PCP also inhibits dopamine reuptake and acts at sigma receptors. Dextromethorphan (DXM) also inhibits serotonin reuptake.</li>
+<li><b>Anticholinergics</b> (jimsonweed, diphenhydramine in overdose) block central and peripheral muscarinic receptors, causing delirium.</li>
+</ul></div>
+
+<div class="card c-sx" id="hallucinogens-sx"><h2><span class="step">2</span>Symptoms</h2>
+<div class="tblw"><table class="mini"><tr><th>Agent</th><th>Features</th></tr>
+<tr><td>LSD, psilocybin</td><td>Mydriasis, mild tachycardia and hypertension, visual distortion, panic ("bad trip"), occasional psychosis or dangerous behavior; trauma is the main risk</td></tr>
+<tr><td>NBOMe</td><td>Severe agitation, seizures, hyperthermia, rhabdomyolysis, AKI, cardiac arrest</td></tr>
+<tr><td>PCP</td><td>Vertical, horizontal or rotatory nystagmus, agitation and violence, analgesia, hypertension, hyperthermia, catatonia, rhabdomyolysis, coma</td></tr>
+<tr><td>Ketamine</td><td>Dissociation, nystagmus, hypertension, tachycardia, emergence reactions. Chronic use: ulcerative cystitis and ketamine uropathy, biliary dilation</td></tr>
+<tr><td>DXM</td><td>Dissociation, nystagmus, serotonin toxicity; combination cough products add acetaminophen or antihistamines</td></tr>
+<tr><td>Anticholinergic</td><td>Delirium with picking movements, dry flushed skin, mydriasis, urinary retention, absent bowel sounds, hyperthermia</td></tr></table></div></div>
+
+<div class="card c-mx" id="hallucinogens-mx"><h2><span class="step">3</span>ICU management</h2>
+<ul>
+<li>Quiet, low-stimulation room with a calm, reassuring approach. Most classic psychedelic reactions settle within 6–12 h.</li>
+<li><b>Benzodiazepines</b> for anxiety, agitation, seizures, hypertension and tachycardia. Ketamine or droperidol as needed for severe agitation, as for stimulants.</li>
+<li><b>Active cooling</b> for hyperthermia; rhabdomyolysis care; monitor for compartment syndrome.</li>
+<li>Serotonin toxicity (DXM, or combinations with SSRIs or MAOIs): benzodiazepines, cooling and cyproheptadine (see Calculators: Hunter criteria).</li>
+<li><b>Anticholinergic delirium:</b> physostigmine 0.5–2 mg IV slowly over 5 min, which can be repeated, if the ECG shows no QRS widening or AV block. Have atropine ready.</li>
+<li>Check the acetaminophen level after DXM combination products, and screen for trauma.</li>
+</ul></div>
+
+<div class="card c-av" id="hallucinogens-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li>Physical restraint without sedation.</li>
+<li>Phenothiazines and other strongly anticholinergic antipsychotics (worsen anticholinergic delirium and lower the seizure threshold).</li>
+<li>Physostigmine with QRS widening, tricyclic co-ingestion or bradycardia.</li>
+<li>Succinylcholine with rhabdomyolysis or hyperkalemia.</li>
+<li>Interpreting urine screens at face value: DXM, venlafaxine and others cause false-positive PCP results, and ketamine and NBOMe are not detected.</li>
+<li>Treating a sympathomimetic NBOMe or PCP toxidrome as a "bad trip" and observing without monitoring.</li>
+</ul></div>
+
+<div class="card c-mof" id="hallucinogens-mof"><h2><span class="step">⚕</span>Multi-organ failure</h2>
+<ul>
+<li>Hyperthermia leading to DIC, rhabdomyolysis, AKI and liver injury (NBOMe, PCP).</li>
+<li>Seizures and status epilepticus, intracerebral hemorrhage (PCP-related hypertension).</li>
+<li>Serotonin toxicity; trauma from impaired judgment.</li>
+<li>Ketamine uropathy (small contracted bladder, hydronephrosis) and cholangiopathy with long-term use.</li>
+</ul></div>
+
+<div class="card c-rp" id="hallucinogens-rp"><h2><span class="step">↻</span>Pharmacotherapy to prevent relapse</h2>
+<ul>
+<li>There are <b>no approved medications</b> for hallucinogen, PCP or ketamine use disorder. Use psychosocial treatment (motivational interviewing, CBT, contingency management) and treat co-occurring psychiatric disorders.</li>
+<li>Persistent psychosis or hallucinogen persisting perception disorder: refer to psychiatry.</li>
+<li>Ketamine use disorder with uropathy: urology referral; stopping use is essential for bladder recovery.</li>
+</ul></div>
+
+<div class="card c-ref" id="hallucinogens-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Nichols DE. Psychedelics. <i>Pharmacol Rev</i> 2016;68:264-355. <a href="https://doi.org/10.1124/pr.115.011478" target="_blank" rel="noopener">doi:10.1124/pr.115.011478</a></li>
+<li>Morgan CJA, Curran HV. Ketamine use: a review. <i>Addiction</i> 2012;107:27-38. <a href="https://doi.org/10.1111/j.1360-0443.2011.03576.x" target="_blank" rel="noopener">doi:10.1111/j.1360-0443.2011.03576.x</a></li>
+<li>Arens AM, et al. Safety and effectiveness of physostigmine: a 10-year retrospective review. <i>Clin Toxicol</i> 2018;56:101-107. <a href="https://doi.org/10.1080/15563650.2017.1342828" target="_blank" rel="noopener">doi:10.1080/15563650.2017.1342828</a></li>
+<li>Boyer EW, Shannon M. The serotonin syndrome. <i>N Engl J Med</i> 2005;352:1112-1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener">doi:10.1056/NEJMra041867</a></li>
+<li>Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. <i>QJM</i> 2003;96:635-642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener">doi:10.1093/qjmed/hcg109</a></li>
+<li>Lavonas EJ, et al. 2023 AHA focused update on poisoning (sympathomimetics). <i>Circulation</i> 2023;148:e149-e184. <a href="https://doi.org/10.1161/CIR.0000000000001161" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001161</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= OTHER ======================= -->
+<section class="view" id="view-other" hidden>
+<p class="intro">Agents increasingly seen in the ICU, each summarized with the same headings.</p>
+
+<div class="card c-mx" id="other-xyl"><h2><span class="step">X</span>Xylazine and medetomidine (fentanyl adulterants)</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Neuropathobiology</th><td>Veterinary α₂-adrenergic agonists. They reduce central sympathetic outflow, causing sedation, bradycardia and hypotension. Naloxone does not reverse them. Xylazine causes local vasoconstriction and chronic necrotic wounds. Medetomidine (very potent; its active isomer is dexmedetomidine) has largely replaced xylazine in some US cities since 2024.</td></tr>
+<tr><th>Symptoms</th><td>Prolonged sedation with adequate breathing after naloxone, bradycardia, hypotension, hyperglycemia, miosis. Withdrawal: anxiety, restlessness, tachycardia and hypertension; with medetomidine it can be severe and include delirium.</td></tr>
+<tr><th>Management</th><td>Ventilate and give naloxone for the opioid component. Atropine and fluids for bradycardia and hypotension. Treat withdrawal with opioid agonist therapy plus α₂-agonists: clonidine, tizanidine, or a dexmedetomidine infusion. Wound care team for xylazine wounds.</td></tr>
+<tr><th>Avoid</th><td>Escalating naloxone to treat sedation when breathing is adequate. Stopping α₂-agonist treatment abruptly. Amputation-first approaches to wounds.</td></tr>
+<tr><th>Multi-organ failure</th><td>Aspiration, hypoxic injury, wound infection and osteomyelitis, sepsis.</td></tr>
+<tr><th>Relapse prevention</th><td>MOUD (buprenorphine or methadone), naloxone, xylazine test strips, harm reduction services.</td></tr>
+</table></div></div>
+
+<div class="card c-mx" id="other-kratom"><h2><span class="step">K</span>Kratom (mitragynine, 7-hydroxymitragynine)</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Neuropathobiology</th><td>Partial μ-opioid agonist with adrenergic and serotonergic effects. Stimulant-like at low doses, opioid-like at high doses. Concentrated 7-hydroxymitragynine products are much more potent.</td></tr>
+<tr><th>Symptoms</th><td>Sedation, respiratory depression (especially with other sedatives), tachycardia, agitation, seizures, cholestatic liver injury, hypothyroidism. Withdrawal resembles opioid withdrawal.</td></tr>
+<tr><th>Management</th><td>Supportive care; naloxone for respiratory depression; benzodiazepines for seizures. Liver tests. Withdrawal responds to buprenorphine.</td></tr>
+<tr><th>Avoid</th><td>Assuming it is harmless because it is "herbal" or sold legally. Missing co-ingestants and adulterants.</td></tr>
+<tr><th>Multi-organ failure</th><td>Liver injury, seizures, QT prolongation, hypoxic injury after respiratory depression.</td></tr>
+<tr><th>Relapse prevention</th><td>Buprenorphine is the most-used option for kratom use disorder (case series); psychosocial treatment.</td></tr>
+</table></div></div>
+
+<div class="card c-mx" id="other-inh"><h2><span class="step">I</span>Inhalants (solvents, aerosols, nitrites, nitrous oxide)</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Neuropathobiology</th><td>Volatile hydrocarbons (toluene, butane) are lipophilic CNS depressants acting on GABA-A, NMDA and glycine receptors. They sensitize the myocardium to catecholamines. Nitrites are vasodilators and oxidize hemoglobin. Nitrous oxide irreversibly inactivates vitamin B12 and blocks NMDA receptors.</td></tr>
+<tr><th>Symptoms</th><td>Euphoria, ataxia, slurred speech, perioral rash or paint stains. <b>Sudden sniffing death</b> (ventricular fibrillation during a surge of adrenaline). Toluene: distal renal tubular acidosis with severe hypokalemia and weakness. Nitrites: methemoglobinemia with cyanosis. Nitrous oxide: subacute combined degeneration of the spinal cord, neuropathy, venous thrombosis. Methylene chloride is metabolized to carbon monoxide.</td></tr>
+<tr><th>Management</th><td>Calm, quiet care to avoid catecholamine surges. Replace potassium and phosphate. Methylene blue 1–2 mg/kg IV for symptomatic methemoglobinemia. Vitamin B12 1,000 mcg IM daily for nitrous oxide myeloneuropathy. Check carboxyhemoglobin with methylene chloride exposure. For dysrhythmias, β-blockers (esmolol) may be preferred.</td></tr>
+<tr><th>Avoid</th><td>Startling or chasing the patient. Using epinephrine except in cardiac arrest. Giving methylene blue in G6PD deficiency or with serotonergic drugs. Giving folate without B12 in nitrous oxide users.</td></tr>
+<tr><th>Multi-organ failure</th><td>Dysrhythmia and cardiac arrest, aspiration and hydrocarbon pneumonitis, distal RTA, rhabdomyolysis, liver injury (halogenated solvents), leukoencephalopathy, myeloneuropathy.</td></tr>
+<tr><th>Relapse prevention</th><td>No medications; psychosocial treatment, family involvement, and removal of products from the home.</td></tr>
+</table></div></div>
+
+<div class="card c-ref" id="other-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Sue KL, et al. Clinical considerations for the management of xylazine overdoses and xylazine-related wounds. <i>Addiction</i> 2024;119:606-608. <a href="https://doi.org/10.1111/add.16388" target="_blank" rel="noopener">doi:10.1111/add.16388</a></li>
+<li>Huo S, et al. Suspected medetomidine withdrawal syndrome among fentanyl-exposed patients, Philadelphia. <i>MMWR</i> 2025;74:266-268. <a href="https://doi.org/10.15585/mmwr.mm7415a2" target="_blank" rel="noopener">doi:10.15585/mmwr.mm7415a2</a></li>
+<li>Eastlack SC, et al. Kratom: pharmacology, clinical implications, and outlook. A comprehensive review. <i>Pain Ther</i> 2020;9:55-69. <a href="https://doi.org/10.1007/s40122-020-00151-x" target="_blank" rel="noopener">doi:10.1007/s40122-020-00151-x</a></li>
+<li>Garakani A, et al. Neurologic, psychiatric, and other medical manifestations of nitrous oxide abuse: a systematic review of the case literature. <i>Am J Addict</i> 2016;25:358-369. <a href="https://doi.org/10.1111/ajad.12372" target="_blank" rel="noopener">doi:10.1111/ajad.12372</a></li>
+<li>Baydala L. Inhalant abuse. <i>Paediatr Child Health</i> 2010;15:443-448. <a href="https://doi.org/10.1093/pch/15.7.443" target="_blank" rel="noopener">doi:10.1093/pch/15.7.443</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= POLYSUBSTANCE ======================= -->
+<section class="view" id="view-poly" hidden>
+<p class="intro">Polysubstance use is now the rule: most US overdose deaths involve more than one drug, most often fentanyl with a stimulant. Toxidromes overlap, antidotes reverse only one component, and withdrawal from one drug can be masked by another.</p>
+
+<div class="card c-mx" id="poly-approach"><h2><span class="step">✓</span>Bedside approach to every mixed overdose</h2>
+<ul>
+<li>Assume more than one drug. Ask what was used, how, when and from where (pressed pills, powders and "benzos" are often fentanyl).</li>
+<li><b>Labs for everyone:</b> glucose, electrolytes, anion gap, osmolal gap, ethanol, acetaminophen and salicylate levels, CK, liver tests, lactate, blood gas, pregnancy test; ECG for QRS and QTc.</li>
+<li>Urine drug screens miss fentanyl, synthetic cannabinoids, most designer benzodiazepines, ketamine, xylazine and many cathinones. Use them to support, not exclude.</li>
+<li>Call the poison center (US: 1-800-222-1222) for unfamiliar combinations, dialysis questions and antidote dosing.</li>
+<li>Plan for the <b>longest-acting</b> agent when deciding how long to monitor.</li>
+</ul></div>
+
+<div class="card c-sx" id="poly-combos"><h2><span class="step">⇄</span>Common combinations</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Combination</th><th>What happens</th><th>ICU priorities</th></tr>
+<tr><td><b>Opioid + benzodiazepine, alcohol or gabapentinoid</b></td><td>Synergistic respiratory depression. Naloxone reverses only the opioid part. Gabapentinoids raise opioid death risk about 1.5-fold. FDA boxed warning since 2016.</td><td>Ventilate; titrate naloxone to breathing; no flumazenil; plan for both withdrawal syndromes.</td></tr>
+<tr><td><b>Opioid + stimulant</b> (speedball, fentanyl-contaminated cocaine or methamphetamine)</td><td>The stimulant can mask opioid sedation at first; respiratory depression appears as it wears off. Naloxone unmasks stimulant toxicity (agitation, hypertension, tachycardia).</td><td>Small naloxone doses; benzodiazepines for stimulant toxicity; longer observation; ECG and troponin.</td></tr>
+<tr><td><b>Alcohol + cocaine</b></td><td>Forms cocaethylene: longer half-life, stronger sodium-channel blockade, higher risk of MI, dysrhythmia and sudden death than either drug alone.</td><td>Treat as more severe cocaine toxicity; sodium bicarbonate for wide QRS; watch for alcohol withdrawal later.</td></tr>
+<tr><td><b>Fentanyl + xylazine or medetomidine</b></td><td>Sedation, bradycardia and hypotension persist after naloxone; mixed withdrawal.</td><td>Support breathing; atropine and fluids; opioid agonist treatment plus α₂-agonists (dexmedetomidine) for withdrawal; wound care.</td></tr>
+<tr><td><b>Alcohol + GHB or sedatives</b></td><td>Additive coma, vomiting and aspiration.</td><td>Airway protection; expect combined withdrawal (high GABAergic needs).</td></tr>
+<tr><td><b>MDMA or other serotonergic drugs</b> + SSRIs, MAOIs, tramadol, DXM, linezolid, methylene blue</td><td>Serotonin toxicity: clonus, hyperreflexia, hyperthermia.</td><td>Hunter criteria; benzodiazepines; cooling; cyproheptadine; paralysis if temperature &gt;41 °C.</td></tr>
+<tr><td><b>Opioid + acetaminophen</b> (combination products)</td><td>Hidden hepatotoxicity; opioids slow gastric emptying and can delay the acetaminophen peak.</td><td>Acetaminophen level in every overdose; N-acetylcysteine by nomogram, or empirically if timing is unknown.</td></tr>
+<tr><td><b>Methadone or loperamide + QT-prolonging drugs</b> (antipsychotics, ondansetron, macrolides, cocaine)</td><td>Torsades de pointes.</td><td>QTc monitoring; keep K &gt;4 and Mg &gt;2; IV magnesium and overdrive pacing for torsades.</td></tr>
+<tr><td><b>Stimulants + alcohol or cannabis</b></td><td>More tachycardia, psychosis and risky behavior; dehydration and hyperthermia with MDMA plus alcohol.</td><td>Benzodiazepines; cooling; fluids.</td></tr>
+</table></div></div>
+
+<div class="card c-av" id="poly-av"><h2><span class="step">!</span>What to avoid in mixed exposures</h2>
+<ul>
+<li>Flumazenil (seizures with stimulants, tricyclics, bupropion or tramadol, and with chronic benzodiazepine use).</li>
+<li>Full-reversal naloxone doses, which unmask stimulant toxicity and precipitate withdrawal.</li>
+<li>Pure β-blockers in combined stimulant toxicity.</li>
+<li>Stopping monitoring when the short-acting agent wears off.</li>
+<li>Discharge without naloxone, test strips and a treatment plan for each substance.</li>
+</ul></div>
+
+<div class="card c-rp" id="poly-rp"><h2><span class="step">↻</span>Relapse prevention in polysubstance use</h2>
+<ul>
+<li>Treat each use disorder that is present. MOUD for opioids comes first because of mortality; it can be combined with naltrexone-free MAUD (acamprosate, gabapentin, topiramate) when alcohol use disorder coexists.</li>
+<li>Naltrexone cannot be used with opioid agonist treatment.</li>
+<li>Contingency management for co-occurring stimulant use.</li>
+<li>A consistent harm-reduction plan for the whole drug supply: naloxone, fentanyl and xylazine test strips, never using alone, and safer-use supplies.</li>
+</ul></div>
+
+<div class="card c-ref" id="poly-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Compton WM, et al. Polysubstance use in the U.S. opioid crisis. <i>Mol Psychiatry</i> 2021;26:41-50. <a href="https://doi.org/10.1038/s41380-020-00949-3" target="_blank" rel="noopener">doi:10.1038/s41380-020-00949-3</a></li>
+<li>Friedman J, Shover CL. Charting the fourth wave: trends in polysubstance fentanyl overdose deaths in the United States, 2010–2021. <i>Addiction</i> 2023;118:2477-2485. <a href="https://doi.org/10.1111/add.16318" target="_blank" rel="noopener">doi:10.1111/add.16318</a></li>
+<li>Pennings EJM, et al. Effects of concurrent use of alcohol and cocaine. <i>Addiction</i> 2002;97:773-783. <a href="https://doi.org/10.1046/j.1360-0443.2002.00158.x" target="_blank" rel="noopener">doi:10.1046/j.1360-0443.2002.00158.x</a></li>
+<li>Gomes T, et al. Gabapentin, opioids, and the risk of opioid-related death. <i>PLoS Med</i> 2017;14:e1002396. <a href="https://doi.org/10.1371/journal.pmed.1002396" target="_blank" rel="noopener">doi:10.1371/journal.pmed.1002396</a></li>
+<li>US FDA (2020). FDA requiring Boxed Warning updated to improve safe use of benzodiazepine drug class (adds to the 2016 boxed warning on combining opioids with benzodiazepines). <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class" target="_blank" rel="noopener">fda.gov</a></li>
+<li>Dart RC, et al. Management of acetaminophen poisoning in the US and Canada: a consensus statement. <i>JAMA Netw Open</i> 2023;6:e2327739. <a href="https://doi.org/10.1001/jamanetworkopen.2023.27739" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2023.27739</a></li>
+<li>Boyer EW, Shannon M. The serotonin syndrome. <i>N Engl J Med</i> 2005;352:1112-1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener">doi:10.1056/NEJMra041867</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= COUNSELING ======================= -->
+<section class="view" id="view-counsel" hidden>
+<p class="intro">An ICU admission for intoxication or withdrawal is a "reachable moment". Patients who receive addiction consultation and start medication in hospital are more likely to engage in treatment and less likely to be readmitted.</p>
+
+<div class="card c-mx" id="counsel-when"><h2><span class="step">1</span>When and how to start</h2>
+<ul>
+<li>Talk once the patient has capacity: not intoxicated, not delirious, and withdrawal controlled. Ask permission first.</li>
+<li>Use person-first, non-stigmatizing language in speech and notes: "person with opioid use disorder", "return to use", "negative urine test", not "addict", "relapse" as a failure, or "clean".</li>
+<li>Be trauma-informed: sit down, explain what you will discuss, and give the patient choices.</li>
+<li>Screen for suicide risk after every overdose (an overdose may have been intentional). US crisis line: call or text 988.</li>
+<li>Remember privacy rules: substance use treatment records have extra protection under 42 CFR Part 2. Ask before involving family.</li>
+</ul>
+<p class="script">"Would it be OK if we talked about the drinking and drug use that led up to this admission? I'm not here to judge. I want to make sure you're safe when you leave."</p></div>
+
+<div class="card c-sx" id="counsel-mi"><h2><span class="step">2</span>Motivational interviewing (OARS)</h2>
+<div class="two"><div>
+<ul>
+<li><b>Open questions:</b> "What do you like about using? What worries you about it?"</li>
+<li><b>Affirmations:</b> "You came through something very serious. It took courage to talk about it."</li>
+<li><b>Reflections:</b> "Part of you wants things to stay as they are, and part of you is scared after what happened."</li>
+<li><b>Summaries:</b> pull together the patient's own reasons for change.</li>
+</ul></div><div>
+<ul>
+<li>Listen for <b>change talk</b> (desire, ability, reasons, need, commitment) and reflect it back.</li>
+<li><b>Readiness ruler:</b> "On a scale of 0 to 10, how ready are you to make a change?" Then ask: "Why a 4 and not a 2?"</li>
+<li>Avoid the "righting reflex": lecturing, arguing or scare tactics increase resistance.</li>
+</ul></div></div>
+<p class="script">"You said you never want your kids to see you like that again. What would need to happen for that to be true?"</p></div>
+
+<div class="card c-mx" id="counsel-bni"><h2><span class="step">3</span>Brief negotiated interview (SBIRT) in four steps</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Step</th><th>What to say</th></tr>
+<tr><td>1. Raise the subject</td><td>Ask permission. Screen with AUDIT-C or a single question ("How many times in the past year have you used an illegal drug or a prescription drug for non-medical reasons?").</td></tr>
+<tr><td>2. Give feedback</td><td>Connect use to this admission with facts, not labels: "Your breathing stopped and you needed a breathing tube. Fentanyl was in your blood."</td></tr>
+<tr><td>3. Enhance motivation</td><td>Readiness ruler; explore pros and cons in the patient's words.</td></tr>
+<tr><td>4. Negotiate a plan</td><td>Offer a menu: starting medication now, a referral, harm reduction steps. Agree on one concrete next step and write it down.</td></tr>
+</table></div></div>
+
+<div class="card c-rp" id="counsel-plan"><h2><span class="step">4</span>Discharge plan checklist</h2>
+<p class="hint">Tick items as they are done. Nothing is saved or sent.</p>
+<div class="checks clist">
+<label><input type="checkbox"> Addiction medicine (or psychiatry) consultation completed</label>
+<label><input type="checkbox"> Medication offered and started for each use disorder (MOUD, MAUD)</label>
+<label><input type="checkbox"> Bridge prescription until the first follow-up visit</label>
+<label><input type="checkbox"> Warm handoff: follow-up appointment within 7 days (clinic, opioid treatment program, primary care)</label>
+<label><input type="checkbox"> Naloxone kit given to patient and family, with teaching</label>
+<label><input type="checkbox"> Fentanyl and xylazine test strips and safer-use information where legal</label>
+<label><input type="checkbox"> Suicide risk screened; safety plan if positive</label>
+<label><input type="checkbox"> HIV, hepatitis B and C screening; hepatitis A and B vaccines offered</label>
+<label><input type="checkbox"> Co-occurring mental health, pain and sleep problems addressed</label>
+<label><input type="checkbox"> Social needs: housing, transport, insurance, legal; peer recovery support offered</label>
+<label><input type="checkbox"> Family offered support (CRAFT, Al-Anon, Nar-Anon, SMART Recovery Family &amp; Friends)</label>
+<label><input type="checkbox"> Pregnancy status known; MOUD continued in pregnancy</label>
+</div>
+<p class="hint" id="clistCount" aria-live="polite"></p></div>
+
+<div class="card c-sx" id="counsel-family"><h2><span class="step">5</span>Talking with families</h2>
+<ul>
+<li>With the patient's permission, explain what happened in plain language and what to expect (withdrawal, delirium, possible brain injury after cardiac arrest).</li>
+<li>Explain that addiction is a treatable medical condition and that medications such as buprenorphine and methadone save lives. They are not "replacing one drug with another".</li>
+<li>Teach naloxone use. Recommend CRAFT (Community Reinforcement and Family Training), which helps families get loved ones into treatment more effectively than confrontational "interventions".</li>
+<li>For a patient with hypoxic brain injury, combine this with a goals-of-care conversation.</li>
+</ul>
+<p class="script">"Your son's illness is called opioid use disorder. It changes how the brain works, and it is treatable. Medicines like buprenorphine cut the risk of dying from an overdose roughly in half."</p></div>
+
+<div class="card c-ref" id="counsel-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>SAMHSA. TIP 35: Enhancing Motivation for Change in Substance Use Disorder Treatment (updated 2019). <a href="https://library.samhsa.gov/product/tip-35-enhancing-motivation-change-substance-use-disorder-treatment/pep19-02-01-003" target="_blank" rel="noopener">library.samhsa.gov</a></li>
+<li>US Preventive Services Task Force. Screening and behavioral counseling interventions to reduce unhealthy alcohol use in adolescents and adults. <i>JAMA</i> 2018;320:1899-1909. <a href="https://doi.org/10.1001/jama.2018.16789" target="_blank" rel="noopener">doi:10.1001/jama.2018.16789</a></li>
+<li>US Preventive Services Task Force. Screening for unhealthy drug use. <i>JAMA</i> 2020;323:2301-2309. <a href="https://doi.org/10.1001/jama.2020.8020" target="_blank" rel="noopener">doi:10.1001/jama.2020.8020</a></li>
+<li>Wakeman SE, et al. Impact of inpatient addiction consultation on hospital readmission. <i>J Gen Intern Med</i> 2021;36:2161-2163. <a href="https://doi.org/10.1007/s11606-020-05966-0" target="_blank" rel="noopener">doi:10.1007/s11606-020-05966-0</a></li>
+<li>D'Onofrio G, et al. Emergency department-initiated buprenorphine/naloxone treatment for opioid dependence. <i>JAMA</i> 2015;313:1636-1644. <a href="https://doi.org/10.1001/jama.2015.3474" target="_blank" rel="noopener">doi:10.1001/jama.2015.3474</a></li>
+<li>Kelly JF, Westerhoff CM. Does it matter how we refer to individuals with substance-related conditions? <i>Int J Drug Policy</i> 2010;21:202-207. <a href="https://doi.org/10.1016/j.drugpo.2009.10.010" target="_blank" rel="noopener">doi:10.1016/j.drugpo.2009.10.010</a></li>
+<li>Walley AY, et al. Opioid overdose rates and implementation of overdose education and nasal naloxone distribution in Massachusetts. <i>BMJ</i> 2013;346:f174. <a href="https://doi.org/10.1136/bmj.f174" target="_blank" rel="noopener">doi:10.1136/bmj.f174</a></li>
+<li>988 Suicide &amp; Crisis Lifeline. <a href="https://988lifeline.org/" target="_blank" rel="noopener">988lifeline.org</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= CALCULATORS ======================= -->
+<section class="view" id="view-calc" hidden>
+<p class="intro">Live bedside calculators. US units (mg/dL). Results support, and never replace, clinical assessment. Nothing you enter is stored or sent.</p>
+<div class="cgrid" id="calcs"></div>
+
+<div class="card c-ref" id="calc-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Sullivan JT, et al. Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar). <i>Br J Addict</i> 1989;84:1353-1357. <a href="https://doi.org/10.1111/j.1360-0443.1989.tb00737.x" target="_blank" rel="noopener">doi:10.1111/j.1360-0443.1989.tb00737.x</a></li>
+<li>Maldonado JR, et al. Prospective validation study of the PAWSS. <i>Alcohol Alcohol</i> 2015;50:509-518. <a href="https://doi.org/10.1093/alcalc/agv043" target="_blank" rel="noopener">doi:10.1093/alcalc/agv043</a></li>
+<li>Wesson DR, Ling W. The Clinical Opiate Withdrawal Scale (COWS). <i>J Psychoactive Drugs</i> 2003;35:253-259. <a href="https://doi.org/10.1080/02791072.2003.10400007" target="_blank" rel="noopener">doi:10.1080/02791072.2003.10400007</a></li>
+<li>Kraut JA, Mullins ME. Toxic alcohols. <i>N Engl J Med</i> 2018;378:270-280. <a href="https://doi.org/10.1056/NEJMra1615295" target="_blank" rel="noopener">doi:10.1056/NEJMra1615295</a></li>
+<li>Purssell RA, et al. Derivation and validation of a formula to calculate the contribution of ethanol to the osmolal gap. <i>Ann Emerg Med</i> 2001;38:653-659. <a href="https://doi.org/10.1067/mem.2001.119455" target="_blank" rel="noopener">doi:10.1067/mem.2001.119455</a></li>
+<li>Kraut JA, Madias NE. Serum anion gap: its uses and limitations in clinical medicine. <i>Clin J Am Soc Nephrol</i> 2007;2:162-174. <a href="https://doi.org/10.2215/CJN.03020906" target="_blank" rel="noopener">doi:10.2215/CJN.03020906</a></li>
+<li>Vandenberk B, et al. Which QT correction formulae to use for QT monitoring? <i>J Am Heart Assoc</i> 2016;5:e003264. <a href="https://doi.org/10.1161/JAHA.116.003264" target="_blank" rel="noopener">doi:10.1161/JAHA.116.003264</a></li>
+<li>Dart RC, et al. Management of acetaminophen poisoning in the US and Canada: a consensus statement. <i>JAMA Netw Open</i> 2023;6:e2327739. <a href="https://doi.org/10.1001/jamanetworkopen.2023.27739" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2023.27739</a></li>
+<li>McMahon GM, et al. A risk prediction score for kidney failure or mortality in rhabdomyolysis. <i>JAMA Intern Med</i> 2013;173:1821-1828. <a href="https://doi.org/10.1001/jamainternmed.2013.9774" target="_blank" rel="noopener">doi:10.1001/jamainternmed.2013.9774</a></li>
+<li>Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria. <i>QJM</i> 2003;96:635-642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener">doi:10.1093/qjmed/hcg109</a></li>
+<li>Sessler CN, et al. The Richmond Agitation-Sedation Scale: validity and reliability in adult ICU patients. <i>Am J Respir Crit Care Med</i> 2002;166:1338-1344. <a href="https://doi.org/10.1164/rccm.2107138" target="_blank" rel="noopener">doi:10.1164/rccm.2107138</a></li>
+<li>Goldfrank L, et al. A dosing nomogram for continuous infusion intravenous naloxone. <i>Ann Emerg Med</i> 1986;15:566-570. <a href="https://doi.org/10.1016/S0196-0644(86)80994-5" target="_blank" rel="noopener">doi:10.1016/S0196-0644(86)80994-5</a></li>
+</ol></div>
+</section>
+</div>
+
+<div class="cfoot"><div class="disc">
+<b>Clinical decision support, not a substitute for judgment.</b> Summarized and paraphrased from the ASAM alcohol withdrawal (2020) and opioid use disorder (2020) guidelines, the 2025 joint benzodiazepine tapering guideline, the 2023 AHA focused update on poisoning, the AGA 2024 cannabinoid hyperemesis update, the 2023 acetaminophen consensus statement, EXTRIP, and the review articles cited in each tab. Doses are typical adult doses: verify against your formulary and adjust for organ function, age, pregnancy and interacting drugs. Contact your poison center for individual cases. Nothing you enter is stored or sent anywhere; entries clear when the page closes. Do not enter names or identifiers.
+</div></div>
+</div>
+
+<script>
+(function(){"use strict";
+var root=document.getElementById("psu");
+var $=function(s,el){return (el||root).querySelector(s)};
+var $$=function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var VIEWS=["alcohol","opioids","stimulants","sedatives","cannabis","hallucinogens","other","poly","counsel","calc"];
+var CHIPNAMES={neuro:"Neuropathobiology",sx:"Symptoms",mx:"Management",av:"Avoid",mof:"Multi-organ failure",rp:"Relapse prevention",ref:"References"};
+
+/* chips (section jump links) for each tab */
+$$("section.view").forEach(function(sec){
+  var cards=$$(".card[id]",sec); if(cards.length<3) return;
+  var bar=document.createElement("div"); bar.className="chips";
+  cards.forEach(function(c){
+    var k=c.id.split("-").pop(); var h=c.querySelector("h2").cloneNode(true); var st=h.querySelector(".step"); if(st) st.remove(); var t=CHIPNAMES[k]||h.textContent.trim();
+    var a=document.createElement("a"); a.href="#"+c.id; a.textContent=t; a.dataset.jump=c.id; bar.appendChild(a);
+  });
+  var intro=sec.querySelector(".intro"); if(intro) intro.after(bar); else sec.insertBefore(bar,sec.firstChild);
+});
+
+function show(v,jump){
+  if(VIEWS.indexOf(v)<0) v="alcohol";
+  VIEWS.forEach(function(x){var s=$("#view-"+x); if(s) s.hidden=(x!==v)});
+  $$(".ctabs a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
+  var on=$(".ctabs a.on"), w=$(".ctabs .wrap"); if(on&&w) w.scrollLeft=on.offsetLeft-(w.clientWidth-on.offsetWidth)/2;
+  if(jump){var el=document.getElementById(jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function tabsTop(){var h=root.querySelector(".top"); return h.getBoundingClientRect().bottom+window.scrollY}
+function route(){
+  var h=(location.hash||"").slice(1);
+  if(!h){show("alcohol");return}
+  if(VIEWS.indexOf(h)>=0){show(h);var t=tabsTop(); if(window.scrollY>t) window.scrollTo(0,t);return}
+  var el=document.getElementById(h);
+  if(el&&root.contains(el)){var sec=el.closest("section.view"); if(sec) show(sec.id.replace("view-",""),h)} else show("alcohol");
+}
+root.addEventListener("click",function(e){
+  var a=e.target.closest("a"); if(!a||!root.contains(a)) return;
+  if(a.dataset.v){e.preventDefault(); history.replaceState(null,"","#"+a.dataset.v); show(a.dataset.v); var t=tabsTop(); if(window.scrollY>t) window.scrollTo({top:t,behavior:"smooth"}); return}
+  if(a.dataset.jump){e.preventDefault(); var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+window.addEventListener("hashchange",route);
+route();
+
+/* discharge checklist counter */
+var cl=$$(".clist input");
+function clc(){var n=cl.filter(function(i){return i.checked}).length; $("#clistCount").textContent=n+" of "+cl.length+" done"}
+cl.forEach(function(i){i.addEventListener("change",clc)}); clc();
+
+/* ===================== calculators ===================== */
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function num(id){var el=document.getElementById(id); if(!el||el.value==="") return NaN; return parseFloat(el.value)}
+function out(id,lv,html){var o=document.getElementById(id); o.className="out lv-"+lv; o.innerHTML=html}
+function fmt(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+function card(id,title,body,note){return '<div class="card calc" id="calc-'+id+'"><h2><span class="step">∑</span>'+title+'</h2>'+body+'<div class="out lv-info" id="o-'+id+'">Enter values.</div>'+(note?'<p class="src">'+note+'</p>':'')+'</div>'}
+function sel(id,label,opts){return '<div class="fld"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join("")+'</select></div>'}
+function inp(id,label,ph){return '<div class="fld"><label for="'+id+'">'+label+'</label><input type="number" inputmode="decimal" step="any" id="'+id+'" placeholder="'+(ph||"")+'"></div>'}
+function range(n){var a=[];for(var i=0;i<=n;i++)a.push([i,String(i)]);return a}
+
+var CIWA=[["Nausea and vomiting",7],["Tremor",7],["Paroxysmal sweats",7],["Anxiety",7],["Agitation",7],["Tactile disturbances",7],["Auditory disturbances",7],["Visual disturbances",7],["Headache, fullness in head",7],["Orientation and clouding of sensorium",4]];
+var COWS=[
+ ["Resting pulse rate",[[0,"≤80"],[1,"81–100"],[2,"101–120"],[4,">120"]]],
+ ["Sweating (past 30 min)",[[0,"None"],[1,"Barely perceptible, palms moist"],[2,"Beads on brow or face"],[3,"Beads"],[4,"Sweat streaming off face"]]],
+ ["Restlessness",[[0,"Able to sit still"],[1,"Reports difficulty sitting still"],[3,"Frequent shifting or extraneous movements"],[5,"Unable to sit still for more than a few seconds"]]],
+ ["Pupil size",[[0,"Normal for room light"],[1,"Possibly larger than normal"],[2,"Moderately dilated"],[5,"Only rim of iris visible"]]],
+ ["Bone or joint aches",[[0,"None"],[1,"Mild diffuse discomfort"],[2,"Severe diffuse aching"],[4,"Rubbing joints, unable to sit still"]]],
+ ["Runny nose or tearing",[[0,"None"],[1,"Nasal stuffiness or moist eyes"],[2,"Nose running or tearing"],[4,"Constant running or tears streaming"]]],
+ ["GI upset (past 30 min)",[[0,"None"],[1,"Stomach cramps"],[2,"Nausea or loose stool"],[3,"Vomiting or diarrhea"],[5,"Multiple episodes"]]],
+ ["Tremor (outstretched hands)",[[0,"None"],[1,"Felt, not observed"],[2,"Slight tremor observable"],[4,"Gross tremor or twitching"]]],
+ ["Yawning",[[0,"None"],[1,"1–2 times during assessment"],[2,"3 or more times"],[4,"Several times per minute"]]],
+ ["Anxiety or irritability",[[0,"None"],[1,"Reports increasing irritability or anxiety"],[2,"Obviously irritable or anxious"],[4,"So irritable or anxious that participation is difficult"]]],
+ ["Gooseflesh skin",[[0,"Smooth skin"],[3,"Piloerection can be felt, hairs standing up"],[5,"Prominent piloerection"]]]];
+var PAWSS=["Previous episodes of alcohol withdrawal","Previous alcohol withdrawal seizures","Previous delirium tremens","Previous alcohol rehabilitation treatment","Previous blackouts","Alcohol combined with benzodiazepines or barbiturates in the last 90 days","Alcohol combined with any other substance in the last 90 days","Blood alcohol level >200 mg/dL on presentation","Signs of autonomic hyperactivity (HR >120, tremor, sweating, agitation, nausea)"];
+
+var html="";
+html+=card("ciwa","CIWA-Ar (alcohol withdrawal)",CIWA.map(function(it,i){return sel("ciwa"+i,it[0]+" (0–"+it[1]+")",range(it[1]))}).join(""),"Use only in patients who can communicate. ASAM 2020: &lt;10 mild, 10–18 moderate, ≥19 severe. In delirium or intubation, titrate to RASS instead.");
+html+=card("pawss","PAWSS (risk of complicated withdrawal)",'<div class="checks"><label><input type="checkbox" id="pw-t"> <b>Threshold:</b> any alcohol in the past 30 days, or positive blood alcohol on admission</label>'+PAWSS.map(function(t,i){return '<label><input type="checkbox" id="pw'+i+'"> '+esc(t)+'</label>'}).join("")+'</div>',"Score 0–10 (threshold counts 1 point). ≥4 = high risk of seizures or delirium tremens: consider prophylaxis and close monitoring.");
+html+=card("cows","COWS (opioid withdrawal)",COWS.map(function(it,i){return sel("cows"+i,it[0],it[1])}).join(""),"5–12 mild, 13–24 moderate, 25–36 moderately severe, &gt;36 severe. Standard buprenorphine start usually at COWS ≥8–12.");
+html+=card("osm","Osmolal gap",'<div class="row">'+inp("o-na","Na (mEq/L)","140")+inp("o-glu","Glucose (mg/dL)","100")+inp("o-bun","BUN (mg/dL)","14")+inp("o-etoh","Ethanol (mg/dL)","0")+inp("o-meas","Measured osm (mOsm/kg)","290")+'</div>',"Calculated = 2·Na + glucose/18 + BUN/2.8 + ethanol/3.7. Gap &gt;10 is abnormal, but a normal gap does not exclude toxic alcohols (late presentation). Measure osmolality by freezing-point depression.");
+html+=card("ag","Anion gap, delta ratio and Winter's formula",'<div class="row">'+inp("a-na","Na (mEq/L)","140")+inp("a-cl","Cl (mEq/L)","104")+inp("a-hco3","HCO₃ (mEq/L)","24")+inp("a-alb","Albumin (g/dL)","4")+inp("a-pco2","PaCO₂ (mmHg, optional)","")+'</div>',"Albumin-corrected AG = AG + 2.5 × (4 − albumin). Delta ratio = (AG − 12)/(24 − HCO₃). Expected PaCO₂ = 1.5 × HCO₃ + 8 ± 2.");
+html+=card("qtc","QTc",'<div class="row">'+inp("q-qt","QT (ms)","400")+inp("q-hr","Heart rate (/min)","80")+'</div>',"Fridericia is more accurate than Bazett at fast or slow heart rates. QTc &gt;500 ms or a rise of &gt;60 ms means high torsades risk.");
+html+=card("apap","Acetaminophen nomogram check (single acute ingestion)",'<div class="row">'+inp("p-h","Hours since ingestion (4–24)","4")+inp("p-l","Level (mcg/mL)","")+'</div>',"US treatment line: 150 mcg/mL at 4 h, halving every 4 h. Not valid for unknown time, staggered or repeated ingestion, or extended-release products. With opioid or anticholinergic co-ingestion, repeat the level 4 h later (absorption may be delayed). If in doubt, start N-acetylcysteine.");
+html+=card("nlx","Naloxone infusion (two-thirds rule)",'<div class="row">'+inp("n-b","Effective bolus dose (mg)","0.4")+'</div>',"Starting rate per hour = two-thirds of the bolus that restored adequate breathing. Re-bolus half the effective dose 15 min after starting. Titrate to respiratory rate and level of consciousness; watch for withdrawal.");
+html+=card("mcm","McMahon score (rhabdomyolysis)",
+ sel("m-age","Age",[[0,"≤50"],[1.5,"51–70"],[2.5,"71–80"],[3,">80"]])+sel("m-sex","Sex",[[0,"Male"],[1,"Female"]])+sel("m-cr","Initial creatinine",[[0,"<1.4 mg/dL"],[1.5,"1.4–2.2 mg/dL"],[3,">2.2 mg/dL"]])+sel("m-ca","Initial calcium <7.5 mg/dL",[[0,"No"],[2,"Yes"]])+sel("m-ck","Initial CK >40,000 U/L",[[0,"No"],[2,"Yes"]])+sel("m-orig","Cause is NOT seizure, syncope, exercise, statin or myositis",[[3,"Yes (e.g., drug toxicity, immobility)"],[0,"No"]])+sel("m-ph","Initial phosphate",[[0,"<4.0 mg/dL"],[1.5,"4.0–5.4 mg/dL"],[3,">5.4 mg/dL"]])+sel("m-hc","Initial bicarbonate <19 mEq/L",[[0,"No"],[2,"Yes"]]),
+ "Score &lt;6: low risk (about 3%) of dialysis or death. ≥6: higher risk; consider early nephrology input. Most drug-related rhabdomyolysis scores 3 points for cause.");
+html+=card("hunter","Hunter serotonin toxicity criteria",'<p class="hint">Serotonergic agent taken, plus any one of:</p><div class="checks">'+[
+ "Spontaneous clonus","Inducible clonus + agitation or diaphoresis","Ocular clonus + agitation or diaphoresis","Tremor + hyperreflexia","Hypertonia + temperature >38 °C + ocular or inducible clonus"].map(function(t,i){return '<label><input type="checkbox" id="hu'+i+'"> '+esc(t)+'</label>'}).join("")+'</div>',"Sensitivity 84%, specificity 97% against toxicologist diagnosis (Dunkley 2003). Hyperthermia &gt;41 °C or rigidity: intubate, paralyze with a non-depolarizing agent, and cool.");
+html+=card("bzd","Benzodiazepine oral equivalents",'<div class="row">'+sel("b-from","From",[["10","Diazepam"],["1","Lorazepam"],["0.5","Alprazolam"],["0.5","Clonazepam"],["25","Chlordiazepoxide"],["30","Oxazepam"],["15","Temazepam"],["10","Zolpidem"]])+inp("b-dose","Daily dose (mg)","")+'</div>',"Approximate equivalents to diazepam 10 mg: lorazepam 1, alprazolam 0.5, clonazepam 0.5, chlordiazepoxide 25, oxazepam 30, temazepam 15, zolpidem 10 mg. Published tables vary up to 2-fold; when converting, start lower and titrate to symptoms.");
+html+=card("rass","RASS target for sedation in withdrawal",sel("r-v","Current RASS",[[4,"+4 Combative"],[3,"+3 Very agitated"],[2,"+2 Agitated"],[1,"+1 Restless"],[0,"0 Alert and calm"],[-1,"−1 Drowsy"],[-2,"−2 Light sedation"],[-3,"−3 Moderate sedation"],[-4,"−4 Deep sedation"],[-5,"−5 Unarousable"]]),"Usual target in alcohol, sedative or GHB withdrawal: RASS 0 to −1 (−2 at most).");
+$("#calcs").innerHTML=html;
+
+function calcAll(){
+  var s=0,i,v;
+  for(i=0;i<CIWA.length;i++) s+=+document.getElementById("ciwa"+i).value;
+  out("o-ciwa",s>=19?"hi":s>=10?"mid":"ok",'<b class="big">'+s+'</b> / 67 — '+(s>=19?"<b>Severe</b>: front-load benzodiazepines or phenobarbital, ICU-level monitoring.":s>=10?"<b>Moderate</b>: symptom-triggered benzodiazepine dosing; reassess hourly.":"<b>Mild</b>: supportive care; reassess every 4–8 h (sooner if PAWSS high)."));
+  var t=document.getElementById("pw-t").checked, p=t?1:0;
+  for(i=0;i<PAWSS.length;i++) if(document.getElementById("pw"+i).checked) p++;
+  if(!t) out("o-pawss","info","Threshold not met: PAWSS does not apply (no recent alcohol exposure).");
+  else out("o-pawss",p>=4?"hi":"ok",'<b class="big">'+p+'</b> / 10 — '+(p>=4?"<b>High risk</b> of complicated withdrawal (seizures or DT).":"<b>Low risk</b> of complicated withdrawal; continue monitoring."));
+  var c=0; for(i=0;i<COWS.length;i++) c+=+document.getElementById("cows"+i).value;
+  var cl=c>36?"Severe":c>=25?"Moderately severe":c>=13?"Moderate":c>=5?"Mild":"No significant withdrawal";
+  out("o-cows",c>=25?"hi":c>=13?"mid":c>=5?"ok":"info",'<b class="big">'+c+'</b> / 48 — <b>'+cl+'</b>.'+(c>=8?" Withdrawal is objective enough for a standard buprenorphine start (if no long-acting opioid on board).":""));
+  var na=num("o-na"),glu=num("o-glu"),bun=num("o-bun"),et=num("o-etoh"),me=num("o-meas");
+  if([na,glu,bun].some(isNaN)) out("o-osm","info","Enter Na, glucose and BUN.");
+  else{ if(isNaN(et)) et=0; var calc=2*na+glu/18+bun/2.8, calcE=calc+et/3.7;
+    var txt="Calculated osmolality: <b>"+fmt(calcE,0)+"</b> mOsm/kg"+(et>0?" (without ethanol "+fmt(calc,0)+")":"");
+    if(!isNaN(me)){var g=me-calcE; txt+='<br>Osmolal gap (ethanol-corrected): <b class="big">'+fmt(g,0)+'</b>'+(et>0?" (uncorrected "+fmt(me-calc,0)+")":"")+" — "+(g>20?"<b>Markedly elevated</b>: suspect methanol, ethylene glycol, propylene glycol or isopropanol. Consider fomepizole and call the poison center.":g>10?"<b>Elevated</b>: consider toxic alcohols, propylene glycol, mannitol, ketoacidosis, lactic acidosis.":"Normal. Does not exclude a late toxic alcohol presentation.");
+      out("o-osm",g>20?"hi":g>10?"mid":"ok",txt)} else out("o-osm","info",txt+"<br>Enter measured osmolality for the gap.");}
+  var an=num("a-na"),ac=num("a-cl"),ah=num("a-hco3"),al=num("a-alb"),ap=num("a-pco2");
+  if([an,ac,ah].some(isNaN)) out("o-ag","info","Enter Na, Cl and HCO₃.");
+  else{var ag=an-(ac+ah), agc=isNaN(al)?ag:ag+2.5*(4-al);
+    var tx='Anion gap <b class="big">'+fmt(ag,0)+'</b>'+(isNaN(al)?"":" · albumin-corrected <b>"+fmt(agc,1)+"</b>");
+    var lv=agc>16?"hi":agc>12?"mid":"ok";
+    if(agc>12&&ah<24){var dr=(agc-12)/(24-ah); tx+="<br>Delta ratio <b>"+fmt(dr,2)+"</b> — "+(dr<0.4?"hyperchloremic (normal-gap) acidosis":dr<1?"mixed high-gap and normal-gap acidosis":dr<=2?"pure high anion gap acidosis":"high-gap acidosis plus metabolic alkalosis (e.g., vomiting) or chronic respiratory acidosis")}
+    if(ah<24){var ex=1.5*ah+8; tx+="<br>Expected PaCO₂ "+fmt(ex-2,0)+"–"+fmt(ex+2,0)+" mmHg"+(!isNaN(ap)?(ap>ex+2?" — measured "+ap+": <b>additional respiratory acidosis</b> (think opioid or sedative hypoventilation)":ap<ex-2?" — measured "+ap+": <b>additional respiratory alkalosis</b> (think salicylates, sepsis)":" — measured "+ap+": appropriate compensation"):"")}
+    out("o-ag",lv,tx+(agc>12?"<br>High-gap causes in this setting: lactate, ketoacidosis (alcoholic, starvation), toxic alcohols, salicylates, rhabdomyolysis with AKI, propylene glycol.":""));}
+  var qt=num("q-qt"),hr=num("q-hr");
+  if(isNaN(qt)||isNaN(hr)||hr<=0) out("o-qtc","info","Enter QT and heart rate.");
+  else{var rr=60/hr, b=qt/Math.sqrt(rr), f=qt/Math.cbrt(rr), fr=qt+154*(1-rr); var w=Math.max(f,b);
+    out("o-qtc",f>=500?"hi":f>=470?"mid":"ok",'Fridericia <b class="big">'+fmt(f,0)+'</b> ms · Bazett '+fmt(b,0)+' · Framingham '+fmt(fr,0)+' — '+(f>=500?"<b>High risk</b>: stop QT-prolonging drugs, keep K &gt;4 and Mg &gt;2, continuous monitoring.":f>=470?"<b>Prolonged</b>: review methadone, antipsychotics, ondansetron and electrolytes.":"Within normal range."))}
+  var ph=num("p-h"),pl=num("p-l");
+  if(isNaN(ph)) out("o-apap","info","Enter hours since a single acute ingestion.");
+  else if(ph<4) out("o-apap","info","Levels before 4 h cannot be plotted. Repeat at 4 h (start N-acetylcysteine now if the dose is large or the timing uncertain).");
+  else if(ph>24) out("o-apap","mid","Beyond 24 h the nomogram does not apply: treat if the acetaminophen level is detectable or AST/ALT are raised.");
+  else{var line=150*Math.pow(2,-(ph-4)/4); var tx2="Treatment line at "+fmt(ph,1)+" h: <b>"+fmt(line,1)+"</b> mcg/mL.";
+    if(!isNaN(pl)) out("o-apap",pl>=line?"hi":"ok",tx2+" Level "+pl+" — "+(pl>=line?"<b>at or above the line: start N-acetylcysteine</b>. Consider a higher dose and toxicology input if the level is at least double the line.":"below the line. If co-ingestants slow absorption, repeat the level in 4 h before stopping."));
+    else out("o-apap","info",tx2);}
+  var nb=num("n-b");
+  if(isNaN(nb)||nb<=0) out("o-nlx","info","Enter the bolus dose that restored breathing.");
+  else out("o-nlx","info",'Start <b class="big">'+fmt(nb*2/3,2)+'</b> mg/h · re-bolus '+fmt(nb/2,2)+" mg at 15 min. Example mixes: 4 mg in 100 mL (0.04 mg/mL) = "+fmt(nb*2/3/0.04,1)+" mL/h.");
+  var m=0; ["m-age","m-sex","m-cr","m-ca","m-ck","m-orig","m-ph","m-hc"].forEach(function(id){m+=+document.getElementById(id).value});
+  out("o-mcm",m>=6?"hi":"ok",'<b class="big">'+fmt(m,1)+'</b> — '+(m>=6?"<b>Higher risk</b> of renal replacement therapy or in-hospital death.":"<b>Lower risk</b> (about 3% in the derivation cohort)."));
+  var h=false; for(i=0;i<5;i++) if(document.getElementById("hu"+i).checked) h=true;
+  out("o-hunter",h?"hi":"info",h?"<b>Hunter criteria met:</b> serotonin toxicity likely. Stop serotonergic drugs; benzodiazepines; cyproheptadine 12 mg then 2 mg every 2 h; active cooling.":"Criteria not met. Consider other diagnoses (anticholinergic toxicity, NMS, sympathomimetic toxicity, infection).");
+  var bf=+document.getElementById("b-from").value, bd=num("b-dose"), name=document.getElementById("b-from").selectedOptions[0].textContent;
+  if(isNaN(bd)||bd<=0) out("o-bzd","info","Enter the total daily dose.");
+  else{var dz=bd/bf*10; out("o-bzd","info",esc(name)+" "+bd+" mg/day ≈ diazepam <b class=\"big\">"+fmt(dz,0)+"</b> mg/day · lorazepam "+fmt(dz/10,1)+" mg · clonazepam "+fmt(dz/20,1)+" mg · chlordiazepoxide "+fmt(dz*2.5,0)+" mg. Reduce the calculated dose by 25–50% when switching, then titrate.")}
+  var r=+document.getElementById("r-v").value;
+  out("o-rass",r>0?"mid":r<-2?"hi":"ok",r>0?"<b>Under-treated</b>: give the next GABAergic dose and reassess in 15–30 min.":r<-2?"<b>Over-sedated</b>: hold sedatives, check airway and breathing, consider whether intubation is now needed.":"<b>At target.</b> Continue symptom-triggered dosing.");
+}
+root.addEventListener("input",function(e){if(e.target.closest("#calcs")) calcAll()});
+root.addEventListener("change",function(e){if(e.target.closest("#calcs")) calcAll()});
+calcAll();
+})();
+</script>
+</body>
+</html>
