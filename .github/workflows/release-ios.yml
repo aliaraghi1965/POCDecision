@@ -1,0 +1,133 @@
+name: Publish the iPhone app to TestFlight
+
+# Builds the iPhone app, signs it, uploads it to App Store Connect and shares it with the
+# "Colleagues" TestFlight group (the one with the public link).
+# Needs three repository secrets, all from App Store Connect > Users and Access > Integrations:
+#   APPSTORE_KEY_ID      the key's "Key ID"
+#   APPSTORE_ISSUER_ID   the "Issuer ID" shown above the key list
+#   APPSTORE_API_KEY     the full text of the downloaded AuthKey_XXXX.p8 file
+# The key must have the Admin role so the build can create its own signing certificate.
+on:
+  workflow_dispatch:
+    inputs:
+      notes:
+        description: What changed in this build (shown to testers)
+        type: string
+        default: Updated build of the ICU POC Decision app.
+
+concurrency:
+  group: release-ios
+  cancel-in-progress: false
+
+jobs:
+  offline:
+    name: Tools work offline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # The apps must work with no connection, so never publish a build that fails this.
+      - run: npm run build:strict
+      - name: Offline check (all network blocked)
+        run: |
+          npm i --no-save playwright@1
+          npx playwright install --with-deps chromium
+          node tests/offline-check.mjs
+
+  testflight:
+    name: Build and upload to TestFlight
+    needs: offline
+    runs-on: macos-15
+    env:
+      ASC_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+      ASC_KEY_PATH: ${{ github.workspace }}/../private_keys/AuthKey.p8
+      SIGN_DIR: ${{ github.workspace }}/../signing
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+
+      - name: Install the App Store Connect key
+        env:
+          P8: ${{ secrets.APPSTORE_API_KEY }}
+        run: |
+          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$P8" ]; then
+            echo "::error::Add the APPSTORE_KEY_ID, APPSTORE_ISSUER_ID and APPSTORE_API_KEY repository secrets first."
+            exit 1
+          fi
+          mkdir -p "$(dirname "$ASC_KEY_PATH")" "$SIGN_DIR" ~/.appstoreconnect/private_keys
+          printf '%s\n' "$P8" > "$ASC_KEY_PATH"
+          cp "$ASC_KEY_PATH" ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+
+      - name: Check the app is set up in App Store Connect
+        id: asc
+        run: node scripts/ios/prepare.mjs
+
+      - run: npm ci
+      - run: npm run cap:sync -- ios
+
+      - name: Create temporary signing certificate and profile
+        run: |
+          node scripts/ios/signing.mjs create "$SIGN_DIR"
+          KC="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$KC"
+          security set-keychain-settings -lut 7200 "$KC"
+          security unlock-keychain -p ci "$KC"
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security import "$SIGN_DIR/dist.p12" -k "$KC" -P ci -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KC" >/dev/null
+          UUID=$(cat "$SIGN_DIR/profile-uuid.txt")
+          for d in ~/Library/MobileDevice/Provisioning\ Profiles ~/Library/Developer/Xcode/UserData/Provisioning\ Profiles; do
+            mkdir -p "$d"; cp "$SIGN_DIR/app.mobileprovision" "$d/$UUID.mobileprovision"
+          done
+
+      - name: Archive
+        env:
+          TEAM_ID: ${{ steps.asc.outputs.team_id }}
+        working-directory: ios/App
+        run: |
+          VERSION=$(node -p "require('../../package.json').version")
+          PROFILE=$(cat "$SIGN_DIR/profile-name.txt")
+          # Manual signing for the app target only; the CocoaPods frameworks are re-signed when embedded.
+          perl -0pi -e "s/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;\n\t\t\t\tDEVELOPMENT_TEAM = $TEAM_ID;\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"$PROFILE\";\n\t\t\t\t\"CODE_SIGN_IDENTITY[sdk=iphoneos*]\" = \"Apple Distribution\";/g" App.xcodeproj/project.pbxproj
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
+            archive | tail -n 40
+          test -d "$RUNNER_TEMP/App.xcarchive"
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>org.aliaraghimd.pocdecision</key><string>$PROFILE</string></dict>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" -exportPath "$RUNNER_TEMP/export"
+          ls -la "$RUNNER_TEMP/export"
+
+      - name: Upload to App Store Connect
+        run: |
+          IPA=$(ls "$RUNNER_TEMP"/export/*.ipa | head -n1)
+          xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Share with TestFlight testers
+        env:
+          NOTES: ${{ inputs.notes }}
+        run: node scripts/ios/testflight.mjs "${{ steps.asc.outputs.app_id }}" "$BUILD_NUMBER"
+
+      - name: Remove the temporary signing certificate
+        if: always()
+        run: |
+          [ -d "$SIGN_DIR" ] && node scripts/ios/signing.mjs cleanup "$SIGN_DIR" || true
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -rf "$SIGN_DIR" "$(dirname "$ASC_KEY_PATH")" ~/.appstoreconnect

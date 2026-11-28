@@ -72,5 +72,22 @@ The APK is signed with Android's debug key, which is generated fresh on each bui
 build may refuse to install over an older one. If that happens, uninstall the old app first. Giving
 the repository its own signing key (two repository secrets) would remove that step.
 
-iPhones cannot install an app from a link. Distributing the iOS build needs TestFlight through your
-Apple developer account; the workflow currently builds it for the simulator only.
+### iPhone (TestFlight)
+
+iPhones install the app through Apple's free TestFlight app. Run the *Publish the iPhone app to
+TestFlight* workflow. It runs the offline check, builds and signs the app on a macOS runner, uploads
+it to App Store Connect and adds it to the **Colleagues** TestFlight group, whose public link anyone
+can open on an iPhone to install the app.
+
+One-time setup, all in App Store Connect:
+- An app record for the bundle ID `org.aliaraghimd.pocdecision`.
+- An API key with the **Admin** role (Users and Access > Integrations > App Store Connect API),
+  saved as the repository secrets `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID` and `APPSTORE_API_KEY`
+  (the whole text of the `.p8` file).
+- An external TestFlight group named **Colleagues** with the public link turned on, and the
+  TestFlight *Test Information* filled in (needed for Apple's Beta App Review).
+
+Signing needs no stored certificate: each run creates a temporary distribution certificate and
+App Store profile through the API and revokes them at the end, which does not affect uploaded builds.
+The build number is the workflow's run number. The first build for external testers waits for
+Apple's Beta App Review (about a day); later builds are usually approved quickly.
