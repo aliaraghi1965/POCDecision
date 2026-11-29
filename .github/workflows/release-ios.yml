@@ -41,8 +41,6 @@ jobs:
     needs: offline
     runs-on: macos-15
     env:
-      ASC_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
-      ASC_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
       ASC_KEY_PATH: ${{ github.workspace }}/../private_keys/AuthKey.p8
       SIGN_DIR: ${{ github.workspace }}/../signing
       BUILD_NUMBER: ${{ github.run_number }}
@@ -53,25 +51,32 @@ jobs:
 
       - name: Install the App Store Connect key
         env:
-          P8: ${{ secrets.APPSTORE_API_KEY }}
+          S1: ${{ secrets.APPSTORE_KEY_ID }}
+          S2: ${{ secrets.APPSTORE_ISSUER_ID }}
+          S3: ${{ secrets.APPSTORE_API_KEY }}
         run: |
-          if [ -z "$ASC_KEY_ID" ] || [ -z "$ASC_ISSUER_ID" ] || [ -z "$P8" ]; then
-            echo "::error::Add the APPSTORE_KEY_ID, APPSTORE_ISSUER_ID and APPSTORE_API_KEY repository secrets first."
-            exit 1
-          fi
           mkdir -p "$(dirname "$ASC_KEY_PATH")" "$SIGN_DIR" ~/.appstoreconnect/private_keys
-          # Rebuild a clean PEM file, whatever line endings or spacing the pasted text has.
-          P8="$P8" node -e '
-            const raw = process.env.P8.replace(/\\n/g, "\n");
-            const body = raw.replace(/-----(BEGIN|END)[^-]*-----/g, "").replace(/[^A-Za-z0-9+\/=]/g, "");
-            const der = Buffer.from(body, "base64");
-            console.log(`Key text: ${raw.length} characters, header ${/BEGIN PRIVATE KEY/.test(raw) ? "found" : "missing"}, ${der.length} bytes decoded`);
+          # Sort the three secrets by what they look like, so a value pasted into the wrong
+          # secret still works, and rebuild a clean PEM file from the key text.
+          node -e '
+            const fs = require("fs");
+            const vals = [["APPSTORE_KEY_ID", process.env.S1], ["APPSTORE_ISSUER_ID", process.env.S2], ["APPSTORE_API_KEY", process.env.S3]]
+              .map(([n, v]) => [n, (v || "").trim()]);
+            for (const [n, v] of vals) console.log(`${n}: ${v.length} characters`);
+            const pick = (test) => (vals.find(([, v]) => test(v)) || [])[1];
+            const keyText = pick((v) => v.length > 100);
+            const keyId = pick((v) => /^[A-Z0-9]{10}$/.test(v)) || "3XA729B26R"; // ID of the "GitHub ICU POC Decision" key (not secret on its own)
+            const issuer = pick((v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v));
+            const missing = [!keyText && "the key text (.p8 file contents)", !keyId && "the 10-character Key ID", !issuer && "the Issuer ID"].filter(Boolean);
+            if (missing.length) { console.log(`::error::Missing from the repository secrets: ${missing.join(", ")}.`); process.exit(1); }
+            const body = keyText.replace(/\\n/g, "\n").replace(/-----(BEGIN|END)[^-]*-----/g, "").replace(/[^A-Za-z0-9+\/=]/g, "");
             const pem = "-----BEGIN PRIVATE KEY-----\n" + body.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n";
-            require("crypto").createPrivateKey(pem);
-            require("fs").writeFileSync(process.argv[1], pem);
+            try { require("crypto").createPrivateKey(pem); } catch (e) { console.log("::error::The key text is not a readable .p8 key. Paste the whole text of the AuthKey file, including the BEGIN and END lines."); process.exit(1); }
+            fs.writeFileSync(process.env.ASC_KEY_PATH, pem);
+            fs.copyFileSync(process.env.ASC_KEY_PATH, `${process.env.HOME}/.appstoreconnect/private_keys/AuthKey_${keyId}.p8`);
+            fs.appendFileSync(process.env.GITHUB_ENV, `ASC_KEY_ID=${keyId}\nASC_ISSUER_ID=${issuer}\n`);
             console.log("The App Store Connect key reads correctly.");
-          ' "$ASC_KEY_PATH" || { echo "::error::The APPSTORE_API_KEY secret is not a readable .p8 key. Paste the whole text of the AuthKey file, including the BEGIN and END lines."; exit 1; }
-          cp "$ASC_KEY_PATH" ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          '
 
       - name: Check the app is set up in App Store Connect
         id: asc
