@@ -39,7 +39,7 @@ jobs:
   testflight:
     name: Build and upload to TestFlight
     needs: offline
-    runs-on: macos-15
+    runs-on: macos-26
     env:
       ASC_KEY_PATH: ${{ github.workspace }}/../private_keys/AuthKey.p8
       SIGN_DIR: ${{ github.workspace }}/../signing
@@ -48,6 +48,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+
+      # Apple only accepts uploads built with a recent iOS SDK (iOS 26 SDK or later since 2026),
+      # so use the newest Xcode on the runner.
+      - name: Use the newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -n1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
 
       - name: Install the App Store Connect key
         env:
