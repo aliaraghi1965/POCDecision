@@ -38,10 +38,17 @@ if (process.env.NOTES) {
 }
 
 const groups = await get(`/apps/${appId}/betaGroups?limit=50`);
-const group = groups.data.find((g) => g.attributes.name === GROUP);
+let group = groups.data.find((g) => g.attributes.name === GROUP);
 if (!group) {
-  summary(`Build ${buildNumber} is ready in TestFlight. There is no "${GROUP}" tester group yet, so it was not shared.`);
-  process.exit(0);
+  // An external group with a public link: anyone with the link can install, up to Apple's limit.
+  group = (await post('/betaGroups', {
+    data: {
+      type: 'betaGroups',
+      attributes: { name: GROUP, publicLinkEnabled: true, publicLinkLimitEnabled: false, feedbackEnabled: true },
+      relationships: { app: { data: { type: 'apps', id: appId } } },
+    },
+  })).data;
+  summary(`Created the external TestFlight group "${GROUP}" with a public link.`);
 }
 
 await post(`/betaGroups/${group.id}/relationships/builds`, { data: [{ type: 'builds', id: build.id }] });
@@ -55,4 +62,5 @@ if (!group.attributes.isInternalGroup) {
     summary(`Beta App Review submission not sent: ${e.message}`);
   }
 }
-if (group.attributes.publicLink) summary(`Public TestFlight link: ${group.attributes.publicLink}`);
+const link = group.attributes.publicLink || (await get(`/betaGroups/${group.id}`)).data.attributes.publicLink;
+if (link) summary(`Public TestFlight link: ${link}`);
