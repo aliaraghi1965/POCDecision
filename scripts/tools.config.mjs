@@ -46,7 +46,7 @@ export const TOOLS = [
   { id: '07-ards-mimics', n: '07', title: 'ARDS & Its Mimics', links: ['aliaraghimd.org/poc-ards-mimics'] },
   { id: '08-polysubstance', n: '08', title: 'Polysubstance Intoxication & Withdrawal in the ICU', links: ['aliaraghimd.org/poc-polysubstance-icu'] },
   { id: '09-cardiometabolic', n: '09', title: 'Cardiometabolic Syndrome', links: ['aliaraghimd.org/poc-cardiometabolic-syndrome'],
-    blurb: 'Hypertension and resistant hypertension, dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with 25 calculators including PREVENT.' },
+    blurb: 'Hypertension and resistant hypertension, dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with 26 calculators including PREVENT and the Body Roundness Index.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed

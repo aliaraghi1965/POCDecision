@@ -114,7 +114,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 <div class="top"><div class="wrap">
   <div>
     <h1>Cardiometabolic Syndrome</h1>
-    <p>Overview &amp; CKM staging · Hypertension &amp; resistant hypertension · Dyslipidemia · Diabetes · Obesity · 25 calculators</p>
+    <p>Overview &amp; CKM staging · Hypertension &amp; resistant hypertension · Dyslipidemia · Diabetes · Obesity · 26 calculators</p>
   </div>
   <span class="badge">CARDIOMETABOLIC · PREVENTION</span>
 </div></div>
@@ -724,6 +724,8 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 <li>Wilding JPH, et al. Once-weekly semaglutide in adults with overweight or obesity (STEP 1). <i>N Engl J Med</i> 2021;384:989-1002. <a href="https://doi.org/10.1056/NEJMoa2032183" target="_blank" rel="noopener">doi:10.1056/NEJMoa2032183</a></li>
 <li>Lincoff AM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT). <i>N Engl J Med</i> 2023;389:2221-2232. <a href="https://doi.org/10.1056/NEJMoa2307563" target="_blank" rel="noopener">doi:10.1056/NEJMoa2307563</a></li>
 <li>Malhotra A, et al. Tirzepatide for the treatment of obstructive sleep apnea and obesity (SURMOUNT-OSA). <i>N Engl J Med</i> 2024;391:1193-1205. <a href="https://doi.org/10.1056/NEJMoa2404881" target="_blank" rel="noopener">doi:10.1056/NEJMoa2404881</a></li>
+<li>Thomas DM, et al. Relationships between body roundness with body fat and visceral adipose tissue emerging from a new geometrical model. <i>Obesity (Silver Spring)</i> 2013;21:2264-2271. <a href="https://doi.org/10.1002/oby.20408" target="_blank" rel="noopener">doi:10.1002/oby.20408</a></li>
+<li>Zhang X, et al. Body roundness index and all-cause mortality among US adults. <i>JAMA Netw Open</i> 2024;7:e2415051. <a href="https://doi.org/10.1001/jamanetworkopen.2024.15051" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2024.15051</a></li>
 <li>Atal S, et al. Pharmacological management of obesity: current landscape and emerging therapies. <i>Indian J Pharmacol</i> 2026;58:505-512. <a href="https://doi.org/10.4103/ijp.ijp_37_26" target="_blank" rel="noopener">doi:10.4103/ijp.ijp_37_26</a></li>
 <li>US prescribing information: Wegovy (semaglutide) injection 2.4 mg and 7.2 mg (2026) and tablets 25 mg (December 2025), Novo Nordisk; Foundayo (orforglipron) tablets (April 2026), Eli Lilly; Zepbound (tirzepatide), Eli Lilly.</li>
 <li>American Diabetes Association Professional Practice Committee. 8. Obesity and weight management for the prevention and treatment of diabetes: Standards of Care in Diabetes—2026. <i>Diabetes Care</i> 2026;49(Suppl 1).</li>
@@ -893,6 +895,9 @@ C.dm+=card("kdigo","CKD stage and KDIGO risk (eGFR + UACR)",row(inp("kd-egfr","e
 C.obesity+=card("bmi","BMI and adiposity confirmation",
  row(sel("bm-sex","Sex",SEX),sel("bm-eth","Ancestry cutoffs",[["std","Standard"],["as","Asian"]]),inp("bm-h","Height (cm)","170"),inp("bm-w","Weight (kg)","95"),inp("bm-wc","Waist (cm, optional)",""),inp("bm-hip","Hip (cm, optional)","")),
  "Lancet Commission 2025: confirm excess adiposity with at least one of waist circumference, waist-to-hip ratio, waist-to-height ratio &gt;0.5 or direct fat measurement, unless BMI &gt;40.");
+C.obesity+=card("bri","Body Roundness Index (BRI)",
+ row(inp("br-wc","Waist circumference (cm)","100"),inp("br-h","Height (cm)","170")),
+ "BRI = 364.2 − 365.5 × √(1 − [(waist ÷ 2π)² ÷ (0.5 × height)²]), waist and height in the same units (Thomas 2013). It models the body as an ellipse, so it tracks visceral and total body fat better than BMI. Typical adult range about 1–16. Mortality bands from NHANES 1999–2018 (Zhang 2024): reference 4.45 to &lt;5.46; HR 1.25 below 3.41 and 1.49 at ≥6.91. Population-level risk marker, not a diagnostic threshold.");
 C.obesity+=card("aom","Treatment eligibility and drug selection",
  row(inp("ao-bmi","BMI (kg/m²)","33"),sel("ao-eth","Ancestry",[["std","Standard"],["as","Asian"]]))+
  checks(cb("ao-t2d","Type 2 diabetes"),cb("ao-pre","Prediabetes"),cb("ao-htn","Hypertension"),cb("ao-lip","Dyslipidemia"),cb("ao-ascvd","Established ASCVD"),cb("ao-hf","HFpEF"),cb("ao-osa","Obstructive sleep apnea"),cb("ao-mash","MASLD / MASH with fibrosis"),cb("ao-oa","Knee osteoarthritis"),cb("ao-inj","Prefers to avoid injections"),cb("ao-mtc","Personal or family history of medullary thyroid cancer or MEN2"),cb("ao-preg","Pregnant or planning pregnancy")),
@@ -1089,6 +1094,15 @@ F.bmi=function(){var f=val("bm-sex")==="f",as=val("bm-eth")==="as",h=num("bm-h")
   else if(ow) t+='<br>Add waist circumference to confirm excess adiposity.';
   else if(conf.length) t+='<br>Normal BMI with abdominal adiposity: assess cardiometabolic risk (metabolic syndrome, A1c, lipids).';
   out("bmi",hi?"hi":ow?"mid":"ok",t);};
+F.bri=function(){var wc=num("br-wc"),h=num("br-h"); if(isNaN(wc)||isNaN(h)||wc<=0||h<=0) return out("bri","info","Enter waist circumference and height.");
+  var e=Math.pow(wc/(2*Math.PI),2)/Math.pow(0.5*h,2); if(e>=1) return out("bri","info","Check the values: waist is too large for the height entered.");
+  var b=364.2-365.5*Math.sqrt(1-e), band,lv;
+  if(b<3.41){band="Q1 (&lt;3.41): low roundness. All-cause mortality HR 1.25 vs the middle band, likely reflecting low weight, frailty or illness; check nutrition and muscle mass.";lv="mid"}
+  else if(b<4.45){band="Q2 (3.41–4.44): HR 1.13 (not significant) vs the middle band.";lv="ok"}
+  else if(b<5.46){band="Q3 (4.45–5.45): reference band with the lowest mortality.";lv="ok"}
+  else if(b<6.91){band="Q4 (5.46–6.90): HR 1.25 for all-cause mortality. Central adiposity: assess cardiometabolic risk.";lv="mid"}
+  else {band="Q5 (≥6.91): highest roundness, HR 1.49 for all-cause mortality. Marked central adiposity: assess for clinical obesity and treat.";lv="hi"}
+  out("bri",lv,'BRI <b class="big">'+fmt(b,2)+'</b> · waist-to-height '+fmt(wc/h,2)+'<br>'+band);};
 F.aom=function(){var b=num("ao-bmi"),as=val("ao-eth")==="as"; if(isNaN(b)) return out("aom","info","Enter BMI.");
   var comp=["ao-t2d","ao-pre","ao-htn","ao-lip","ao-ascvd","ao-hf","ao-osa","ao-mash","ao-oa"].some(chk);
   var elig=as?(b>=27.5||(b>=23&&comp)):(b>=30||(b>=27&&comp));
