@@ -25,6 +25,7 @@ export const ARTIFACTS = [
 // site ship identical logic. See standalone/README.md.
 export const STANDALONE = [
   { id: '08-polysubstance', file: 'standalone/polysubstance-intoxication-icu.html' },
+  { id: '09-cardiometabolic', file: 'standalone/cardiometabolic-syndrome.html' },
 ];
 
 // Website pages that embed a whole self-contained tool as one base64 string inside a Custom HTML
@@ -44,6 +45,8 @@ export const TOOLS = [
   { id: '06-end-of-life', n: '06', title: 'End-of-Life Decisions & Decision-Making Capacity', links: ['aliaraghimd.org/poc-end-of-life-capacity'] },
   { id: '07-ards-mimics', n: '07', title: 'ARDS & Its Mimics', links: ['aliaraghimd.org/poc-ards-mimics'] },
   { id: '08-polysubstance', n: '08', title: 'Polysubstance Intoxication & Withdrawal in the ICU', links: ['aliaraghimd.org/poc-polysubstance-icu'] },
+  { id: '09-cardiometabolic', n: '09', title: 'Cardiometabolic Syndrome', links: ['aliaraghimd.org/poc-cardiometabolic-syndrome'],
+    blurb: 'Hypertension and resistant hypertension, dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with 26 calculators including PREVENT and the Body Roundness Index.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed

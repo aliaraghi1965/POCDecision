@@ -8,6 +8,7 @@ import { APP_NAME, ARTIFACTS, STANDALONE, EMBED_PAGES, TOOLS, SITE_PAGES, HOME_T
 const WWW = path.resolve('www');
 const exists = p => access(p).then(() => true, () => false);
 const warnings = [];
+const notes = [];
 
 // ---------- clean generated output (www/app is hand-written and kept) ----------
 for (const d of ['tools', 'site', 'index.html', 'app/fonts', 'app/artifact-fonts.css', 'build-info.json'])
@@ -169,6 +170,22 @@ for (const sp of SITE_PAGES) {
       for (const t of texts) if (re.test(t.data)) { t.data = t.data.replace(new RegExp(re.source, 'g'), rep); hits++; }
       if (!hits) warnings.push(`home: text edit not applied: ${re}`);
     }
+    // Tools in the app that the synced home page does not list yet (not published on the website, or
+    // added after the last sync) get a simple card after the last tool, so the app always lists them.
+    const toolLabels = [...c.querySelectorAll('p')].filter(p => /^POC Decision Tool \d\d$/.test(p.textContent.trim()));
+    let after = toolLabels.length ? toolLabels[toolLabels.length - 1].parentElement : null;
+    for (const t of TOOLS) {
+      if (c.innerHTML.includes(`tools/${t.id}/index.html`)) continue;
+      const card = document.createElement('div');
+      card.className = 'wp-block-group alignfull has-background has-global-padding is-layout-constrained';
+      card.setAttribute('style', 'background-color:#FFFFFF;padding:40px 24px');
+      card.innerHTML = `<p style="color:#176B87;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">POC Decision Tool ${t.n}</p>`
+        + `<h2 class="wp-block-heading" style="font-size:32px;line-height:1.15">${t.title.replace(/&/g, '&amp;')}</h2>`
+        + (t.blurb ? `<p style="color:#526A7D;font-size:16px;line-height:1.75">${t.blurb}</p>` : '')
+        + `<div class="wp-block-buttons is-layout-flex"><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="tools/${t.id}/index.html">Open tool →</a></div></div>`;
+      if (after && after.parentNode) { after.after(card); after = card; } else c.appendChild(card);
+      notes.push(`home: ${t.id} is not on the synced home page yet; added an app-only card`);
+    }
     const h1 = c.querySelector('h1');
     if (h1 && h1.textContent.trim() === 'POC Decision') h1.textContent = APP_NAME;
     else warnings.push('home: page title "POC Decision" not found');
@@ -191,5 +208,6 @@ function placeholder(sp, isHome, prefix) {
 const manifest = await readFile(path.join(siteDir, 'manifest.json'), 'utf8').then(JSON.parse, () => null);
 await writeFile(path.join(WWW, 'build-info.json'), JSON.stringify({ builtAt: new Date().toISOString(), siteSyncedAt: manifest?.syncedAt ?? null, pages: built }, null, 2));
 for (const [k, v] of Object.entries(built)) console.log(`${k.padEnd(16)} ${v}`);
+if (notes.length) console.log('\nNotes:\n- ' + notes.join('\n- '));
 if (warnings.length) { console.warn('\nWarnings:\n- ' + warnings.join('\n- ')); }
 if (process.argv.includes('--strict') && warnings.length) process.exit(1);

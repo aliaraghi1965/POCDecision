@@ -1,0 +1,1147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardiometabolic Syndrome</title>
+<meta name="description" content="POC Decision: hypertension (including resistant and refractory hypertension), dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with bedside calculators.">
+<style>
+body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#cms{--navy:#1d2b42;--navy2:#2b3d5c;--teal:#0d7a84;--teal-l:#e3f3f4;--bg:#f3f5f8;--card:#fff;--line:#dde3ec;--ink:#1c2533;--mute:#5b6779;--blue:#2f6fd1;--blue-l:#eaf1fd;--green:#1d8a4c;--green-l:#e8f6ee;--red:#c53434;--red-l:#fdeded;--amber:#b87d00;--amber-l:#fff5dc;--violet:#5a4fa8;--violet-l:#efedfa;--grey-l:#eef1f5;--r:10px}
+#cms,#cms *{box-sizing:border-box}
+#cms{max-width:1240px;margin:0 auto;padding:16px 0 0;font-family:inherit;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5}
+#cms h1,#cms h2,#cms h3,#cms h4{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:normal;text-transform:none}
+#cms p{margin:0 0 8px}
+#cms a{color:var(--teal)}
+#cms .kicker{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0 16px 10px}
+#cms .safety{background:#FFF8E8;border-left:5px solid #D69A2D;padding:14px 16px;border-radius:8px;margin:0 16px 18px;font-size:14px;line-height:1.6;color:#5B4A20}
+#cms .top{background:var(--navy);color:#fff;padding:18px 20px 14px;border-radius:12px 12px 0 0}
+#cms .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+#cms .top h1{font-size:1.55rem;color:#fff}
+#cms .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+#cms .badge{background:#e8b300;color:#1d2b42;font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+#cms .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#cms .ctabs .wrap{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#cms .ctabs a{color:#cfd8e6;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.93rem}
+#cms .ctabs a:hover{color:#fff}
+#cms .ctabs a.on{color:#fff;border-bottom-color:#e8b300}
+#cms .cmain{padding:18px 16px 40px}
+#cms [hidden]{display:none!important}
+#cms .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+#cms .chips{position:sticky;top:46px;z-index:10;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#cms .chips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:.84rem;color:var(--navy2);text-decoration:none}
+#cms .chips a:hover{border-color:var(--teal);color:var(--teal)}
+#cms .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;margin-bottom:14px;scroll-margin-top:110px}
+#cms .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#cms .card h3{font-size:.98rem;margin:12px 0 6px;font-family:inherit;font-weight:700;color:var(--navy2)}
+#cms .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem/1 sans-serif;flex:none}
+#cms .c-neuro{border-left:5px solid var(--violet)}#cms .c-neuro .step{background:var(--violet)}
+#cms .c-sx{border-left:5px solid var(--blue)}#cms .c-sx .step{background:var(--blue)}
+#cms .c-mx{border-left:5px solid var(--teal)}
+#cms .c-av{border-left:5px solid var(--red)}#cms .c-av .step{background:var(--red)}
+#cms .c-mof{border-left:5px solid var(--amber)}#cms .c-mof .step{background:var(--amber)}
+#cms .c-rp{border-left:5px solid var(--green)}#cms .c-rp .step{background:var(--green)}
+#cms .c-ref{border-left:5px solid var(--navy2)}#cms .c-ref .step{background:var(--navy2)}
+#cms ul{padding-left:20px;margin:4px 0 8px}#cms li{margin:3px 0}
+#cms .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px}
+@media (max-width:820px){#cms .two{grid-template-columns:minmax(0,1fr)}}
+#cms .box{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.93rem;border:1px solid var(--line);background:var(--grey-l)}
+#cms .box.warn{background:var(--red-l);border-color:#f2c4c4}
+#cms .box.tip{background:var(--teal-l);border-color:#bfe3e6}
+#cms .box.amb{background:var(--amber-l);border-color:#f0dc9f}
+#cms .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#cms table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 8px}
+#cms table.mini td,#cms table.mini th{border-bottom:1px solid var(--line);text-align:left;padding:6px 7px;vertical-align:top}
+#cms table.mini th{background:var(--grey-l);font-weight:700}
+#cms .refs{padding-left:22px;font-size:.88rem}
+#cms .refs li{margin:5px 0;overflow-wrap:anywhere}
+#cms .src{font-size:.78rem;color:var(--mute)}
+#cms .script{margin:6px 0;padding:6px 11px;border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic;font-size:.94rem}
+#cms details{margin-top:6px}#cms summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:.92rem}
+/* calculators */
+#cms .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+@media (max-width:420px){#cms .cgrid{grid-template-columns:1fr}}
+#cms .calc{margin-bottom:0}
+#cms .fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#cms .fld label,#cms .fld>span{font-size:.83rem;color:var(--mute);font-weight:600}
+#cms .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px}
+#cms input[type=number],#cms select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%;color:var(--ink)}
+#cms input:focus,#cms select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+#cms .checks{display:grid;gap:2px;margin:4px 0}
+#cms .checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+#cms .checks label:hover{background:var(--grey-l)}
+#cms .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+#cms .out{border-left:5px solid var(--line);background:var(--grey-l);border-radius:8px;padding:9px 12px;margin:10px 0 4px;font-size:.93rem}
+#cms .out b.big{font-size:1.25rem;font-family:Georgia,serif}
+#cms .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#cms .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#cms .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#cms .lv-info{border-left-color:var(--blue);background:var(--blue-l)}
+#cms .btn{font:inherit;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:5px 11px;border-radius:7px;font-weight:600;font-size:.85rem}
+#cms .btn:hover{background:var(--teal-l)}
+#cms .clist label{font-size:.93rem}
+#cms .cfoot{padding:0 16px 40px;color:var(--mute);font-size:.82rem}
+#cms .cfoot .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+#cms .tag{font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:4px;background:#e6e9ef;color:#4a5568;margin-left:4px;white-space:nowrap}
+@media print{#cms .ctabs,#cms .chips{display:none}#cms [hidden]{display:block!important}}
+
+#cms textarea{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #c6cfdc;border-radius:7px;width:100%;color:var(--ink);resize:vertical}
+#cms .c-def{border-left:5px solid var(--blue)}#cms .c-def .step{background:var(--blue)}
+#cms .c-pat{border-left:5px solid var(--violet)}#cms .c-pat .step{background:var(--violet)}
+#cms .c-dx{border-left:5px solid var(--amber)}#cms .c-dx .step{background:var(--amber)}
+#cms .c-res{border-left:5px solid var(--red)}#cms .c-res .step{background:var(--red)}
+#cms .c-calc{border-left:5px solid var(--green)}#cms .c-calc>h2 .step{background:var(--green)}
+#cms .hint{font-size:.85rem;color:var(--mute);margin:2px 0 6px}
+#cms .seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+#cms .flow{display:grid;gap:6px;margin:8px 0}
+#cms .flow>div{background:var(--grey-l);border:1px solid var(--line);border-radius:8px;padding:8px 11px;font-size:.92rem;position:relative}
+#cms .flow>div+div::before{content:"↓";position:absolute;top:-15px;left:18px;color:var(--mute);font-size:.8rem}
+#cms .flow b.n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--navy2);color:#fff;font-size:.72rem;margin-right:6px}
+#cms .calcs-h{font-size:1.05rem;margin:18px 0 10px;font-family:Georgia,serif;color:var(--navy2)}
+#cms .ckm{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;margin:8px 0}
+#cms .ckm>div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;font-size:.88rem}
+#cms .ckm>div b{display:block;font-family:Georgia,serif;font-size:.98rem;color:var(--navy2)}
+#cms .calcs-h{scroll-margin-top:110px}
+@media (max-width:600px){#cms .card,#cms .calcs-h{scroll-margin-top:175px}}
+#cms .verify{font-size:.75rem;color:var(--amber);font-weight:700}
+</style>
+</head>
+<body>
+<div id="cms">
+<p class="kicker">POC DECISION · CARDIOMETABOLIC SYNDROME · UPDATED DECEMBER 2026</p>
+<div class="safety"><strong>Safety first:</strong> Educational clinical decision support for qualified health professionals. It summarizes the 2025 AHA/ACC high blood pressure guideline, the 2026 ACC resistant hypertension pathway, the 2026 ACC/AHA dyslipidemia guideline, the ADA Standards of Care in Diabetes 2026 and current obesity guidance. It does not replace clinical judgment, the full guideline documents, product labeling or local protocols. Doses are typical adult doses; check renal and hepatic function, pregnancy, interactions and your formulary. Do not enter identifying patient information.</div>
+
+<div class="top"><div class="wrap">
+  <div>
+    <h1>Cardiometabolic Syndrome</h1>
+    <p>Overview &amp; CKM staging · Hypertension &amp; resistant hypertension · Dyslipidemia · Diabetes · Obesity · 26 calculators</p>
+  </div>
+  <span class="badge">CARDIOMETABOLIC · PREVENTION</span>
+</div></div>
+
+<nav class="ctabs" aria-label="Tool sections"><div class="wrap">
+  <a href="#overview" data-v="overview">Overview &amp; CKM</a>
+  <a href="#htn" data-v="htn">Hypertension</a>
+  <a href="#lipids" data-v="lipids">Hyperlipidemia</a>
+  <a href="#dm" data-v="dm">Diabetes</a>
+  <a href="#obesity" data-v="obesity">Obesity</a>
+</div></nav>
+
+<div class="cmain">
+
+<!-- ======================= OVERVIEW ======================= -->
+<section class="view" id="view-overview">
+<p class="intro">Hypertension, dyslipidemia, dysglycemia and excess adiposity cluster in the same patients, share mechanisms and multiply each other's risk. The American Heart Association frames this as <b>cardiovascular-kidney-metabolic (CKM) syndrome</b>, and the 2025 hypertension and 2026 lipid guidelines both use the <b>PREVENT</b> equations to estimate risk. Start here, then open the tab for each condition.</p>
+
+<div class="card c-def" id="ov-def"><h2><span class="step">1</span>Definitions</h2>
+<div class="two"><div>
+<h3>Metabolic syndrome (harmonized criteria, 2009)</h3>
+<p>Any <b>3 of 5</b>:</p>
+<ul>
+<li>Waist circumference elevated by population-specific cutoffs (US: ≥102 cm men, ≥88 cm women; Asian: ≥90 cm men, ≥80 cm women)</li>
+<li>Triglycerides ≥150 mg/dL, or on treatment</li>
+<li>HDL-C &lt;40 mg/dL (men) or &lt;50 mg/dL (women), or on treatment</li>
+<li>BP ≥130 systolic or ≥85 diastolic, or on treatment</li>
+<li>Fasting glucose ≥100 mg/dL, or on treatment</li>
+</ul>
+</div><div>
+<h3>CKM syndrome (AHA presidential advisory, 2023)</h3>
+<p>A systemic disorder from the interaction of metabolic risk factors, chronic kidney disease and the cardiovascular system, leading to multiorgan dysfunction and a high rate of adverse cardiovascular outcomes.</p>
+<div class="ckm">
+<div><b>Stage 0</b>No CKM risk factors. Normal BMI and waist, normal glucose, BP and lipids, no CKD.</div>
+<div><b>Stage 1</b>Excess or dysfunctional adiposity: overweight or obesity, abdominal obesity, or prediabetes.</div>
+<div><b>Stage 2</b>Metabolic risk factors (hypertriglyceridemia ≥135 mg/dL, hypertension, metabolic syndrome, diabetes) or moderate- to high-risk CKD.</div>
+<div><b>Stage 3</b>Subclinical CVD (coronary calcium, subclinical HF) in CKM, or risk equivalents: very high-risk CKD or high predicted 10-year risk.</div>
+<div><b>Stage 4</b>Clinical CVD (CHD, HF, stroke, PAD, AF) in CKM. 4a without kidney failure, 4b with kidney failure.</div>
+</div>
+</div></div>
+</div>
+
+<div class="card c-pat" id="ov-pat"><h2><span class="step">2</span>Capsule pathophysiology</h2>
+<ul>
+<li><b>Dysfunctional adipose tissue</b> is the usual starting point. Visceral and ectopic fat (liver, muscle, epicardium, perirenal) release free fatty acids and inflammatory adipokines (TNF-α, IL-6, leptin excess, low adiponectin).</li>
+<li><b>Insulin resistance</b> in liver and muscle raises hepatic glucose output and VLDL production. Compensatory hyperinsulinemia drives sodium retention and sympathetic activation. When β-cells fail, type 2 diabetes appears.</li>
+<li><b>Atherogenic dyslipidemia</b>: high triglycerides, low HDL-C, small dense LDL and a high apoB particle count.</li>
+<li><b>Hypertension</b> follows from sympathetic overactivity, renin-angiotensin-aldosterone activation (adipocytes secrete aldosterone-releasing factors and angiotensinogen), renal compression by perirenal fat, and endothelial dysfunction.</li>
+<li><b>Kidney injury</b> (hyperfiltration, albuminuria) and <b>heart failure</b> (especially HFpEF) close the loop. Each organ's injury worsens the others.</li>
+</ul>
+<div class="box tip">The therapies that now cut across the syndrome target its shared roots: incretin-based drugs (weight, glucose, BP, MACE, kidney, HFpEF), SGLT2 inhibitors (HF, CKD), RAS blockade and finerenone (kidney), and LDL lowering (ASCVD).</div>
+</div>
+
+<div class="card c-dx" id="ov-dx"><h2><span class="step">3</span>Screening and risk assessment</h2>
+<div class="two"><div>
+<h3>Every adult visit</h3>
+<ul>
+<li>BP measured properly (see the Hypertension tab), confirmed with home or ambulatory readings.</li>
+<li>BMI <b>plus</b> waist circumference or waist-to-height ratio.</li>
+<li>Lipid panel at least every 5 years from age 19; <b>Lp(a) once</b> in adulthood.</li>
+<li>Diabetes screening (A1c or fasting glucose) from age 35, or earlier with overweight plus risk factors.</li>
+<li>eGFR <b>and</b> urine albumin-to-creatinine ratio (UACR) in anyone with hypertension, diabetes or obesity.</li>
+<li>Tobacco, sleep (OSA), diet, activity, alcohol, social needs.</li>
+</ul>
+</div><div>
+<h3>PREVENT equations (AHA, 2023)</h3>
+<ul>
+<li>For ages 30–79 without CVD. Estimates 10-year and 30-year risk of total CVD, ASCVD and heart failure.</li>
+<li>Inputs: age, sex, total and HDL cholesterol, systolic BP, BP treatment, statin use, diabetes, smoking, eGFR and BMI. Race is not an input.</li>
+<li>Optional add-ons (UACR, A1c, social deprivation index) refine the estimate.</li>
+<li><b>Hypertension:</b> 10-year PREVENT-CVD ≥7.5% plus stage 1 BP → start drug therapy.</li>
+<li><b>Lipids:</b> 10-year PREVENT-ASCVD &lt;3% low, 3 to &lt;5% borderline, 5 to &lt;10% intermediate, ≥10% high.</li>
+</ul>
+</div></div>
+<p class="src">The calculator below uses the published PREVENT base model. Results are about half of what the old Pooled Cohort Equations gave, so thresholds were lowered on purpose; do not apply old 7.5% or 20% PCE cutoffs to PREVENT output.</p>
+</div>
+
+<h3 class="calcs-h" id="ov-calc">Calculators</h3>
+<div class="cgrid" id="calc-overview"></div>
+
+<div class="card c-ref" id="ov-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Ndumele CE, et al. Cardiovascular-kidney-metabolic health: a presidential advisory from the American Heart Association. <i>Circulation</i> 2023;148:1606-1635. <a href="https://doi.org/10.1161/CIR.0000000000001184" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001184</a></li>
+<li>Khan SS, et al. Development and validation of the American Heart Association's PREVENT equations. <i>Circulation</i> 2024;149:430-449. <a href="https://doi.org/10.1161/CIRCULATIONAHA.123.067626" target="_blank" rel="noopener">doi:10.1161/CIRCULATIONAHA.123.067626</a></li>
+<li>Alberti KGMM, et al. Harmonizing the metabolic syndrome. <i>Circulation</i> 2009;120:1640-1645. <a href="https://doi.org/10.1161/CIRCULATIONAHA.109.192644" target="_blank" rel="noopener">doi:10.1161/CIRCULATIONAHA.109.192644</a></li>
+<li>Inker LA, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. <i>N Engl J Med</i> 2021;385:1737-1749. <a href="https://doi.org/10.1056/NEJMoa2102953" target="_blank" rel="noopener">doi:10.1056/NEJMoa2102953</a></li>
+<li>Kidney Disease: Improving Global Outcomes (KDIGO) CKD Work Group. KDIGO 2024 clinical practice guideline for the evaluation and management of chronic kidney disease. <i>Kidney Int</i> 2024;105(4S):S117-S314. <a href="https://doi.org/10.1016/j.kint.2023.10.018" target="_blank" rel="noopener">doi:10.1016/j.kint.2023.10.018</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= HYPERTENSION ======================= -->
+<section class="view" id="view-htn" hidden>
+<p class="intro">Based on the 2025 AHA/ACC multisociety high blood pressure guideline (which replaces the 2017 guideline), the 2026 ACC Expert Consensus Decision Pathway on resistant hypertension, and the 2025 Endocrine Society primary aldosteronism guideline. All BP values in mm Hg.</p>
+
+<div class="card c-def" id="htn-def"><h2><span class="step">1</span>Definition and classification</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Category (office BP, average of ≥2 readings on ≥2 occasions)</th><th>Systolic</th><th></th><th>Diastolic</th></tr>
+<tr><td>Normal</td><td>&lt;120</td><td>and</td><td>&lt;80</td></tr>
+<tr><td>Elevated</td><td>120–129</td><td>and</td><td>&lt;80</td></tr>
+<tr><td>Stage 1 hypertension</td><td>130–139</td><td>or</td><td>80–89</td></tr>
+<tr><td>Stage 2 hypertension</td><td>≥140</td><td>or</td><td>≥90</td></tr>
+<tr><td>Severe hypertension (formerly "urgency")</td><td>&gt;180</td><td>and/or</td><td>&gt;120, without new or worsening target-organ damage</td></tr>
+<tr><td>Hypertensive emergency</td><td>&gt;180</td><td>and/or</td><td>&gt;120, <b>with</b> acute target-organ damage</td></tr>
+</table></div>
+<div class="two"><div>
+<h3>Out-of-office equivalents of 130/80 office BP</h3>
+<ul><li>Home BP average: 130/80</li><li>Daytime ambulatory: 130/80</li><li>Nighttime ambulatory: 110/65</li><li>24-hour ambulatory: 125/75</li></ul>
+</div><div>
+<h3>Phenotypes</h3>
+<ul>
+<li><b>White-coat hypertension:</b> office ≥130/80, out-of-office normal.</li>
+<li><b>Masked hypertension:</b> office normal, out-of-office ≥130/80. Common in diabetes, CKD and smokers.</li>
+<li><b>Nocturnal non-dipping</b> (night mean falls &lt;10%): higher CV risk, common in CKD, OSA, diabetes.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-pat" id="htn-pat"><h2><span class="step">2</span>Capsule pathophysiology</h2>
+<ul>
+<li><b>Primary (essential) hypertension (about 90%)</b> is polygenic and shaped by environment. BP = cardiac output × systemic vascular resistance; established hypertension is mostly a disorder of raised resistance and arterial stiffness.</li>
+<li><b>Kidney:</b> a rightward shift of the pressure-natriuresis curve means higher BP is needed to excrete each day's sodium. High sodium and low potassium intake amplify this.</li>
+<li><b>RAAS:</b> angiotensin II causes vasoconstriction, sodium retention and vascular remodeling. Aldosterone causes sodium retention, potassium loss and fibrosis. Inappropriate aldosterone (renin-independent) is far more common than once thought.</li>
+<li><b>Sympathetic overactivity</b> (obesity, OSA, stress, insulin resistance) raises heart rate, renin release and vasoconstriction. This is the target of renal denervation.</li>
+<li><b>Vascular:</b> endothelial dysfunction (less nitric oxide, more endothelin-1), arterial stiffening with age, and isolated systolic hypertension in older adults.</li>
+<li><b>Target-organ damage:</b> LV hypertrophy and HFpEF, atrial fibrillation, coronary disease, stroke and small-vessel disease, cognitive decline, CKD with albuminuria, hypertensive retinopathy.</li>
+</ul>
+</div>
+
+<div class="card c-dx" id="htn-dx"><h2><span class="step">3</span>Diagnostic approach</h2>
+<h3>Measure correctly</h3>
+<ul>
+<li>Validated upper-arm cuff, correct cuff size (bladder encircles 75–100% of arm), patient seated with back supported, feet flat, arm at heart level, 5 minutes rest, no talking, no caffeine, exercise or smoking for 30 minutes. Use the average of ≥2 readings on ≥2 occasions.</li>
+<li><b>Confirm with home BP or ABPM</b> before diagnosis and use them to titrate therapy (class 1). Cuffless devices and smartwatches are not recommended for diagnosis.</li>
+</ul>
+<h3>Initial evaluation of every patient with hypertension</h3>
+<div class="two"><div><ul>
+<li>Basic metabolic panel (sodium, potassium, creatinine with eGFR), fasting glucose or A1c, lipid panel, TSH, calcium, CBC.</li>
+<li><b>Urine albumin-to-creatinine ratio</b> (now recommended for everyone with hypertension).</li>
+<li>12-lead ECG. Echocardiogram if LVH or HF is suspected.</li>
+</ul></div><div><ul>
+<li>10-year PREVENT-CVD risk (Overview tab calculator).</li>
+<li>Medication and substance review: NSAIDs, decongestants, stimulants, oral contraceptives, glucocorticoids, calcineurin inhibitors, VEGF inhibitors, licorice, alcohol, cocaine.</li>
+<li>Screen for OSA (snoring, daytime sleepiness, obesity).</li>
+</ul></div></div>
+<h3>Secondary hypertension: when to look</h3>
+<p>Resistant hypertension, onset before 30 years, abrupt onset or loss of previous control, stage 2 BP with target-organ damage out of proportion, hypokalemia, an adrenal incidentaloma, flash pulmonary edema, or a rise in creatinine &gt;30% after starting an ACE inhibitor or ARB.</p>
+<div class="tblw"><table class="mini">
+<tr><th>Cause</th><th>Clues</th><th>First test</th></tr>
+<tr><td><b>Primary aldosteronism</b> (5–15% of hypertension, ~20% of resistant)</td><td>Resistant HTN, hypokalemia (often absent), AF, adrenal nodule, OSA</td><td>Aldosterone, renin and potassium (ARR). <b>Endocrine Society 2025 suggests screening all patients with hypertension</b>; the 2025 AHA/ACC guideline makes it class 1 for resistant hypertension.</td></tr>
+<tr><td>Obstructive sleep apnea</td><td>Obesity, snoring, nocturnal hypertension</td><td>STOP-BANG, home sleep test</td></tr>
+<tr><td>Renal parenchymal disease</td><td>Low eGFR, albuminuria, hematuria</td><td>eGFR, UACR, urinalysis, renal ultrasound</td></tr>
+<tr><td>Renovascular (atherosclerotic or fibromuscular dysplasia)</td><td>Young woman (FMD); abdominal bruit, creatinine rise on RAS blockade, flash pulmonary edema</td><td>Duplex ultrasound, CTA or MRA</td></tr>
+<tr><td>Pheochromocytoma or paraganglioma</td><td>Paroxysms of headache, sweating, palpitations; adrenal mass</td><td>Plasma free or urine fractionated metanephrines</td></tr>
+<tr><td>Cushing syndrome</td><td>Central obesity, striae, proximal weakness, hyperglycemia</td><td>1 mg overnight dexamethasone suppression test</td></tr>
+<tr><td>Thyroid, parathyroid disease, coarctation</td><td>Clinical features; arm-leg BP difference, radiofemoral delay</td><td>TSH, calcium; echocardiogram or CT</td></tr>
+</table></div>
+</div>
+
+<div class="card c-mx" id="htn-mx"><h2><span class="step">4</span>Management (2025 AHA/ACC)</h2>
+<h3>Lifestyle for everyone (class 1)</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Intervention</th><th>Goal</th><th>Approximate SBP effect in hypertension</th></tr>
+<tr><td>Weight loss</td><td>Ideal body weight; at least 5% loss</td><td>About 1 mm Hg per kg lost</td></tr>
+<tr><td>DASH-type diet</td><td>Fruit, vegetables, whole grains, low-fat dairy, less saturated fat</td><td>−11</td></tr>
+<tr><td>Sodium reduction</td><td>Ideally &lt;1,500 mg/day; at least a 1,000 mg/day cut</td><td>−5 to −6</td></tr>
+<tr><td>Potassium</td><td>3,500–5,000 mg/day from diet; potassium-based salt substitutes (class 2a) unless CKD or potassium-sparing drugs</td><td>−4 to −5</td></tr>
+<tr><td>Physical activity</td><td>Aerobic 90–150 min/week; dynamic or isometric resistance training</td><td>−4 to −8</td></tr>
+<tr><td>Alcohol</td><td>Abstinence is best; at minimum ≤2 drinks/day (men), ≤1 (women)</td><td>−4</td></tr>
+</table></div>
+<h3>When to start drugs</h3>
+<div class="flow">
+<div><b class="n">1</b><b>Elevated BP</b> (120–129/&lt;80): lifestyle, recheck in 3–6 months.</div>
+<div><b class="n">2</b><b>Stage 1</b> (130–139/80–89): start a drug if clinical CVD, diabetes, CKD, or 10-year <b>PREVENT-CVD ≥7.5%</b>. Otherwise lifestyle for 3–6 months, then start a drug if BP is still ≥130/80.</div>
+<div><b class="n">3</b><b>Stage 2</b> (≥140/90): start drug therapy with lifestyle. If BP is &gt;20/10 above goal, start <b>two first-line drugs, preferably as a single-pill combination</b>.</div>
+</div>
+<h3>Targets</h3>
+<ul>
+<li><b>&lt;130/80 for all adults</b>, including older adults (SBP &lt;130 also lowers the risk of mild cognitive impairment and dementia). Encourage SBP <b>&lt;120</b> in people at increased CVD risk if tolerated.</li>
+<li>Each 10 mm Hg SBP reduction lowers coronary events by about 17%, stroke 27%, HF 28%, major CV events 20% and all-cause death 13%.</li>
+<li>Frailty, limited life expectancy, orthostatic hypotension or nursing-home residence: individualize by shared decision-making.</li>
+</ul>
+<h3>Drug choice</h3>
+<div class="two"><div>
+<p><b>First-line classes:</b> thiazide-type diuretics (chlorthalidone or indapamide preferred), long-acting dihydropyridine CCBs (amlodipine), and ACE inhibitors or ARBs (never both together). Once-daily, single-pill combinations improve adherence.</p>
+<p><b>Usual sequence:</b> ACEi or ARB + CCB → add thiazide-type diuretic → add spironolactone (resistant hypertension).</p>
+</div><div>
+<div class="tblw"><table class="mini">
+<tr><th>Comorbidity</th><th>Preferred</th></tr>
+<tr><td>CKD (eGFR &lt;60 or UACR ≥30 mg/g)</td><td>ACEi or ARB (titrate to max dose); add SGLT2i; finerenone if diabetes and albuminuria</td></tr>
+<tr><td>Diabetes</td><td>Any first-line class; ACEi or ARB if albuminuria</td></tr>
+<tr><td>HFrEF</td><td>ARNI, β-blocker, MRA, SGLT2i; avoid non-DHP CCBs</td></tr>
+<tr><td>Coronary disease</td><td>β-blocker after MI or for angina, plus ACEi or ARB</td></tr>
+<tr><td>Obesity (BMI ≥27)</td><td>Consider a GLP-1 receptor agonist (class 2b)</td></tr>
+<tr><td>Black adults without CKD or HF</td><td>Thiazide or CCB first (often both)</td></tr>
+<tr><td>Pregnancy or planned pregnancy</td><td>Labetalol, extended-release nifedipine; <b>no ACEi, ARB, renin inhibitor, MRA or atenolol</b>. Treat at ≥140/90 to &lt;140/90</td></tr>
+</table></div>
+</div></div>
+<h3>Follow-up</h3>
+<ul><li>Recheck monthly after starting or changing therapy until at goal, then every 3–6 months. Check potassium and creatinine 2–4 weeks after starting or increasing an ACEi, ARB, MRA or diuretic.</li>
+<li>Home BP with clinical support, team-based care (pharmacists, nurses, community health workers) and EHR decision support (class 1).</li></ul>
+</div>
+
+<div class="card c-res" id="htn-res"><h2><span class="step">5</span>Resistant and refractory hypertension</h2>
+<div class="two"><div>
+<h3>Definitions</h3>
+<ul>
+<li><b>Resistant hypertension:</b> BP above goal despite <b>3 drugs of different classes at optimal (maximally tolerated) doses, including a diuretic</b>, usually ACEi or ARB + long-acting CCB + thiazide-type diuretic; or BP at goal but needing ≥4 drugs ("controlled resistant").</li>
+<li><b>Apparent (pseudo-) resistance:</b> must be excluded first: poor measurement technique, white-coat effect, nonadherence, suboptimal doses or combinations, interfering substances.</li>
+<li><b>Refractory hypertension:</b> uncontrolled on <b>≥5 drugs of different classes</b>, including a long-acting thiazide-type diuretic (chlorthalidone) and an MRA (spironolactone). Often driven by sympathetic overactivity rather than volume.</li>
+</ul>
+</div><div>
+<h3>Confirm it is truly resistant</h3>
+<ul>
+<li>Re-measure with correct technique; confirm with <b>ABPM or home BP</b> (about a third of apparent resistance is white-coat).</li>
+<li><b>Adherence:</b> nonadherence is present in up to half. Use pill counts, pharmacy refill data, or urine or blood drug screening where available; simplify to once-daily single-pill combinations.</li>
+<li><b>Interfering substances:</b> NSAIDs, decongestants, stimulants, alcohol, oral contraceptives, glucocorticoids, cyclosporine or tacrolimus, VEGF inhibitors, erythropoietin, licorice, some herbal products.</li>
+<li><b>Lifestyle:</b> sodium intake (24-hour urine sodium), alcohol, weight, OSA.</li>
+<li><b>Screen every patient for primary aldosteronism</b> (aldosterone, renin, potassium) and for CKD, renovascular disease and OSA.</li>
+</ul>
+</div></div>
+<h3>Stepwise treatment</h3>
+<div class="flow">
+<div><b class="n">1</b><b>Optimize the base regimen:</b> maximal ACEi or ARB + amlodipine + switch hydrochlorothiazide to <b>chlorthalidone 12.5–25 mg</b> or indapamide. Chlorthalidone works even at eGFR 15–30 (CLICK trial). Use a loop diuretic instead only for volume overload or eGFR &lt;30 when thiazides fail.</div>
+<div><b class="n">2</b><b>Add spironolactone 12.5–25 mg daily</b> (up to 50 mg), the most effective fourth drug (PATHWAY-2). Use if potassium ≤4.5 mmol/L and eGFR ≥45; in CKD, potassium binders (patiromer, sodium zirconium cyclosilicate) can allow MRA use. Eplerenone 50–100 mg/day (divided) if gynecomastia. <b>Amiloride</b> 10–20 mg/day is an alternative.</div>
+<div><b class="n">3</b><b>Fifth agent:</b> β-blocker (especially if heart rate &gt;70 or another indication; carvedilol, labetalol or nebivolol), or clonidine (patch preferred; avoid abrupt stop), or doxazosin.</div>
+<div><b class="n">4</b><b>Newer drugs</b> for BP still uncontrolled on a full regimen: <b>baxdrostat</b> (aldosterone synthase inhibitor, FDA-approved 2026; 2 mg daily, 1 mg if at risk of hyperkalemia or hyponatremia; check potassium and sodium first; not studied when started at eGFR &lt;45) or <b>aprocitentan</b> 12.5 mg daily (dual endothelin antagonist, 2024; causes fluid retention and is teratogenic).</div>
+<div><b class="n">5</b><b>Direct vasodilators</b> last: hydralazine 25–100 mg twice to three times daily (with β-blocker and diuretic to block reflex tachycardia and fluid retention); minoxidil 2.5–40 mg/day (needs a loop diuretic and β-blocker; pericardial effusion, hirsutism).</div>
+<div><b class="n">6</b><b>Renal denervation</b> (ultrasound or radiofrequency, FDA-approved 2023): for uncontrolled BP despite lifestyle and medications, or intolerance of medications, with eGFR ≥40. Lowers SBP by about 5–10 mm Hg. Requires a multidisciplinary team, removal of interfering drugs and shared decision-making. <b>Refer</b> to a hypertension specialist when BP stays uncontrolled after 6 months or a secondary cause is suspected.</div>
+</div>
+<div class="box warn"><b>Primary aldosteronism testing tips:</b> renin and aldosterone can be drawn on most antihypertensives; correct hypokalemia first. <b>MRAs and amiloride</b> raise renin and can cause false negatives: if renin is still suppressed on an MRA the result remains interpretable; otherwise hold the MRA 4–6 weeks. ACEi, ARBs and diuretics can cause false negatives, β-blockers and clonidine false positives. A positive screen (suppressed renin with an unsuppressed aldosterone, for example aldosterone ≥10 ng/dL with ARR &gt;20) leads to confirmatory testing (unless obvious), adrenal CT and adrenal venous sampling for surgical candidates.</div>
+</div>
+
+<div class="card c-av" id="htn-em"><h2><span class="step">6</span>Severe hypertension and hypertensive emergency</h2>
+<div class="two"><div>
+<h3>Severe hypertension without acute organ damage</h3>
+<ul><li>Do <b>not</b> give IV antihypertensives and do not send to the ED for BP alone. Rapid lowering can cause cerebral, coronary or renal ischemia.</li>
+<li>Restart or intensify oral therapy, check adherence, recheck within days (≤1 week).</li></ul>
+</div><div>
+<h3>Hypertensive emergency (ICU)</h3>
+<ul>
+<li><b>General rule:</b> reduce SBP by no more than 25% in the first hour, then to 160/100–110 over the next 2–6 h, then toward normal over 24–48 h. Use titratable IV agents (nicardipine, clevidipine, labetalol, esmolol).</li>
+<li><b>Aortic dissection:</b> SBP &lt;120 and heart rate &lt;60 within 20 minutes (esmolol or labetalol first, then vasodilator).</li>
+<li><b>Severe preeclampsia or eclampsia:</b> SBP &lt;140 within the first hour (IV labetalol, hydralazine, oral nifedipine; magnesium).</li>
+<li><b>Pheochromocytoma crisis:</b> SBP &lt;140 in the first hour (phentolamine; α-blockade before any β-blocker).</li>
+<li>Acute ischemic stroke and intracerebral hemorrhage have their own targets (lytic: &lt;185/110 before and &lt;180/105 after).</li>
+</ul>
+</div></div>
+</div>
+
+<h3 class="calcs-h" id="htn-calc">Calculators</h3>
+<div class="cgrid" id="calc-htn"></div>
+
+<div class="card c-ref" id="htn-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM guideline for the prevention, detection, evaluation and management of high blood pressure in adults. <i>Circulation</i> 2025;152. <a href="https://doi.org/10.1161/CIR.0000000000001356" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001356</a> (also <i>J Am Coll Cardiol</i>, <a href="https://doi.org/10.1016/j.jacc.2025.05.007" target="_blank" rel="noopener">doi:10.1016/j.jacc.2025.05.007</a>)</li>
+<li>Davis LL, Yang E, et al. 2026 ACC expert consensus decision pathway on optimizing blood pressure care in patients with resistant hypertension. <i>J Am Coll Cardiol</i> 2026. <a href="https://doi.org/10.1016/j.jacc.2026.08.028" target="_blank" rel="noopener">doi:10.1016/j.jacc.2026.08.028</a></li>
+<li>Carey RM, et al. Resistant hypertension: detection, evaluation, and management. A scientific statement from the American Heart Association. <i>Hypertension</i> 2018;72:e53-e90. <a href="https://doi.org/10.1161/HYP.0000000000000084" target="_blank" rel="noopener">doi:10.1161/HYP.0000000000000084</a></li>
+<li>Adler GK, Stowasser M, Correa RR, et al. Primary aldosteronism: an Endocrine Society clinical practice guideline. <i>J Clin Endocrinol Metab</i> 2025;110:2453-2495. <a href="https://doi.org/10.1210/clinem/dgaf284" target="_blank" rel="noopener">doi:10.1210/clinem/dgaf284</a></li>
+<li>McEvoy JW, et al. 2024 ESC guidelines for the management of elevated blood pressure and hypertension. <i>Eur Heart J</i> 2024;45:3912-4018. <a href="https://doi.org/10.1093/eurheartj/ehae178" target="_blank" rel="noopener">doi:10.1093/eurheartj/ehae178</a></li>
+<li>Williams B, et al. Spironolactone versus placebo, bisoprolol, and doxazosin to determine the optimal treatment for drug-resistant hypertension (PATHWAY-2). <i>Lancet</i> 2015;386:2059-2068. <a href="https://doi.org/10.1016/S0140-6736(15)00257-3" target="_blank" rel="noopener">doi:10.1016/S0140-6736(15)00257-3</a></li>
+<li>Agarwal R, et al. Chlorthalidone for hypertension in advanced chronic kidney disease (CLICK). <i>N Engl J Med</i> 2021;385:2507-2519. <a href="https://doi.org/10.1056/NEJMoa2110730" target="_blank" rel="noopener">doi:10.1056/NEJMoa2110730</a></li>
+<li>Schlaich MP, et al. Dual endothelin antagonist aprocitentan for resistant hypertension (PRECISION). <i>Lancet</i> 2022;400:1927-1937. <a href="https://doi.org/10.1016/S0140-6736(22)02034-7" target="_blank" rel="noopener">doi:10.1016/S0140-6736(22)02034-7</a></li>
+<li>Baxfendy (baxdrostat) tablets, US prescribing information. AstraZeneca; 2026 (BaxHTN: placebo-adjusted SBP −8.7 mm Hg with 1 mg and −9.8 mm Hg with 2 mg at 12 weeks).</li>
+<li>Whelton PK, et al. 2017 ACC/AHA guideline for the prevention, detection, evaluation, and management of high blood pressure in adults (source of the lifestyle effect sizes). <i>Hypertension</i> 2018;71:e13-e115. <a href="https://doi.org/10.1161/HYP.0000000000000065" target="_blank" rel="noopener">doi:10.1161/HYP.0000000000000065</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= LIPIDS ======================= -->
+<section class="view" id="view-lipids" hidden>
+<p class="intro">Based on the 2026 ACC/AHA multisociety dyslipidemia guideline, which retires the 2018 cholesterol guideline, brings back <b>LDL-C and non-HDL-C goals</b>, and uses PREVENT-ASCVD risk. Units are mg/dL (LDL-C mmol/L = mg/dL × 0.02586; triglycerides mmol/L = mg/dL × 0.01129).</p>
+
+<div class="card c-def" id="lip-def"><h2><span class="step">1</span>Definition and classification</h2>
+<div class="two"><div>
+<h3>Lipid abnormalities</h3>
+<ul>
+<li><b>Hypercholesterolemia:</b> LDL-C above goal for the person's risk. <b>Severe hypercholesterolemia:</b> LDL-C ≥190 mg/dL (suspect familial hypercholesterolemia, FH).</li>
+<li><b>Hypertriglyceridemia:</b> fasting TG ≥150 mg/dL; moderate 175–499; severe ≥500, with pancreatitis risk mainly ≥1,000 mg/dL.</li>
+<li><b>Low HDL-C:</b> &lt;40 mg/dL (men), &lt;50 mg/dL (women). A marker, not a treatment target.</li>
+<li><b>Elevated Lp(a):</b> ≥50 mg/dL (≥125 nmol/L) is a risk enhancer; ≥100 mg/dL roughly doubles ASCVD risk.</li>
+<li><b>Atherogenic particle burden:</b> non-HDL-C (TC − HDL-C) and apoB capture all apoB-containing particles (LDL, VLDL, remnants, Lp(a)).</li>
+</ul>
+</div><div>
+<h3>Primary vs secondary causes</h3>
+<ul>
+<li><b>Primary (genetic):</b> heterozygous FH (about 1 in 250; LDLR, APOB, PCSK9), polygenic hypercholesterolemia, familial combined hyperlipidemia, familial chylomicronemia syndrome, dysbetalipoproteinemia, high Lp(a).</li>
+<li><b>Secondary, raising LDL-C:</b> hypothyroidism, nephrotic syndrome, cholestasis, anorexia, pregnancy, drugs (glucocorticoids, cyclosporine, some progestins, anabolic steroids, isotretinoin, ketogenic diets high in saturated fat).</li>
+<li><b>Secondary, raising TG:</b> uncontrolled diabetes, obesity and insulin resistance, alcohol, CKD, hypothyroidism, pregnancy, drugs (oral estrogens, tamoxifen, glucocorticoids, retinoids, antiretrovirals, atypical antipsychotics, β-blockers, thiazides).</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-pat" id="lip-pat"><h2><span class="step">2</span>Capsule pathophysiology</h2>
+<ul>
+<li>The liver secretes <b>apoB-100 particles</b> (VLDL), which lipoprotein lipase strips into remnants and LDL. LDL is cleared mainly by hepatic LDL receptors. PCSK9 targets LDL receptors for degradation; statins and the PCSK9 blockers both work by increasing LDL-receptor activity.</li>
+<li>ApoB particles small enough (&lt;70 nm) cross the endothelium and are <b>retained in the arterial intima</b>, where they are oxidized and taken up by macrophages (foam cells). Lesion growth depends on the particle concentration and the years of exposure ("cumulative LDL burden"): lower for longer.</li>
+<li><b>Lp(a)</b> is LDL with apolipoprotein(a) attached. It is 70–90% genetically determined, proatherogenic, proinflammatory (oxidized phospholipids) and prothrombotic, and is associated with calcific aortic stenosis.</li>
+<li>In <b>insulin resistance</b>, the liver overproduces large TG-rich VLDL, CETP exchange makes LDL small and dense and lowers HDL. LDL-C can look normal while apoB is high (discordance), which is why non-HDL-C and apoB matter in diabetes, obesity and hypertriglyceridemia.</li>
+<li>Very high TG (chylomicronemia) causes pancreatitis through free fatty acid toxicity in pancreatic capillaries.</li>
+</ul>
+</div>
+
+<div class="card c-dx" id="lip-dx"><h2><span class="step">3</span>Diagnostic approach</h2>
+<div class="two"><div>
+<h3>Testing</h3>
+<ul>
+<li>Lipid panel at least every 5 years from age 19 (more often with risk factors). Universal child screening at 9–11 years; from age 2 if family history of FH or premature ASCVD.</li>
+<li>Nonfasting panels are fine for screening; repeat fasting if TG ≥400 mg/dL.</li>
+<li><b>Calculated LDL-C:</b> laboratories should use the <b>Martin-Hopkins or Sampson (NIH) equation</b> rather than Friedewald, which underestimates LDL-C when TG is high or LDL-C is low. Measure directly (or use apoB) when TG ≥400.</li>
+<li><b>Lp(a) once in every adult</b> (no need to repeat).</li>
+<li><b>ApoB</b> when TG are 150–499 mg/dL, in diabetes, obesity, CKM syndrome or ASCVD, and to judge residual risk once LDL-C goals are met.</li>
+<li>Before treating: TSH, glucose or A1c, creatinine and eGFR, liver tests, urine protein if nephrotic syndrome is possible.</li>
+<li>After starting or changing therapy: lipid panel at <b>4–12 weeks</b>, then every 6–12 months.</li>
+</ul>
+</div><div>
+<h3>Risk assessment</h3>
+<ul>
+<li>Ages 30–79 without ASCVD and LDL-C 70–189: <b>PREVENT 10-year ASCVD risk</b>. Low &lt;3%, borderline 3 to &lt;5%, intermediate 5 to &lt;10%, high ≥10%. A 30-year risk ≥10% also informs younger adults.</li>
+<li><b>Risk enhancers:</b> premature ASCVD in a first-degree relative (men &lt;55, women &lt;65); South Asian or Filipino ancestry; chronic inflammatory disease (RA, SLE, psoriasis, HIV); Lp(a) ≥50 mg/dL; hsCRP ≥2 mg/L on repeat testing; TG persistently ≥175 nonfasting (≥150 fasting); CKM syndrome; LDL-C 160–189, non-HDL-C 190–219 or apoB ≥120; premature menopause (&lt;45), preeclampsia, gestational diabetes or hypertension, preterm delivery.</li>
+<li><b>Coronary artery calcium (CAC):</b> selectively in borderline or intermediate risk (men ≥40, women ≥45). CAC 0: deferring therapy is reasonable (repeat in 3–7 years) unless diabetes, smoking, FH or strong family history. CAC &gt;0: treat; CAC ≥100 or ≥75th percentile: more intensive goals.</li>
+<li>Do not use PREVENT in LDL-C ≥190 or suspected FH (risk is 2–4-fold higher than estimated). Offer <b>genetic testing</b> for FH when LDL-C ≥190 without a secondary cause, and consider it for LDL-C 160–189.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-mx" id="lip-mx"><h2><span class="step">4</span>Management (2026 ACC/AHA)</h2>
+<h3>LDL-C and non-HDL-C goals</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Group</th><th>First-line</th><th>LDL-C goal</th><th>Non-HDL-C goal</th><th>ApoB (optional)</th></tr>
+<tr><td>Primary prevention, PREVENT-ASCVD &lt;3%</td><td>Lifestyle; moderate statin may be considered if LDL-C 160–189 or 30-year risk ≥10%</td><td colspan="3">Lifestyle optimization</td></tr>
+<tr><td>Borderline (3 to &lt;5%)</td><td>Moderate statin if risk enhancers or CAC &gt;0</td><td>&lt;100</td><td>&lt;130</td><td>&lt;90</td></tr>
+<tr><td>Intermediate (5 to &lt;10%)</td><td>Moderate- to high-intensity statin</td><td>&lt;100</td><td>&lt;130</td><td>&lt;90</td></tr>
+<tr><td>High (≥10%) or CAC ≥100</td><td>High-intensity statin</td><td>&lt;70</td><td>&lt;100</td><td>&lt;70</td></tr>
+<tr><td>Diabetes, age 40–75, no additional risk</td><td>Moderate-intensity statin</td><td>&lt;100</td><td>&lt;130</td><td>&lt;90</td></tr>
+<tr><td>Diabetes with risk factors, diabetes-specific enhancers or PREVENT ≥10%</td><td>High-intensity statin</td><td>&lt;70</td><td>&lt;100</td><td>&lt;70</td></tr>
+<tr><td>LDL-C ≥190 or FH, no other risk</td><td>Maximally tolerated statin</td><td>&lt;100</td><td>&lt;130</td><td></td></tr>
+<tr><td>LDL-C ≥190 or FH with risk factors or subclinical atherosclerosis</td><td>Maximally tolerated statin ± nonstatin</td><td>&lt;70</td><td>&lt;100</td><td></td></tr>
+<tr><td>Clinical ASCVD, not very high risk</td><td>High-intensity statin</td><td>&lt;70 (&lt;55 optional)</td><td>&lt;100</td><td></td></tr>
+<tr><td>Clinical ASCVD, <b>very high risk</b>, or FH with ASCVD</td><td>High-intensity statin + ezetimibe and/or PCSK9 mAb</td><td><b>&lt;55</b></td><td>&lt;85</td><td>&lt;55</td></tr>
+</table></div>
+<p class="src"><b>Very high risk ASCVD:</b> ≥2 major events (ACS in past 12 months, prior MI, ischemic stroke, symptomatic PAD), or 1 major event plus ≥2 high-risk conditions (age ≥65, prior CABG or PCI, current smoking, diabetes, HF, hypertension, CKD, LDL-C ≥100 despite statin plus ezetimibe). Diabetes-specific enhancers: T2D ≥10 years or T1D ≥20 years, UACR ≥30 mg/g, eGFR &lt;60, retinopathy, neuropathy, ABI &lt;0.9.</p>
+
+<div class="two"><div>
+<h3>Statin intensity</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Intensity (LDL-C lowering)</th><th>Daily dose</th></tr>
+<tr><td><b>High</b> (≥50%)</td><td>Atorvastatin 40–80 mg; rosuvastatin 20–40 mg</td></tr>
+<tr><td><b>Moderate</b> (30–49%)</td><td>Atorvastatin 10–20; rosuvastatin 5–10; simvastatin 20–40; pravastatin 40–80; lovastatin 40–80; fluvastatin XL 80; pitavastatin 1–4 mg</td></tr>
+<tr><td>Low (&lt;30%)</td><td>Simvastatin 10; pravastatin 10–20; lovastatin 20; fluvastatin 20–40 mg</td></tr>
+</table></div>
+<p class="src">Rosuvastatin: reduce dose in Asian ancestry and with eGFR &lt;30 (max 10 mg). Statins are deferred during conception, pregnancy and lactation for most patients.</p>
+</div><div>
+<h3>Adding nonstatins (when goals are not met)</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Drug</th><th>Extra LDL-C lowering</th><th>Notes</th></tr>
+<tr><td><b>Ezetimibe</b> 10 mg</td><td>~20–25%</td><td>First add-on for most; generic, oral</td></tr>
+<tr><td><b>PCSK9 mAb</b> (evolocumab, alirocumab)</td><td>~50–60%</td><td>MACE benefit (FOURIER, ODYSSEY OUTCOMES); preferred add-on in very high risk and with Lp(a) ≥50</td></tr>
+<tr><td><b>Bempedoic acid</b> 180 mg</td><td>~15–25%</td><td>MACE benefit in statin intolerance (CLEAR Outcomes); raises uric acid, gout risk</td></tr>
+<tr><td><b>Inclisiran</b> (siRNA, twice-yearly injection)</td><td>~50%</td><td>Alternative when PCSK9 mAb not tolerated or obtained; outcome trials pending</td></tr>
+<tr><td>Evinacumab, lomitapide</td><td>~50%</td><td>Homozygous FH only</td></tr>
+</table></div>
+</div></div>
+
+<h3>Hypertriglyceridemia</h3>
+<ul>
+<li>Treat secondary causes first: glucose control, weight loss, alcohol cessation, review of drugs. A statin is the foundation when ASCVD risk warrants one; the goals are still LDL-C and non-HDL-C (and apoB).</li>
+<li><b>TG 150–499 with ASCVD or diabetes plus risk factors on a statin:</b> icosapent ethyl 2 g twice daily reduced events (REDUCE-IT). Mixed omega-3 supplements, fibrates and niacin do <b>not</b> reduce ASCVD events on a statin.</li>
+<li><b>TG ≥500, and especially ≥1,000 mg/dL:</b> very low-fat diet (&lt;10–15% of calories in chylomicronemia), no alcohol, treat to prevent pancreatitis with a fibrate (fenofibrate) and/or prescription omega-3 (4 g/day). Familial chylomicronemia: olezarsen or plozasiran (apoC-III antisense or siRNA).</li>
+</ul>
+<h3>Statin intolerance</h3>
+<p>Most muscle symptoms are not caused by the statin (nocebo). Check CK, TSH and vitamin D if symptoms are significant; rechallenge with a different statin, a lower dose or alternate-day dosing; use nonstatins with outcome data (ezetimibe, bempedoic acid, PCSK9 mAb) for true intolerance. Stop for CK &gt;10× ULN with symptoms, rhabdomyolysis or immune-mediated necrotizing myopathy (anti-HMGCR).</p>
+</div>
+
+<h3 class="calcs-h" id="lip-calc">Calculators</h3>
+<div class="cgrid" id="calc-lipids"></div>
+
+<div class="card c-ref" id="lip-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Blumenthal RS, Morris PB, et al. 2026 ACC/AHA/AACVPR/ABC/ACPM/ADA/AGS/APhA/ASPC/NLA/PCNA guideline on the management of dyslipidemia. <i>Circulation</i> 2026;153. <a href="https://doi.org/10.1161/CIR.0000000000001423" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001423</a></li>
+<li>Mach F, et al. 2025 focused update of the 2019 ESC/EAS guidelines for the management of dyslipidaemias. <i>Eur Heart J</i> 2025;46:4359-4378. <a href="https://doi.org/10.1093/eurheartj/ehaf190" target="_blank" rel="noopener">doi:10.1093/eurheartj/ehaf190</a></li>
+<li>Sampson M, et al. A new equation for calculation of low-density lipoprotein cholesterol in patients with normolipidemia and/or hypertriglyceridemia. <i>JAMA Cardiol</i> 2020;5:540-548. <a href="https://doi.org/10.1001/jamacardio.2020.0013" target="_blank" rel="noopener">doi:10.1001/jamacardio.2020.0013</a></li>
+<li>Kronenberg F, et al. Lipoprotein(a) in atherosclerotic cardiovascular disease and aortic stenosis: a European Atherosclerosis Society consensus statement. <i>Eur Heart J</i> 2022;43:3925-3946. <a href="https://doi.org/10.1093/eurheartj/ehac361" target="_blank" rel="noopener">doi:10.1093/eurheartj/ehac361</a></li>
+<li>Nordestgaard BG, et al. Familial hypercholesterolaemia is underdiagnosed and undertreated in the general population (Dutch Lipid Clinic Network criteria). <i>Eur Heart J</i> 2013;34:3478-3490. <a href="https://doi.org/10.1093/eurheartj/eht273" target="_blank" rel="noopener">doi:10.1093/eurheartj/eht273</a></li>
+<li>Sabatine MS, et al. Evolocumab and clinical outcomes in patients with cardiovascular disease (FOURIER). <i>N Engl J Med</i> 2017;376:1713-1722. <a href="https://doi.org/10.1056/NEJMoa1615664" target="_blank" rel="noopener">doi:10.1056/NEJMoa1615664</a></li>
+<li>Nissen SE, et al. Bempedoic acid and cardiovascular outcomes in statin-intolerant patients (CLEAR Outcomes). <i>N Engl J Med</i> 2023;388:1353-1364. <a href="https://doi.org/10.1056/NEJMoa2215024" target="_blank" rel="noopener">doi:10.1056/NEJMoa2215024</a></li>
+<li>Bhatt DL, et al. Cardiovascular risk reduction with icosapent ethyl for hypertriglyceridemia (REDUCE-IT). <i>N Engl J Med</i> 2019;380:11-22. <a href="https://doi.org/10.1056/NEJMoa1812792" target="_blank" rel="noopener">doi:10.1056/NEJMoa1812792</a></li>
+<li>Grundy SM, et al. 2018 AHA/ACC multisociety guideline on the management of blood cholesterol (statin intensity table). <i>Circulation</i> 2019;139:e1082-e1143. <a href="https://doi.org/10.1161/CIR.0000000000000625" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000000625</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= DIABETES ======================= -->
+<section class="view" id="view-dm" hidden>
+<p class="intro">Based on the ADA Standards of Care in Diabetes 2026 (Diabetes Care, January 2026 supplement) and the ADA/EASD consensus on hyperglycemia in type 2 diabetes. Focus is adult type 2 diabetes in the cardiometabolic context. Glucose in mg/dL (mmol/L = mg/dL ÷ 18).</p>
+
+<div class="card c-def" id="dm-def"><h2><span class="step">1</span>Definition and classification</h2>
+<div class="two"><div>
+<h3>Diagnostic criteria (ADA)</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Test</th><th>Prediabetes</th><th>Diabetes</th></tr>
+<tr><td>A1c</td><td>5.7–6.4%</td><td>≥6.5%</td></tr>
+<tr><td>Fasting plasma glucose (≥8 h)</td><td>100–125 (IFG)</td><td>≥126</td></tr>
+<tr><td>2-h glucose, 75 g OGTT</td><td>140–199 (IGT)</td><td>≥200</td></tr>
+<tr><td>Random glucose</td><td></td><td>≥200 <b>with</b> classic symptoms or hyperglycemic crisis</td></tr>
+</table></div>
+<p class="src">Without unequivocal hyperglycemia, diagnosis needs two abnormal results, from the same sample or two separate samples. A1c is unreliable with hemoglobin variants, anemia, recent transfusion or blood loss, pregnancy, ESKD, HIV, and recent erythropoietin; use glucose criteria.</p>
+</div><div>
+<h3>Types</h3>
+<ul>
+<li><b>Type 1:</b> autoimmune β-cell destruction (GAD65, IA-2, ZnT8, insulin autoantibodies). Includes LADA in adults. Staged: stage 1 (≥2 autoantibodies, normoglycemia), stage 2 (dysglycemia), stage 3 (clinical).</li>
+<li><b>Type 2 (90–95%):</b> progressive loss of β-cell insulin secretion on a background of insulin resistance.</li>
+<li><b>Specific types:</b> monogenic (MODY), pancreatic (pancreatitis, cystic fibrosis, pancreatectomy: type 3c), drug-induced (glucocorticoids, checkpoint inhibitors, PI3K or mTOR inhibitors, atypical antipsychotics), post-transplant.</li>
+<li><b>Gestational diabetes:</b> diagnosed in the 2nd or 3rd trimester.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-pat" id="dm-pat"><h2><span class="step">2</span>Capsule pathophysiology (type 2)</h2>
+<ul>
+<li><b>Insulin resistance</b> in muscle, liver and fat, driven by visceral and ectopic fat (liver and pancreatic fat), lipotoxicity, inflammation and inactivity.</li>
+<li><b>β-cell dysfunction</b> determines when diabetes appears: glucotoxicity, lipotoxicity, amyloid and genetic susceptibility. About half of β-cell function is lost at diagnosis. Remission is possible early with ≥10–15% weight loss.</li>
+<li>The <b>"ominous octet"</b>: reduced insulin secretion, increased glucagon, increased hepatic glucose output, reduced muscle uptake, increased lipolysis, reduced incretin effect, increased renal glucose reabsorption (SGLT2), and central appetite dysregulation. Each has a matching drug class.</li>
+<li><b>Complications:</b> microvascular (retinopathy, nephropathy, neuropathy) track with glycemic exposure; macrovascular (ASCVD), heart failure and MASLD track with the whole cardiometabolic cluster, which is why organ-protective drugs are chosen independent of A1c.</li>
+</ul>
+</div>
+
+<div class="card c-dx" id="dm-dx"><h2><span class="step">3</span>Diagnostic approach and screening</h2>
+<div class="two"><div>
+<h3>Who to screen</h3>
+<ul>
+<li>All adults from age <b>35</b>; earlier at any age with BMI ≥25 (≥23 in Asian Americans) plus a risk factor: first-degree relative with diabetes, high-risk ethnicity, CVD, hypertension, HDL &lt;35 or TG &gt;250, PCOS, inactivity, acanthosis nigricans, MASLD, HIV.</li>
+<li>Prediabetes: test yearly. Prior gestational diabetes: at least every 3 years for life.</li>
+<li>People starting glucocorticoids, checkpoint inhibitors, PI3K or mTOR inhibitors, antipsychotics.</li>
+<li>Relatives of people with type 1: offer islet autoantibody screening.</li>
+</ul>
+</div><div>
+<h3>At diagnosis and yearly</h3>
+<ul>
+<li>A1c (every 3 months if not at goal, 6 months if stable); offer CGM.</li>
+<li><b>UACR and eGFR</b> at least yearly; lipid panel; liver enzymes and <b>FIB-4</b> for MASLD fibrosis risk (if ≥1.3, elastography or ELF test).</li>
+<li>Dilated eye exam, comprehensive foot exam (monofilament), BP at every visit, B12 on metformin, depression and diabetes distress screening.</li>
+<li>Suspect type 1 or LADA in lean patients, rapid progression, ketosis, or other autoimmunity: check autoantibodies and C-peptide.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-mx" id="dm-mx"><h2><span class="step">4</span>Management (ADA 2026)</h2>
+<h3>Targets</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Measure</th><th>Most nonpregnant adults</th><th>Notes</th></tr>
+<tr><td>A1c</td><td><b>&lt;7%</b></td><td>&lt;6.5% if achievable without hypoglycemia; &lt;8% for limited life expectancy or high hypoglycemia risk</td></tr>
+<tr><td>CGM time in range (70–180)</td><td><b>&gt;70%</b></td><td>Time below 70 mg/dL &lt;4%, below 54 &lt;1%; older or high-risk: TIR &gt;50%, below 70 &lt;1%</td></tr>
+<tr><td>Fasting / preprandial glucose</td><td>80–130</td><td>Peak postprandial &lt;180</td></tr>
+<tr><td>Blood pressure</td><td><b>&lt;130/80</b></td><td>Encourage SBP &lt;120 if high CV or kidney risk and tolerated</td></tr>
+<tr><td>LDL-C</td><td>&lt;100 or &lt;70</td><td>See the Hyperlipidemia tab</td></tr>
+<tr><td>Weight</td><td>≥5–7% loss (prediabetes or T2D)</td><td>≥10–15% for remission or MASLD benefit</td></tr>
+</table></div>
+
+<h3>Lifestyle and prevention</h3>
+<ul>
+<li>Diabetes self-management education and support; medical nutrition therapy (Mediterranean, DASH, low-carbohydrate or plant-based patterns all work); ≥150 min/week moderate activity plus resistance training twice weekly; sleep, smoking cessation.</li>
+<li><b>Prediabetes:</b> intensive lifestyle program (7% weight loss, 150 min activity); consider metformin if BMI ≥35, age &lt;60, or prior gestational diabetes.</li>
+</ul>
+
+<h3>Glucose-lowering therapy in type 2 diabetes</h3>
+<div class="flow">
+<div><b class="n">1</b><b>Organ protection first, regardless of A1c or metformin use:</b><br>
+• <b>ASCVD or high risk</b> → GLP-1 RA or dual GIP/GLP-1 RA with proven benefit and/or SGLT2 inhibitor.<br>
+• <b>Heart failure</b> (HFrEF or HFpEF) → SGLT2 inhibitor; for symptomatic HFpEF with obesity also a GLP-1 RA or tirzepatide.<br>
+• <b>CKD</b> (eGFR 20–60 or UACR ≥30) → SGLT2 inhibitor (start if eGFR ≥20); GLP-1 RA (semaglutide reduced kidney events, FLOW); <b>finerenone</b> if UACR ≥30 on maximal RAS blockade with normal potassium. With UACR ≥100 mg/g and eGFR 30–90, an SGLT2i and finerenone can be started together.<br>
+• <b>MASLD or MASH</b> → GLP-1-based therapy with MASH benefit (semaglutide, tirzepatide) or pioglitazone.</div>
+<div><b class="n">2</b><b>Weight management goal:</b> semaglutide or tirzepatide give the most weight loss (see Obesity tab); individualize the dose.</div>
+<div><b class="n">3</b><b>Glycemic goal:</b> metformin remains useful (cheap, durable; hold for eGFR &lt;30, reduce dose for eGFR 30–45). Add agents by efficacy: very high (insulin, tirzepatide, semaglutide, combination therapy), high (other GLP-1 RA, metformin, sulfonylureas, pioglitazone), intermediate (SGLT2i, DPP-4i). Avoid DPP-4i with a GLP-1 RA.</div>
+<div><b class="n">4</b><b>Early combination</b> when A1c is ≥1.5% above goal. <b>Insulin</b> for A1c &gt;10%, glucose ≥300 mg/dL, symptoms, weight loss or ketosis. Prefer a GLP-1 RA before or with basal insulin.</div>
+</div>
+<div class="two"><div>
+<h3>Basal insulin</h3>
+<ul>
+<li>Start <b>10 units/day or 0.1–0.2 U/kg/day</b> (glargine, degludec, detemir, NPH at bedtime).</li>
+<li>Titrate 2 units every 3 days (or 10–15%, 1–2×/week) to fasting 80–130 mg/dL; reduce 10–20% for any hypoglycemia.</li>
+<li>Overbasalization: basal &gt;0.5 U/kg/day, bedtime-to-morning glucose difference ≥50 mg/dL, or hypoglycemia → add a GLP-1 RA or prandial insulin (4 U or 10% of basal with the largest meal) instead of more basal.</li>
+<li>Weekly basal insulin (insulin icodec, efsitora) as approved locally.</li>
+</ul>
+</div><div>
+<h3>Safety points</h3>
+<ul>
+<li><b>SGLT2i:</b> euglycemic DKA (hold 3 days before surgery and during acute illness or fasting), genital mycotic infection, volume depletion. Initial eGFR dip is expected.</li>
+<li><b>GLP-1 RA and tirzepatide:</b> GI effects (titrate slowly); gallbladder disease; pancreatitis history caution; contraindicated with personal or family history of medullary thyroid cancer or MEN2. Hold before procedures with anesthesia per local policy (aspiration risk); stop before planned conception.</li>
+<li><b>Sulfonylureas and insulin:</b> hypoglycemia and weight gain; avoid glyburide.</li>
+<li><b>Pioglitazone:</b> fluid retention, avoid in HF; fractures.</li>
+<li>CGM for anyone on insulin or other hypoglycemia-causing drugs, and whenever it helps.</li>
+</ul>
+</div></div>
+<h3>Cardiovascular and kidney risk factors</h3>
+<p>Statin for all aged 40–75 (high intensity with ASCVD risk factors); ACEi or ARB for hypertension with albuminuria; aspirin for secondary prevention (primary prevention only after bleeding-risk discussion). <b>Do not</b> add fibrates, niacin or omega-3 supplements to a statin for CV risk reduction. Annual retinal and foot screening, vaccination (influenza, pneumococcal, hepatitis B, COVID-19, RSV ≥50 years, zoster).</p>
+</div>
+
+<h3 class="calcs-h" id="dm-calc">Calculators</h3>
+<div class="cgrid" id="calc-dm"></div>
+
+<div class="card c-ref" id="dm-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>American Diabetes Association Professional Practice Committee. Standards of Care in Diabetes—2026. <i>Diabetes Care</i> 2026;49(Suppl 1). Summary of revisions: <a href="https://doi.org/10.2337/dc26-SREV" target="_blank" rel="noopener">doi:10.2337/dc26-SREV</a></li>
+<li>Davies MJ, et al. Management of hyperglycemia in type 2 diabetes, 2022. A consensus report by the ADA and EASD. <i>Diabetes Care</i> 2022;45:2753-2786. <a href="https://doi.org/10.2337/dci22-0034" target="_blank" rel="noopener">doi:10.2337/dci22-0034</a></li>
+<li>KDIGO Diabetes Work Group. KDIGO 2022 clinical practice guideline for diabetes management in chronic kidney disease. <i>Kidney Int</i> 2022;102(5S):S1-S127. <a href="https://doi.org/10.1016/j.kint.2022.06.008" target="_blank" rel="noopener">doi:10.1016/j.kint.2022.06.008</a></li>
+<li>Perkovic V, et al. Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes (FLOW). <i>N Engl J Med</i> 2024;391:109-121. <a href="https://doi.org/10.1056/NEJMoa2403347" target="_blank" rel="noopener">doi:10.1056/NEJMoa2403347</a></li>
+<li>Nathan DM, et al. Translating the A1C assay into estimated average glucose values. <i>Diabetes Care</i> 2008;31:1473-1478. <a href="https://doi.org/10.2337/dc08-0545" target="_blank" rel="noopener">doi:10.2337/dc08-0545</a></li>
+<li>Matthews DR, et al. Homeostasis model assessment: insulin resistance and β-cell function from fasting plasma glucose and insulin concentrations in man. <i>Diabetologia</i> 1985;28:412-419. <a href="https://doi.org/10.1007/BF00280883" target="_blank" rel="noopener">doi:10.1007/BF00280883</a></li>
+<li>Sterling RK, et al. Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection (FIB-4). <i>Hepatology</i> 2006;43:1317-1325. <a href="https://doi.org/10.1002/hep.21178" target="_blank" rel="noopener">doi:10.1002/hep.21178</a></li>
+<li>Battelino T, et al. Clinical targets for continuous glucose monitoring data interpretation: recommendations from the international consensus on time in range. <i>Diabetes Care</i> 2019;42:1593-1603. <a href="https://doi.org/10.2337/dci19-0028" target="_blank" rel="noopener">doi:10.2337/dci19-0028</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= OBESITY ======================= -->
+<section class="view" id="view-obesity" hidden>
+<p class="intro">Based on the 2025 Lancet Diabetes &amp; Endocrinology Commission definition of clinical obesity, the AGA obesity pharmacotherapy guideline, the ASMBS/IFSO 2022 metabolic surgery indications, ADA Standards of Care 2026 section 8, and FDA labeling current to December 2026.</p>
+
+<div class="card c-def" id="ob-def"><h2><span class="step">1</span>Definition and classification</h2>
+<div class="two"><div>
+<h3>Body mass index (screening, not diagnosis)</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Class</th><th>BMI (kg/m²)</th><th>Asian ancestry</th></tr>
+<tr><td>Overweight</td><td>25.0–29.9</td><td>23.0–24.9</td></tr>
+<tr><td>Obesity class 1</td><td>30.0–34.9</td><td>≥25 (obesity)</td></tr>
+<tr><td>Obesity class 2</td><td>35.0–39.9</td><td></td></tr>
+<tr><td>Obesity class 3</td><td>≥40</td><td></td></tr>
+</table></div>
+<p class="src">BMI misclassifies muscular people, older adults with sarcopenia and many ethnic groups. Excess adiposity should be confirmed by at least one other measure: <b>waist circumference</b> (≥102 cm men or ≥88 cm women; Asian ≥90 or ≥80), <b>waist-to-hip ratio</b> (&gt;0.90 men or &gt;0.85 women), <b>waist-to-height ratio &gt;0.5</b>, or direct fat measurement (DXA, bioimpedance). With BMI &gt;40, excess adiposity can be assumed.</p>
+</div><div>
+<h3>Clinical vs preclinical obesity (Lancet Commission 2025)</h3>
+<ul>
+<li><b>Preclinical obesity:</b> confirmed excess adiposity with preserved organ function and daily activities. Higher risk of future disease; managed with risk reduction, monitoring and, in some, treatment.</li>
+<li><b>Clinical obesity:</b> a chronic systemic illness in which excess adiposity itself is causing organ dysfunction or limits activities of daily living. It warrants timely, evidence-based treatment.</li>
+</ul>
+<p><b>Adult criteria for clinical obesity (any one, attributable to adiposity):</b> breathlessness from effects on the lungs; heart failure (HFpEF) or chronic fatigue with leg swelling; raised blood pressure; pulmonary hypertension; recurrent thromboembolism; obstructive sleep apnea or hypoventilation; raised intracranial pressure; hyperglycemia or atherogenic dyslipidemia; MASLD with fibrosis; albuminuria with reduced eGFR; recurrent urinary incontinence; male hypogonadism, female anovulation or oligomenorrhea; knee or hip pain with stiffness and reduced mobility; lower-limb lymphedema; limits on daily activities (bathing, dressing, toileting, continence, eating, mobility).</p>
+</div></div>
+</div>
+
+<div class="card c-pat" id="ob-pat"><h2><span class="step">2</span>Capsule pathophysiology</h2>
+<ul>
+<li><b>Energy balance is regulated, not voluntary.</b> The hypothalamus (arcuate POMC and AgRP neurons, melanocortin-4 receptor) integrates leptin, insulin, gut hormones (GLP-1, GIP, PYY, ghrelin) and reward signals to defend a body-weight "set point".</li>
+<li>Heritability of BMI is 40–70% (mostly polygenic; rare monogenic forms such as MC4R, leptin, POMC and LEPR deficiency). Obesogenic environment, ultra-processed food, sleep loss, stress, drugs (antipsychotics, insulin, sulfonylureas, glucocorticoids, some antidepressants and antiepileptics) interact with genes.</li>
+<li><b>Metabolic adaptation:</b> after weight loss, energy expenditure falls and hunger rises (leptin falls, ghrelin rises), which explains weight regain when treatment stops. Obesity is a chronic relapsing disease that needs long-term therapy.</li>
+<li><b>Adipose dysfunction:</b> hypertrophic adipocytes, hypoxia, macrophage inflammation and ectopic fat (liver, muscle, pancreas, epicardium) drive insulin resistance, dyslipidemia, hypertension and a prothrombotic state. Mechanical load causes OSA, osteoarthritis and reflux.</li>
+<li><b>Incretin-based drugs</b> act on hypothalamic and hindbrain satiety centers, slow gastric emptying and reduce reward-driven eating; GIP co-agonism adds further weight loss and tolerability.</li>
+</ul>
+</div>
+
+<div class="card c-dx" id="ob-dx"><h2><span class="step">3</span>Diagnostic approach</h2>
+<div class="two"><div>
+<ul>
+<li>Measure height, weight, BMI <b>and</b> waist circumference (at the top of the iliac crest, end of normal expiration) at least yearly. Ask permission and use person-first, non-stigmatizing language.</li>
+<li><b>Weight history:</b> onset (childhood onset suggests genetic forms), maximum weight, prior attempts, triggers (pregnancy, menopause, smoking cessation, medications).</li>
+<li><b>Contributing drugs</b> and alternatives that are weight-neutral.</li>
+<li>Eating patterns: binge eating disorder, night eating, bulimia (screen before prescribing); mood disorders; sleep; activity; social determinants.</li>
+</ul>
+</div><div>
+<ul>
+<li><b>Look for organ dysfunction</b> to classify clinical obesity: BP, A1c or fasting glucose, lipids, ALT and FIB-4 (MASLD), eGFR and UACR, STOP-BANG or sleep study, joint function, menstrual history, symptoms of HF.</li>
+<li>TSH; consider cortisol testing (Cushing) if suggestive features; testosterone in men with symptoms.</li>
+<li>Consider genetic testing for early-onset severe obesity (before age 5) with hyperphagia.</li>
+<li>Stage the disease: use the Lancet criteria and, where used, the Edmonton Obesity Staging System.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-mx" id="ob-mx"><h2><span class="step">4</span>Management</h2>
+<h3>Foundation for everyone</h3>
+<ul>
+<li>Nutrition: an energy deficit of about 500–750 kcal/day by any sustainable pattern; adequate protein (at least 1.0–1.2 g/kg/day during active loss, especially on incretin drugs, to protect lean mass).</li>
+<li>Activity: 150–300 min/week moderate aerobic activity plus resistance training 2–3×/week.</li>
+<li>Behavioral therapy (high-intensity programs, ≥14 sessions in 6 months), sleep, stress, review of obesogenic drugs.</li>
+<li>A 5% loss improves glucose, TG and BP; 10–15% improves MASH, OSA and knee pain and can put type 2 diabetes in remission; ≥15% reduces HF symptoms and more.</li>
+</ul>
+<h3>Anti-obesity medications</h3>
+<p><b>Indication:</b> BMI ≥30, or ≥27 with a weight-related complication (≥23–25 in Asian ancestry by many guidelines), with lifestyle therapy. For clinical obesity, treat promptly. Assess response at 12–16 weeks on the maintenance dose (expect ≥5% loss); stopping usually leads to regain.</p>
+<div class="tblw"><table class="mini">
+<tr><th>Drug</th><th>Dosing</th><th>Mean weight loss vs placebo (pivotal trial)</th><th>Key points</th></tr>
+<tr><td><b>Tirzepatide</b> (GIP/GLP-1 RA, weekly SC)</td><td>2.5 mg, increase by 2.5 mg every 4 weeks to 5, 10 or 15 mg</td><td>~21% vs 3% at 72 weeks (SURMOUNT-1, 15 mg)</td><td>Also approved for moderate to severe OSA; HFpEF benefit (SUMMIT)</td></tr>
+<tr><td><b>Semaglutide 2.4 mg</b> (GLP-1 RA, weekly SC)</td><td>0.25 mg, double monthly to 2.4 mg</td><td>~15% vs 2.4% at 68 weeks (STEP 1)</td><td><b>MACE −20%</b> in ASCVD without diabetes (SELECT); HFpEF symptoms, MASH (approved 2025)</td></tr>
+<tr><td><b>Semaglutide 7.2 mg</b> (weekly SC, approved March 2026)</td><td>For people who tolerated 2.4 mg ≥4 weeks and need more loss</td><td>~19–21% at 72 weeks (STEP UP)</td><td>More dysesthesia (22%) and GI effects</td></tr>
+<tr><td><b>Oral semaglutide 25 mg</b> (Wegovy tablets, approved December 2025)</td><td>1.5 → 4 → 9 → 25 mg daily, each step 30 days; fasting, ≥30 min before food with ≤120 mL water</td><td>13.6% vs 2.2% at 64 weeks (OASIS 4)</td><td>Strict dosing conditions</td></tr>
+<tr><td><b>Orforglipron</b> (Foundayo, non-peptide oral GLP-1 RA, approved April 2026)</td><td>Once daily, any time, with or without food; escalating to maximum 17.2 mg</td><td>11.1–12.4% vs 0.9–2.1% at 72 weeks (ATTAIN-1)</td><td>No food or water restrictions</td></tr>
+<tr><td>Liraglutide 3.0 mg (daily SC)</td><td>0.6 mg, weekly increase to 3.0 mg</td><td>~8% vs 2.6% (SCALE)</td><td>Generic available; less effective</td></tr>
+<tr><td>Phentermine-topiramate ER</td><td>3.75/23 mg × 14 days, then 7.5/46 mg; up to 15/92 mg</td><td>~10% vs 1.2% (CONQUER, top dose)</td><td>Teratogenic (REMS); avoid in CVD, glaucoma, hyperthyroidism</td></tr>
+<tr><td>Naltrexone-bupropion ER</td><td>8/90 mg, titrate to 2 tablets twice daily</td><td>~5–6% vs 1–2% (COR)</td><td>Helps food cravings; avoid with seizures, opioids, uncontrolled HTN</td></tr>
+<tr><td>Orlistat</td><td>120 mg three times daily with fatty meals</td><td>~3% more than placebo</td><td>GI side effects; take a multivitamin</td></tr>
+<tr><td>Setmelanotide</td><td>Daily SC</td><td>Specialist use</td><td>Only for POMC, PCSK1, LEPR deficiency or Bardet-Biedl syndrome</td></tr>
+</table></div>
+<p class="src">Incretin contraindications: personal or family history of medullary thyroid carcinoma or MEN2, pregnancy (stop ≥2 months before conception for semaglutide). Watch for gallstones, pancreatitis, dehydration-related AKI, loss of lean mass, and aspiration risk around anesthesia. Compounded semaglutide and tirzepatide are not FDA-approved products.</p>
+
+<h3>Metabolic and bariatric surgery (ASMBS/IFSO 2022)</h3>
+<ul>
+<li><b>Recommended</b> for BMI ≥35 regardless of comorbidity; <b>consider</b> for BMI 30–34.9 with metabolic disease (especially type 2 diabetes) or when nonsurgical treatment fails. Asian ancestry: BMI ≥27.5.</li>
+<li>Sleeve gastrectomy and Roux-en-Y gastric bypass: 25–30% total weight loss, diabetes remission in many, lower mortality and cancer risk. Lifelong vitamin and mineral supplementation and follow-up.</li>
+<li>Endoscopic sleeve gastroplasty and intragastric balloons: intermediate options. Medications can be combined with surgery for weight regain.</li>
+</ul>
+</div>
+
+<h3 class="calcs-h" id="ob-calc">Calculators</h3>
+<div class="cgrid" id="calc-obesity"></div>
+
+<div class="card c-ref" id="ob-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Rubino F, et al. Definition and diagnostic criteria of clinical obesity. <i>Lancet Diabetes Endocrinol</i> 2025;13:221-262. <a href="https://doi.org/10.1016/S2213-8587(24)00316-4" target="_blank" rel="noopener">doi:10.1016/S2213-8587(24)00316-4</a></li>
+<li>Grunvald E, et al. AGA clinical practice guideline on pharmacological interventions for adults with obesity. <i>Gastroenterology</i> 2022;163:1198-1225. <a href="https://doi.org/10.1053/j.gastro.2022.08.045" target="_blank" rel="noopener">doi:10.1053/j.gastro.2022.08.045</a></li>
+<li>Eisenberg D, et al. 2022 ASMBS and IFSO indications for metabolic and bariatric surgery. <i>Surg Obes Relat Dis</i> 2022;18:1345-1356. <a href="https://doi.org/10.1016/j.soard.2022.08.013" target="_blank" rel="noopener">doi:10.1016/j.soard.2022.08.013</a></li>
+<li>Jastreboff AM, et al. Tirzepatide once weekly for the treatment of obesity (SURMOUNT-1). <i>N Engl J Med</i> 2022;387:205-216. <a href="https://doi.org/10.1056/NEJMoa2206038" target="_blank" rel="noopener">doi:10.1056/NEJMoa2206038</a></li>
+<li>Wilding JPH, et al. Once-weekly semaglutide in adults with overweight or obesity (STEP 1). <i>N Engl J Med</i> 2021;384:989-1002. <a href="https://doi.org/10.1056/NEJMoa2032183" target="_blank" rel="noopener">doi:10.1056/NEJMoa2032183</a></li>
+<li>Lincoff AM, et al. Semaglutide and cardiovascular outcomes in obesity without diabetes (SELECT). <i>N Engl J Med</i> 2023;389:2221-2232. <a href="https://doi.org/10.1056/NEJMoa2307563" target="_blank" rel="noopener">doi:10.1056/NEJMoa2307563</a></li>
+<li>Malhotra A, et al. Tirzepatide for the treatment of obstructive sleep apnea and obesity (SURMOUNT-OSA). <i>N Engl J Med</i> 2024;391:1193-1205. <a href="https://doi.org/10.1056/NEJMoa2404881" target="_blank" rel="noopener">doi:10.1056/NEJMoa2404881</a></li>
+<li>Thomas DM, et al. Relationships between body roundness with body fat and visceral adipose tissue emerging from a new geometrical model. <i>Obesity (Silver Spring)</i> 2013;21:2264-2271. <a href="https://doi.org/10.1002/oby.20408" target="_blank" rel="noopener">doi:10.1002/oby.20408</a></li>
+<li>Zhang X, et al. Body roundness index and all-cause mortality among US adults. <i>JAMA Netw Open</i> 2024;7:e2415051. <a href="https://doi.org/10.1001/jamanetworkopen.2024.15051" target="_blank" rel="noopener">doi:10.1001/jamanetworkopen.2024.15051</a></li>
+<li>Atal S, et al. Pharmacological management of obesity: current landscape and emerging therapies. <i>Indian J Pharmacol</i> 2026;58:505-512. <a href="https://doi.org/10.4103/ijp.ijp_37_26" target="_blank" rel="noopener">doi:10.4103/ijp.ijp_37_26</a></li>
+<li>US prescribing information: Wegovy (semaglutide) injection 2.4 mg and 7.2 mg (2026) and tablets 25 mg (December 2025), Novo Nordisk; Foundayo (orforglipron) tablets (April 2026), Eli Lilly; Zepbound (tirzepatide), Eli Lilly.</li>
+<li>American Diabetes Association Professional Practice Committee. 8. Obesity and weight management for the prevention and treatment of diabetes: Standards of Care in Diabetes—2026. <i>Diabetes Care</i> 2026;49(Suppl 1).</li>
+</ol></div>
+</section>
+</div>
+
+<div class="cfoot"><div class="disc">
+<b>Clinical decision support, not a substitute for judgment.</b> Summarized and paraphrased from the 2025 AHA/ACC multisociety high blood pressure guideline, the 2026 ACC resistant hypertension decision pathway, the 2025 Endocrine Society primary aldosteronism guideline, the 2026 ACC/AHA multisociety dyslipidemia guideline, the ADA Standards of Care in Diabetes 2026, the 2025 Lancet Commission on clinical obesity, the AGA and ASMBS/IFSO guidance, FDA labeling and the trials cited in each tab. The PREVENT calculator implements the published AHA base equations; other calculators use the cited formulas. Doses are typical adult doses: verify against your formulary and product labeling, and adjust for kidney and liver function, age, pregnancy and interacting drugs. Nothing you enter is stored or sent anywhere; entries clear when the page closes. Do not enter names or identifiers.
+</div></div>
+</div>
+
+<script>
+(function(){"use strict";
+var root=document.getElementById("cms");
+var $=function(s,el){return (el||root).querySelector(s)};
+var $$=function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var VIEWS=["overview","htn","lipids","dm","obesity"];
+var CHIPNAMES={def:"Definition",pat:"Pathophysiology",dx:"Diagnosis",mx:"Management",res:"Resistant HTN",em:"Emergencies",calc:"Calculators",ref:"References"};
+
+/* chips (section jump links) for each tab */
+$$("section.view").forEach(function(sec){
+  var targets=$$(".card[id],h3.calcs-h[id]",sec); if(targets.length<3) return;
+  var bar=document.createElement("div"); bar.className="chips";
+  targets.forEach(function(c){
+    var k=c.id.split("-").pop(); var t=CHIPNAMES[k]||c.textContent.trim();
+    var a=document.createElement("a"); a.href="#"+c.id; a.textContent=t; a.dataset.jump=c.id; bar.appendChild(a);
+  });
+  var intro=sec.querySelector(".intro"); if(intro) intro.after(bar); else sec.insertBefore(bar,sec.firstChild);
+});
+
+function show(v,jump){
+  if(VIEWS.indexOf(v)<0) v="overview";
+  VIEWS.forEach(function(x){var s=$("#view-"+x); if(s) s.hidden=(x!==v)});
+  $$(".ctabs a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
+  var on=$(".ctabs a.on"), w=$(".ctabs .wrap"); if(on&&w) w.scrollLeft=on.offsetLeft-(w.clientWidth-on.offsetWidth)/2;
+  if(jump){var el=document.getElementById(jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function tabsTop(){var h=root.querySelector(".top"); return h.getBoundingClientRect().bottom+window.scrollY}
+function route(){
+  var h=(location.hash||"").slice(1);
+  if(!h){show("overview");return}
+  if(VIEWS.indexOf(h)>=0){show(h);var t=tabsTop(); if(window.scrollY>t) window.scrollTo(0,t);return}
+  var el=document.getElementById(h);
+  if(el&&root.contains(el)){var sec=el.closest("section.view"); if(sec) show(sec.id.replace("view-",""),h)} else show("overview");
+}
+root.addEventListener("click",function(e){
+  var a=e.target.closest("a"); if(!a||!root.contains(a)) return;
+  if(a.dataset.v){e.preventDefault(); try{history.replaceState(null,"","#"+a.dataset.v)}catch(err){} show(a.dataset.v); var t=tabsTop(); if(window.scrollY>t) window.scrollTo({top:t,behavior:"smooth"}); return}
+  if(a.dataset.jump){e.preventDefault(); var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+window.addEventListener("hashchange",route);
+route();
+
+/* ===================== helpers ===================== */
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function el(id){return document.getElementById(id)}
+function num(id){var e=el(id); if(!e||e.value==="") return NaN; return parseFloat(e.value)}
+function val(id){return el(id).value}
+function chk(id){return el(id).checked}
+function out(id,lv,html){var o=el("o-"+id); o.className="out lv-"+lv; o.innerHTML=html}
+function fmt(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+function card(id,title,body,note){return '<div class="card calc c-calc" id="calc-'+id+'"><h2><span class="step">∑</span>'+title+'</h2>'+body+'<div class="out lv-info" id="o-'+id+'">Enter values.</div>'+(note?'<p class="src">'+note+'</p>':'')+'</div>'}
+function sel(id,label,opts){return '<div class="fld"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join("")+'</select></div>'}
+function inp(id,label,ph){return '<div class="fld"><label for="'+id+'">'+label+'</label><input type="number" inputmode="decimal" step="any" id="'+id+'" placeholder="'+(ph||"")+'"></div>'}
+function row(){return '<div class="row">'+Array.prototype.slice.call(arguments).join("")+'</div>'}
+function cb(id,label){return '<label><input type="checkbox" id="'+id+'"> '+label+'</label>'}
+function checks(){return '<div class="checks">'+Array.prototype.slice.call(arguments).join("")+'</div>'}
+var SEX=[["m","Male"],["f","Female"]];
+var YN=[["0","No"],["1","Yes"]];
+
+/* ---- CKD-EPI 2021 (race-free) ---- */
+function ckdepi(scr,age,female){var k=female?0.7:0.9,a=female?-0.241:-0.302;
+  return 142*Math.pow(Math.min(scr/k,1),a)*Math.pow(Math.max(scr/k,1),-1.2)*Math.pow(0.9938,age)*(female?1.012:1)}
+
+/* ---- AHA PREVENT base equations (Khan SS et al., Circulation 2024), transcribed from the AHA "AHAprevent" R package ---- */
+function preventBase(sex,age,tc,hdl,sbp,dm,smoking,bmi,egfr,bptreat,statin){var MC=function(x){return 0.02586*x},L={};
+if(sex===1){
+L["10yr_CVD"]=-3.307728 + 0.7939329*(age - 55)/10 + 0.0305239*(MC(tc - hdl) - 3.5) - 0.1606857*(MC(hdl) - 1.3)/(0.3) - 0.2394003*(Math.min(sbp, 110) - 110)/20 + 0.360078*(Math.max(sbp, 110) - 130)/20 + 0.8667604*(dm) + 0.5360739*(smoking) + 0.6045917*(Math.min(egfr, 60) - 60)/(-15) + 0.0433769*(Math.max(egfr, 60) - 90)/(-15) + 0.3151672*(bptreat) - 0.1477655*(statin) - 0.0663612*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.1197879*(statin)*(MC(tc - hdl) - 3.5) - 0.0819715*(age - 55)/10*(MC(tc - hdl) - 3.5) + 0.0306769*(age - 55)/10*(MC(hdl) - 1.3)/(0.3) - 0.0946348*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.27057*(age - 55)/10*(dm) - 0.078715*(age - 55)/10*(smoking) - 0.1637806*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_CVD"]=-1.318827 + 0.5503079*(age - 55)/10 - 0.0928369*(((age - 55)/10)**2) + 0.0409794*(MC(tc - hdl) - 3.5) + (-0.1663306)*(MC(hdl) - 1.3)/(0.3) + (-0.1628654)*(Math.min(sbp, 110) - 110)/20 + 0.3299505*(Math.max(sbp, 110) - 130)/20 + 0.6793894*(dm) + 0.3196112*(smoking) + 0.1857101*(Math.min(egfr, 60) - 60)/(-15) + 0.0553528*(Math.max(egfr, 60) - 90)/(-15) + 0.2894*(bptreat) + (-0.075688)*(statin) + (-0.056367)*(bptreat)*(Math.max(sbp, 110) - 130)/20 + (0.1071019)*(statin)*(MC(tc - hdl) - 3.5) + (-0.0751438)*(age - 55)/10*(MC(tc - hdl) - 3.5) + (0.0301786)*(age - 55)/10*(MC(hdl) - 1.3)/(0.3) + (-0.0998776)*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 + (-0.3206166)*(age - 55)/10*(dm) + (-0.1607862)*(age - 55)/10*(smoking) + (-0.1450788)*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["10yr_ASCVD"]=-3.819975 + 0.719883*(age - 55)/10 + 0.1176967*((MC(tc) - MC(hdl)) - 3.5) - 0.151185*(MC(hdl) - 1.3)/0.3 - 0.0835358*(Math.min(sbp, 110) - 110)/20 + 0.3592852*(Math.max(sbp, 110) - 130)/20 + 0.8348585*(dm) + 0.4831078*(smoking) + 0.4864619*(Math.min(egfr, 60) - 60)/(-15) + 0.0397779*(Math.max(egfr, 60) - 90)/(-15) + 0.2265309*(bptreat) - 0.0592374*(statin) - 0.0395762*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.0844423*(statin)*((MC(tc) - MC(hdl)) - 3.5) - 0.0567839*(age - 55)/10*((MC(tc) - MC(hdl)) - 3.5) + 0.0325692*(age - 55)/10*(MC(hdl) - 1.3)/0.3 - 0.1035985*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.2417542*(age - 55)/10*(dm) - 0.0791142*(age - 55)/10*(smoking) - 0.1671492*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_ASCVD"]=-1.974074 + 0.4669202*((age - 55)/10) - 0.0893118*((age - 55)/10)**2 + 0.1256901*((MC(tc) - MC(hdl))- 3.5) - 0.1542255*(MC(hdl)- 1.3)/0.3 - 0.0018093*(Math.min(sbp, 110) - 110)/20 + 0.322949*(Math.max(sbp, 110) - 130)/20 + 0.6296707*(dm) + 0.268292*(smoking) + 0.100106*(Math.min(egfr, 60) - 60)/(-15) + 0.0499663*(Math.max(egfr, 60) - 90)/(-15) + 0.1875292*(bptreat) + 0.0152476*(statin) - 0.0276123*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.0736147*(statin)*((MC(tc) - MC(hdl))- 3.5) - 0.0521962*(age - 55)/10*((MC(tc) - MC(hdl))- 3.5) + 0.0316918*(age - 55)/10*(MC(hdl)- 1.3)/0.3 - 0.1046101*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.2727793*(age - 55)/10*(dm) - 0.1530907*(age - 55)/10*(smoking) - 0.1299149*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["10yr_HF"]=-4.310409 + 0.8998235*(age - 55)/10 - 0.4559771*(Math.min(sbp, 110) - 110)/20 + 0.3576505*(Math.max(sbp, 110) - 130)/20 + 1.038346*(dm) + 0.583916*(smoking) - 0.0072294*(Math.min(bmi, 30) - 25)/5 + 0.2997706*(Math.max(bmi, 30) - 30)/5 + 0.7451638*(Math.min(egfr, 60) - 60)/(-15) + 0.0557087*(Math.max(egfr, 60) - 90)/(-15) + 0.3534442*(bptreat) - 0.0981511*(bptreat)*(Math.max(sbp, 110) - 130)/20 - 0.0946663*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.3581041*(age - 55)/10*(dm) - 0.1159453*(age - 55)/10*(smoking) - 0.003878*(age - 55)/10*(Math.max(bmi, 30) - 30)/5 - 0.1884289*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_HF"]=-2.205379 + 0.6254374*((age - 55)/10) - 0.0983038*((age - 55)/10)**2 - 0.3919241*(Math.min(sbp, 110) - 110)/20 + 0.3142295*(Math.max(sbp, 110) - 130)/20 + 0.8330787*(dm) + 0.3438651*(smoking) + 0.0594874*(Math.min(bmi, 30) - 25)/5 + 0.2525536*(Math.max(bmi, 30) - 30)/5 + 0.2981642*(Math.min(egfr, 60) - 60)/(-15) + 0.0667159*(Math.max(egfr, 60) - 90)/(-15) + 0.333921*(bptreat) - 0.0893177*(bptreat)*(Math.max(sbp, 110) - 130)/20 - 0.0974299*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.404855*(age - 55)/10*(dm) - 0.1982991*(age - 55)/10*(smoking) - 0.0035619*(age - 55)/10*(Math.max(bmi, 30) - 30)/5 - 0.1564215*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+}else{
+L["10yr_CVD"]=-3.031168 + 0.7688528*(age - 55)/10 + 0.0736174*(MC(tc - hdl) - 3.5) - 0.0954431*(MC(hdl) - 1.3)/(0.3) - 0.4347345*(Math.min(sbp, 110) - 110)/20 + 0.3362658*(Math.max(sbp, 110) - 130)/20 + 0.7692857*(dm) + 0.4386871*(smoking) + 0.5378979*(Math.min(egfr, 60) - 60)/(-15) + 0.0164827*(Math.max(egfr, 60) - 90)/(-15) + 0.288879*(bptreat) - 0.1337349*(statin) - 0.0475924*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.150273*(statin)*(MC(tc - hdl) - 3.5) - 0.0517874*(age - 55)/10*(MC(tc - hdl) - 3.5) + 0.0191169*(age - 55)/10*(MC(hdl) - 1.3)/(0.3) - 0.1049477*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.2251948*(age - 55)/10*(dm) - 0.0895067*(age - 55)/10*(smoking) - 0.1543702*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_CVD"]=-1.148204 + 0.4627309*(age - 55)/10 - 0.0984281*(((age - 55)/10)**2) + 0.0836088*(MC(tc - hdl) - 3.5) + (-0.1029824)*(MC(hdl) - 1.3)/(0.3) + (-0.2140352)*(Math.min(sbp, 110) - 110)/20 + 0.2904325*(Math.max(sbp, 110) - 130)/20 + 0.5331276*(dm) + 0.2141914*(smoking) + 0.1155556*(Math.min(egfr, 60) - 60)/(-15) + 0.0603775*(Math.max(egfr, 60) - 90)/(-15) + 0.232714*(bptreat) + (-0.0272112)*(statin) + (-0.0384488)*(bptreat)*(Math.max(sbp, 110) - 130)/20 + (0.134192)*(statin)*(MC(tc - hdl) - 3.5) + (-0.0511759)*(age - 55)/10*(MC(tc - hdl) - 3.5) + 0.0165865*(age - 55)/10*(MC(hdl) - 1.3)/(0.3) + (-0.1101437)*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 + (-0.2585943)*(age - 55)/10*(dm) + (-0.1566406)*(age - 55)/10*(smoking) + (-0.1166776)*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["10yr_ASCVD"]=-3.500655 + 0.7099847*(age - 55)/10 + 0.1658663*((MC(tc) - MC(hdl)) - 3.5) - 0.1144285*(MC(hdl) - 1.3)/0.3 - 0.2837212*(Math.min(sbp, 110) - 110)/20 + 0.3239977*(Math.max(sbp, 110) - 130)/20 + 0.7189597*(dm) + 0.3956973*(smoking) + 0.3690075*(Math.min(egfr, 60) - 60)/(-15) + 0.0203619*(Math.max(egfr, 60) - 90)/(-15) + 0.2036522*(bptreat) - 0.0865581*(statin) - 0.0322916*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.114563*(statin)*((MC(tc) - MC(hdl)) - 3.5) - 0.0300005*(age - 55)/10*((MC(tc) - MC(hdl)) - 3.5) + 0.0232747*(age - 55)/10*(MC(hdl) - 1.3)/0.3 - 0.0927024*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.2018525*(age - 55)/10*(dm) - 0.0970527*(age - 55)/10*(smoking) - 0.1217081*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_ASCVD"]=-1.736444 + 0.3994099*((age - 55)/10) - 0.0937484*((age - 55)/10)**2 + 0.1744643*((MC(tc) - MC(hdl))- 3.5) - 0.120203*(MC(hdl)- 1.3)/0.3 - 0.0665117*(Math.min(sbp, 110) - 110)/20 + 0.2753037*(Math.max(sbp, 110) - 130)/20 + 0.4790257*(dm) + 0.1782635*(smoking) - 0.0218789*(Math.min(egfr, 60) - 60)/(-15) + 0.0602553*(Math.max(egfr, 60) - 90)/(-15) + 0.1421182*(bptreat) + 0.0135996*(statin) - 0.0218265*(bptreat)*(Math.max(sbp, 110) - 130)/20 + 0.1013148*(statin)*((MC(tc) - MC(hdl))- 3.5) - 0.0312619*(age - 55)/10*((MC(tc) - MC(hdl))- 3.5) + 0.020673*(age - 55)/10*(MC(hdl)- 1.3)/0.3 - 0.0920935*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.2159947*(age - 55)/10*(dm) - 0.1548811*(age - 55)/10*(smoking) - 0.0712547*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["10yr_HF"]=-3.946391 + 0.8972642*(age - 55)/10 - 0.6811466*(Math.min(sbp, 110) - 110)/20 + 0.3634461*(Math.max(sbp, 110) - 130)/20 + 0.923776*(dm) + 0.5023736*(smoking) - 0.0485841*(Math.min(bmi, 30) - 25)/5 + 0.3726929*(Math.max(bmi, 30) - 30)/5 + 0.6926917*(Math.min(egfr, 60) - 60)/(-15) + 0.0251827*(Math.max(egfr, 60) - 90)/(-15) + 0.2980922*(bptreat) - 0.0497731*(bptreat)*(Math.max(sbp, 110) - 130)/20 - 0.1289201*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.3040924*(age - 55)/10*(dm) - 0.1401688*(age - 55)/10*(smoking) + 0.0068126*(age - 55)/10*(Math.max(bmi, 30) - 30)/5 - 0.1797778*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+L["30yr_HF"]=-1.95751 + 0.5681541*((age - 55)/10) - 0.1048388*((age - 55)/10)**2 - 0.4761564*(Math.min(sbp, 110) - 110)/20 + 0.30324*(Math.max(sbp, 110) - 130)/20 + 0.6840338*(dm) + 0.2656273*(smoking) + 0.0833107*(Math.min(bmi, 30) - 25)/5 + 0.26999*(Math.max(bmi, 30) - 30)/5 + 0.2541805*(Math.min(egfr, 60) - 60)/(-15) + 0.0638923*(Math.max(egfr, 60) - 90)/(-15) + 0.2583631*(bptreat) - 0.0391938*(bptreat)*(Math.max(sbp, 110) - 130)/20 - 0.1269124*(age - 55)/10*(Math.max(sbp, 110) - 130)/20 - 0.3273572*(age - 55)/10*(dm) - 0.2043019*(age - 55)/10*(smoking) - 0.0182831*(age - 55)/10*(Math.max(bmi, 30) - 30)/5 - 0.1342618*(age - 55)/10*(Math.min(egfr, 60) - 60)/(-15);
+}
+var R={};for(var k in L)R[k]=100/(1+Math.exp(-L[k]));return R}
+
+/* ===================== calculator definitions ===================== */
+var C={overview:"",htn:"",lipids:"",dm:"",obesity:""};
+
+C.overview+=card("prev","PREVENT 10- and 30-year risk (base model)",
+ row(sel("pv-sex","Sex",SEX),inp("pv-age","Age (30–79)","55"),inp("pv-tc","Total cholesterol (mg/dL)","200"),inp("pv-hdl","HDL-C (mg/dL)","50"),inp("pv-sbp","Systolic BP (mm Hg)","130"),inp("pv-bmi","BMI (kg/m²)","28"),inp("pv-egfr","eGFR (mL/min/1.73 m²)","90"))+
+ checks(cb("pv-dm","Diabetes"),cb("pv-smk","Current smoker"),cb("pv-bpt","On antihypertensive treatment"),cb("pv-stat","On a statin")),
+ "Valid for age 30–79 without known CVD; total cholesterol 130–320, HDL-C 20–100, SBP 90–200, BMI 18.5–39.9 (HF model). 30-year risk is reported for ages 30–59. Use the eGFR calculator below if needed. Total CVD = ASCVD + heart failure.");
+C.overview+=card("egfr","eGFR (CKD-EPI 2021, race-free)",row(inp("eg-cr","Serum creatinine (mg/dL)","1.0"),inp("eg-age","Age (years)","55"),sel("eg-sex","Sex",SEX)),
+ "eGFR = 142 × min(Scr/κ,1)^α × max(Scr/κ,1)^−1.200 × 0.9938^age × 1.012 [female]; κ 0.7 (F) or 0.9 (M), α −0.241 (F) or −0.302 (M). Confirm with cystatin C when creatinine is unreliable (very low muscle mass, amputation, high protein intake).");
+C.overview+=card("mets","Metabolic syndrome (harmonized criteria)",
+ row(sel("ms-sex","Sex",SEX),sel("ms-eth","Waist cutoff",[["us","US / European (102 / 88 cm)"],["as","Asian (90 / 80 cm)"]]),inp("ms-w","Waist (cm)",""),inp("ms-tg","Triglycerides (mg/dL)",""),inp("ms-hdl","HDL-C (mg/dL)",""),inp("ms-sbp","Systolic BP",""),inp("ms-dbp","Diastolic BP",""),inp("ms-glu","Fasting glucose (mg/dL)",""))+
+ checks(cb("ms-ttg","On drug treatment for high TG"),cb("ms-thdl","On drug treatment for low HDL-C"),cb("ms-tbp","On antihypertensive treatment"),cb("ms-tglu","On glucose-lowering treatment")),
+ "Diagnosis needs any 3 of the 5 criteria. Missing values count as not met.");
+C.overview+=card("ckm","CKM syndrome stage",
+ checks(cb("ck1","Overweight or obesity, abdominal obesity, or prediabetes (stage 1)"),cb("ck2a","Hypertension, triglycerides ≥135 mg/dL, metabolic syndrome or diabetes (stage 2)"),cb("ck2b","CKD at moderate or high KDIGO risk (stage 2)"),cb("ck3a","Subclinical ASCVD (e.g., CAC &gt;0) or subclinical HF (raised natriuretic peptide, troponin or echo abnormality) (stage 3)"),cb("ck3b","Very high-risk CKD (G4–G5 or KDIGO very high risk) (stage 3)"),cb("ck3c","High predicted 10-year CVD risk (risk equivalent) (stage 3)"),cb("ck4","Clinical CVD: CHD, HF, stroke, PAD or AF (stage 4)"),cb("ck4b","Kidney failure (dialysis or eGFR &lt;15) (stage 4b)")),
+ "Ndumele CE et al., AHA presidential advisory 2023. The stage is the highest one that applies.");
+
+C.htn+=card("bp","BP category and next step (2025 AHA/ACC)",
+ row(inp("bp-s","Systolic (mm Hg)","142"),inp("bp-d","Diastolic (mm Hg)","88"),inp("bp-prev","10-year PREVENT-CVD % (optional)",""))+
+ checks(cb("bp-hr","Clinical CVD, diabetes or CKD"),cb("bp-tod","New or worsening target-organ damage (chest pain, dyspnea, neuro deficit, AKI, vision loss)"),cb("bp-preg","Pregnant")),
+ "Use the average of ≥2 readings on ≥2 occasions, confirmed out of office. Goal &lt;130/80 for most adults; individualize in frailty or limited life expectancy.");
+C.htn+=card("hbp","Home BP average",
+ '<div class="fld"><label for="hb-txt">Readings, one per line or separated by commas (e.g., 138/86)</label><textarea id="hb-txt" rows="5" placeholder="138/86&#10;132/84&#10;141/88"></textarea></div>',
+ "Protocol: 2 readings 1 minute apart, morning (before drugs) and evening, for 7 days; discard day 1. Hypertension if the average is ≥130/80.");
+C.htn+=card("rht","Resistant hypertension classifier",
+ row(sel("rh-n","Antihypertensive classes at optimal doses",[["0","0"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6 or more"]]),sel("rh-ctrl","Out-of-office BP",[["above","Above goal (≥130/80)"],["at","At goal"]]))+
+ checks(cb("rh-diu","Includes a thiazide-type diuretic (or loop if eGFR &lt;30)"),cb("rh-ctd","Diuretic is chlorthalidone or indapamide"),cb("rh-mra","Includes an MRA (spironolactone or eplerenone)"),cb("rh-tech","BP technique verified"),cb("rh-oob","Confirmed by ABPM or home BP"),cb("rh-adh","Adherence confirmed"),cb("rh-int","Interfering drugs and substances addressed"),cb("rh-pa","Primary aldosteronism screen done")),
+ "2026 ACC resistant hypertension pathway; Carey 2018 AHA statement.");
+C.htn+=card("arr","Primary aldosteronism screen (ARR)",
+ row(inp("ar-ald","Aldosterone (ng/dL)","15"),sel("ar-rt","Renin assay",[["pra","PRA (ng/mL/h)"],["drc","Direct renin (mU/L = µIU/mL)"]]),inp("ar-ren","Renin value","0.4"),inp("ar-k","Potassium (mmol/L)","3.8"))+
+ checks(cb("ar-mra","Currently on an MRA or amiloride")),
+ "Typical positive screen: suppressed renin (PRA &lt;1 ng/mL/h or direct renin below the assay's lower range, about &lt;8 mU/L) with aldosterone ≥10 ng/dL and ARR &gt;20 (ng/dL per ng/mL/h; about &gt;2.4 per mU/L). Cutoffs are assay-specific; aldosterone 5–10 ng/dL with suppressed renin is possible PA under the 2025 Endocrine Society guideline. To convert aldosterone to pmol/L multiply by 27.7.");
+C.htn+=card("mra","MRA (spironolactone) safety check",
+ row(inp("mr-k","Potassium (mmol/L)","4.3"),inp("mr-egfr","eGFR (mL/min/1.73 m²)","60"))+checks(cb("mr-raas","Also on ACEi or ARB"),cb("mr-dm","Diabetes")),
+ "PATHWAY-2 enrolled potassium ≤4.5 mmol/L and eGFR ≥45. Recheck potassium and creatinine at 1 week and 4 weeks after starting or changing the dose.");
+
+C.lipids+=card("ldl","LDL-C and non-HDL-C (Sampson/NIH and Friedewald)",
+ row(inp("ld-tc","Total cholesterol (mg/dL)","200"),inp("ld-hdl","HDL-C (mg/dL)","45"),inp("ld-tg","Triglycerides (mg/dL)","180")),
+ "Sampson: LDL-C = TC/0.948 − HDL-C/0.971 − (TG/8.56 + TG × non-HDL-C/2140 − TG²/16100) − 9.44, valid to TG 800. Friedewald: TC − HDL-C − TG/5, invalid at TG ≥400 and inaccurate at low LDL-C. The lab's Martin-Hopkins value (adjustable factor table) is equally acceptable.");
+var GROUPS=[["0","Primary prevention, PREVENT-ASCVD <3% (no goal; lifestyle)"],["100","Borderline or intermediate risk (3 to <10%)"],["70h","High risk (PREVENT ≥10% or CAC ≥100)"],["100d","Diabetes, age 40–75, no additional risk"],["70d","Diabetes with risk factors or enhancers"],["100f","LDL-C ≥190 / FH without other risk"],["70f","LDL-C ≥190 / FH with risk factors or subclinical atherosclerosis"],["70a","Clinical ASCVD, not very high risk"],["55","Clinical ASCVD, very high risk (or FH with ASCVD)"]];
+C.lipids+=card("goal","LDL-C goal, gap and next step",
+ row(sel("go-g","Risk group",GROUPS),inp("go-ldl","Current LDL-C (mg/dL)","130"),sel("go-rx","Current therapy",[["none","No lipid-lowering drug"],["low","Low-intensity statin"],["mod","Moderate-intensity statin"],["high","High-intensity statin"],["hez","High-intensity statin + ezetimibe"],["hezp","Statin + ezetimibe + PCSK9 mAb or inclisiran"],["intol","Statin intolerant, no therapy"]])),
+ "Expected extra LDL-C lowering: moderate → high-intensity statin about 15–20%; ezetimibe 20–25%; bempedoic acid 15–25%; PCSK9 mAb 50–60%; inclisiran about 50%. Projections are averages; recheck lipids 4–12 weeks after each change.");
+C.lipids+=card("dlcn","Dutch Lipid Clinic Network score (FH)",
+ sel("dl-fh","Family history",[["0","None"],["1","First-degree relative with premature ASCVD (men <55, women <60) or LDL-C >95th percentile"],["2","First-degree relative with tendon xanthoma or arcus, or child <18 with LDL-C >95th percentile"]])+
+ sel("dl-ch","Personal clinical history",[["0","None"],["1","Premature cerebral or peripheral vascular disease"],["2","Premature coronary artery disease"]])+
+ sel("dl-pe","Physical examination",[["0","None"],["4","Arcus cornealis before age 45"],["6","Tendon xanthomas"]])+
+ sel("dl-ldl","Untreated LDL-C",[["0","<155 mg/dL"],["1","155–189 mg/dL"],["3","190–249 mg/dL"],["5","250–329 mg/dL"],["8","≥330 mg/dL"]])+
+ sel("dl-dna","Functional mutation in LDLR, APOB or PCSK9",YN),
+ "Count only the highest item in each group. Definite FH &gt;8, probable 6–8, possible 3–5, unlikely &lt;3. Treated LDL-C can be back-calculated (on a moderate statin, untreated ≈ current ÷ 0.65).");
+C.lipids+=card("lpa","Lp(a) interpretation",
+ row(inp("lp-v","Lp(a) value",""),sel("lp-u","Unit",[["mg","mg/dL"],["nmol","nmol/L"]])),
+ "Conversion between mg/dL and nmol/L is only approximate (about 2.0–2.5 nmol/L per mg/dL, depends on isoform size); report in nmol/L when the lab does. Measure once in adulthood.");
+C.lipids+=card("tg","Triglyceride action plan",
+ row(inp("tg-v","Fasting triglycerides (mg/dL)","320"))+checks(cb("tg-ascvd","Clinical ASCVD, or diabetes with ≥2 risk factors"),cb("tg-stat","On a statin with LDL-C at goal"),cb("tg-panc","History of pancreatitis")),
+ "REDUCE-IT enrolled TG 135–499 mg/dL on a statin with ASCVD or diabetes plus risk factors.");
+
+C.dm+=card("dx","Diabetes diagnosis (ADA criteria)",
+ row(inp("dx-a1c","A1c (%)",""),inp("dx-fpg","Fasting glucose (mg/dL)",""),inp("dx-ogtt","2-h OGTT glucose (mg/dL)",""),inp("dx-rpg","Random glucose (mg/dL)",""))+checks(cb("dx-sym","Classic symptoms (polyuria, polydipsia, weight loss) or hyperglycemic crisis"),cb("dx-rep","These values are confirmed on repeat testing")),
+ "Without unequivocal hyperglycemia, two abnormal results are needed (same sample or two samples).");
+C.dm+=card("eag","A1c ↔ estimated average glucose",row(inp("ea-a1c","A1c (%)","7"),inp("ea-g","or average glucose / GMI (mg/dL)","")),
+ "eAG (mg/dL) = 28.7 × A1c − 46.7 (ADAG). The CGM glucose management indicator: GMI (%) = 3.31 + 0.02392 × mean glucose. A gap between A1c and GMI suggests altered red cell turnover.");
+C.dm+=card("ins","Basal insulin start and titration",
+ row(inp("in-wt","Weight (kg)","90"),inp("in-dose","Current basal dose (U/day, 0 if new)","0"),inp("in-fbg","Average fasting glucose (mg/dL)","180"))+checks(cb("in-hypo","Any glucose <70 mg/dL in the past week"),cb("in-risk","High hypoglycemia risk (older, CKD, frail)")),
+ "ADA 2026: start 10 U/day or 0.1–0.2 U/kg/day; titrate by 2 U every 3 days to a fasting goal of 80–130 mg/dL (or 10–15% once or twice weekly). Reduce 10–20% for hypoglycemia.");
+C.dm+=card("homa","HOMA-IR (insulin resistance)",row(inp("ho-g","Fasting glucose (mg/dL)","100"),inp("ho-i","Fasting insulin (µU/mL)","15")),
+ "HOMA-IR = glucose (mg/dL) × insulin (µU/mL) ÷ 405. A research and teaching tool; not needed for diagnosis or treatment. Cutoffs vary by population (commonly &gt;2.5).");
+C.dm+=card("fib4","FIB-4 (MASLD fibrosis risk)",row(inp("fb-age","Age (years)","55"),inp("fb-ast","AST (U/L)","40"),inp("fb-alt","ALT (U/L)","45"),inp("fb-plt","Platelets (×10⁹/L)","220")),
+ "FIB-4 = age × AST ÷ (platelets × √ALT). &lt;1.3 low risk (repeat in 1–3 years); 1.3–2.67 indeterminate (elastography or ELF); &gt;2.67 high risk (hepatology). For age &gt;65 use 2.0 as the lower cutoff. Not validated under age 35.");
+C.dm+=card("kdigo","CKD stage and KDIGO risk (eGFR + UACR)",row(inp("kd-egfr","eGFR (mL/min/1.73 m²)","55"),inp("kd-uacr","UACR (mg/g)","120")),
+ "CKD = eGFR &lt;60 or UACR ≥30 mg/g for &gt;3 months. Monitoring frequency per KDIGO 2024. Confirm albuminuria with 2 of 3 samples.");
+
+C.obesity+=card("bmi","BMI and adiposity confirmation",
+ row(sel("bm-sex","Sex",SEX),sel("bm-eth","Ancestry cutoffs",[["std","Standard"],["as","Asian"]]),inp("bm-h","Height (cm)","170"),inp("bm-w","Weight (kg)","95"),inp("bm-wc","Waist (cm, optional)",""),inp("bm-hip","Hip (cm, optional)","")),
+ "Lancet Commission 2025: confirm excess adiposity with at least one of waist circumference, waist-to-hip ratio, waist-to-height ratio &gt;0.5 or direct fat measurement, unless BMI &gt;40.");
+C.obesity+=card("bri","Body Roundness Index (BRI)",
+ row(inp("br-wc","Waist circumference (cm)","100"),inp("br-h","Height (cm)","170")),
+ "BRI = 364.2 − 365.5 × √(1 − [(waist ÷ 2π)² ÷ (0.5 × height)²]), waist and height in the same units (Thomas 2013). It models the body as an ellipse, so it tracks visceral and total body fat better than BMI. Typical adult range about 1–16. Mortality bands from NHANES 1999–2018 (Zhang 2024): reference 4.45 to &lt;5.46; HR 1.25 below 3.41 and 1.49 at ≥6.91. Population-level risk marker, not a diagnostic threshold.");
+C.obesity+=card("aom","Treatment eligibility and drug selection",
+ row(inp("ao-bmi","BMI (kg/m²)","33"),sel("ao-eth","Ancestry",[["std","Standard"],["as","Asian"]]))+
+ checks(cb("ao-t2d","Type 2 diabetes"),cb("ao-pre","Prediabetes"),cb("ao-htn","Hypertension"),cb("ao-lip","Dyslipidemia"),cb("ao-ascvd","Established ASCVD"),cb("ao-hf","HFpEF"),cb("ao-osa","Obstructive sleep apnea"),cb("ao-mash","MASLD / MASH with fibrosis"),cb("ao-oa","Knee osteoarthritis"),cb("ao-inj","Prefers to avoid injections"),cb("ao-mtc","Personal or family history of medullary thyroid cancer or MEN2"),cb("ao-preg","Pregnant or planning pregnancy")),
+ "Indications: BMI ≥30, or ≥27 with a weight-related complication (lower thresholds in Asian ancestry). Surgery: BMI ≥35, or 30–34.9 with metabolic disease (Asian ≥27.5).");
+C.obesity+=card("resp","Weight-loss response check",
+ row(inp("rs-b","Baseline weight (kg)","110"),inp("rs-c","Current weight (kg)","102"),inp("rs-wk","Weeks on maintenance dose","12")),
+ "Most guidelines and labels: stop or switch a drug if weight loss is &lt;5% after 12–16 weeks at the maintenance (or highest tolerated) dose.");
+C.obesity+=card("bw","Dosing weights (IBW, adjusted, lean)",
+ row(sel("bw-sex","Sex",SEX),inp("bw-h","Height (cm)","170"),inp("bw-w","Actual weight (kg)","120")),
+ "Devine IBW: 50 kg (men) or 45.5 kg (women) + 0.91 × (height cm − 152.4). Adjusted BW = IBW + 0.4 × (actual − IBW). Lean body weight (Janmahasatian). Use per drug label: many hydrophilic drugs dose on IBW or adjusted weight.");
+C.obesity+=card("kcal","Energy and protein targets",
+ row(sel("kc-sex","Sex",SEX),inp("kc-age","Age","50"),inp("kc-h","Height (cm)","170"),inp("kc-w","Weight (kg)","100"),sel("kc-act","Activity",[["1.2","Sedentary"],["1.375","Light (1–3 days/week)"],["1.55","Moderate (3–5 days/week)"],["1.725","Very active"]])),
+ "Mifflin-St Jeor resting energy expenditure × activity factor. A 500–750 kcal/day deficit gives about 0.5–0.75 kg/week initially. Protein 1.0–1.2 g/kg of adjusted body weight during active weight loss (lower in advanced CKD).");
+
+Object.keys(C).forEach(function(k){el("calc-"+k).innerHTML=C[k]});
+
+/* ===================== calculations ===================== */
+var F={};
+F.prev=function(){
+  var s=val("pv-sex")==="f"?1:0,a=num("pv-age"),tc=num("pv-tc"),h=num("pv-hdl"),sb=num("pv-sbp"),bmi=num("pv-bmi"),eg=num("pv-egfr");
+  if([a,tc,h,sb,bmi,eg].some(isNaN)) return out("prev","info","Enter age, cholesterol, HDL-C, systolic BP, BMI and eGFR.");
+  var w=[];
+  if(a<30||a>79) return out("prev","mid","PREVENT is validated only for ages 30–79.");
+  if(tc<130||tc>320) w.push("total cholesterol outside 130–320");
+  if(h<20||h>100) w.push("HDL-C outside 20–100");
+  if(sb<90||sb>200) w.push("SBP outside 90–200");
+  if(eg<=0) return out("prev","info","Enter a valid eGFR.");
+  var r=preventBase(s,a,tc,h,sb,chk("pv-dm")?1:0,chk("pv-smk")?1:0,bmi,eg,chk("pv-bpt")?1:0,chk("pv-stat")?1:0);
+  var hfOK=bmi>=18.5&&bmi<40, y30=a<60;
+  var cvd=r["10yr_CVD"],asc=r["10yr_ASCVD"];
+  var cat=asc<3?"low (&lt;3%)":asc<5?"borderline (3 to &lt;5%)":asc<10?"intermediate (5 to &lt;10%)":"high (≥10%)";
+  var t='<div class="tblw"><table class="mini"><tr><th></th><th>10-year</th>'+(y30?'<th>30-year</th>':'')+'</tr>'+
+   '<tr><td>Total CVD</td><td><b class="big">'+fmt(cvd,1)+'%</b></td>'+(y30?'<td>'+fmt(r["30yr_CVD"],1)+'%</td>':'')+'</tr>'+
+   '<tr><td>ASCVD</td><td><b>'+fmt(asc,1)+'%</b></td>'+(y30?'<td>'+fmt(r["30yr_ASCVD"],1)+'%</td>':'')+'</tr>'+
+   '<tr><td>Heart failure</td><td>'+(hfOK?fmt(r["10yr_HF"],1)+'%':'n/a (BMI)')+'</td>'+(y30?'<td>'+(hfOK?fmt(r["30yr_HF"],1)+'%':'n/a')+'</td>':'')+'</tr></table></div>';
+  t+='<b>Hypertension:</b> PREVENT-CVD '+(cvd>=7.5?'≥7.5%: start drug therapy if BP ≥130/80.':'&lt;7.5%: with stage 1 BP, lifestyle for 3–6 months first.')+'<br><b>Lipids:</b> 10-year ASCVD risk is '+cat+'.'+(y30&&r["30yr_ASCVD"]>=10&&asc<3?' 30-year ASCVD risk ≥10%: a moderate-intensity statin can be considered.':'');
+  if(w.length) t+='<br><span class="verify">Outside validated range: '+w.join("; ")+'. Interpret with caution.</span>';
+  out("prev",cvd>=20?"hi":cvd>=7.5||asc>=5?"mid":"ok",t);
+};
+F.egfr=function(){var c=num("eg-cr"),a=num("eg-age"); if(isNaN(c)||isNaN(a)||c<=0) return out("egfr","info","Enter creatinine and age.");
+  var g=ckdepi(c,a,val("eg-sex")==="f"); var st=g>=90?"G1":g>=60?"G2":g>=45?"G3a":g>=30?"G3b":g>=15?"G4":"G5";
+  out("egfr",g<30?"hi":g<60?"mid":"ok",'eGFR <b class="big">'+fmt(g,0)+'</b> mL/min/1.73 m² — category <b>'+st+'</b>'+(g<60?'. Check UACR and adjust drug doses (metformin: max 1,000 mg/day at 30–44, stop &lt;30).':'.'));};
+F.mets=function(){var f=val("ms-sex")==="f",as=val("ms-eth")==="as",w=num("ms-w"),tg=num("ms-tg"),h=num("ms-hdl"),s=num("ms-sbp"),d=num("ms-dbp"),g=num("ms-glu");
+  var wc=as?(f?80:90):(f?88:102), list=[];
+  if(w>=wc) list.push("waist ≥"+wc+" cm");
+  if(tg>=150||chk("ms-ttg")) list.push("triglycerides");
+  if(h<(f?50:40)||chk("ms-thdl")) list.push("low HDL-C");
+  if(s>=130||d>=85||chk("ms-tbp")) list.push("blood pressure");
+  if(g>=100||chk("ms-tglu")) list.push("fasting glucose");
+  var n=list.length; out("mets",n>=3?"hi":n>=1?"mid":"ok",'<b class="big">'+n+'</b> / 5 criteria'+(n?' ('+list.join(", ")+')':'')+' — '+(n>=3?'<b>Metabolic syndrome present.</b> Assess PREVENT risk, A1c, UACR and liver fibrosis risk; target weight, BP, lipids and glucose together.':'Metabolic syndrome criteria not met.'));};
+F.ckm=function(){var s=0,sub="";
+  if(chk("ck1")) s=1; if(chk("ck2a")||chk("ck2b")) s=2; if(chk("ck3a")||chk("ck3b")||chk("ck3c")) s=3; if(chk("ck4")) {s=4;sub=chk("ck4b")?"b":"a"} else if(chk("ck4b")) {s=Math.max(s,3);}
+  var txt=["Stage 0: no CKM risk factors. Focus on prevention and periodic screening.","Stage 1: excess or dysfunctional adiposity. Lifestyle, weight-loss support (≥5%), screen for prediabetes, BP, lipids and kidney disease.","Stage 2: metabolic risk factors or CKD. Treat each risk factor to goal, estimate PREVENT risk, consider GLP-1 RA, SGLT2i and statin per indication.","Stage 3: subclinical CVD or risk equivalent. Intensify risk factor control; consider SGLT2i, GLP-1 RA, finerenone where indicated; screen for HF.","Stage 4: clinical CVD. Guideline-directed secondary prevention and disease-specific therapy; involve cardiology and nephrology."][s];
+  out("ckm",s>=3?"hi":s>=2?"mid":"ok",'<b class="big">CKM stage '+s+sub+'</b><br>'+txt+(chk("ck4b")&&s<4?'<br>Kidney failure without clinical CVD: at least stage 3 (very high-risk CKD).':''));};
+
+F.bp=function(){var s=num("bp-s"),d=num("bp-d"),p=num("bp-prev"); if(isNaN(s)||isNaN(d)) return out("bp","info","Enter systolic and diastolic BP.");
+  var hr=chk("bp-hr")||(!isNaN(p)&&p>=7.5);
+  if(chk("bp-preg")){ out("bp",s>=160||d>=110?"hi":s>=140||d>=90?"mid":"ok",s>=160||d>=110?"<b>Severe hypertension in pregnancy.</b> Treat within 30–60 minutes (IV labetalol or hydralazine, or oral immediate-release nifedipine); assess for preeclampsia.":s>=140||d>=90?"<b>Hypertension in pregnancy (≥140/90).</b> Treat to &lt;140/90 with labetalol or extended-release nifedipine; avoid ACEi, ARB, MRA, atenolol.":"Below the 140/90 treatment threshold in pregnancy; monitor for preeclampsia."); return;}
+  if(s>180||d>120){ if(chk("bp-tod")) out("bp","hi","<b>Hypertensive emergency.</b> ICU admission, titratable IV agent; lower SBP by no more than 25% in the first hour, then to 160/100–110 over 2–6 h (faster targets for aortic dissection, preeclampsia, pheochromocytoma).");
+    else out("bp","hi","<b>Severe hypertension without acute target-organ damage.</b> No IV drugs and no ED referral for BP alone. Restart or intensify oral therapy, check adherence, reassess within 1 week."); return;}
+  var cat,lv,act;
+  if(s<120&&d<80){cat="Normal";lv="ok";act="Healthy lifestyle; recheck yearly."}
+  else if(s<130&&d<80){cat="Elevated BP";lv="ok";act="Lifestyle therapy; recheck in 3–6 months."}
+  else if(s<140&&d<90){cat="Stage 1 hypertension";lv="mid";
+    act=hr?"<b>Start one first-line drug</b> (ACEi or ARB, dihydropyridine CCB, or thiazide-type diuretic) plus lifestyle; recheck in 1 month. Goal &lt;130/80, SBP &lt;120 encouraged if tolerated.":(isNaN(p)?"Calculate PREVENT-CVD (Overview tab). If &lt;7.5% without CVD, diabetes or CKD: lifestyle for 3–6 months, then a drug if still ≥130/80.":"PREVENT-CVD &lt;7.5%: lifestyle for 3–6 months, then start a drug if BP remains ≥130/80.")}
+  else {cat="Stage 2 hypertension";lv="hi";
+    act=(s>150||d>90)?"<b>Start two first-line drugs from different classes, preferably a single-pill combination</b> (e.g., ACEi or ARB + amlodipine, or ARB + thiazide-type diuretic), plus lifestyle. Recheck monthly until &lt;130/80.":"<b>Start drug therapy</b> plus lifestyle (one agent, or a single-pill combination). Recheck monthly until &lt;130/80."}
+  out("bp",lv,'<b class="big">'+cat+'</b> ('+s+'/'+d+')<br>'+act);};
+F.hbp=function(){var t=val("hb-txt"),m=t.match(/(\d{2,3})\s*\/\s*(\d{2,3})/g); if(!m) return out("hbp","info","Enter readings like 138/86.");
+  var ss=0,dd=0; m.forEach(function(x){var q=x.split("/");ss+=+q[0];dd+=+q[1]}); var n=m.length,s=ss/n,d=dd/n;
+  out("hbp",s>=130||d>=80?"mid":"ok",'Average of '+n+' readings: <b class="big">'+fmt(s,0)+'/'+fmt(d,0)+'</b> mm Hg — '+(s>=130||d>=80?"<b>above the 130/80 home BP threshold</b> (hypertension, or uncontrolled on treatment).":"within the home BP goal (&lt;130/80).")+(n<12?'<br><span class="src">Fewer than 12 readings: the average is less reliable.</span>':''));};
+F.rht=function(){var n=+val("rh-n"),above=val("rh-ctrl")==="above",diu=chk("rh-diu"),mra=chk("rh-mra");
+  var pseudo=[]; if(!chk("rh-tech")) pseudo.push("verify measurement technique"); if(!chk("rh-oob")) pseudo.push("confirm with ABPM or home BP (white-coat effect)"); if(!chk("rh-adh")) pseudo.push("confirm adherence"); if(!chk("rh-int")) pseudo.push("remove interfering drugs (NSAIDs, decongestants, stimulants, alcohol, licorice)");
+  var cls,lv,next=[];
+  if(n>=5&&diu&&mra&&above){cls="Refractory hypertension";lv="hi";next.push("Refer to a hypertension specialist; consider baxdrostat or aprocitentan, minoxidil or hydralazine, and renal denervation (eGFR ≥40)")}
+  else if((n>=3&&diu&&above)||(n>=4&&diu&&!above)){cls=above?"Resistant hypertension (uncontrolled)":"Controlled resistant hypertension";lv=above?"hi":"mid";
+    if(!chk("rh-ctd")) next.push("switch hydrochlorothiazide to chlorthalidone 12.5–25 mg or indapamide");
+    if(!mra) next.push("add spironolactone 12.5–25 mg if K ≤4.5 and eGFR ≥45 (or amiloride)");
+    else next.push("add a β-blocker (if HR >70), clonidine or doxazosin; then consider baxdrostat or aprocitentan, vasodilators, renal denervation");}
+  else if(above){cls="Uncontrolled, not yet resistant";lv="mid";next.push(n<3?"intensify to an ACEi or ARB + CCB + thiazide-type diuretic at optimal doses (single-pill combinations)":"a diuretic must be part of the regimen before calling it resistant")}
+  else {cls="Controlled";lv="ok";next.push("continue; recheck every 3–6 months")}
+  if(!chk("rh-pa")&&(lv!=="ok")) next.unshift("screen for primary aldosteronism (aldosterone, renin, potassium)");
+  out("rht",lv,'<b class="big">'+cls+'</b>'+(pseudo.length&&lv!=="ok"?'<br><b>Exclude pseudo-resistance first:</b> '+pseudo.join("; ")+'.':'')+(next.length?'<br><b>Next:</b> '+next.join("; ")+'.':''));};
+F.arr=function(){var a=num("ar-ald"),r=num("ar-ren"),k=num("ar-k"),drc=val("ar-rt")==="drc"; if(isNaN(a)||isNaN(r)||r<0) return out("arr","info","Enter aldosterone and renin.");
+  var floor=drc?2:0.2, rr=Math.max(r,floor), ratio=a/rr, cut=drc?2.4:20, supp=drc?r<8.2:r<1;
+  var pos=supp&&a>=10&&ratio>cut, poss=supp&&a>=5&&!pos;
+  var t='ARR <b class="big">'+fmt(ratio,drc?1:0)+'</b> '+(drc?'ng/dL per mU/L':'ng/dL per ng/mL/h')+(r<floor?' (renin below '+floor+' set to '+floor+')':'')+' · renin '+(supp?'<b>suppressed</b>':'not suppressed')+'<br>';
+  if(pos) t+='<b>Positive screen for primary aldosteronism.</b> Confirmatory testing (e.g., seated saline infusion) unless spontaneous hypokalemia with very high aldosterone; then adrenal CT and adrenal venous sampling if a surgical candidate. Start an MRA if surgery is not planned.';
+  else if(poss) t+='<b>Indeterminate:</b> suppressed renin with aldosterone 5–10 ng/dL. Under the 2025 Endocrine Society guideline this can still be primary aldosteronism; repeat testing or a therapeutic MRA trial is reasonable.';
+  else t+=(supp?'Aldosterone is low: renin suppression from another cause (high salt intake, β-blocker, NSAID, liddle-type or exogenous mineralocorticoid).':'Negative screen. Rescreen if hypokalemia, resistance or atrial fibrillation develop.');
+  if(chk("ar-mra")) t+='<br><span class="verify">On an MRA or amiloride: a suppressed renin remains interpretable; an unsuppressed renin may be a false negative (hold 4–6 weeks if safe).</span>';
+  if(!isNaN(k)&&k<3.5) t+='<br><span class="verify">Correct hypokalemia before testing; it lowers aldosterone (false negative).</span>';
+  out("arr",pos?"hi":poss?"mid":"ok",t);};
+F.mra=function(){var k=num("mr-k"),g=num("mr-egfr"); if(isNaN(k)||isNaN(g)) return out("mra","info","Enter potassium and eGFR.");
+  var extra=(chk("mr-raas")||chk("mr-dm"))?" Hyperkalemia risk is higher with ACEi or ARB and diabetes: check potassium at 3–7 days.":"";
+  if(k>5.0||g<30) out("mra","hi","<b>Avoid starting an MRA.</b> "+(k>5.0?"Potassium &gt;5.0. ":"")+(g<30?"eGFR &lt;30. ":"")+"Options: chlorthalidone or loop diuretic intensification, potassium binder plus specialist-supervised MRA, β-blocker, clonidine.");
+  else if(k>4.5||g<45) out("mra","mid","<b>Use with caution:</b> spironolactone 12.5 mg daily (or every other day), dietary potassium review, consider a potassium binder (patiromer or SZC), recheck potassium and creatinine at 1 week."+extra);
+  else out("mra","ok","<b>Suitable:</b> spironolactone 12.5–25 mg daily, titrate to 50 mg; check potassium and creatinine at 1 and 4 weeks. Stop if potassium &gt;5.5 or creatinine rises &gt;30%."+extra);};
+
+F.ldl=function(){var tc=num("ld-tc"),h=num("ld-hdl"),tg=num("ld-tg"); if([tc,h,tg].some(isNaN)) return out("ldl","info","Enter total cholesterol, HDL-C and triglycerides.");
+  var nh=tc-h, sam=tc/0.948-h/0.971-(tg/8.56+tg*nh/2140-tg*tg/16100)-9.44, fr=tc-h-tg/5;
+  var t='Non-HDL-C <b class="big">'+fmt(nh,0)+'</b> mg/dL · LDL-C (Sampson) <b class="big">'+fmt(sam,0)+'</b> mg/dL · Friedewald '+(tg>=400?'not valid':fmt(fr,0));
+  if(tg>800) t+='<br><span class="verify">TG &gt;800: no equation is valid; measure LDL-C directly and use apoB.</span>';
+  else if(tg>=400) t+='<br><span class="verify">TG ≥400: use Sampson or direct LDL-C and check apoB.</span>';
+  if(tg>=500) t+='<br><b>TG ≥500:</b> treat to prevent pancreatitis (see triglyceride calculator).';
+  out("ldl",sam>=190?"hi":sam>=130?"mid":"ok",t+(sam>=190?'<br><b>LDL-C ≥190:</b> severe hypercholesterolemia; exclude secondary causes and evaluate for FH (DLCN score, genetic testing).':''));};
+var EFF={none:0,low:0.25,mod:0.40,high:0.50,hez:0.60,hezp:0.80,intol:0};
+F.goal=function(){var g=val("go-g"),l=num("go-ldl"),rx=val("go-rx"); if(isNaN(l)) return out("goal","info","Enter LDL-C.");
+  var goal=parseInt(g,10), nh=goal?goal+30:0;
+  if(!goal) return out("goal","ok","Low risk: no LDL-C goal. Lifestyle; consider a moderate-intensity statin if LDL-C 160–189 mg/dL or 30-year risk ≥10%.");
+  if(l<goal) return out("goal","ok",'At goal: LDL-C '+l+' &lt; <b>'+goal+'</b> mg/dL (non-HDL-C goal &lt;'+nh+'). Continue; check apoB if TG are high or in diabetes or CKM syndrome.');
+  var need=(l-goal)/l*100, opts=[];
+  function proj(e){return fmt(l*(1-e),0)}
+  if(rx==="none"){opts.push((g==="100"||g==="100d")&&need<=40?"Moderate-intensity statin (~35%) → about "+proj(0.35):"High-intensity statin (~50%) → about "+proj(0.5)); if(need>50) opts.push("Expected to need statin + ezetimibe (~60%) → about "+proj(0.6));}
+  else if(rx==="low"||rx==="mod"){opts.push("Increase to high-intensity statin (~15–20% more) → about "+proj(0.17)); opts.push("Or add ezetimibe (~22%) → about "+proj(0.22));}
+  else if(rx==="high"){opts.push("Add ezetimibe (~22%) → about "+proj(0.22)); if(need>25||goal===55) opts.push("Add a PCSK9 mAb (~55%) → about "+proj(0.55)+(goal===55?" (preferred in very high risk, especially with Lp(a) ≥50)":"")); opts.push("Bempedoic acid (~18%) → about "+proj(0.18));}
+  else if(rx==="hez"){opts.push("Add a PCSK9 mAb (~55%) → about "+proj(0.55)); opts.push("Or inclisiran (~50%) → about "+proj(0.5)+" if a mAb cannot be used"); opts.push("Or bempedoic acid (~18%) → about "+proj(0.18));}
+  else if(rx==="hezp"){opts.push("Check adherence and secondary causes; add bempedoic acid (~18%) → about "+proj(0.18)+"; lipid specialist referral");}
+  else {opts.push("Statin rechallenge (different statin, low or alternate-day dose)"); opts.push("Ezetimibe + bempedoic acid (~38%) → about "+proj(0.38)); opts.push("PCSK9 mAb (~55%) → about "+proj(0.55));}
+  out("goal",need>50?"hi":"mid",'Goal <b>&lt;'+goal+'</b> mg/dL (non-HDL-C &lt;'+nh+'). LDL-C must fall <b class="big">'+fmt(need,0)+'%</b> ('+fmt(l-goal,0)+' mg/dL).<br><b>Options (projected LDL-C, mg/dL):</b><ul><li>'+opts.join("</li><li>")+'</li></ul>');};
+F.dlcn=function(){var s=0; ["dl-fh","dl-ch","dl-pe","dl-ldl"].forEach(function(i){s+=+val(i)}); if(val("dl-dna")==="1") s+=8;
+  var c=s>8?"Definite FH":s>=6?"Probable FH":s>=3?"Possible FH":"FH unlikely";
+  out("dlcn",s>=6?"hi":s>=3?"mid":"ok",'<b class="big">'+s+'</b> — <b>'+c+'</b>.'+(s>=6?' Treat with maximally tolerated statin ± ezetimibe and PCSK9 inhibition; offer genetic testing and cascade screening of first-degree relatives.':s>=3?' Consider genetic testing, especially with LDL-C ≥190.':''));};
+F.lpa=function(){var v=num("lp-v"),u=val("lp-u"); if(isNaN(v)) return out("lpa","info","Enter Lp(a).");
+  var mg=u==="mg"?v:v/2.4, nm=u==="nmol"?v:v*2.4;
+  var t=(u==="mg"?'≈ '+fmt(nm,0)+' nmol/L':'≈ '+fmt(mg,0)+' mg/dL')+' (approximate). ';
+  var lv,msg;
+  if(mg>=180){lv="hi";msg="<b>Very high (≥180 mg/dL, ≥430 nmol/L):</b> lifetime risk similar to heterozygous FH. Intensify LDL-C lowering, aggressive risk factor control, cascade testing of relatives."}
+  else if(mg>=100){lv="hi";msg="<b>High (≥100 mg/dL):</b> about 2-fold ASCVD risk. Risk enhancer: favor statin and lower LDL-C goals; with ASCVD, a PCSK9 mAb is recommended if goals are not met."}
+  else if(mg>=50){lv="mid";msg="<b>Elevated (≥50 mg/dL, ≥125 nmol/L):</b> risk enhancer (~1.4-fold). Consider statin initiation or intensification and screening of relatives."}
+  else if(mg>=30){lv="ok";msg="Intermediate zone (30–49 mg/dL): weigh with other risk factors."}
+  else {lv="ok";msg="Not elevated."}
+  out("lpa",lv,t+msg+' No approved Lp(a)-specific therapy yet (pelacarsen, olpasiran, lepodisiran outcome trials ongoing or reporting).');};
+F.tg=function(){var v=num("tg-v"); if(isNaN(v)) return out("tg","info","Enter triglycerides.");
+  var t,lv;
+  if(v>=1000){lv="hi";t="<b>Very severe (≥1,000):</b> high pancreatitis risk. Very low-fat diet (&lt;10–15% of calories), no alcohol, control glucose (insulin if needed), fenofibrate and/or prescription omega-3 4 g/day; evaluate for familial chylomicronemia (apoC-III inhibitors).";}
+  else if(v>=500){lv="hi";t="<b>Severe (500–999):</b> treat secondary causes; fenofibrate and/or prescription omega-3 to prevent pancreatitis; statin per ASCVD risk.";}
+  else if(v>=150){lv="mid";t="<b>Mild to moderate (150–499):</b> lifestyle, secondary causes, statin per risk. Goals are non-HDL-C and apoB."+(chk("tg-ascvd")&&chk("tg-stat")?" <b>Icosapent ethyl 2 g twice daily</b> is reasonable to reduce ASCVD events (REDUCE-IT).":"");}
+  else {lv="ok";t="Normal (&lt;150).";}
+  if(chk("tg-panc")&&v>=500) t+=" Prior pancreatitis: aim for TG &lt;500 urgently.";
+  out("tg",lv,t+" Fibrates, niacin and mixed omega-3 supplements do not reduce ASCVD events on a statin.");};
+
+F.dx=function(){var a=num("dx-a1c"),f=num("dx-fpg"),o=num("dx-ogtt"),r=num("dx-rpg"),sym=chk("dx-sym"),rep=chk("dx-rep");
+  if([a,f,o,r].every(isNaN)) return out("dx","info","Enter at least one result.");
+  var dm=[],pre=[];
+  if(a>=6.5) dm.push("A1c"); else if(a>=5.7) pre.push("A1c");
+  if(f>=126) dm.push("fasting glucose"); else if(f>=100) pre.push("fasting glucose (IFG)");
+  if(o>=200) dm.push("2-h OGTT"); else if(o>=140) pre.push("2-h OGTT (IGT)");
+  var rand=r>=200&&sym;
+  if(rand||dm.length>=2||(dm.length===1&&rep)) out("dx","hi","<b>Diabetes confirmed</b>"+(rand?" (random glucose ≥200 with symptoms)":" ("+dm.join(" and ")+")")+". Classify the type (autoantibodies if lean, young, ketotic or rapidly progressive), then baseline UACR, eGFR, lipids, eye and foot exams.");
+  else if(dm.length===1) out("dx","mid","<b>One abnormal result in the diabetes range</b> ("+dm[0]+"). Repeat the same test, or check a second test, to confirm.");
+  else if(r>=200) out("dx","mid","Random glucose ≥200 without classic symptoms: confirm with A1c or fasting glucose.");
+  else if(pre.length) out("dx","mid","<b>Prediabetes</b> ("+pre.join(", ")+"). Intensive lifestyle program (7% weight loss, 150 min/week activity); consider metformin if BMI ≥35, age &lt;60 or prior gestational diabetes; retest yearly; assess CV risk.");
+  else out("dx","ok","Normal glycemia. Rescreen every 3 years (sooner with risk factors).");};
+F.eag=function(){var a=num("ea-a1c"),g=num("ea-g");
+  if(!isNaN(a)) out("eag","info",'A1c '+a+'% ≈ estimated average glucose <b class="big">'+fmt(28.7*a-46.7,0)+'</b> mg/dL ('+fmt((28.7*a-46.7)/18,1)+' mmol/L)'+(!isNaN(g)?'<br>Mean glucose '+g+' mg/dL → GMI <b>'+fmt(3.31+0.02392*g,1)+'%</b> · ADAG A1c '+fmt((g+46.7)/28.7,1)+'%':''));
+  else if(!isNaN(g)) out("eag","info",'Mean glucose '+g+' mg/dL → GMI <b class="big">'+fmt(3.31+0.02392*g,1)+'%</b> · ADAG equivalent A1c '+fmt((g+46.7)/28.7,1)+'%');
+  else out("eag","info","Enter A1c or mean glucose.");};
+F.ins=function(){var w=num("in-wt"),d=num("in-dose"),f=num("in-fbg"),hy=chk("in-hypo"),risk=chk("in-risk"); if(isNaN(w)) return out("ins","info","Enter weight.");
+  if(isNaN(d)||d<=0){var lo=Math.max(10,0.1*w),hi=risk?Math.max(10,0.1*w):Math.max(10,0.2*w); return out("ins","info",'Starting basal dose: <b class="big">'+fmt(lo,0)+(hi>lo?'–'+fmt(hi,0):'')+'</b> U once daily (10 U or 0.1–0.2 U/kg'+(risk?'; lower end for high hypoglycemia risk':'')+'). Continue metformin and any GLP-1 RA; stop or reduce a sulfonylurea.');}
+  var perkg=d/w, t, lv="info";
+  if(hy){t='<b>Hypoglycemia:</b> reduce to <b class="big">'+fmt(d*0.9,0)+'–'+fmt(d*0.8,0)+'</b> U (10–20%) and find the cause.';lv="hi";}
+  else if(isNaN(f)) t="Enter average fasting glucose to titrate.";
+  else if(f>130){t='Fasting above goal: increase by 2 U every 3 days → next dose <b class="big">'+fmt(d+2,0)+'</b> U (or +10–15%: '+fmt(d*1.1,0)+'–'+fmt(d*1.15,0)+' U weekly).';lv="mid";}
+  else if(f<80){t='Fasting below 80: reduce to <b class="big">'+fmt(d*0.9,0)+'</b> U.';lv="mid";}
+  else {t='Fasting at goal (80–130): keep <b class="big">'+d+'</b> U. If A1c is still above goal, look at postprandial glucose.';lv="ok";}
+  if(perkg>0.5) t+='<br><span class="verify">Dose '+fmt(perkg,2)+' U/kg (&gt;0.5): possible overbasalization. Add a GLP-1 RA or tirzepatide, or prandial insulin (4 U or 10% of basal at the largest meal), rather than more basal.</span>';
+  out("ins",lv,t);};
+F.homa=function(){var g=num("ho-g"),i=num("ho-i"); if(isNaN(g)||isNaN(i)) return out("homa","info","Enter fasting glucose and insulin.");
+  var h=g*i/405; out("homa",h>2.5?"mid":"ok",'HOMA-IR <b class="big">'+fmt(h,2)+'</b> — '+(h>2.5?"suggests insulin resistance.":"no marked insulin resistance."));};
+F.fib4=function(){var a=num("fb-age"),s=num("fb-ast"),l=num("fb-alt"),p=num("fb-plt"); if([a,s,l,p].some(isNaN)||l<=0||p<=0) return out("fib4","info","Enter age, AST, ALT and platelets.");
+  var f=a*s/(p*Math.sqrt(l)), lo=a>65?2.0:1.3;
+  out("fib4",f>2.67?"hi":f>=lo?"mid":"ok",'FIB-4 <b class="big">'+fmt(f,2)+'</b> — '+(f>2.67?"<b>High risk</b> of advanced fibrosis: hepatology referral, elastography.":f>=lo?"<b>Indeterminate:</b> vibration-controlled transient elastography or ELF test.":"<b>Low risk:</b> repeat in 1–3 years; manage cardiometabolic risk.")+(a<35?'<br><span class="verify">Not validated under 35 years.</span>':''));};
+F.kdigo=function(){var g=num("kd-egfr"),u=num("kd-uacr"); if(isNaN(g)||isNaN(u)) return out("kdigo","info","Enter eGFR and UACR.");
+  var G=g>=90?0:g>=60?1:g>=45?2:g>=30?3:g>=15?4:5, A=u<30?0:u<=300?1:2;
+  var Gn=["G1","G2","G3a","G3b","G4","G5"][G], An=["A1","A2","A3"][A];
+  var M=[[0,1,2],[0,1,2],[1,2,3],[2,3,3],[3,3,3],[3,3,3]], r=M[G][A];
+  var lab=["Low risk (no CKD if no other markers)","Moderately increased risk","High risk","Very high risk"][r], lv=["ok","mid","hi","hi"][r];
+  var ckd=(G>=2||A>=1);
+  var mx=ckd?" ACEi or ARB (if albuminuria or hypertension), SGLT2 inhibitor (eGFR ≥20), statin; in type 2 diabetes with UACR ≥30, finerenone and a GLP-1 RA. Monitor "+(r>=3?"3–4×":r===2?"2–3×":"1–2×")+" per year.":"";
+  out("kdigo",lv,'<b class="big">'+Gn+' '+An+'</b> — '+lab+'.'+mx+(G>=4?' Refer to nephrology (eGFR &lt;30).':A===2?' Refer to nephrology if UACR ≥300 mg/g persists.':''));};
+
+F.bmi=function(){var f=val("bm-sex")==="f",as=val("bm-eth")==="as",h=num("bm-h"),w=num("bm-w"),wc=num("bm-wc"),hp=num("bm-hip"); if(isNaN(h)||isNaN(w)||h<=0) return out("bmi","info","Enter height and weight.");
+  var b=w/Math.pow(h/100,2), cls;
+  if(as) cls=b<18.5?"Underweight":b<23?"Normal":b<25?"Overweight":"Obesity (Asian cutoff ≥25)";
+  else cls=b<18.5?"Underweight":b<25?"Normal":b<30?"Overweight":b<35?"Obesity class 1":b<40?"Obesity class 2":"Obesity class 3";
+  var conf=[],t='BMI <b class="big">'+fmt(b,1)+'</b> kg/m² — <b>'+cls+'</b>';
+  if(!isNaN(wc)){var cut=as?(f?80:90):(f?88:102), whtr=wc/h; t+='<br>Waist '+wc+' cm ('+(wc>=cut?'<b>above</b>':'below')+' '+cut+' cm) · waist-to-height <b>'+fmt(whtr,2)+'</b> ('+(whtr>0.5?'<b>&gt;0.5</b>':'≤0.5')+')'; if(wc>=cut) conf.push("waist"); if(whtr>0.5) conf.push("waist-to-height");}
+  if(!isNaN(wc)&&!isNaN(hp)&&hp>0){var whr=wc/hp; t+=' · waist-to-hip <b>'+fmt(whr,2)+'</b>'; if(whr>(f?0.85:0.90)) conf.push("waist-to-hip");}
+  var hi=as?b>=25:b>=30, ow=as?b>=23:b>=25;
+  if(b>40) t+='<br><b>Excess adiposity can be assumed (BMI &gt;40).</b> Assess organ function for clinical obesity.';
+  else if(ow&&conf.length) t+='<br><b>Excess adiposity confirmed</b> by '+conf.join(", ")+'. Assess organ function: clinical vs preclinical obesity.';
+  else if(ow&&!isNaN(wc)) t+='<br>BMI is raised but anthropometric measures do not confirm excess adiposity; consider direct fat measurement (DXA).';
+  else if(ow) t+='<br>Add waist circumference to confirm excess adiposity.';
+  else if(conf.length) t+='<br>Normal BMI with abdominal adiposity: assess cardiometabolic risk (metabolic syndrome, A1c, lipids).';
+  out("bmi",hi?"hi":ow?"mid":"ok",t);};
+F.bri=function(){var wc=num("br-wc"),h=num("br-h"); if(isNaN(wc)||isNaN(h)||wc<=0||h<=0) return out("bri","info","Enter waist circumference and height.");
+  var e=Math.pow(wc/(2*Math.PI),2)/Math.pow(0.5*h,2); if(e>=1) return out("bri","info","Check the values: waist is too large for the height entered.");
+  var b=364.2-365.5*Math.sqrt(1-e), band,lv;
+  if(b<3.41){band="Q1 (&lt;3.41): low roundness. All-cause mortality HR 1.25 vs the middle band, likely reflecting low weight, frailty or illness; check nutrition and muscle mass.";lv="mid"}
+  else if(b<4.45){band="Q2 (3.41–4.44): HR 1.13 (not significant) vs the middle band.";lv="ok"}
+  else if(b<5.46){band="Q3 (4.45–5.45): reference band with the lowest mortality.";lv="ok"}
+  else if(b<6.91){band="Q4 (5.46–6.90): HR 1.25 for all-cause mortality. Central adiposity: assess cardiometabolic risk.";lv="mid"}
+  else {band="Q5 (≥6.91): highest roundness, HR 1.49 for all-cause mortality. Marked central adiposity: assess for clinical obesity and treat.";lv="hi"}
+  out("bri",lv,'BRI <b class="big">'+fmt(b,2)+'</b> · waist-to-height '+fmt(wc/h,2)+'<br>'+band);};
+F.aom=function(){var b=num("ao-bmi"),as=val("ao-eth")==="as"; if(isNaN(b)) return out("aom","info","Enter BMI.");
+  var comp=["ao-t2d","ao-pre","ao-htn","ao-lip","ao-ascvd","ao-hf","ao-osa","ao-mash","ao-oa"].some(chk);
+  var elig=as?(b>=27.5||(b>=23&&comp)):(b>=30||(b>=27&&comp));
+  if(!elig) return out("aom","ok","Not eligible for anti-obesity medication by BMI criteria. Lifestyle and behavioral therapy; treat individual risk factors.");
+  if(chk("ao-preg")) return out("aom","hi","<b>Pregnancy or planned pregnancy:</b> anti-obesity drugs are not used. Lifestyle; stop incretin drugs ≥2 months before conception (semaglutide).");
+  var pref=[],note=[];
+  var noInc=chk("ao-mtc");
+  if(noInc) note.push("GLP-1-based drugs are contraindicated (MTC/MEN2): consider phentermine-topiramate, naltrexone-bupropion, orlistat, or surgery");
+  else{
+    if(chk("ao-ascvd")) pref.push("<b>semaglutide 2.4 mg</b> (MACE −20%, SELECT)");
+    if(chk("ao-osa")) pref.push("<b>tirzepatide</b> (approved for OSA)");
+    if(chk("ao-hf")) pref.push("<b>semaglutide or tirzepatide</b> (HFpEF symptom benefit)");
+    if(chk("ao-mash")) pref.push("<b>semaglutide</b> (approved for MASH with F2–F3 fibrosis) or tirzepatide");
+    if(chk("ao-t2d")) pref.push("<b>tirzepatide or semaglutide</b> (glycemic and weight effect)");
+    if(chk("ao-inj")) pref.push("<b>oral options:</b> orforglipron (no food restrictions) or oral semaglutide 25 mg (fasting dosing)");
+    if(!pref.length) pref.push("<b>tirzepatide</b> (largest weight loss) or <b>semaglutide 2.4 mg</b>; alternatives by cost and access");
+  }
+  var surg=as?b>=27.5:(b>=35||(b>=30&&(chk("ao-t2d")||chk("ao-pre")||chk("ao-htn")||chk("ao-lip")||chk("ao-mash"))));
+  out("aom","mid",'<b class="big">Eligible for pharmacotherapy</b><br>'+(pref.length?'Preferred: '+pref.join("; ")+'.':'')+(note.length?'<br>'+note.join("; ")+'.':'')+(surg?'<br><b>Also meets criteria for metabolic and bariatric surgery referral'+(as?' (Asian threshold)':'')+'.</b>':'')+'<br>Review response at 12–16 weeks on the maintenance dose.');};
+F.resp=function(){var b=num("rs-b"),c=num("rs-c"),wk=num("rs-wk"); if(isNaN(b)||isNaN(c)||b<=0) return out("resp","info","Enter baseline and current weight.");
+  var p=(b-c)/b*100, t='Weight change <b class="big">'+(p>=0?"−":"+")+fmt(Math.abs(p),1)+'%</b> ('+fmt(b-c,1)+' kg)';
+  var lv;
+  if(p>=15){lv="ok";t+=' — <b>excellent response</b> (≥15%): benefits for MASH, OSA, HFpEF and diabetes remission likely. Ensure protein intake and resistance training; continue long term.'}
+  else if(p>=10){lv="ok";t+=' — <b>good response</b> (10–15%).'}
+  else if(p>=5){lv="ok";t+=' — <b>responder</b> (≥5%): metabolic benefit; continue.'}
+  else {lv=(!isNaN(wk)&&wk>=12)?"hi":"mid";t+=(!isNaN(wk)&&wk>=12)?' — <b>non-response</b> after '+wk+' weeks on maintenance: switch agent or class, address adherence and access, consider surgery referral.':' — below 5%; reassess after 12–16 weeks on the maintenance dose.'}
+  out("resp",lv,t);};
+F.bw=function(){var f=val("bw-sex")==="f",h=num("bw-h"),w=num("bw-w"); if(isNaN(h)||isNaN(w)) return out("bw","info","Enter height and weight.");
+  var ibw=(f?45.5:50)+0.91*(h-152.4), adj=ibw+0.4*(w-ibw), bmi=w/Math.pow(h/100,2), lbw=f?9270*w/(8780+244*bmi):9270*w/(6680+216*bmi);
+  out("bw","info",'IBW <b class="big">'+fmt(ibw,1)+'</b> kg · adjusted BW <b>'+fmt(w>ibw?adj:w,1)+'</b> kg · lean BW <b>'+fmt(lbw,1)+'</b> kg · actual is '+fmt(w/ibw*100,0)+'% of IBW'+(w<ibw?' (below IBW: use actual weight).':'.'));};
+F.kcal=function(){var f=val("kc-sex")==="f",a=num("kc-age"),h=num("kc-h"),w=num("kc-w"),act=+val("kc-act"); if([a,h,w].some(isNaN)) return out("kcal","info","Enter age, height and weight.");
+  var ree=10*w+6.25*h-5*a+(f?-161:5), tee=ree*act, ibw=(f?45.5:50)+0.91*(h-152.4), adj=w>ibw?ibw+0.4*(w-ibw):w;
+  out("kcal","info",'Resting energy <b>'+fmt(ree,0)+'</b> kcal/day · maintenance <b>'+fmt(tee,0)+'</b> kcal/day<br>Weight-loss target <b class="big">'+fmt(Math.max(tee-750,f?1200:1500),0)+'–'+fmt(Math.max(tee-500,f?1200:1500),0)+'</b> kcal/day · protein <b>'+fmt(adj*1.0,0)+'–'+fmt(adj*1.2,0)+'</b> g/day');};
+
+function calcAll(){Object.keys(F).forEach(function(k){try{F[k]()}catch(e){out(k,"info","Check the values entered.")}})}
+root.addEventListener("input",function(e){if(e.target.closest(".cgrid")) calcAll()});
+root.addEventListener("change",function(e){if(e.target.closest(".cgrid")) calcAll()});
+calcAll();
+})();
+</script>
+</body>
+</html>
