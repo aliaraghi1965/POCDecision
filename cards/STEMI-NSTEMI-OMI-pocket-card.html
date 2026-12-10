@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>STEMI · NSTEMI · OMI vs NOMI: Bedside Pocket Card</title>
+<!--
+  POC Decision pocket card. US Letter landscape, 2 pages (front, back), 4 panels per side.
+  Print: Actual size / 100 % (no "fit to page"), double-sided, FLIP ON SHORT EDGE.
+  Fold on the dashed lines as an accordion (zig-zag): panel 1 on top, panel 4 on the bottom.
+  Content mirrors the Critical Care Cardiology Console (2025 ACC/AHA ACS guideline;
+  2026 Fifth Universal Definition of MI). Pending clinical review.
+-->
+<style>
+@page { size: 11in 8.5in; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy: #10264a; --navy2: #1d3d6e; --yel: #f5c400; --red: #b3121f; --redbg: #fdecee;
+  --amb: #a35a00; --ambbg: #fff4de; --grn: #1d6b35; --grnbg: #e8f5ec; --blu: #1d4f91; --blubg: #e9f0fa;
+  --ink: #15171a; --mut: #50565e; --rule: #c9ced6;
+  --grid-minor: #f6c9cf; --grid-major: #ea9aa4;
+}
+html, body { background: #fff; }
+body { font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; color: var(--ink); font-size: 7.2pt; line-height: 1.2;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.sheet { width: 11in; height: 8.5in; position: relative; overflow: hidden; page-break-after: always; break-after: page; }
+.sheet:last-child { page-break-after: auto; break-after: auto; }
+.panel { position: absolute; top: 0; width: 2.75in; height: 8.5in; padding: 0.24in 0.13in 0.34in; overflow: hidden; }
+.p1 { left: 0; padding-left: 0.27in; } .p2 { left: 2.75in; } .p3 { left: 5.5in; } .p4 { left: 8.25in; padding-right: 0.27in; }
+/* fold lines */
+.fold { position: absolute; top: 0; bottom: 0; width: 0; border-left: 0.6pt dashed #8a93a1; }
+.fold::before, .fold::after { content: ""; position: absolute; left: -0.6pt; width: 1.2pt; height: 0.16in; background: #222; }
+.fold::before { top: 0; } .fold::after { bottom: 0; }
+.fold span { position: absolute; top: 0.03in; left: 0.04in; font-size: 4.8pt; color: #8a93a1; letter-spacing: .06em; }
+.f1 { left: 2.75in; } .f2 { left: 5.5in; } .f3 { left: 8.25in; }
+.foot { position: absolute; left: 0; right: 0; bottom: 0.1in; text-align: center; font-size: 4.9pt; color: var(--mut); }
+.p1 .foot { padding-left: 0.14in; } .p4 .foot { padding-right: 0.14in; }
+.foot b { color: var(--red); }
+.num { position: absolute; top: 0.08in; right: 0.13in; font-size: 5pt; font-weight: 700; color: var(--mut); letter-spacing: .05em; }
+.p4 .num { right: 0.27in; }
+
+/* type */
+h1 { font-family: Georgia, "Liberation Serif", serif; font-size: 15pt; line-height: 1.02; color: #fff; }
+h2 { font-size: 8.1pt; color: #fff; background: var(--navy); padding: 2px 4px 2px 5px; margin: 4px 0 2.5px; border-left: 3px solid var(--yel); letter-spacing: .01em; }
+h2.red { background: var(--red); border-left-color: #ffd1d6; }
+h2.amb { background: var(--amb); border-left-color: #ffe2a8; }
+h2.grn { background: var(--grn); border-left-color: #bfe8cb; }
+h2:first-child { margin-top: 0; }
+h3 { font-size: 7.2pt; color: var(--navy); margin: 3px 0 1px; border-bottom: .5pt solid var(--rule); }
+p { margin: 1px 0 2px; }
+ul { margin: 1px 0 2px 9px; } li { margin: 0 0 1px; }
+li::marker { color: var(--navy2); }
+b { font-weight: 700; } .r { color: var(--red); font-weight: 700; } .g { color: var(--grn); font-weight: 700; } .a { color: var(--amb); font-weight: 700; }
+.mut { color: var(--mut); } .sm { font-size: 6.2pt; }
+.box { border-radius: 2px; padding: 2px 4px; margin: 2.5px 0; border-left: 2.5px solid; }
+.box.red { background: var(--redbg); border-color: var(--red); }
+.box.amb { background: var(--ambbg); border-color: var(--amb); }
+.box.grn { background: var(--grnbg); border-color: var(--grn); }
+.box.blu { background: var(--blubg); border-color: var(--blu); }
+table { width: 100%; border-collapse: collapse; margin: 2px 0 3px; font-size: 6.5pt; }
+th, td { border: .5pt solid var(--rule); padding: 1px 2.5px; vertical-align: top; text-align: left; }
+th { background: #e6eaf1; color: var(--navy); font-weight: 700; }
+td.c, th.c { text-align: center; }
+
+/* cover */
+.cover { background: var(--navy); color: #fff; margin: 0 0 4px; padding: 6px 6px 6px; border-bottom: 3px solid var(--yel); }
+.kick { font-size: 5.4pt; letter-spacing: .12em; color: var(--yel); font-weight: 700; margin-bottom: 3px; }
+.badge { display: inline-block; background: var(--yel); color: var(--navy); font-weight: 800; font-size: 5.6pt; padding: 0 3px; border-radius: 2px; letter-spacing: .05em; }
+.cover .sub { font-size: 6.4pt; color: #d6deeb; margin-top: 3px; }
+
+/* ECG figures */
+.figs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 4px; margin: 2px 0 3px; }
+.figs.one { grid-template-columns: 1fr; }
+figure { border: .5pt solid var(--rule); border-radius: 2px; overflow: hidden; background: #fff; }
+figure svg { display: block; width: 100%; height: auto; }
+figcaption { font-size: 5.9pt; line-height: 1.12; padding: 1px 2.5px 2px; }
+figcaption b { color: var(--navy); display: block; font-size: 6.3pt; }
+svg .tr { fill: none; stroke: #111; stroke-width: 1.5; stroke-linejoin: round; }
+svg .ax { font: 700 9px Calibri, Carlito, Arial, sans-serif; fill: #333; }
+svg .lbl { font: 700 8.5px Calibri, Carlito, Arial, sans-serif; fill: var(--red); }
+svg .arr { stroke: var(--red); stroke-width: 1.2; fill: none; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+.steps { counter-reset: s; list-style: none; margin-left: 0; }
+.steps li { counter-increment: s; padding-left: 10px; position: relative; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.5px; width: 7.5px; height: 7.5px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 5.2pt; font-weight: 700; text-align: center; line-height: 7.5px; }
+.tag { display: inline-block; font-size: 5.4pt; font-weight: 700; padding: 0 2px; border-radius: 1.5px; color: #fff; background: var(--red); vertical-align: 0.5px; }
+.tag.amb { background: var(--amb); } .tag.grn { background: var(--grn); } .tag.blu { background: var(--blu); }
+
+.flow { margin: 2px 0 4px; }
+.fb { border: .6pt solid var(--navy2); background: #f1f4f9; border-radius: 2px; padding: 2px 4px; text-align: center; }
+.fb.red { background: var(--redbg); border-color: var(--red); } .fb.amb { background: var(--ambbg); border-color: var(--amb); } .fb.blu { background: var(--blubg); border-color: var(--blu); }
+.fa { text-align: center; font-size: 6pt; color: var(--mut); line-height: 1.1; font-weight: 700; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; } .row3 .fb { font-size: .9em; padding: 2px; }
+#back .panel { font-size: 7.4pt; } #back table { font-size: 7pt; } #back .sm { font-size: 6.8pt; }
+@media screen {
+  body { background: #5d6470; padding: 20px 0; }
+  .sheet { margin: 0 auto 20px; box-shadow: 0 4px 18px rgba(0,0,0,.35); background: #fff; }
+  .printnote { width: 11in; margin: 0 auto 12px; color: #fff; font: 13px/1.4 Calibri, Carlito, Arial, sans-serif; }
+}
+@media print { .printnote { display: none; } }
+</style>
+</head>
+<body>
+<div class="printnote"><b>Print:</b> Actual size (100 %), double-sided, <b>flip on short edge</b>. Fold on the dashed lines as an accordion (zig-zag) so panel 1 is on top. Sheet 1 = front (Recognize), sheet 2 = back (Manage).</div>
+
+<!-- ======================= FRONT: RECOGNIZE ======================= -->
+<section class="sheet" id="front">
+ <div class="fold f1"><span>FOLD</span></div><div class="fold f2"><span>FOLD</span></div><div class="fold f3"><span>FOLD</span></div>
+
+ <!-- PANEL 1: cover + framework -->
+ <div class="panel p1">
+  <div class="cover">
+   <div class="kick">POC DECISION · POCKET CARD · DEC 2026</div>
+   <h1>STEMI · NSTEMI<br>OMI vs NOMI</h1>
+   <div class="sub">Bedside recognition and management of acute coronary syndromes. <span class="badge">ACC/AHA 2025</span> <span class="badge">5th UDMI 2026</span></div>
+  </div>
+
+  <h2 class="red">First 10 minutes</h2>
+  <ul class="steps">
+   <li><b>12-lead ECG ≤10 min</b> of first contact. Compare with old ECG. <b>Repeat every 15–30 min</b> if pain persists or the first ECG is non-diagnostic.</li>
+   <li>Add <b>V7–V9</b> (ST depression V1–V3) and <b>V3R–V4R</b> (inferior STE).</li>
+   <li>Monitor, defib pads if unstable, IV access, <b>hs-troponin</b>, K⁺/Mg²⁺, CBC, creatinine, coags.</li>
+   <li><b>POCUS</b>: regional wall motion, LVEF, RV, effusion, MR/VSR, aortic root/flap, B-lines.</li>
+   <li><b>Aspirin 162–325 mg</b> chewed (unless dissection or bleeding suspected).</li>
+   <li>O₂ only if SpO₂ &lt;90 %. Nitrates for pain if SBP ≥90 and no RV infarct or PDE5 inhibitor.</li>
+   <li>Decide: <b>occlusion now?</b> → cath lab. Otherwise → troponin pathway.</li>
+  </ul>
+
+  <h2>Two paradigms</h2>
+  <table>
+   <tr><th style="width:50%">STEMI / NSTEMI</th><th>OMI / NOMI</th></tr>
+   <tr><td>Defined by ST-elevation millimetre criteria on the ECG.</td><td>Defined by the <b>artery</b>: acute <b>O</b>cclusion (or near-occlusion, poor flow) vs <b>N</b>on-<b>O</b>cclusion MI.</td></tr>
+   <tr><td>Guideline language (2025 ACC/AHA).</td><td>Pathophysiology concept; not yet a guideline term.</td></tr>
+   <tr><td>Misses ~¼ of occlusions (labelled NSTEMI, often <b>circumflex</b>).</td><td>Uses STE <i>plus</i> OMI patterns, reciprocal change, POCUS and refractory pain.</td></tr>
+  </table>
+  <div class="box red"><b>Bottom line:</b> any ECG <b>STEMI equivalent</b>, or ischemia that is <b>refractory, unstable or with new RWMA</b>, needs angiography now even when the STE criteria are not met.</div>
+
+  <h2>Universal definition (5th UDMI, 2026)</h2>
+  <ul>
+   <li><b>Myocardial injury</b>: cTn &gt;99th percentile URL (<b>sex-specific</b>); acute if rise and/or fall.</li>
+   <li><b>Acute MI</b> = acute injury + ischemia (symptoms, new ECG changes, new Q waves, imaging or angiographic thrombus).</li>
+   <li><b>Primary MI</b> (formerly type 1): plaque rupture or erosion with thrombus.</li>
+   <li><b>Secondary MI</b> (formerly type 2): supply–demand mismatch (sepsis, tachyarrhythmia, hypotension, anemia, hypoxemia, spasm).</li>
+   <li><b>Procedure-related MI</b>: PCI or CABG.</li>
+   <li><b>Non-ischemic injury</b>: myocarditis, PE, HF, sepsis, CKD, contusion, takotsubo.</li>
+  </ul>
+  <div class="box blu sm">In the ICU, <b>secondary MI and non-ischemic injury</b> far outnumber primary MI and do <b>not</b> benefit from DAPT or anticoagulation.</div>
+  <div class="num">1 · COVER</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Not a substitute for clinical judgment or local protocol</div>
+ </div>
+
+ <!-- PANEL 2: STEMI criteria & territories -->
+ <div class="panel p2">
+  <h2 class="red">STEMI ECG criteria</h2>
+  <p>New <b>ST elevation at the J point</b> in <b>2 contiguous leads</b>:</p>
+  <table>
+   <tr><th>Leads</th><th>Threshold</th></tr>
+   <tr><td>All leads except V2–V3</td><td><b>≥1 mm</b></td></tr>
+   <tr><td>V2–V3, men ≥40 y</td><td><b>≥2 mm</b></td></tr>
+   <tr><td>V2–V3, men &lt;40 y</td><td><b>≥2.5 mm</b></td></tr>
+   <tr><td>V2–V3, women (any age)</td><td><b>≥1.5 mm</b></td></tr>
+   <tr><td>V7–V9 (posterior)</td><td><b>≥0.5 mm</b> (≥1 mm men &lt;40)</td></tr>
+   <tr><td>V3R–V4R (RV)</td><td><b>≥0.5 mm</b> (≥1 mm men &lt;30)</td></tr>
+  </table>
+  <p class="sm mut">New LBBB alone is <b>no longer</b> a STEMI criterion: use Sgarbossa (panel 4).</p>
+
+  <div class="figs">
+   <figure><svg data-ecg="infstemi" data-lead="III"></svg><figcaption><b>Inferior STE</b>Convex or straight ST, terminal T</figcaption></figure>
+   <figure><svg data-ecg="recip" data-lead="aVL"></svg><figcaption><b>Reciprocal STD</b>Any STD in aVL with inferior STE = OMI until proven otherwise</figcaption></figure>
+  </div>
+
+  <h2>Territory → artery</h2>
+  <table>
+   <tr><th>STE in</th><th>Wall</th><th>Artery</th><th>Reciprocal</th></tr>
+   <tr><td>II, III, aVF</td><td>Inferior</td><td>RCA (~80 %), LCx</td><td>I, aVL</td></tr>
+   <tr><td>V1–V2</td><td>Septal</td><td>LAD (septals)</td><td>—</td></tr>
+   <tr><td>V1–V4</td><td>Anterior</td><td>LAD</td><td>II, III, aVF</td></tr>
+   <tr><td>I, aVL, V5–V6</td><td>Lateral</td><td>LCx, diagonal</td><td>II, III, aVF</td></tr>
+   <tr><td>I, aVL (± V2)</td><td>High lateral</td><td>D1, OM</td><td>III</td></tr>
+   <tr><td>V7–V9</td><td>Posterior</td><td>LCx, RCA</td><td>V1–V3</td></tr>
+   <tr><td>V1, V3R–V4R</td><td>RV</td><td>Proximal RCA</td><td>—</td></tr>
+  </table>
+  <h3>Localizing clues</h3>
+  <ul>
+   <li><b>RCA vs LCx</b>: STE III &gt; II and STD in I/aVL → RCA. STE II ≥ III, I/aVL isoelectric or up, STD V1–V3 → LCx.</li>
+   <li><b>RV infarct</b>: inferior STE + STE V1 or V4R ≥0.5 mm, clear lungs, high JVP, hypotension with nitrates. Avoid nitrates and diuretics; give preload; keep AV synchrony.</li>
+   <li><b>Proximal LAD / wraparound</b>: STE V1–V4 + aVL ± aVR, STD inferior, new RBBB or LAFB. Large territory, shock risk.</li>
+   <li><b>"South African flag"</b>: STE I, aVL, V2 with STD III → D1 (high lateral) occlusion.</li>
+  </ul>
+  <h3>Extra leads: placement</h3>
+  <ul>
+   <li><b>V7–V9</b>: same horizontal level as V6; V7 posterior axillary, V8 tip of scapula, V9 left paraspinal.</li>
+   <li><b>V4R</b>: right 5th intercostal space, mid-clavicular line (mirror of V4). RV STE fades within ~12 h.</li>
+  </ul>
+  <h3>Where is the ST depression maximal?</h3>
+  <table>
+   <tr><td style="width:38%"><b>V1–V4</b></td><td>Posterior OMI until proven otherwise → V7–V9, POCUS, cath lab.</td></tr>
+   <tr><td><b>V5–V6, II</b> ± STE aVR</td><td>Subendocardial ischemia (NSTE-ACS or supply–demand).</td></tr>
+  </table>
+  <h3>Typical evolution of OMI</h3>
+  <p>Hyperacute T (minutes) → STE (minutes–hours) → Q waves (hours) → T inversion, STE resolves (days). Reperfusion: STE falls ≥50 %, terminal T inversion (Wellens-like).</p>
+  <div class="box amb sm"><b>Dynamic change matters:</b> STE that resolves with pain relief = transient occlusion (very high risk NSTE-ACS, angiography &lt;2–24 h). Re-occlusion is common.</div>
+  <div class="num">2 · STEMI</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Schematic ECGs, not to scale</div>
+ </div>
+
+ <!-- PANEL 3: OMI patterns -->
+ <div class="panel p3">
+  <h2 class="red">OMI patterns: STEMI equivalents</h2>
+  <p class="sm">Occlusion without STE criteria. <b>Activate the cath lab</b> (or discuss emergently with interventional cardiology).</p>
+  <div class="figs">
+   <figure><svg data-ecg="hyperacute" data-lead="V3"></svg><figcaption><b>Hyperacute T</b>Broad, tall, symmetric T, large vs QRS. Earliest sign: repeat ECG in 15 min.</figcaption></figure>
+   <figure><svg data-ecg="dewinter" data-lead="V3"></svg><figcaption><b>de Winter</b>1–3 mm upsloping STD at J point + tall symmetric T, V1–V6; often STE aVR. Proximal LAD.</figcaption></figure>
+   <figure><svg data-ecg="posterior" data-lead="V2"></svg><figcaption><b>Posterior OMI</b>Horizontal STD max V1–V4, tall R, upright T. Confirm V7–V9 ≥0.5 mm.</figcaption></figure>
+   <figure><svg data-ecg="sgarbDisc" data-lead="V2"></svg><figcaption><b>LBBB / paced</b>Smith-modified Sgarbossa positive (panel 4).</figcaption></figure>
+  </div>
+  <h3>Other OMI clues</h3>
+  <ul>
+   <li>Subtle STE with <b>reciprocal STD</b> anywhere (STD is never "just ischemia" if STE is present elsewhere).</li>
+   <li><b>Inferior</b>: any new STD or T inversion in aVL.</li>
+   <li><b>Anterior</b>: loss of S wave and J wave in V2–V3 (terminal QRS distortion); STE in V1–V4 that is large relative to QRS.</li>
+   <li><b>Evolving</b> changes on serial ECGs; new Q waves with ongoing STE.</li>
+   <li>Non-ECG: <b>refractory ischemic pain</b>, new <b>RWMA</b> on POCUS, shock, VF/VT, acute HF.</li>
+  </ul>
+
+  <h2 class="amb">Not occlusion now, but high risk</h2>
+  <div class="figs">
+   <figure><svg data-ecg="wellensA" data-lead="V2"></svg><figcaption><b>Wellens A</b>Biphasic T (up, then down) V2–V3, pain-free.</figcaption></figure>
+   <figure><svg data-ecg="wellensB" data-lead="V2"></svg><figcaption><b>Wellens B</b>Deep symmetric TWI V2–V3, R preserved, no Q.</figcaption></figure>
+  </div>
+  <ul>
+   <li><b>Wellens</b> = <b>reperfused</b> critical proximal LAD lesion. Re-occlusion likely: <b>no stress test</b>; angiography &lt;24 h; if pain recurs, T waves pseudonormalize (hyperacute) = OMI again.</li>
+   <li><b>STE aVR (± V1) + diffuse STD ≥6 leads</b>: diffuse subendocardial ischemia (left main, 3-vessel, or supply–demand). <b>Not</b> a STEMI by itself. Treat as very high-risk NSTE-ACS: angiography &lt;2 h if ongoing ischemia or unstable; fix hypotension, tachycardia, anemia.</li>
+  </ul>
+  <div class="num">3 · OMI</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Schematic ECGs, not to scale</div>
+ </div>
+
+ <!-- PANEL 4: LBBB/paced, mimics -->
+ <div class="panel p4">
+  <h2 class="red">LBBB or ventricular paced rhythm</h2>
+  <p><b>Smith-modified Sgarbossa</b>: <b>any one</b> = STEMI equivalent.</p>
+  <ol style="margin-left:10px">
+   <li><b>Concordant STE ≥1 mm</b> in any lead with a positive QRS.</li>
+   <li><b>Concordant STD ≥1 mm</b> in any of V1–V3.</li>
+   <li><b>Excessively discordant STE</b>: STE/S ratio <b>≥0.25</b> (STE ≥25 % of preceding S depth) in any lead.</li>
+  </ol>
+  <div class="figs">
+   <figure><svg data-ecg="sgarb" data-lead="V5"></svg><figcaption><b>Concordant STE</b>ST goes the same way as QRS: never normal.</figcaption></figure>
+   <figure><svg data-ecg="sgarbDisc" data-lead="V2" data-ratio="1"></svg><figcaption><b>Discordant, ratio ≥0.25</b>e.g. STE 4 mm after S 12 mm = 0.33.</figcaption></figure>
+  </div>
+  <ul class="sm">
+   <li>Criteria negative but <b>unstable, acute HF or refractory pain</b> → urgent angiography anyway.</li>
+   <li>Criteria negative and stable → serial ECG, hs-troponin, echo for RWMA.</li>
+  </ul>
+
+  <h2>STE mimics (NOMI or no MI)</h2>
+  <div class="figs one">
+   <figure><svg data-ecg="pericarditis" data-lead="II" data-wide="1"></svg><figcaption><b>Pericarditis</b>Diffuse concave STE, PR depression, no reciprocal STD (except aVR, V1), Spodick sign; STE/T in V6 &gt;0.25.</figcaption></figure>
+  </div>
+  <table>
+   <tr><th>Mimic</th><th>Clue</th></tr>
+   <tr><td>Early repolarization</td><td>Young; notched J point; concave; stable over time; no reciprocal STD.</td></tr>
+   <tr><td>LVH</td><td>Huge voltage; discordant STE V1–V3 proportional to deep S.</td></tr>
+   <tr><td>LV aneurysm</td><td>Old MI; Q waves; T/QRS amplitude ratio &lt;0.36 (Smith rule) favours aneurysm.</td></tr>
+   <tr><td>Hyperkalemia</td><td>Peaked narrow T, wide QRS, absent P. Check K⁺.</td></tr>
+   <tr><td>Brugada</td><td>Coved STE V1–V2, RBBB-like, TWI; fever, drugs.</td></tr>
+   <tr><td>Takotsubo</td><td>STE V2–V6 with no reciprocal STD; apical ballooning. <b>Still needs angiography.</b></td></tr>
+   <tr><td>Others</td><td>WPW, RBBB, hypothermia (Osborn J), PE (STE V1/aVR, S1Q3T3), myocarditis, aortic dissection into RCA ostium.</td></tr>
+  </table>
+  <div class="box red sm"><b>Before lytics</b> always think <b>aortic dissection</b> (tearing pain, pulse or BP differential, wide mediastinum, AR, flap on POCUS).</div>
+  <div class="box blu sm"><b>When in doubt:</b> serial ECGs every 15–30 min, compare old tracings, POCUS for RWMA, and call cardiology early. Angiography is the definitive test.</div>
+  <div class="num">4 · LBBB &amp; MIMICS</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Not a substitute for clinical judgment</div>
+ </div>
+</section>
+
+<!-- ======================= BACK: MANAGE ======================= -->
+<section class="sheet" id="back">
+ <div class="fold f1"><span>FOLD</span></div><div class="fold f2"><span>FOLD</span></div><div class="fold f3"><span>FOLD</span></div>
+
+ <!-- PANEL 5: troponin pathway -->
+ <div class="panel p1">
+  <h2>Bedside algorithm</h2>
+  <div class="flow">
+   <div class="fb">Suspected ACS → <b>ECG ≤10 min</b>, repeat every 15–30 min · aspirin · POCUS</div>
+   <div class="fa">↓</div>
+   <div class="fb red"><b>STEMI, OMI equivalent</b>, or ischemia that is <b>refractory, unstable or with new RWMA</b>?<br><b>YES → cath lab now</b> (fibrinolysis if PCI not possible ≤120 min) · panel 7</div>
+   <div class="fa">↓ no</div>
+   <div class="fb amb"><b>hs-troponin 0/1 h or 0/2 h</b> → rule-out · observe · rule-in</div>
+   <div class="fa">↓ rule-in</div>
+   <div class="row3"><div class="fb red"><b>Primary MI</b><br>NSTE-ACS: antithrombotics + invasive timing (panel 6)</div><div class="fb amb"><b>Secondary MI</b><br>Treat the cause; no default DAPT</div><div class="fb blu"><b>Injury</b><br>Find the cause; prognostic</div></div>
+  </div>
+  <h2 class="amb">Troponin pathway (NSTE-ACS)</h2>
+  <p>Use <b>high-sensitivity troponin</b> with a validated <b>0/1 h or 0/2 h</b> algorithm. Cut-offs are <b>assay-specific</b>; know your lab's.</p>
+  <table>
+   <tr><th></th><th>Rule-out</th><th>Observe</th><th>Rule-in</th></tr>
+   <tr><td><b>Logic</b></td><td>Very low 0 h (symptoms &gt;3 h), or low 0 h + no 1–2 h change</td><td>Neither</td><td>High 0 h or significant early rise</td></tr>
+   <tr><td><b>hs-cTnT</b> Elecsys, ng/L</td><td>0 h &lt;5, or 0 h &lt;12 and Δ1h &lt;3</td><td>—</td><td>0 h ≥52, or Δ1h ≥5</td></tr>
+   <tr><td><b>hs-cTnI</b> Architect, ng/L</td><td>0 h &lt;4, or 0 h &lt;5 and Δ1h &lt;2</td><td>—</td><td>0 h ≥64, or Δ1h ≥6</td></tr>
+   <tr><td><b>Next</b></td><td>Other causes; outpatient testing per risk (HEART)</td><td>Repeat at 3 h; serial ECG; echo; consider CCTA</td><td>Decide mechanism ↓</td></tr>
+  </table>
+  <p class="sm mut">Example ESC 0/1 h cut-offs shown. Always confirm with your institution's assay table. The 5th UDMI recommends sex-specific 99th percentile URLs.</p>
+
+  <h3>Troponin up: which mechanism?</h3>
+  <table>
+   <tr><th>Mechanism</th><th>Clues</th><th>Treat</th></tr>
+   <tr><td><span class="tag">Primary MI</span></td><td>Ischemic pain, dynamic ECG, RWMA, risk factors, rise and fall</td><td>NSTE-ACS pathway: antithrombotics + invasive timing (panel 6)</td></tr>
+   <tr><td><span class="tag amb">Secondary MI</span></td><td>Sepsis, AF-RVR, shock, anemia, hypoxemia, hypertensive crisis, spasm</td><td><b>Treat the cause</b>. No default DAPT or anticoagulation. Evaluate CAD after recovery.</td></tr>
+   <tr><td><span class="tag blu">Injury</span></td><td>No ischemia evidence; flat or chronic elevation (CKD, HF)</td><td>Find cause (myocarditis, PE, HF, sepsis). Prognostic only.</td></tr>
+  </table>
+
+  <div class="num">5 · TROPONIN</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Verify assay cut-offs locally</div>
+ </div>
+
+ <!-- PANEL 6: risk + cath timing -->
+ <div class="panel p2">
+  <h2>Cath timing</h2>
+  <table>
+   <tr><th>Who</th><th>When</th></tr>
+   <tr><td><span class="tag">STEMI / OMI</span> incl. equivalents</td><td><b>Primary PCI now</b>: FMC-to-device ≤90 min (≤120 min with transfer)</td></tr>
+   <tr><td><span class="tag">Very high risk</span> NSTE-ACS: shock or instability, refractory pain, VT/VF or arrest, mechanical complication, acute HF from ischemia, recurrent dynamic ST change or intermittent STE</td><td><b>Immediate &lt;2 h</b> (treat like STEMI)</td></tr>
+   <tr><td><span class="tag amb">High risk</span>: confirmed NSTEMI, GRACE &gt;140, dynamic ST/T change, transient STE</td><td><b>Early &lt;24 h</b></td></tr>
+   <tr><td><span class="tag grn">Lower risk</span></td><td>Invasive during admission, or noninvasive testing first</td></tr>
+  </table>
+  <p class="sm">Older or frail NSTEMI: invasive strategy reduces recurrent MI but not death (SENIOR-RITA): individualize.</p>
+  <div class="box red sm"><b>Resuscitated arrest with STEMI</b>: emergent angiography regardless of coma. <b>Cardiogenic shock</b>: immediate angiography, <b>culprit-only</b> PCI, no routine IABP; Impella CP reasonable in selected LV-predominant AMI-CS without coma (DanGer Shock).</div>
+
+  <h2>Risk scores</h2>
+  <h3>GRACE (in-hospital death)</h3>
+  <p>≤108 low (&lt;1 %) · 109–140 intermediate (1–3 %) · <b>&gt;140 high (&gt;3 %) → &lt;24 h</b>. Age, HR, SBP, creatinine, Killip, arrest, ST deviation, biomarkers.</p>
+  <h3>TIMI UA/NSTEMI (1 point each, 0–7)</h3>
+  <p class="sm">Age ≥65 · ≥3 risk factors · known CAD ≥50 % · aspirin in past 7 d · ≥2 angina episodes in 24 h · ST deviation ≥0.5 mm · positive marker.<br>14-day events: 0–1: 4.7 % · 2: 8.3 % · 3: 13.2 % · 4: 19.9 % · 5: 26.2 % · 6–7: 40.9 %.</p>
+  <h3>HEART (undifferentiated chest pain only)</h3>
+  <p class="sm">History, ECG, Age, Risk factors, Troponin (0–2 each). <b>0–3</b>: 1.7 % 6-week MACE · <b>4–6</b>: 16.6 % · <b>≥7</b>: ~50 %.</p>
+  <h3>Killip class</h3>
+  <p class="sm">I no HF · II rales, S3 · III pulmonary edema · IV cardiogenic shock.</p>
+  <h3>Bleeding risk</h3>
+  <p class="sm"><b>CRUSADE</b> (Hct, CrCl, HR, SBP, sex, HF, vascular disease, DM) or <b>ARC-HBR</b>. If high: radial access, avoid GP IIb/IIIa, PPI, shorter DAPT.</p>
+  <h2 class="amb">NOMI and MINOCA</h2>
+  <ul>
+   <li><b>NOMI</b> (non-occlusion MI): patent culprit; treated on the NSTE-ACS pathway with invasive timing by risk.</li>
+   <li><b>MINOCA</b>: MI with &lt;50 % stenosis (2026: myocardial injury with non-obstructive coronaries). Causes: plaque disruption, spasm, SCAD, embolism, takotsubo, myocarditis. <b>CMR</b> is the key test.</li>
+   <li>An "NSTEMI" with <b>refractory pain, instability or new RWMA</b> may be an <b>OMI</b>: about a quarter have an occluded culprit and do worse when angiography is delayed.</li>
+  </ul>
+  <div class="box amb sm"><b>ICU pearl:</b> a troponin leak during sepsis or tachyarrhythmia is usually secondary MI or injury. Ask: new ischemic ECG? new RWMA? If yes, consider primary MI and involve cardiology.</div>
+  <div class="num">6 · RISK &amp; TIMING</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Not a substitute for clinical judgment</div>
+ </div>
+
+ <!-- PANEL 7: reperfusion -->
+ <div class="panel p3">
+  <h2 class="red">STEMI reperfusion</h2>
+  <table>
+   <tr><th>Target</th><th>Time</th></tr>
+   <tr><td>ECG after first contact</td><td><b>≤10 min</b></td></tr>
+   <tr><td>FMC-to-device, PCI center</td><td><b>≤90 min</b></td></tr>
+   <tr><td>FMC-to-device, transfer</td><td><b>≤120 min</b></td></tr>
+   <tr><td>Door-in-door-out (non-PCI center)</td><td><b>≤30 min</b></td></tr>
+   <tr><td>Fibrinolysis if PCI &gt;120 min</td><td><b>≤10 min</b> from diagnosis (door-to-needle ≤30)</td></tr>
+  </table>
+  <table>
+   <tr><th>Symptom onset</th><th>Strategy</th></tr>
+   <tr><td>&lt;12 h</td><td>Primary PCI; lytics if PCI not possible ≤120 min</td></tr>
+   <tr><td>12–48 h</td><td>PCI if ongoing ischemia, HF, shock or arrhythmia; reasonable if stable</td></tr>
+   <tr><td>&gt;48 h, stable, pain-free</td><td>No routine PCI of occluded artery (OAT); viability/ischemia testing</td></tr>
+  </table>
+
+  <h2 class="red">Fibrinolysis (pharmaco-invasive)</h2>
+  <p><b>Tenecteplase</b> single IV bolus over 5 s; <b>half dose if age ≥75</b> (STREAM-2).</p>
+  <table>
+   <tr><th>Weight</th><th class="c">&lt;60</th><th class="c">60–69</th><th class="c">70–79</th><th class="c">80–89</th><th class="c">≥90</th></tr>
+   <tr><td>TNK mg</td><td class="c"><b>30</b></td><td class="c"><b>35</b></td><td class="c"><b>40</b></td><td class="c"><b>45</b></td><td class="c"><b>50</b></td></tr>
+  </table>
+  <ul>
+   <li><b>Aspirin</b> 162–325 mg. <b>Clopidogrel</b> 300 mg (age ≤75) or <b>75 mg, no load (&gt;75)</b>.</li>
+   <li><b>Enoxaparin</b> &lt;75 y: 30 mg IV, then 1 mg/kg SC q12h (max 100 mg first 2 doses). ≥75 y: no bolus, 0.75 mg/kg q12h (max 75 mg). CrCl &lt;30: 1 mg/kg daily. Up to 8 days or until revascularization.</li>
+   <li>Or <b>UFH</b> 60 U/kg (max 4,000) + 12 U/kg/h (max 1,000), aPTT 1.5–2×.</li>
+   <li>Transfer to PCI center; <b>angiography 2–24 h</b>. <b>Rescue PCI</b> if &lt;50 % ST resolution at 60–90 min, ongoing pain or instability.</li>
+  </ul>
+  <h3>Absolute contraindications</h3>
+  <p class="sm">Any prior ICH · ischemic stroke &lt;3 mo · intracranial neoplasm or AVM · <b>suspected aortic dissection</b> · active bleeding or diathesis (not menses) · closed-head or facial trauma &lt;3 mo · intracranial or spinal surgery &lt;2 mo · severe uncontrolled HTN.</p>
+  <h3>Relative</h3>
+  <p class="sm">SBP &gt;180 or DBP &gt;110 · stroke &gt;3 mo, dementia · traumatic or prolonged (&gt;10 min) CPR · major surgery &lt;3 wk · internal bleeding 2–4 wk · oral anticoagulant · pregnancy or ≤1 wk postpartum · noncompressible punctures · active peptic ulcer.</p>
+  <h3>TIMI STEMI (0–14)</h3>
+  <p class="sm">Age 65–74 (2) / ≥75 (3) · DM, HTN or angina (1) · SBP &lt;100 (3) · HR &gt;100 (2) · Killip II–IV (2) · weight &lt;67 kg (1) · anterior STE or LBBB (1) · time to treatment &gt;4 h (1).</p>
+  <h3>Primary PCI</h3>
+  <p class="sm">Radial access, culprit PCI with DES. Complete revascularization of significant non-culprit lesions in <b>stable</b> patients (index or staged; COMPLETE, FIRE). Not during shock.</p>
+  <p class="sm mut" style="margin-top:3px">Sources: 2025 ACC/AHA/ACEP/NAEMSP/SCAI ACS guideline (Circulation 2025;151:e771); 2023 ESC ACS guideline; 5th Universal Definition of MI (JACC 2026); Smith 2012 (Sgarbossa); STREAM-2; COMPLETE; REDUCE-AMI. Mirrors the POC Decision <b>Critical Care Cardiology Console</b>.</p>
+  <div class="num">7 · REPERFUSION</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · Check doses against local formulary</div>
+ </div>
+
+ <!-- PANEL 8: antithrombotics, adjuncts, complications -->
+ <div class="panel p4">
+  <h2>Antithrombotics</h2>
+  <table>
+   <tr><th>Drug</th><th>Dose</th></tr>
+   <tr><td><b>Aspirin</b></td><td>162–325 mg chewed, then 75–100 mg daily</td></tr>
+   <tr><td><b>Ticagrelor</b></td><td>180 mg, then 90 mg bid (aspirin ≤100 mg)</td></tr>
+   <tr><td><b>Prasugrel</b></td><td>60 mg, then 10 mg daily (5 mg if &lt;60 kg or ≥75 y). Avoid with prior stroke/TIA. Give once anatomy known in NSTE-ACS.</td></tr>
+   <tr><td><b>Clopidogrel</b></td><td>600 mg (PCI) or 300 mg (lytics), then 75 mg. Use with high bleeding risk or OAC.</td></tr>
+   <tr><td><b>UFH</b> at PCI</td><td>70–100 U/kg bolus (50–70 with GP IIb/IIIa)</td></tr>
+   <tr><td><b>UFH</b> NSTE-ACS</td><td>60 U/kg (max 4,000) + 12 U/kg/h (max 1,000)</td></tr>
+   <tr><td><b>Enoxaparin</b></td><td>1 mg/kg SC q12h (daily if CrCl &lt;30)</td></tr>
+   <tr><td><b>Fondaparinux</b></td><td>2.5 mg SC daily (conservative path; add UFH at PCI)</td></tr>
+   <tr><td><b>Bivalirudin</b></td><td>Alternative to UFH at PCI, especially high bleeding risk</td></tr>
+   <tr><td><b>Cangrelor</b></td><td>30 mcg/kg IV bolus + 4 mcg/kg/min during PCI if P2Y12-naive or cannot take oral (intubated, vomiting)</td></tr>
+   <tr><td><b>GP IIb/IIIa</b></td><td>Bail-out only (large thrombus, no-reflow)</td></tr>
+  </table>
+  <ul class="sm">
+   <li>STEMI: P2Y12 load at diagnosis. NSTE-ACS: <b>routine pretreatment not needed</b> if angiography &lt;24 h.</li>
+   <li><b>DAPT 12 months</b> default. High bleeding risk: switch to ticagrelor monotherapy after ≥1 month is reasonable. PPI with DAPT.</li>
+   <li>Needs OAC: triple therapy ≤1 week, then OAC + clopidogrel.</li>
+  </ul>
+
+  <h2>Early medical therapy</h2>
+  <ul class="sm">
+   <li><b>High-intensity statin</b> now; add ezetimibe ± PCSK9i to LDL-C &lt;55 mg/dL.</li>
+   <li><b>Oral β-blocker</b> within 24 h if no HF, low output, shock risk or high-grade AV block. Benefit uncertain with preserved LVEF (REDUCE-AMI).</li>
+   <li><b>ACEi/ARB</b>: LVEF ≤40 %, HF, DM, anterior MI. <b>MRA</b>: LVEF ≤40 % with HF or DM.</li>
+   <li><b>Morphine</b> sparingly: delays oral P2Y12 absorption. Crushed ticagrelor or prasugrel acts faster in intubated or post-arrest patients.</li>
+   <li><b>Nitrates</b>: avoid SBP &lt;90, RV infarct, PDE5 inhibitor (48 h), severe AS. Avoid NSAIDs.</li>
+  </ul>
+
+  <h2 class="red">Complications timeline</h2>
+  <table>
+   <tr><th>When</th><th>What to look for · act</th></tr>
+   <tr><td><b>Hours</b></td><td><b>VF/VT</b>: shock, correct K⁺ (&gt;4) and Mg²⁺ (&gt;2); VF &lt;48 h alone does not mandate ICD. <b>AV block</b>: inferior = nodal, transient, atropine; anterior = infranodal, pace. <b>Shock</b>, <b>RV infarct</b>.</td></tr>
+   <tr><td><b>Days 2–7</b></td><td><b>Mechanical</b>: free-wall rupture (PEA, tamponade), <b>VSR</b> or <b>papillary muscle rupture</b> (new murmur, sudden shock, pulmonary edema). Echo now → MCS bridge → emergency surgery. Early pericarditis.</td></tr>
+   <tr><td><b>Weeks</b></td><td><b>LV thrombus</b> (anticoagulate 3 months), aneurysm, Dressler syndrome, late arrhythmia. Reassess LVEF at 6–12 weeks for ICD.</td></tr>
+  </table>
+  <div class="num">8 · DRUGS &amp; COMPLICATIONS</div>
+  <div class="foot"><b>PENDING CLINICAL REVIEW</b> · aliaraghimd.org · POC Decision</div>
+ </div>
+</section>
+
+<script>
+/* Schematic ECG generator: Gaussian-sum beat templates, as in the Cardiology Console.
+   Paper 25 mm/s, 10 mm/mV; 1 mm = 4 px. */
+(function(){
+  function g(t,c,w,a){var z=(t-c)/w;return z*z>30?0:a*Math.exp(-z*z)}
+  function sumT(tpl,x){var v=0;for(var i=0;i<tpl.length;i++)v+=g(x,tpl[i][0],tpl[i][1],tpl[i][2]);return v}
+  var T={
+    infstemi:[[-0.16,0.035,0.12],[-0.028,0.008,-0.15],[0,0.011,0.9],[0.02,0.01,-0.1],[0.1,0.06,0.35],[0.24,0.07,0.45]],
+    recip:[[-0.16,0.035,0.1],[-0.02,0.009,0.1],[0,0.011,0.55],[0.026,0.012,-0.35],[0.1,0.06,-0.22],[0.24,0.07,-0.28]],
+    hyperacute:[[-0.16,0.035,0.1],[0,0.011,0.7],[0.026,0.012,-0.35],[0.22,0.07,0.85]],
+    dewinter:[[-0.16,0.035,0.08],[0,0.011,0.55],[0.026,0.012,-0.7],[0.07,0.03,-0.3],[0.21,0.06,0.95]],
+    wellensA:[[-0.16,0.035,0.08],[0,0.011,0.45],[0.026,0.012,-0.8],[0.18,0.045,0.3],[0.31,0.05,-0.35]],
+    wellensB:[[-0.16,0.035,0.08],[0,0.011,0.45],[0.026,0.012,-0.8],[0.27,0.065,-0.6]],
+    posterior:[[-0.16,0.035,0.08],[-0.01,0.014,0.95],[0.03,0.012,-0.15],[0.12,0.07,-0.3],[0.28,0.06,0.2]],
+    sgarb:[[0.0,0.035,0.95],[0.06,0.035,0.25],[0.15,0.06,0.3],[0.28,0.07,0.32]],
+    sgarbDisc:[[-0.02,0.02,0.15],[0.05,0.04,-1.25],[0.16,0.06,0.55],[0.29,0.07,0.45]],
+    pericarditis:[[-0.16,0.04,0.12],[-0.1,0.06,-0.06],[0,0.011,1.0],[0.026,0.01,-0.15],[0.1,0.08,0.18],[0.25,0.06,0.25]]
+  };
+  var px=100, mv=40;
+  document.querySelectorAll('svg[data-ecg]').forEach(function(el){
+    var k=el.getAttribute('data-ecg'), tpl=T[k], wide=el.hasAttribute('data-wide');
+    var dur=wide?1.9:0.95, start=0.3, H=wide?70:80;
+    var lo=1e9, hi=-1e9, pts=[];
+    for(var t=0;t<=dur+1e-9;t+=0.004){var v=0;for(var b=start;b<dur+0.5;b+=0.9){var dt=t-b;if(dt>-0.5&&dt<0.8)v+=sumT(tpl,dt)}pts.push([t,v]);if(v<lo)lo=v;if(v>hi)hi=v}
+    var base = 5 + hi*mv + ((H-14) - (hi-lo)*mv)/2; /* centre the trace vertically */
+    var d='';pts.forEach(function(p,i){d+=(i?'L':'M')+(p[0]*px).toFixed(1)+' '+(base-p[1]*mv).toFixed(1)});
+    var Wd=Math.round(dur*px), id='g'+k+Math.random().toString(36).slice(2,6);
+    var s='<defs><pattern id="'+id+'s" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M4 0H0V4" fill="none" stroke="var(--grid-minor)" stroke-width=".5"/></pattern>'+
+      '<pattern id="'+id+'" width="20" height="20" patternUnits="userSpaceOnUse" y="'+(base%20)+'"><rect width="20" height="20" fill="url(#'+id+'s)"/><path d="M20 0H0V20" fill="none" stroke="var(--grid-major)" stroke-width=".9"/></pattern></defs>'+
+      '<rect width="100%" height="100%" fill="url(#'+id+')"/><path class="tr" d="'+d+'"/>';
+    if(el.hasAttribute('data-ratio')){ /* S depth and STE arrows for Smith ratio */
+      var tS=start+0.05, tJ=start+0.15, yS=base-sumT(tpl,0.05)*mv, yJ=base-sumT(tpl,0.15)*mv;
+      s+='<line x1="'+(tS*px-6)+'" x2="'+(tS*px-6)+'" y1="'+base+'" y2="'+yS+'" class="arr"/><text class="lbl" x="'+(tS*px-9)+'" y="'+((base+yS)/2+3)+'" text-anchor="end">S</text>'+
+         '<line x1="'+(tJ*px+6)+'" x2="'+(tJ*px+6)+'" y1="'+base+'" y2="'+yJ+'" class="arr"/><text class="lbl" x="'+(tJ*px+9)+'" y="'+(base+11)+'">STE</text>';
+    }
+    s+='<text class="ax" x="3" y="'+(H-4)+'">'+(el.getAttribute('data-lead')||'')+'</text>';
+    el.setAttribute('viewBox','0 0 '+Wd+' '+H);
+    el.setAttribute('role','img'); el.setAttribute('aria-label',k+' ECG sketch');
+    el.innerHTML=s;
+  });
+})();
+</script>
+</body>
+</html>
