@@ -27,6 +27,7 @@ export const STANDALONE = [
   { id: '08-polysubstance', file: 'standalone/polysubstance-intoxication-icu.html' },
   { id: '09-cardiometabolic', file: 'standalone/cardiometabolic-syndrome.html' },
   { id: '10-critical-care-cardiology', file: 'standalone/critical-care-cardiology-console.html' },
+  { id: '11-interstitial-lung-disease', file: 'standalone/interstitial-lung-disease.html' },
 ];
 
 // Website pages that embed a whole self-contained tool as one base64 string inside a Custom HTML
@@ -50,6 +51,8 @@ export const TOOLS = [
     blurb: 'Hypertension and resistant hypertension, dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with 26 calculators including PREVENT and the Body Roundness Index.' },
   { id: '10-critical-care-cardiology', n: '10', title: 'Critical Care Cardiology Console', links: ['aliaraghimd.org/poc-critical-care-cardiology'],
     blurb: 'Cardiogenic shock, HFrEF, HFpEF, STEMI, NSTE-ACS, malignant arrhythmias, AF, IABP, LVAD/RVAD, Impella, VA-ECMO, tamponade, aortic dissection, hypertensive emergency, myocarditis and post-arrest care: clickable diagnostic flowcharts, ECG and IABP waveform illustrations, and 47 calculators.' },
+  { id: '11-interstitial-lung-disease', n: '11', title: 'Interstitial Lung Disease Console', links: ['aliaraghimd.org/poc-interstitial-lung-disease'],
+    blurb: 'IPF, progressive pulmonary fibrosis, NSIP, hypersensitivity pneumonitis, organizing pneumonia, sarcoidosis, CTD-ILD, smoking-related ILD, AIP and acute exacerbation, LIP, PPFE, LAM and PLCH, eosinophilic pneumonias, drug-induced ILD, pneumoconioses and PAP: definitions, schematic HRCT, BAL and biopsy findings, treatment and prognosis, a BAL and CD4/CD8 interpretation flowchart, and 23 calculators.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
