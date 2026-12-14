@@ -9,7 +9,7 @@ pasted into a WordPress Custom HTML block (or served as-is) and works offline.
 | `polysubstance-intoxication-icu.html` | Polysubstance Intoxication & Withdrawal in the ICU |
 | `cardiometabolic-syndrome.html` | Cardiometabolic Syndrome (hypertension, dyslipidemia, diabetes, obesity) |
 | `critical-care-cardiology-console.html` | Critical Care Cardiology Console (16 tabs: shock, heart failure, ACS, arrhythmias, mechanical support, emergencies) |
-| `interstitial-lung-disease.html` | Interstitial Lung Disease Console (approach, 16 diagnoses, BAL interpretation, 23 calculators, references) |
+| `interstitial-lung-disease.html` | Interstitial Lung Disease Console (approach, 16 diagnoses with CT and histology images, BAL interpretation, 23 calculators, references) |
 
 Everything is namespaced under one id per page (`#psu`, `#cms`, `#ccc`, `#ild`) so the site theme is not affected.
 
@@ -26,6 +26,5 @@ JavaScript object (definition, HRCT, BAL and biopsy, treatment, prognosis, calcu
 list). Real CT and histology images come from Wikimedia Commons under open licenses (CC BY-SA 2.0/3.0, CC BY 4.0,
 public domain), plus the AEP CT, which is Ali Araghi's own image. They are resized JPEGs embedded as base64 data URIs in one `IMGS` object (caption, author, license,
 Commons file name), so the page stays offline; every image is credited under it and again in the References tab
-("Image credits"). CC BY-SA requires that attribution to stay with the images. Tabs with no suitably licensed image
-(approach, PPF, PPFE, AIP CT, PLCH CT) keep schematic axial and coronal slices drawn as inline SVG at
-runtime by a small seeded generator: teaching drawings, not patient images.
+("Image credits"). CC BY-SA requires that attribution to stay with the images. Tabs with no suitably licensed image (approach, PPF, PPFE, AIP, PLCH) show the written HRCT description only;
+Ali asked for the schematic drawings to be removed (the unused SVG generator is still in the file).

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Interstitial Lung Disease Console</title>
-<meta name="claude:search" content="A tabbed bedside console for interstitial lung disease: IPF/UIP, progressive pulmonary fibrosis, NSIP, hypersensitivity pneumonitis, organizing pneumonia, sarcoidosis, CTD-ILD, smoking-related ILD, AIP and acute exacerbation, LIP, PPFE, LAM and PLCH, eosinophilic pneumonias, drug-induced ILD, pneumoconioses and PAP, each with definition, etiologies, schematic HRCT, BAL and biopsy findings, treatment and prognosis, plus a BAL cell differential and CD4/CD8 interpretation flowchart, calculators (GAP, ILD-GAP, CPI, UIP pattern classifier, PPF criteria, HP confidence, 6MWT, DLCO correction) and references.">
+<meta name="claude:search" content="A tabbed bedside console for interstitial lung disease: IPF/UIP, progressive pulmonary fibrosis, NSIP, hypersensitivity pneumonitis, organizing pneumonia, sarcoidosis, CTD-ILD, smoking-related ILD, AIP and acute exacerbation, LIP, PPFE, LAM and PLCH, eosinophilic pneumonias, drug-induced ILD, pneumoconioses and PAP, each with definition, etiologies, real HRCT and histology images, BAL and biopsy findings, treatment and prognosis, plus a BAL cell differential and CD4/CD8 interpretation flowchart, calculators (GAP, ILD-GAP, CPI, UIP pattern classifier, PPF criteria, HP confidence, 6MWT, DLCO correction) and references.">
 <style>
 /* POC Decision · Interstitial Lung Disease Console. Everything is scoped under #ild. No external requests, no storage. */
 /* POC Decision · Interstitial Lung Disease Console. Everything is scoped under #ild. No external requests, no storage. */
@@ -244,7 +244,7 @@
   <nav class="tabs" role="tablist" id="ild-tabs" aria-label="Topics"></nav>
   <main id="ild-main"></main>
   <footer class="foot">
-    <p><b>Disclaimer.</b> This console is an educational aid prepared for the POC Decision collection on aliaraghimd.org. The HRCT pictures are schematic illustrations generated in the page, not real images and not to scale. BAL thresholds and scores are only as reliable as the sample, the inputs and the derivation cohorts; several were derived before antifibrotic therapy. Recommendation strength is quoted from the cited documents where stated; verify against the source before relying on it. Diagnosis of ILD should be confirmed at a multidisciplinary discussion. No data are stored or transmitted.</p>
+    <p><b>Disclaimer.</b> This console is an educational aid prepared for the POC Decision collection on aliaraghimd.org. CT and histology images are illustrative examples; image credits and licenses are listed in the References tab. BAL thresholds and scores are only as reliable as the sample, the inputs and the derivation cohorts; several were derived before antifibrotic therapy. Recommendation strength is quoted from the cited documents where stated; verify against the source before relying on it. Diagnosis of ILD should be confirmed at a multidisciplinary discussion. No data are stored or transmitted.</p>
   </footer>
 </div>
 </div>
@@ -863,7 +863,7 @@ calc('lamsiro',{t:'LAM: VEGF-D and sirolimus helper',note:'ATS/JRS 2016–2017. 
   var tx=(has(v.fev)&&v.fev<70)||(has(v.dfev)&&v.dfev>=90)||v.chyl;if(tx)out.push('<b>Sirolimus indicated</b> (FEV₁ <70% predicted, rapid decline, or chylous collection; MILES). Start 1–2 mg/day, target trough 5–15 ng/mL (many use 5–10).');
   if(has(v.trough))out.push('Trough '+v.trough+' ng/mL: '+(v.trough<5?'below target':v.trough>15?'above target: reduce dose':'within target')+'.');
   return {lv:conf?'mid':'info',big:conf?'LAM confirmed (clinical)':'Not yet diagnostic',sm:out.join('<br>')+'<br>Avoid estrogen-containing therapy; pleurodesis after the first pneumothorax; screen for TSC.'}}});
-topic({id:'cyst',ctAlso:'No openly licensed PLCH CT was found, so the drawings below still show the PLCH pattern beside LAM.',rct:['lam_ct1'],rhist:['lam_h1', 'plch_h1', 'plch_h2'],tab:'LAM / PLCH',title:'Cystic lung diseases: LAM and pulmonary Langerhans cell histiocytosis',
+topic({id:'cyst',rct:['lam_ct1'],rhist:['lam_h1', 'plch_h1', 'plch_h2'],tab:'LAM / PLCH',title:'Cystic lung diseases: LAM and pulmonary Langerhans cell histiocytosis',
 lede:'Diffuse thin-walled cysts (air spaces with walls <2–3 mm) define a group of rare diseases. Cyst shape, distribution and associated findings usually point to the diagnosis: round uniform cysts in a woman suggest LAM; bizarre upper-lobe cysts with nodules in a smoker suggest PLCH.',
 kf:[['LAM','Women of reproductive age, sporadic or with TSC; VEGF-D ≥800 pg/mL; sirolimus'],['PLCH','Young smokers; nodules → cavitating nodules → cysts; spares costophrenic angles'],['Shared complications','Pneumothorax, PH; chylothorax (LAM)'],['Other cystic diseases','LIP, Birt-Hogg-Dubé, amyloid/light-chain deposition, PJP']],
 def:'<div class="two"><div><h4>Lymphangioleiomyomatosis (LAM)</h4>'+ul(['Low-grade destructive metastasizing neoplasm of perivascular epithelioid cells (PEComa) with <i>TSC1/TSC2</i> loss and mTOR activation','Sporadic LAM (almost only women, about 3–8 per million) or TSC-LAM (30–40% of adult women with TSC; rarely men)','Presents with dyspnea, recurrent pneumothorax (60%), chylothorax, renal angiomyolipomas, lymphangioleiomyomas; estrogen-sensitive (worse in pregnancy)'])+
@@ -1068,7 +1068,7 @@ var IMGS={"ipf_ct2": {"s": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2
 /* ---------------- rendering ---------------- */
 var tabsEl=document.getElementById('ild-tabs'),mainEl=document.getElementById('ild-main'),st={},built={};
 var nDx=T.filter(function(d){return !d.special&&d.id!=='app'}).length;
-document.getElementById('ild-sub').textContent=nDx+' diagnoses · HRCT schematics · BAL interpretation · '+Object.keys(C).length+' calculators · references';
+document.getElementById('ild-sub').textContent=nDx+' diagnoses · CT and histology images · BAL interpretation · '+Object.keys(C).length+' calculators · references';
 function linkify(h){return h.replace(/<b>([^<]{2,40})<\/b>(\s+tab)/g,function(m,n,t){for(var i=0;i<T.length;i++)if(T[i].tab===n)return '<b class="tlink" role="link" tabindex="0">'+n+'</b>'+t;return m})}
 function photo(k){var m=(typeof IMGS!=='undefined')&&IMGS[k];if(!m)return '';var url=m.f?'https://commons.wikimedia.org/wiki/'+encodeURIComponent(m.f.replace(/ /g,'_')).replace(/%3A/,':'):'';
   return '<figure class="photo"><img src="'+m.s+'" alt="'+esc(m.c)+'" loading="lazy" data-zoom="'+k+'"><figcaption>'+m.c+'<span class="cr">'+esc(m.a)+' · '+esc(m.l)+(m.mod?' · '+m.mod:'')+(url?' · <a href="'+url+'" target="_blank" rel="noopener">Wikimedia Commons</a>':'')+'</span></figcaption></figure>'}
@@ -1084,13 +1084,13 @@ function renderTopic(d){
     var used=[];T.forEach(function(t){(t.refs||[]).forEach(function(k){if(used.indexOf(k)<0)used.push(k)})});Object.keys(REF).forEach(function(k){if(used.indexOf(k)<0)used.push(k)});
     var g=GUIDE.filter(function(k){return used.indexOf(k)>=0}),o=used.filter(function(k){return GUIDE.indexOf(k)<0});
     h+=sec(sid('g'),'Guidelines, official statements and position papers',refList(g))+sec(sid('o'),'Trials, cohorts, scores and reviews',refList(o));
-    if(typeof IMGS!=='undefined'){var ks=Object.keys(IMGS);h+=sec(sid('img'),'Image credits','<p class="small">CT and histology images are from Wikimedia Commons under the licenses shown, except where marked as the author\'s own, resized for offline use'+(ks.some(function(k){return IMGS[k].mod})?' (some cropped)':'')+'. Where no openly licensed image was found, the page shows a schematic drawing made for this tool.</p><ol class="refs">'+ks.map(function(k){var m=IMGS[k];return '<li>'+(m.f?esc(m.f.replace(/^File:/,''))+'. '+esc(m.a)+'. '+esc(m.l)+'. Wikimedia Commons.':esc(m.c.split(':')[0])+'. '+esc(m.a)+'. '+esc(m.l)+'.')+'</li>'}).join('')+'</ol>')}
+    if(typeof IMGS!=='undefined'){var ks=Object.keys(IMGS);h+=sec(sid('img'),'Image credits','<p class="small">CT and histology images are from Wikimedia Commons under the licenses shown, except where marked as the author\'s own, resized for offline use'+(ks.some(function(k){return IMGS[k].mod})?' (some cropped)':'')+'.</p><ol class="refs">'+ks.map(function(k){var m=IMGS[k];return '<li>'+(m.f?esc(m.f.replace(/^File:/,''))+'. '+esc(m.a)+'. '+esc(m.l)+'. Wikimedia Commons.':esc(m.c.split(':')[0])+'. '+esc(m.a)+'. '+esc(m.l)+'.')+'</li>'}).join('')+'</ol>')}
   } else {
     if(d.def)parts.push(['def',ti.def||(d.special==='bal'?'Technique, adequacy and normal values':d.id==='app'?'Classification and history':'Definition and etiologies'),d.def]);
     if(d.flow&&(d.id==='app'||d.special==='bal'))parts.push(['algo',d.special==='bal'?'Interactive flowchart':'Diagnostic algorithm',null]);
     if(d.extra)parts.push(['extra',d.extraTitle,d.extra]);
     if(d.extra2)parts.push(['extra2',d.extra2Title,d.extra2]);
-    if(d.ct||d.rct){var rp=photos(d.rct);parts.push(['ct',d.id==='app'?'HRCT patterns':'Typical HRCT',rp?rp+(d.ctAlso?'<p class="small" style="margin:10px 0 4px">'+d.ctAlso+'</p>'+ctBlock(d.ct):(d.ct&&d.ct.cap?'<div class="ctcap">'+d.ct.cap+'</div>':'')):ctBlock(d.ct)])}
+    if(d.ct||d.rct){var rp=photos(d.rct);parts.push(['ct',d.id==='app'?'HRCT patterns':'Typical HRCT',(rp||'')+(d.ct&&d.ct.cap?'<div class="ctcap">'+d.ct.cap+'</div>':'')])}
     if(d.path)parts.push(['path',d.id==='app'?'Work-up, BAL and biopsy':'BAL and lung biopsy',d.path]);
     if(d.rhist&&photos(d.rhist))parts.push(['hist',d.special==='bal'?'BAL cytology':'Histology',photos(d.rhist)]);
     if(d.flow&&d.id!=='app'&&d.special!=='bal')parts.push(['algo','Diagnostic algorithm',null]);
