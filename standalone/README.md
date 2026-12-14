@@ -24,7 +24,7 @@ from small parametric generators (schematic teaching illustrations, not recordin
 `interstitial-lung-disease.html` follows the same pattern as the cardiology console. Each diagnosis tab is a plain
 JavaScript object (definition, HRCT, BAL and biopsy, treatment, prognosis, calculators, reference keys into one shared
 list). Real CT and histology images come from Wikimedia Commons under open licenses (CC BY-SA 2.0/3.0, CC BY 4.0,
-public domain), plus two CTs Ali supplied from Radiopaedia.org (AEP, AIP; CC BY-NC-SA 3.0, so the tool must stay non-commercial; case authors and links pending). They are resized JPEGs embedded as base64 data URIs in one `IMGS` object (caption, author, license,
+public domain), plus three CTs Ali supplied from Radiopaedia.org (AEP, AIP, PPF; CC BY-NC-SA 3.0, so the tool must stay non-commercial; case authors and links pending). They are resized JPEGs embedded as base64 data URIs in one `IMGS` object (caption, author, license,
 Commons file name), so the page stays offline; every image is credited under it and again in the References tab
-("Image credits"). CC BY-SA requires that attribution to stay with the images. Tabs with no suitably licensed image (approach, PPF, PPFE, PLCH) show the written HRCT description only;
+("Image credits"). CC BY-SA requires that attribution to stay with the images. Tabs with no suitably licensed image (approach, PPFE, PLCH) show the written HRCT description only;
 Ali asked for the schematic drawings to be removed (the unused SVG generator is still in the file).
