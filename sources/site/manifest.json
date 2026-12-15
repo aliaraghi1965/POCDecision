@@ -1,31 +1,31 @@
 {
   "site": "https://aliaraghimd.org",
-  "syncedAt": "2026-11-28T20:09:24.164Z",
+  "syncedAt": "2026-12-15T08:22:03.573Z",
   "pages": {
     "home": {
       "url": "https://aliaraghimd.org/poc-decision/",
-      "bytes": 82391,
-      "sha256": "594a7226bb41a09e7d51e948360f1cc39cb0353bb311c48558e90eef535a0619"
+      "bytes": 93086,
+      "sha256": "e8d523d994683e55e735681b9fe3b6d1b92b2e03b92a9f9b9204f43effeaeb96"
     },
     "03-peep": {
       "url": "https://aliaraghimd.org/poc-peep-optimization-obese-ards/",
-      "bytes": 62235,
-      "sha256": "9acc7ce44f4d40903d7856f069f09983b227b1c7e3bae124eccbe9f171a4da93"
+      "bytes": 62210,
+      "sha256": "b0d6128920766b5b12cc9538c1af046b7581add8cd71eef072cbd42b6ffdd2b7"
     },
     "04-copd": {
       "url": "https://aliaraghimd.org/poc-copd-gold-2026/",
-      "bytes": 185908,
-      "sha256": "2ca114c99d0f9ac74fed19953f78c3e6f1df738d6b5a16a917fabb2d129c85a9"
+      "bytes": 185882,
+      "sha256": "4160649429ea439d5dd0e4be265f7eafd5b11aab8d4e3694093c702c45b12511"
     },
     "05-asthma": {
       "url": "https://aliaraghimd.org/poc-asthma-gina-2026/",
-      "bytes": 191431,
-      "sha256": "722212852d9ada6c9939e80ba0037df64b54cd3b9e7bccd0411d33a5d36385f1"
+      "bytes": 191405,
+      "sha256": "920c6befe971b0daf59020f6fbe599051c8cea333c92c88259fe810fbac6d7e7"
     },
     "06-end-of-life": {
       "url": "https://aliaraghimd.org/poc-end-of-life-capacity/",
-      "bytes": 149348,
-      "sha256": "ed9abdd374bd15b16c966a503436acaaccda5bafe3872b9a691ec8f2ebab62b2"
+      "bytes": 149324,
+      "sha256": "97822fc15b7a54c5e1a29d17b22099c484b5fcd173af985c431118b34ce19a61"
     }
   },
   "assets": {
