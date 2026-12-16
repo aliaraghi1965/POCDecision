@@ -104,6 +104,14 @@ for (const sa of SELF_CONTAINED) {
   if (left) warnings.push(`${sa.id}: loads outside files, so it will not work offline: ${left.join(' ')}`);
   const before = html;
   // String edits only: the tool's own markup and scripts are left byte-for-byte as published.
+  // Links from one tool to another tool's website page (for example tool 12 → tool 08) open the
+  // bundled copy instead, so they work offline. The target attribute is dropped with it.
+  html = html.replace(/<a\s([^>]*?)href="(https?:\/\/aliaraghimd\.org\/[^"]*)"([^>]*)>/g, (m, pre, href, post) => {
+    const local = toolHref(href, '../../');
+    if (!local) return m;
+    const attrs = (pre + post).replace(/\s*target="[^"]*"/g, '').trim();
+    return `<a ${attrs ? attrs + ' ' : ''}href="${local}">`.replace(/\s+>/, '>');
+  });
   html = html
     .replace(/<html[^>]*>/, `<html lang="en" data-poc-tool="${t.n}">`)
     .replace('</head>', shellHead('../../') + '</head>')
