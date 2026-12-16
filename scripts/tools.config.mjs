@@ -28,6 +28,7 @@ export const STANDALONE = [
   { id: '09-cardiometabolic', file: 'standalone/cardiometabolic-syndrome.html' },
   { id: '10-critical-care-cardiology', file: 'standalone/critical-care-cardiology-console.html' },
   { id: '11-interstitial-lung-disease', file: 'standalone/interstitial-lung-disease.html' },
+  { id: '12-icu-psychiatry', file: 'standalone/icu-psychiatry-psychotropics.html' },
 ];
 
 // Website pages that embed a whole self-contained tool as one base64 string inside a Custom HTML
@@ -53,6 +54,8 @@ export const TOOLS = [
     blurb: 'Cardiogenic shock, HFrEF, HFpEF, STEMI, NSTE-ACS, malignant arrhythmias, AF, IABP, LVAD/RVAD, Impella, VA-ECMO, tamponade, aortic dissection, hypertensive emergency, myocarditis and post-arrest care: clickable diagnostic flowcharts, ECG and IABP waveform illustrations, and 47 calculators.' },
   { id: '11-interstitial-lung-disease', n: '11', title: 'Interstitial Lung Disease Console', links: ['aliaraghimd.org/poc-interstitial-lung-disease'],
     blurb: 'IPF, progressive pulmonary fibrosis, NSIP, hypersensitivity pneumonitis, organizing pneumonia, sarcoidosis, CTD-ILD, smoking-related ILD, AIP and acute exacerbation, LIP, PPFE, LAM and PLCH, eosinophilic pneumonias, drug-induced ILD, pneumoconioses and PAP: definitions, schematic HRCT, BAL and biopsy findings, treatment and prognosis, a BAL and CD4/CD8 interpretation flowchart, and 23 calculators.' },
+  { id: '12-icu-psychiatry', n: '12', title: 'ICU Psychiatry & Psychotropic Console', links: ['aliaraghimd.org/poc-icu-psychiatry-psychotropics'],
+    blurb: 'Psychotropic medication reconciliation with an ICU interaction checker, withdrawal and discontinuation syndromes, serotonin syndrome, NMS, anticholinergic toxicity, lithium and tricyclic poisoning, the suicide attempt pathway, agitation and delirium, depression, bipolar disorder, schizophrenia, anxiety, catatonia and eating disorders, safe restarting at transfer, and 19 scores and calculators.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
