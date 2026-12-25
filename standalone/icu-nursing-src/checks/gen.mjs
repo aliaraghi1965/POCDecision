@@ -10,7 +10,7 @@ import fs from 'node:fs'; import path from 'node:path'; import {fileURLToPath} f
 const here = path.dirname(fileURLToPath(import.meta.url));
 const run = fs.readFileSync(path.join(here, 'run.js'), 'utf8');
 const NAME = {3: ['t3', '[[Rapid response||واکنش سریع]]'], 2: ['t2', '[[Call physician||تماس با پزشک]]']};
-const tick = (id, l, t, ref) => `<label class="chk"><input type="checkbox" id="f-${id}"><span>${t}${ref ? `<sup>${ref}</sup>` : ''}${l ? ` <span class="tag ${NAME[l][0]}">${NAME[l][1]}</span>` : ''}</span></label>`;
+const tick = (id, l, t, ref) => `<label class="chk"><input type="checkbox" id="f-${id}"><span>${t}${ref ? `&nbsp;<sup>${ref}</sup>` : ''}${l ? ` <span class="tag ${NAME[l][0]}">${NAME[l][1]}</span>` : ''}</span></label>`;
 const when = w => w ? ` data-when="${w}"` : '';
 const field = f => `<div class="fld"><label for="v-${f.id}">${f.l}</label>` + (f.o
   ? `<select id="v-${f.id}">${f.o.map(o => `<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`
@@ -18,7 +18,8 @@ const field = f => `<div class="fld"><label for="v-${f.id}">${f.l}</label>` + (f
   : `<input id="v-${f.id}" type="text" inputmode="decimal" dir="ltr" autocomplete="off"${f.d === undefined ? '' : ` value="${f.d}" data-default="${f.d}"`}>`) + '</div>';
 const card = (c, id) => `<div class="card ${c.c || ''}"${when(c.when)}><h2>${c.h}</h2>\n${c.b || ''}${c.f ? `<div class="row">${c.f.map(field).join('\n')}</div>` : ''}${(c.ticks || []).map(t => tick(t[0], 0, t[1], t[2])).join('\n')}${c.hint ? `<p class="hint">${c.hint}</p>` : ''}${c.run ? `<div class="out" id="${id}" aria-live="polite"></div>` : ''}</div>`;
 for (const f of fs.readdirSync(here).filter(f => /^\d\d-.*\.js$/.test(f)).sort()) {
-  const src = fs.readFileSync(path.join(here, f), 'utf8').replace(/ه‌ی(?=[\s<.,،؛:»)\]])/g, 'ه');
+  const src = fs.readFileSync(path.join(here, f), 'utf8').replace(/ه‌ی(?=[\s<.,،؛:»)\]])/g, 'ه')
+    .replace(/\]\]<sup>/g, ']]&nbsp;<sup>'); // keeps a reference number from reading as part of a value
   let t; new Function('CK', src)({tool: x => { t = x; }});
   const [, order, id] = /^(\d\d)-(.*)\.js$/.exec(f), both = s => /^\[\[([\s\S]*)\|\|([\s\S]*)\]\]$/.exec(s).slice(1);
   const meta = {id, order: +order, slug: t.slug, title: both(t.title), sub: both(t.sub), updated: ['DECEMBER 2026', 'دسامبر 2026']};

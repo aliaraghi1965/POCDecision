@@ -29,3 +29,8 @@ Helpers: `RN.h` (pair to HTML), `RN.t` (pair to plain text), `RN.num(id,lo,hi)`,
 - A switch in the tool saves `icurn-lang`, fires `CustomEvent("icurn-lang",{detail:"fa"})` on `document` and, in a frame,
   posts `{type:"rn-lang",lang:"fa"}` to the parent. The tool obeys the same event and the same message. Typed values are kept.
 - `lang` and `dir` are set on `#rn` only. Vazirmatn (OFL, `kit/vazirmatn-OFL.txt`) is embedded in each page.
+
+## Tools 6 to 10
+Sepsis, neuro, labs, prevention and devices are written as data in `checks/NN-id.js` and share one page script, `checks/run.js`.
+Edit those, then run `node standalone/icu-nursing-src/checks/gen.mjs` before `build.mjs`. It writes `tools/06-*.html` to `tools/10-*.html`,
+so do not edit those five by hand. The data format is described at the top of `checks/gen.mjs`.

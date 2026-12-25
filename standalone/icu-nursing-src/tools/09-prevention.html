@@ -1,0 +1,304 @@
+<!--meta {"id":"prevention","order":9,"slug":"prevention","title":["Preventing ICU Harm","پیشگیری از آسیب در ICU"],"sub":["Skin, falls, lines, catheters, ventilator and mobility in one daily round","پوست، سقوط، کاتترها، سوند، ونتیلاتور و تحرک در یک راند روزانه"],"updated":["DECEMBER 2026","دسامبر 2026"]} -->
+<!-- Generated from checks/09-prevention.js by checks/gen.mjs. Edit that file. -->
+<section id="view-check" data-tab="[[1 · Check||1 · بررسی]]">
+<p class="intro">[[Go through this once per shift. Items you leave unticked become your to-do list. Findings that need a call set the color.||هر شیفت یک بار مرور کنید. مواردی که علامت نزنید، فهرست کار شما می‌شود. یافته‌های نیازمند تماس، رنگ را تعیین می‌کنند.]] [[Remove lines and catheters, and start activity, per order or unit protocol.||خارج کردن کاتتر و سوند و شروع فعالیت طبق دستور یا پروتکل بخش است.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card nav"><h2>[[What does this patient have?||این بیمار چه دارد؟]]</h2>
+<label class="chk"><input type="checkbox" id="f-cvc"><span>[[Central line||کاتتر ورید مرکزی]]</span></label>
+<label class="chk"><input type="checkbox" id="f-fol"><span>[[Urinary catheter||سوند ادراری]]</span></label>
+<label class="chk"><input type="checkbox" id="f-vent"><span>[[Ventilator||ونتیلاتور]]</span></label></div>
+<div class="card grn"><h2>[[Every patient, this shift||همه بیماران، این شیفت]]</h2>
+<label class="chk"><input type="checkbox" id="f-p1"><span>[[Skin seen from head to heel, and under every device||پوست از سر تا پاشنه و زیر همه وسایل دیده شد]]&nbsp;<sup>1</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-p2"><span>[[Turned every 2 to 3 hours, 30° to the side, heels off the bed||هر 2 تا 3 ساعت با زاویه 30° چرخانده شد، پاشنه‌ها از تخت جدا]]&nbsp;<sup>1</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-p3"><span>[[Bed low and locked, call light in reach, floor clear||تخت پایین و قفل، زنگ در دسترس، کف اتاق خالی از مانع]]&nbsp;<sup>2</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-p4"><span>[[Clot prevention given as ordered, or the reason charted||پیشگیری از لخته طبق دستور داده شد یا علت ندادن ثبت شد]]</span></label>
+<label class="chk"><input type="checkbox" id="f-p5"><span>[[Mobility plan for today done or booked||برنامه تحرک امروز انجام یا زمان‌بندی شد]]</span></label>
+<label class="chk"><input type="checkbox" id="f-p6"><span>[[Hand hygiene before and after every contact||بهداشت دست پیش و پس از هر تماس]]</span></label></div>
+<div class="card " data-when="cvc"><h2>[[Central line||کاتتر ورید مرکزی]]</h2>
+<label class="chk"><input type="checkbox" id="f-c1"><span>[[Asked today: is it still needed?||امروز پرسیده شد: هنوز لازم است؟]]&nbsp;<sup>3</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-c2"><span>[[Dressing dry, sealed and dated. Changed at 7 days, or at once if wet, loose or dirty (gauze: 2 days)||پانسمان خشک، بسته و تاریخ‌دار. تعویض در 7 روز، یا فوراً اگر خیس، شل یا آلوده است (گاز: 2 روز)]]&nbsp;<sup>3</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-c3"><span>[[Hub scrubbed before every access||اتصالات پیش از هر دسترسی ضدعفونی شد]]&nbsp;<sup>3</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-c4"><span>[[Daily chlorhexidine bath done||حمام روزانه با کلرهگزیدین انجام شد]]&nbsp;<sup>3</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-c5"><span>[[Tubing in date||ست سرم در تاریخ معتبر]]&nbsp;<sup>3</sup></span></label></div>
+<div class="card " data-when="fol"><h2>[[Urinary catheter||سوند ادراری]]</h2>
+<label class="chk"><input type="checkbox" id="f-u1"><span>[[There is a valid reason today (see the Lines tab), or removal has been requested||امروز دلیل معتبر دارد (برگه کاتترها)، یا درخواست خروج داده شده]]&nbsp;<sup>4</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-u2"><span>[[Bag below the bladder, off the floor, no kinks||کیسه پایین‌تر از مثانه، بدون تماس با زمین و بدون پیچ‌خوردگی]]&nbsp;<sup>4</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-u3"><span>[[Closed system not opened. Catheter secured||سیستم بسته باز نشده. سوند ثابت شده]]&nbsp;<sup>4</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-u4"><span>[[Meatus cleaned with routine bathing||مجرا هنگام شست‌وشوی روزانه تمیز شد]]&nbsp;<sup>4</sup></span></label></div>
+<div class="card " data-when="vent"><h2>[[Ventilator||ونتیلاتور]]</h2>
+<label class="chk"><input type="checkbox" id="f-v1"><span>[[Head of bed 30° to 45°, unless not allowed||سر تخت 30° تا 45° مگر ممنوع باشد]]&nbsp;<sup>5</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-v2"><span>[[Teeth brushed. No chlorhexidine mouthwash||مسواک زده شد. بدون دهان‌شویه کلرهگزیدین]]&nbsp;<sup>5</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-v3"><span>[[Lightest sedation that is safe. Awakening and breathing trials screened||کمترین سدیشن ایمن. غربالگری بیدار کردن و تنفس خودبه‌خودی انجام شد]]&nbsp;<sup>5</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-v4"><span>[[Circuit changed only if dirty or faulty||مدار فقط در صورت آلودگی یا خرابی تعویض شد]]&nbsp;<sup>5</sup></span></label>
+<label class="chk"><input type="checkbox" id="f-v5"><span>[[Tube feeding on, or the reason charted||تغذیه لوله‌ای برقرار است یا علت آن ثبت شده]]&nbsp;<sup>5</sup></span></label></div>
+<p class="intro">[[Tick anything that is <b>new or getting worse</b>.||هر چه را <b>تازه است یا بدتر می‌شود</b> علامت بزنید.]]</p>
+<div class="two">
+<div class="card blue"><h2>[[Skin||پوست]]</h2>
+<label class="chk"><input type="checkbox" id="f-sk1"><span>[[New open, blistered or non-blanching area||زخم باز، تاول یا قرمزی جدیدی که با فشار سفید نمی‌شود]]&nbsp;<sup>1</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-sk2"><span>[[Purple or black skin, or a dusky heel||پوست بنفش یا سیاه، یا پاشنه تیره]]&nbsp;<sup>1</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-sk3"><span>[[Wound with fast-spreading redness, severe pain, crackling skin or low BP||زخم با قرمزی سریعاً پیش‌رونده، درد شدید، کرپیتوس یا فشار پایین]] <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label></div>
+<div class="card blue"><h2>[[Falls||سقوط]]</h2>
+<label class="chk"><input type="checkbox" id="f-fa1"><span>[[Fell and hit the head, takes a blood thinner, or is less alert||سقوط با ضربه به سر، مصرف ضد انعقاد یا کاهش هوشیاری]]&nbsp;<sup>6</sup> <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-fa2"><span>[[Fell, with neck pain, a deformed limb or new weakness||سقوط با درد گردن، بدشکلی اندام یا ضعف جدید]]&nbsp;<sup>6</sup> <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-fa3"><span>[[Any other fall, seen or not||هر سقوط دیگر، با شاهد یا بدون شاهد]]&nbsp;<sup>6</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label></div>
+<div class="card blue" data-when="cvc"><h2>[[Central line||کاتتر ورید مرکزی]]</h2>
+<label class="chk"><input type="checkbox" id="f-li1"><span>[[Sudden breathlessness or collapse after the line was opened or removed||تنگی نفس یا کلاپس ناگهانی پس از باز شدن یا خروج کاتتر]] <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-li2"><span>[[Fever or chills with a central line, or chills when it is flushed||تب یا لرز با کاتتر مرکزی، یا لرز هنگام شست‌وشو]]&nbsp;<sup>3</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-li3"><span>[[Pus, redness, swelling, leak, or a line that will not draw||چرک، قرمزی، تورم، نشت، یا عدم خون‌گیری از کاتتر]]&nbsp;<sup>3</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label></div>
+<div class="card blue" data-when="fol"><h2>[[Urinary catheter||سوند ادراری]]</h2>
+<label class="chk"><input type="checkbox" id="f-ur1"><span>[[Fever, flank or bladder pain, or new confusion with a catheter||تب، درد پهلو یا مثانه، یا گیجی جدید با وجود سوند]]&nbsp;<sup>4</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-ur2"><span>[[No urine, heavy blood or clots||نبود ادرار، خون زیاد یا لخته]] <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-ur3"><span>[[No valid reason left and no removal order||دلیل معتبری باقی نمانده و دستور خروج وجود ندارد]]&nbsp;<sup>4</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label></div>
+<div class="card blue" data-when="vent"><h2>[[Ventilator||ونتیلاتور]]</h2>
+<label class="chk"><input type="checkbox" id="f-va1"><span>[[New fever with thicker or more secretions, or oxygen need going up||تب جدید با ترشحات غلیظ‌تر یا بیشتر، یا افزایش نیاز به اکسیژن]]&nbsp;<sup>5</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-va2"><span>[[Vomiting or feed seen in the airway||استفراغ یا دیده شدن محتوای تغذیه در راه هوایی]] <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label></div>
+<div class="card blue"><h2>[[Clots, gut and concern||لخته، گوارش و نگرانی]]</h2>
+<label class="chk"><input type="checkbox" id="f-cl1"><span>[[One leg or arm newly swollen, warm or painful||تورم، گرمی یا درد جدید یک پا یا دست]] <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-cl2"><span>[[Sudden breathlessness, chest pain or low oxygen||تنگی نفس، درد سینه یا افت اکسیژن ناگهانی]] <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-cl3"><span>[[Three or more new loose stools in 24 hours||سه بار یا بیشتر مدفوع شل جدید در 24 ساعت]]&nbsp;<sup>7</sup> <span class="tag t2">[[Call physician||تماس با پزشک]]</span></span></label>
+<label class="chk"><input type="checkbox" id="f-worry"><span>[[I am seriously worried, even if the numbers look fine||به‌شدت نگرانم، حتی اگر اعداد خوب به نظر برسند]] <span class="tag t3">[[Rapid response||واکنش سریع]]</span></span></label></div>
+</div>
+<div class="card grn"><h2>[[Finish the check||پایان بررسی]]</h2><label class="chk"><input type="checkbox" id="f-all"><span>[[I checked every item above and ticked everything that applies.||همه موارد بالا را بررسی کردم و هر چه صدق می‌کند علامت زدم.]]</span></label></div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+<section id="view-decide" data-tab="[[2 · Decision||2 · تصمیم]]" hidden>
+<div data-verdict></div>
+<div class="two">
+<div class="card nav"><h2>[[Why||چرا]]</h2><div data-why></div></div>
+<div class="card"><h2>[[Do now||اکنون انجام دهید]]</h2><div id="ck-do"></div></div>
+</div>
+<div class="card blue"><h2>[[Your call||متن تماس شما]]</h2>
+<p class="hint">[[Fill in the brackets as you speak. Do not use the patient's name.||جاهای داخل کروشه را هنگام صحبت کامل کنید. نام بیمار را نگویید.]]</p>
+<pre class="sbar" id="b-text" data-call></pre>
+<div class="btns"><button type="button" class="btn solid" data-copy="b-text">[[Copy text||کپی متن]]</button><button type="button" class="btn" data-say>[[Show script in the other language||نمایش متن به زبان دیگر]]</button><span role="status" class="hint"></span></div>
+<h3>[[Ask for what fits||موارد مناسب را درخواست کنید]]</h3><ul><li>[[Removal of the line or urinary catheter||خارج کردن کاتتر یا سوند]]</li><li>[[Cultures||کشت‌ها]]</li><li>[[Wound nurse and pressure-relief surface||پرستار زخم و تشک کاهنده فشار]]</li><li>[[Imaging after a fall||تصویربرداری پس از سقوط]]</li><li>[[Clot prevention order, or a reason to hold it||دستور پیشگیری از لخته یا علت ندادن آن]]</li><li>[[Physical therapy and an activity order||فیزیوتراپی و دستور فعالیت]]</li></ul></div>
+</section>
+<section id="view-mob" data-tab="[[Ready to move?||آماده تحرک؟]]" hidden>
+<div class="card grn"><h2>[[Mobility safety check||بررسی ایمنی تحرک]]</h2>
+<div class="row"><div class="fld"><label for="v-mfi">FiO₂ (%)</label><input id="v-mfi" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-mpe">[[PEEP (cmH₂O), 0 if none||PEEP (cmH₂O)، اگر ندارد 0]]</label><input id="v-mpe" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-msp">SpO₂ (%)</label><input id="v-msp" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-mrr">[[Respiratory rate||تعداد تنفس]]</label><input id="v-mrr" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-mhr">[[Heart rate||ضربان قلب]]</label><input id="v-mhr" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-mma">MAP (mmHg)</label><input id="v-mma" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-msb">[[Systolic BP (mmHg)||فشار سیستولیک (mmHg)]]</label><input id="v-msb" type="text" inputmode="decimal" dir="ltr" autocomplete="off"></div>
+<div class="fld"><label for="v-mra">RASS</label><select id="v-mra"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="4">+4</option><option value="3">+3</option><option value="2">+2</option><option value="1">+1</option><option value="0">0</option><option value="-1">−1</option><option value="-2">−2</option><option value="-3">−3</option><option value="-4">−4</option><option value="-5">−5</option></select></div></div><label class="chk"><input type="checkbox" id="f-mx1"><span>[[Vasopressor new or raised in the last 2 hours||وازوپرسور جدید یا افزایش‌یافته در 2 ساعت اخیر]]</span></label>
+<label class="chk"><input type="checkbox" id="f-mx2"><span>[[Unstable spine or fracture, open chest or abdomen, active bleeding, raised ICP, or bedrest order||ستون فقرات یا شکستگی ناپایدار، قفسه سینه یا شکم باز، خونریزی فعال، ICP بالا، یا دستور استراحت مطلق]]</span></label>
+<label class="chk"><input type="checkbox" id="f-mx3"><span>[[Femoral line or sheath, pacing wires, CRRT, ECMO or balloon pump||کاتتر یا شیت فمورال، سیم پیس، CRRT، ECMO یا بالون پمپ]]</span></label>
+<label class="chk"><input type="checkbox" id="f-mx4"><span>[[New chest pain, new rhythm or untreated clot||درد سینه جدید، ریتم جدید یا لخته درمان‌نشده]]</span></label><p class="hint">[[FiO₂, PEEP, SpO₂ and rate limits come from published ICU mobility guides. Being on a ventilator is not a reason to stay in bed.||حدود FiO₂، PEEP، SpO₂ و تعداد تنفس از راهنماهای منتشرشده تحرک ICU است. ونتیلاتور دلیل ماندن در تخت نیست.]]<sup>8,9</sup></p><div class="out" id="o-mob0" aria-live="polite"></div></div>
+<div class="card redc"><h2>[[Stop and return to bed if||متوقف کنید و به تخت برگردانید اگر]]</h2>
+<ul><li>[[SpO₂ under 88%, or respiratory rate over 35||SpO₂ زیر 88% یا تعداد تنفس بالای 35]]<sup>9</sup></li><li>[[Heart rate under 40 or over 130, or a new rhythm||ضربان زیر 40 یا بالای 130، یا ریتم جدید]]<sup>9</sup></li><li>[[MAP under 60, or systolic under 90 or over 180||MAP زیر 60، یا سیستولیک زیر 90 یا بالای 180]]<sup>9</sup></li><li>[[Chest pain, dizziness, distress, exhaustion, or fighting the ventilator||درد سینه، سرگیجه، دیسترس، خستگی شدید یا ناهماهنگی با ونتیلاتور]]<sup>9</sup></li><li>[[A tube or line is pulled||کشیده شدن لوله یا کاتتر]]<sup>9</sup></li></ul><p>[[For a ventilated patient: at least three staff, one of them in charge of the airway tube.||برای بیمار تحت ونتیلاتور: دست‌کم سه نفر، یک نفر مسئول لوله راه هوایی.]]<sup>9</sup></p></div>
+</section>
+<section id="view-score" data-tab="[[Braden & falls||برادن و سقوط]]" hidden>
+<div class="card blue"><h2>[[Braden score (skin)||نمره برادن (پوست)]]</h2>
+<div class="row"><div class="fld"><label for="v-b1">[[Feels and reports discomfort||درک حسی]]</label><select id="v-b1"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Completely limited||1 · کاملاً محدود]]</option><option value="2">[[2 · Very limited||2 · بسیار محدود]]</option><option value="3">[[3 · Slightly limited||3 · کمی محدود]]</option><option value="4">[[4 · No impairment||4 · طبیعی]]</option></select></div>
+<div class="fld"><label for="v-b2">[[Moisture||رطوبت پوست]]</label><select id="v-b2"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Constantly moist||1 · همیشه مرطوب]]</option><option value="2">[[2 · Often moist||2 · اغلب مرطوب]]</option><option value="3">[[3 · Occasionally moist||3 · گاهی مرطوب]]</option><option value="4">[[4 · Rarely moist||4 · به‌ندرت مرطوب]]</option></select></div>
+<div class="fld"><label for="v-b3">[[Activity||فعالیت]]</label><select id="v-b3"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Bedfast||1 · در تخت]]</option><option value="2">[[2 · Chairfast||2 · روی صندلی]]</option><option value="3">[[3 · Walks occasionally||3 · گاهی راه می‌رود]]</option><option value="4">[[4 · Walks frequently||4 · زیاد راه می‌رود]]</option></select></div>
+<div class="fld"><label for="v-b4">[[Changes position||تغییر وضعیت]]</label><select id="v-b4"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Completely immobile||1 · کاملاً بی‌حرکت]]</option><option value="2">[[2 · Very limited||2 · بسیار محدود]]</option><option value="3">[[3 · Slightly limited||3 · کمی محدود]]</option><option value="4">[[4 · No limitation||4 · بدون محدودیت]]</option></select></div>
+<div class="fld"><label for="v-b5">[[Nutrition||تغذیه]]</label><select id="v-b5"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Very poor||1 · بسیار ضعیف]]</option><option value="2">[[2 · Probably inadequate||2 · احتمالاً ناکافی]]</option><option value="3">[[3 · Adequate, or tube feeding meets needs||3 · کافی یا تغذیه لوله‌ای کامل]]</option><option value="4">[[4 · Excellent||4 · عالی]]</option></select></div>
+<div class="fld"><label for="v-b6">[[Friction and shear||اصطکاک و کشش]]</label><select id="v-b6"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="1">[[1 · Problem||1 · مشکل دارد]]</option><option value="2">[[2 · Potential problem||2 · احتمال مشکل]]</option><option value="3">[[3 · No apparent problem||3 · بدون مشکل]]</option></select></div></div><div class="out" id="o-score0" aria-live="polite"></div></div>
+<div class="card amb"><h2>[[Morse Fall Scale||مقیاس سقوط مورس]]</h2>
+<div class="row"><div class="fld"><label for="v-m1">[[Fell in the last 3 months||سقوط در 3 ماه اخیر]]</label><select id="v-m1"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[No||خیر]]</option><option value="25">[[Yes||بله]]</option></select></div>
+<div class="fld"><label for="v-m2">[[More than one diagnosis||بیش از یک تشخیص]]</label><select id="v-m2"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[No||خیر]]</option><option value="15">[[Yes||بله]]</option></select></div>
+<div class="fld"><label for="v-m3">[[Walking aid||وسیله کمکی راه رفتن]]</label><select id="v-m3"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[None, bedrest or nurse helps||ندارد، استراحت در تخت یا کمک پرستار]]</option><option value="15">[[Crutches, cane, walker||عصا یا واکر]]</option><option value="30">[[Holds on to furniture||گرفتن اسباب اتاق]]</option></select></div>
+<div class="fld"><label for="v-m4">[[IV line||مسیر وریدی]]</label><select id="v-m4"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[No||خیر]]</option><option value="20">[[Yes||بله]]</option></select></div>
+<div class="fld"><label for="v-m5">[[Gait||راه رفتن]]</label><select id="v-m5"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[Normal, bedrest or wheelchair||طبیعی، در تخت یا ویلچر]]</option><option value="10">[[Weak||ضعیف]]</option><option value="20">[[Impaired||مختل]]</option></select></div>
+<div class="fld"><label for="v-m6">[[Judgment||قضاوت بیمار]]</label><select id="v-m6"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="0">[[Knows own limits||محدودیت خود را می‌داند]]</option><option value="15">[[Forgets or overestimates||فراموش می‌کند یا بیش از حد مطمئن است]]</option></select></div></div><div class="out" id="o-score1" aria-live="polite"></div></div>
+</section>
+<section id="view-lines" data-tab="[[Lines & catheters||کاتترها و سوند]]" hidden>
+<div class="card blue"><h2>[[Good reasons to keep a urinary catheter||دلایل معتبر برای نگه داشتن سوند]]</h2>
+<ul><li>[[Hourly urine measurement in a critically ill patient, when it changes treatment||اندازه‌گیری ساعتی ادرار در بیمار بدحال، وقتی درمان را تغییر می‌دهد]]</li><li>[[Urinary retention or blockage||احتباس یا انسداد ادراری]]</li><li>[[Selected surgery||برخی جراحی‌ها]]</li><li>[[Open sacral or perineal wound with incontinence||زخم باز ساکروم یا پرینه همراه با بی‌اختیاری]]</li><li>[[Long immobilization, such as an unstable spine||بی‌حرکتی طولانی، مثل ستون فقرات ناپایدار]]</li><li>[[Comfort at the end of life||آسایش در پایان زندگی]]</li></ul><p>[[<b>Not a reason:</b> incontinence alone, convenience, or getting a sample from someone who can void.||<b>دلیل نیست:</b> بی‌اختیاری به‌تنهایی، راحتی کار، یا گرفتن نمونه از بیماری که می‌تواند ادرار کند.]]<sup>4</sup></p></div>
+<div class="card nav"><h2>[[Do not do||انجام ندهید]]</h2>
+<ul><li>[[Change catheters or bags on a fixed schedule||تعویض سوند یا کیسه با برنامه ثابت]]<sup>4</sup></li><li>[[Clean the meatus with antiseptic, or irrigate routinely||تمیز کردن مجرا با ضدعفونی‌کننده یا شست‌وشوی معمول مثانه]]<sup>4</sup></li><li>[[Use chlorhexidine for mouth care||استفاده از کلرهگزیدین برای مراقبت دهان]]<sup>5</sup></li><li>[[Check gastric residuals only to prevent pneumonia||اندازه‌گیری حجم باقیمانده معده فقط برای پیشگیری از پنومونی]]<sup>5</sup></li><li>[[Keep turning intervals of 4 hours or more as routine||فاصله 4 ساعت یا بیشتر برای تغییر وضعیت به‌صورت معمول]]<sup>1</sup></li></ul></div>
+<div class="card amb"><h2>[[Head of bed: two goals that conflict||سر تخت: دو هدف متضاد]]</h2>
+<p>[[Skin guidance suggests 30° or lower. Pneumonia guidance asks for 30° to 45° on a ventilator. At 30° both are met. Raise the knees slightly first, and check the sacrum.||راهنمای پوست 30° یا کمتر را پیشنهاد می‌کند. راهنمای پنومونی برای ونتیلاتور 30° تا 45° می‌خواهد. زاویه 30° هر دو را تأمین می‌کند. ابتدا زانوها را کمی بالا بیاورید و ساکروم را بررسی کنید.]]<sup>1,5</sup></p><p>[[Too unstable to turn? Use small shifts and try a full turn at least every 8 hours.||برای چرخاندن ناپایدار است؟ از جابه‌جایی‌های کوچک استفاده کنید و دست‌کم هر 8 ساعت چرخش کامل را امتحان کنید.]]<sup>1</sup></p></div>
+</section>
+<section id="view-refs" data-tab="[[How it decides &amp; references||نحوه تصمیم‌گیری و منابع]]" hidden>
+<div class="card nav"><h2>[[How the color is chosen||رنگ چگونه انتخاب می‌شود]]</h2>
+<ul><li>[[<b>Red, rapid response:</b> at least one finding marked "Rapid response".||<b>قرمز، واکنش سریع:</b> دست‌کم یک یافته با برچسب «واکنش سریع».]]</li>
+<li>[[<b>Yellow, call the physician:</b> at least one finding marked "Call physician" and none in red.||<b>زرد، تماس با پزشک:</b> دست‌کم یک یافته با برچسب «تماس با پزشک» و بدون مورد قرمز.]]</li>
+<li>[[<b>Green, continue and reassess:</b> everything needed is entered, the last box is ticked and nothing was found.||<b>سبز، ادامه و ارزیابی مجدد:</b> همه موارد لازم وارد شده، کادر آخر علامت خورده و یافته‌ای وجود ندارد.]]</li></ul>
+<p>[[A small number beside an item is its source below. Items without one follow common ICU practice.||عدد کوچک کنار هر مورد، شماره منبع آن در فهرست زیر است. موارد بدون شماره بر پایه روش رایج ICU هستند.]]</p></div>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به قضاوت شما نیاز دارد]]</h2>
+<p>[[These are not taken word for word from a guideline. This box comes out once the tool is approved.||این موارد عیناً از راهنماها گرفته نشده‌اند. پس از تأیید ابزار، این کادر حذف می‌شود.]]</p>
+<ul><li>[[Missed bundle items do not turn the color yellow. They are listed as "Still to do".||موارد انجام‌نشده رنگ را زرد نمی‌کند و به‌صورت «باقی‌مانده» فهرست می‌شود.]]</li>
+<li>[[A fall with head strike, a blood thinner or lower alertness is red. Every other fall is yellow.||سقوط با ضربه سر، مصرف ضد انعقاد یا کاهش هوشیاری قرمز است. سایر سقوط‌ها زرد است.]]</li>
+<li>[[Fever with a central line is always yellow, even when another source is likely.||تب با کاتتر مرکزی همیشه زرد است، حتی اگر منبع دیگری محتمل باشد.]]</li>
+<li>[[In the mobility check, how the published limits split into "not now" and "ask first" is this tool's choice.||در بررسی تحرک، تقسیم حدود منتشرشده به «الان نه» و «اول بپرسید» انتخاب این ابزار است.]]</li>
+<li>[[Morse cutoffs of 25 and 45 are commonly used but vary by hospital.||حدود 25 و 45 در مقیاس مورس رایج است ولی در بیمارستان‌ها متفاوت است.]]</li></ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr" lang="en"><li>NPIAP, EPUAP, PPPIA. International guideline: prevention and treatment of pressure ulcers/injuries, 4th edition. Repositioning and mobilization. 2026. internationalguideline.com</li>
+<li>AHRQ. Preventing falls in hospitals: a toolkit. Universal fall precautions.</li>
+<li>Buetti N, Marschall J, Drees M, et al. Strategies to prevent central line-associated bloodstream infections in acute-care hospitals: 2022 update (SHEA/IDSA/APIC). Infect Control Hosp Epidemiol. 2022;43(5):553–569.</li>
+<li>CDC/HICPAC. Guideline for prevention of catheter-associated urinary tract infections: summary of recommendations.</li>
+<li>Klompas M, Branson R, Cawcutt K, et al. Strategies to prevent ventilator-associated pneumonia, ventilator-associated events and nonventilator hospital-acquired pneumonia: 2022 update. Infect Control Hosp Epidemiol. 2022;43(6):687–713.</li>
+<li>University of Nebraska Medical Center. Postfall clinical assessment.</li>
+<li>Yokoe DS, Advani SD, Anderson DJ, et al. Executive summary: a compendium of strategies to prevent healthcare-associated infections: 2022 updates. Infect Control Hosp Epidemiol. 2023;44(10).</li>
+<li>Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18:658.</li>
+<li>NSW Agency for Clinical Innovation. Physical activity and mobilisation for critically ill patients: clinical practice guide.</li>
+<li>Open RN Nursing Fundamentals. Braden Scale.</li>
+<li>US Department of Veterans Affairs. Morse Fall Scale pocket card.</li></ol></div>
+</section>
+<script>
+/* Page script for the check-style tools (6 to 10). gen.mjs puts it before each tool's data. */
+var CK=(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)}, tool, vals;
+function two(n){return (n<10?"0":"")+n}
+function mins(t){var p=String(t).split(":"); return +p[0]*60+ +p[1]}
+function tk(id){return RN.on("f-"+id)}
+/* `when` is "field=value|value" or a tick id. Hidden cards never count. */
+function active(w){if(!w) return true; var p=w.split("="); return p.length>1?p[1].split("|").indexOf($("v-"+p[0]).value)>=0:tk(w)}
+function cards(fn){tool.checks.forEach(function(c,j){fn(c,"o-c"+j)}); (tool.tabs||[]).forEach(function(t){t.cards.forEach(function(c,j){fn(c,"o-"+t.k+j)})})}
+function groupOf(id){return tool.groups.filter(function(g){return g.f.some(function(f){return f[0]===id})})[0]}
+function on(id){var g=groupOf(id); return tk(id)&&(!g||active(g.when))}
+function read(){
+  var v={};
+  cards(function(c){var a=active(c.when); (c.f||[]).forEach(function(f){
+    if(f.o||f.y){v[f.id]=a?$("v-"+f.id).value:""; return}
+    var n=RN.num("v-"+f.id,f.r[0],f.r[1]); v[f.id]=a?n:NaN;
+  })});
+  if(tool.prep) tool.prep(v,on); return v;
+}
+function evaluate(){
+  var v=read(), why=[], todo=[], hit={}, l;
+  tool.groups.forEach(function(g){if(active(g.when)) g.f.forEach(function(f){if(tk(f[0])){why.push({l:f[1],t:f[2]}); hit[g.k]=1}})});
+  tool.evaluate(v,on,function(l,t,g){why.push({l:l,t:t}); if(g&&l>1) hit[g]=1},function(t){todo.push("[[enter ||وارد کردن ]]"+t)});
+  l=why.reduce(function(m,w){return Math.max(m,w.l)},0);
+  if(!tk("all")) todo.push("[[check every item and tick the last box||بررسی همه موارد و علامت زدن کادر آخر]]");
+  if(l<2) l=todo.length?0:1;
+  return {level:l,why:why,todo:todo,sub:l===1?tool.green:"",v:v,hit:hit};
+}
+function render(e){
+  Array.prototype.forEach.call(document.querySelectorAll("#rn [data-when]"),function(x){x.hidden=!active(x.getAttribute("data-when"))});
+  cards(function(c,id){if(!c.run) return; var r=c.run(e.v,on,tool); RN.out(id,r.l==="info"?"info":r.l,r.h)});
+  $("ck-do").innerHTML=tool.groups.filter(function(g){return e.hit[g.k]}).map(function(g){return "<h3>"+RN.h(g.n)+"</h3>"+RN.steps(g.d.map(function(d){return d.replace(/^@([^@]*)@/,function(m,a){return "@"+a.split(" ").map(function(x){return "f-"+x}).join(" ")+"@"})}),false)}).join("")||
+    RN.h("<ul><li>[[Keep alarms on and set to this patient's limits.||آلارم‌ها را روشن و متناسب با محدوده این بیمار نگه دارید.]]</li><li>[[Chart this check and the time of the next one.||این بررسی و زمان بررسی بعدی را ثبت کنید.]]</li><li>[[Know today's written targets.||هدف‌های مکتوب امروز را بدانید.]]</li></ul>");
+}
+/* Numbers entered on the first tab, for the call script */
+function facts(){
+  var o=[]; tool.checks.forEach(function(c){if(active(c.when)) (c.f||[]).forEach(function(f){
+    var e=$("v-"+f.id), x=e.value; if(x===""||f.q||e.classList.contains("bad")) return;
+    if(f.o){if(x!==f.o[0][0]) o.push(f.l+": "+f.o.filter(function(q){return q[0]===x})[0][1])} else o.push(f.l+": "+x);
+  })}); return o;
+}
+return {
+  now:function(){var d=new Date(); return two(d.getHours())+":"+two(d.getMinutes())},
+  since:function(a,b){return (mins(b)-mins(a)+1440)%1440},
+  plus:function(t,m){var x=(mins(t)+Math.round(m))%1440; return two(Math.floor(x/60))+":"+two(x%60)},
+  tool:function(t){tool=t;
+    RN.start({evaluate:evaluate,render:render,facts:facts,cases:t.cases.map(function(c){var o={}; Object.keys(c[1]).forEach(function(k){o["v-"+k]=c[1][k]}); c[2].forEach(function(k){o["f-"+k]=true}); return [c[0],o]})});
+    setInterval(RN.render,60000);
+  }
+};
+})();
+
+/* Tool 9: Prevention. See checks/gen.mjs for the format. */
+CK.tool({
+slug:"prevention",
+title:"[[Preventing ICU Harm||پیشگیری از آسیب در ICU]]",
+sub:"[[Skin, falls, lines, catheters, ventilator and mobility in one daily round||پوست، سقوط، کاتترها، سوند، ونتیلاتور و تحرک در یک راند روزانه]]",
+safety:"[[Remove lines and catheters, and start activity, per order or unit protocol.||خارج کردن کاتتر و سوند و شروع فعالیت طبق دستور یا پروتکل بخش است.]]",
+intro:"[[Go through this once per shift. Items you leave unticked become your to-do list. Findings that need a call set the color.||هر شیفت یک بار مرور کنید. مواردی که علامت نزنید، فهرست کار شما می‌شود. یافته‌های نیازمند تماس، رنگ را تعیین می‌کنند.]]",
+checks:[
+{k:"dev",c:"nav",h:"[[What does this patient have?||این بیمار چه دارد؟]]",ticks:[["cvc","[[Central line||کاتتر ورید مرکزی]]"],["fol","[[Urinary catheter||سوند ادراری]]"],["vent","[[Ventilator||ونتیلاتور]]"]]},
+{k:"all4",c:"grn",h:"[[Every patient, this shift||همه بیماران، این شیفت]]",ticks:[["p1","[[Skin seen from head to heel, and under every device||پوست از سر تا پاشنه و زیر همه وسایل دیده شد]]","1"],["p2","[[Turned every 2 to 3 hours, 30° to the side, heels off the bed||هر 2 تا 3 ساعت با زاویه 30° چرخانده شد، پاشنه‌ها از تخت جدا]]","1"],["p3","[[Bed low and locked, call light in reach, floor clear||تخت پایین و قفل، زنگ در دسترس، کف اتاق خالی از مانع]]","2"],["p4","[[Clot prevention given as ordered, or the reason charted||پیشگیری از لخته طبق دستور داده شد یا علت ندادن ثبت شد]]"],["p5","[[Mobility plan for today done or booked||برنامه تحرک امروز انجام یا زمان‌بندی شد]]"],["p6","[[Hand hygiene before and after every contact||بهداشت دست پیش و پس از هر تماس]]"]]},
+{k:"c1",when:"cvc",h:"[[Central line||کاتتر ورید مرکزی]]",ticks:[["c1","[[Asked today: is it still needed?||امروز پرسیده شد: هنوز لازم است؟]]","3"],["c2","[[Dressing dry, sealed and dated. Changed at 7 days, or at once if wet, loose or dirty (gauze: 2 days)||پانسمان خشک، بسته و تاریخ‌دار. تعویض در 7 روز، یا فوراً اگر خیس، شل یا آلوده است (گاز: 2 روز)]]","3"],["c3","[[Hub scrubbed before every access||اتصالات پیش از هر دسترسی ضدعفونی شد]]","3"],["c4","[[Daily chlorhexidine bath done||حمام روزانه با کلرهگزیدین انجام شد]]","3"],["c5","[[Tubing in date||ست سرم در تاریخ معتبر]]","3"]]},
+{k:"f1",when:"fol",h:"[[Urinary catheter||سوند ادراری]]",ticks:[["u1","[[There is a valid reason today (see the Lines tab), or removal has been requested||امروز دلیل معتبر دارد (برگه کاتترها)، یا درخواست خروج داده شده]]","4"],["u2","[[Bag below the bladder, off the floor, no kinks||کیسه پایین‌تر از مثانه، بدون تماس با زمین و بدون پیچ‌خوردگی]]","4"],["u3","[[Closed system not opened. Catheter secured||سیستم بسته باز نشده. سوند ثابت شده]]","4"],["u4","[[Meatus cleaned with routine bathing||مجرا هنگام شست‌وشوی روزانه تمیز شد]]","4"]]},
+{k:"v1",when:"vent",h:"[[Ventilator||ونتیلاتور]]",ticks:[["v1","[[Head of bed 30° to 45°, unless not allowed||سر تخت 30° تا 45° مگر ممنوع باشد]]","5"],["v2","[[Teeth brushed. No chlorhexidine mouthwash||مسواک زده شد. بدون دهان‌شویه کلرهگزیدین]]","5"],["v3","[[Lightest sedation that is safe. Awakening and breathing trials screened||کمترین سدیشن ایمن. غربالگری بیدار کردن و تنفس خودبه‌خودی انجام شد]]","5"],["v4","[[Circuit changed only if dirty or faulty||مدار فقط در صورت آلودگی یا خرابی تعویض شد]]","5"],["v5","[[Tube feeding on, or the reason charted||تغذیه لوله‌ای برقرار است یا علت آن ثبت شده]]","5"]]}],
+evaluate:function(v,on,add,need){
+ var t={p1:"skin check||بررسی پوست",p2:"turning and heels||تغییر وضعیت و پاشنه‌ها",p3:"fall precautions||پیشگیری از سقوط",p4:"clot prevention||پیشگیری از لخته",p5:"mobility||تحرک",p6:"hand hygiene||بهداشت دست"},
+ c={c1:"line need||نیاز به کاتتر",c2:"line dressing||پانسمان کاتتر",c3:"hub care||ضدعفونی اتصالات",c4:"chlorhexidine bath||حمام کلرهگزیدین",c5:"tubing date||تاریخ ست سرم"},
+ u={u1:"catheter reason||دلیل سوند",u2:"bag position||محل کیسه ادرار",u3:"closed system||سیستم بسته",u4:"meatal care||تمیز کردن مجرا"},
+ w={v1:"head of bed||سر تخت",v2:"mouth care||مراقبت دهان",v3:"sedation and breathing trial||سدیشن و آزمون تنفس",v4:"circuit||مدار ونتیلاتور",v5:"feeding||تغذیه"};
+ [[true,t],[on("cvc"),c],[on("fol"),u],[on("vent"),w]].forEach(function(x){if(x[0]) Object.keys(x[1]).forEach(function(k){if(!on(k)) add(1,"[[Still to do||باقی‌مانده]]: [["+x[1][k]+"]]")})});
+ if(v.brd<=12) add(1,"[[Braden "+v.brd+": high skin risk. Ask for a pressure-relief surface and a skin plan.||نمره برادن "+v.brd+": خطر بالای زخم فشاری. تشک کاهنده فشار و برنامه مراقبت پوست بخواهید.]]");
+},
+prep:function(v,on){
+ v.brd=["b1","b2","b3","b4","b5","b6"].reduce(function(a,k){return a+(v[k]===""?NaN:+v[k])},0);
+ v.mrs=["m1","m2","m3","m4","m5","m6"].reduce(function(a,k){return a+(v[k]===""?NaN:+v[k])},0);
+},
+groups:[
+{k:"skin",n:"[[Skin||پوست]]",f:[
+ ["sk1",2,"[[New open, blistered or non-blanching area||زخم باز، تاول یا قرمزی جدیدی که با فشار سفید نمی‌شود]]","1"],
+ ["sk2",2,"[[Purple or black skin, or a dusky heel||پوست بنفش یا سیاه، یا پاشنه تیره]]","1"],
+ ["sk3",3,"[[Wound with fast-spreading redness, severe pain, crackling skin or low BP||زخم با قرمزی سریعاً پیش‌رونده، درد شدید، کرپیتوس یا فشار پایین]]",""]],
+ d:["[[Take all pressure off the area. Do not massage it.||فشار را کاملاً از محل بردارید. ماساژ ندهید.]]","[[Measure, describe the stage, photograph per policy, and refer to the wound nurse.||اندازه بگیرید، مرحله را توصیف کنید، طبق مقررات عکس بگیرید و به پرستار زخم ارجاع دهید.]]","[[Move or pad the device that is pressing. Look at the other heel too.||وسیله فشاردهنده را جابه‌جا یا بالشتک‌گذاری کنید. پاشنه دیگر را هم ببینید.]]","@sk3@[[Mark the edge of the redness with the time.||لبه قرمزی را با ذکر ساعت علامت بزنید.]]"]},
+{k:"fall",n:"[[Falls||سقوط]]",f:[
+ ["fa1",3,"[[Fell and hit the head, takes a blood thinner, or is less alert||سقوط با ضربه به سر، مصرف ضد انعقاد یا کاهش هوشیاری]]","6"],
+ ["fa2",3,"[[Fell, with neck pain, a deformed limb or new weakness||سقوط با درد گردن، بدشکلی اندام یا ضعف جدید]]","6"],
+ ["fa3",2,"[[Any other fall, seen or not||هر سقوط دیگر، با شاهد یا بدون شاهد]]","6"]],
+ d:["[[Do not lift the patient yet. Check airway, breathing, alertness, neck and limbs where they lie.||هنوز بیمار را بلند نکنید. راه هوایی، تنفس، هوشیاری، گردن و اندام‌ها را در همان محل بررسی کنید.]]<sup>6</sup>","[[Full vital signs, glucose, GCS and pupils. Repeat neuro checks as ordered.||علائم حیاتی کامل، قند خون، GCS و مردمک‌ها. بررسی عصبی را طبق دستور تکرار کنید.]]<sup>6</sup>","[[Unwitnessed fall: treat as a possible head injury.||سقوط بدون شاهد: احتمال ضربه سر را در نظر بگیرید.]]","[[Find the cause, change the plan, tell the family, and file the report.||علت را پیدا کنید، برنامه را تغییر دهید، به خانواده اطلاع دهید و گزارش ثبت کنید.]]"]},
+{k:"line",n:"[[Central line||کاتتر ورید مرکزی]]",when:"cvc",f:[
+ ["li1",3,"[[Sudden breathlessness or collapse after the line was opened or removed||تنگی نفس یا کلاپس ناگهانی پس از باز شدن یا خروج کاتتر]]",""],
+ ["li2",2,"[[Fever or chills with a central line, or chills when it is flushed||تب یا لرز با کاتتر مرکزی، یا لرز هنگام شست‌وشو]]","3"],
+ ["li3",2,"[[Pus, redness, swelling, leak, or a line that will not draw||چرک، قرمزی، تورم، نشت، یا عدم خون‌گیری از کاتتر]]","3"]],
+ d:["@li1@[[Possible air embolism: clamp or cover the site, turn onto the left side with the head down, give 100% oxygen.||احتمال آمبولی هوا: مسیر را کلمپ یا محل را بپوشانید، بیمار را به پهلوی چپ با سر پایین بخوابانید، اکسیژن 100% بدهید.]]","@li2@[[Cultures per order: one from the line and one from a vein, at the same time. Ask if the line can come out.||کشت طبق دستور: یکی از کاتتر و یکی از ورید محیطی، همزمان. بپرسید آیا کاتتر خارج شود.]]","@li3@[[Do not force a flush. Stop vesicant or vasopressor drugs in that lumen only after another line is ready.||شست‌وشو را با فشار انجام ندهید. داروی تاول‌زا یا وازوپرسور آن مجرا را فقط پس از آماده شدن رگ دیگر قطع کنید.]]"]},
+{k:"uri",n:"[[Urinary catheter||سوند ادراری]]",when:"fol",f:[
+ ["ur1",2,"[[Fever, flank or bladder pain, or new confusion with a catheter||تب، درد پهلو یا مثانه، یا گیجی جدید با وجود سوند]]","4"],
+ ["ur2",2,"[[No urine, heavy blood or clots||نبود ادرار، خون زیاد یا لخته]]",""],
+ ["ur3",2,"[[No valid reason left and no removal order||دلیل معتبری باقی نمانده و دستور خروج وجود ندارد]]","4"]],
+ d:["[[Cloudy or smelly urine alone is not a reason for a culture.||ادرار کدر یا بدبو به‌تنهایی دلیل کشت نیست.]]","@ur1@[[Culture only on order, from the sampling port, never from the bag.||کشت فقط با دستور و از محل نمونه‌گیری، هرگز از کیسه.]]<sup>4</sup>","@ur2@[[Check for kinks and do a bladder scan. Irrigate only on order.||پیچ‌خوردگی را بررسی و مثانه را اسکن کنید. شست‌وشو فقط با دستور.]]","@ur3@[[Ask for removal today, or use your nurse-driven removal protocol. Plan a bladder scan after.||امروز خروج را درخواست کنید یا پروتکل خروج توسط پرستار را به کار ببرید. پس از آن اسکن مثانه برنامه‌ریزی کنید.]]"]},
+{k:"vap",n:"[[Ventilator||ونتیلاتور]]",when:"vent",f:[
+ ["va1",2,"[[New fever with thicker or more secretions, or oxygen need going up||تب جدید با ترشحات غلیظ‌تر یا بیشتر، یا افزایش نیاز به اکسیژن]]","5"],
+ ["va2",2,"[[Vomiting or feed seen in the airway||استفراغ یا دیده شدن محتوای تغذیه در راه هوایی]]",""]],
+ d:["[[Suction, raise the head of the bed, and check cuff pressure and tube position with respiratory therapy.||ساکشن کنید، سر تخت را بالا ببرید و فشار کاف و محل لوله را با تراپیست تنفسی بررسی کنید.]]","@va2@[[Stop the tube feeding until reviewed.||تغذیه لوله‌ای را تا بررسی قطع کنید.]]"]},
+{k:"clot",n:"[[Clots, gut and concern||لخته، گوارش و نگرانی]]",f:[
+ ["cl1",2,"[[One leg or arm newly swollen, warm or painful||تورم، گرمی یا درد جدید یک پا یا دست]]",""],
+ ["cl2",3,"[[Sudden breathlessness, chest pain or low oxygen||تنگی نفس، درد سینه یا افت اکسیژن ناگهانی]]",""],
+ ["cl3",2,"[[Three or more new loose stools in 24 hours||سه بار یا بیشتر مدفوع شل جدید در 24 ساعت]]","7"],
+ ["worry",3,"[[I am seriously worried, even if the numbers look fine||به‌شدت نگرانم، حتی اگر اعداد خوب به نظر برسند]]",""]],
+ d:["@cl1@[[Possible clot: take off the compression sleeve on that limb, no massage, and call.||احتمال لخته: پمپ فشاری آن اندام را بردارید، ماساژ ندهید و تماس بگیرید.]]","@cl2@[[Oxygen to the ordered target, 12-lead ECG, stay with the patient.||اکسیژن تا هدف دستور، ECG دوازده لیدی، کنار بیمار بمانید.]]","@cl3@[[Possible C. difficile: check laxatives and feeds first, use contact precautions, wash hands with soap and water, and ask about a test.||احتمال C. difficile: ابتدا ملین‌ها و تغذیه را بررسی کنید، احتیاط تماسی، شستن دست با آب و صابون، و پرسش درباره آزمایش.]]<sup>7</sup>","@worry@[[Say what you see and ask for a bedside review now.||آنچه را می‌بینید بگویید و همین حالا ارزیابی بر بالین بخواهید.]]"]}],
+asks:["[[Removal of the line or urinary catheter||خارج کردن کاتتر یا سوند]]","[[Cultures||کشت‌ها]]","[[Wound nurse and pressure-relief surface||پرستار زخم و تشک کاهنده فشار]]","[[Imaging after a fall||تصویربرداری پس از سقوط]]","[[Clot prevention order, or a reason to hold it||دستور پیشگیری از لخته یا علت ندادن آن]]","[[Physical therapy and an activity order||فیزیوتراپی و دستور فعالیت]]"],
+green:"[[No complication was found. Finish the \"Still to do\" items below during this shift.||عارضه‌ای پیدا نشد. موارد «باقی‌مانده» زیر را در همین شیفت انجام دهید.]]",
+tabs:[
+{k:"mob",t:"[[Ready to move?||آماده تحرک؟]]",cards:[
+ {c:"grn",h:"[[Mobility safety check||بررسی ایمنی تحرک]]",f:[
+  {id:"mfi",l:"FiO₂ (%)",r:[21,100]},{id:"mpe",l:"[[PEEP (cmH₂O), 0 if none||PEEP (cmH₂O)، اگر ندارد 0]]",r:[0,30]},{id:"msp",l:"SpO₂ (%)",r:[40,100]},{id:"mrr",l:"[[Respiratory rate||تعداد تنفس]]",r:[4,70]},{id:"mhr",l:"[[Heart rate||ضربان قلب]]",r:[20,250]},{id:"mma",l:"MAP (mmHg)",r:[20,180]},{id:"msb",l:"[[Systolic BP (mmHg)||فشار سیستولیک (mmHg)]]",r:[40,280]},{id:"mra",l:"RASS",o:[["","[[Choose…||انتخاب کنید…]]"],["4","+4"],["3","+3"],["2","+2"],["1","+1"],["0","0"],["-1","−1"],["-2","−2"],["-3","−3"],["-4","−4"],["-5","−5"]]}],
+  ticks:[["mx1","[[Vasopressor new or raised in the last 2 hours||وازوپرسور جدید یا افزایش‌یافته در 2 ساعت اخیر]]"],["mx2","[[Unstable spine or fracture, open chest or abdomen, active bleeding, raised ICP, or bedrest order||ستون فقرات یا شکستگی ناپایدار، قفسه سینه یا شکم باز، خونریزی فعال، ICP بالا، یا دستور استراحت مطلق]]"],["mx3","[[Femoral line or sheath, pacing wires, CRRT, ECMO or balloon pump||کاتتر یا شیت فمورال، سیم پیس، CRRT، ECMO یا بالون پمپ]]"],["mx4","[[New chest pain, new rhythm or untreated clot||درد سینه جدید، ریتم جدید یا لخته درمان‌نشده]]"]],
+  hint:"[[FiO₂, PEEP, SpO₂ and rate limits come from published ICU mobility guides. Being on a ventilator is not a reason to stay in bed.||حدود FiO₂، PEEP، SpO₂ و تعداد تنفس از راهنماهای منتشرشده تحرک ICU است. ونتیلاتور دلیل ماندن در تخت نیست.]]<sup>8,9</sup>",
+  run:function(v,on){
+   if([v.mfi,v.mpe,v.msp,v.mrr,v.mhr,v.mma,v.msb].some(isNaN)||v.mra==="") return {l:"info",h:"[[Fill in every number.||همه اعداد را وارد کنید.]]"};
+   var r=[],y=[],a=+v.mra; function R(c,t){if(c) r.push(t)} function Y(c,t){if(c) y.push(t)}
+   R(v.msp<88,"SpO₂ "+v.msp+"%"); Y(v.msp>=88&&v.msp<90,"SpO₂ "+v.msp+"%");
+   R(v.mrr>35,"[[respiratory rate||تعداد تنفس]] "+v.mrr); Y(v.mrr>30&&v.mrr<=35,"[[respiratory rate||تعداد تنفس]] "+v.mrr);
+   R(v.mhr<40||v.mhr>130,"[[heart rate||ضربان]] "+v.mhr); Y(v.mhr>=40&&v.mhr<50||v.mhr>120&&v.mhr<=130,"[[heart rate||ضربان]] "+v.mhr);
+   R(v.mma<60,"MAP "+v.mma); Y(v.mma>=60&&v.mma<65,"MAP "+v.mma); R(v.msb<90||v.msb>180,"[[systolic||سیستولیک]] "+v.msb);
+   Y(v.mfi>60,"FiO₂ "+v.mfi+"%"); Y(v.mpe>10,"PEEP "+v.mpe);
+   R(a>2,"RASS +"+a); Y(a<-2,"RASS "+a);
+   R(on("mx1"),"[[recent vasopressor change||تغییر اخیر وازوپرسور]]"); R(on("mx2"),"[[injury, bleeding, ICP or bedrest order||آسیب، خونریزی، ICP یا دستور استراحت]]"); R(on("mx4"),"[[chest pain, rhythm or clot||درد سینه، ریتم یا لخته]]"); Y(on("mx3"),"[[special lines or devices||کاتتر یا دستگاه ویژه]]");
+   if(r.length) return {l:"l3",h:"<b>[[Not now.||الان نه.]]</b> "+r.join("[[, ||، ]]")+". [[Turn and do passive range of motion only if the physician agrees. Recheck later today.||چرخاندن و حرکت غیرفعال مفاصل فقط با موافقت پزشک. امروز دوباره بررسی کنید.]]"};
+   if(y.length) return {l:"l2",h:"<b>[[Ask first.||اول بپرسید.]]</b> "+y.join("[[, ||، ]]")+". [[In-bed activity is usually the safer start. Agree the plan with the physician and therapist.||شروع با فعالیت داخل تخت معمولاً ایمن‌تر است. برنامه را با پزشک و فیزیوتراپیست هماهنگ کنید.]]"};
+   return {l:"l1",h:"<b>[[Ready to move.||آماده تحرک.]]</b> [[Step up: sit in bed, edge of bed, stand, chair, walk. Check at each step.||پله‌پله: نشستن در تخت، لبه تخت، ایستادن، صندلی، راه رفتن. در هر مرحله بررسی کنید.]]"};
+  }},
+ {c:"redc",h:"[[Stop and return to bed if||متوقف کنید و به تخت برگردانید اگر]]",b:"<ul><li>[[SpO₂ under 88%, or respiratory rate over 35||SpO₂ زیر 88% یا تعداد تنفس بالای 35]]<sup>9</sup></li><li>[[Heart rate under 40 or over 130, or a new rhythm||ضربان زیر 40 یا بالای 130، یا ریتم جدید]]<sup>9</sup></li><li>[[MAP under 60, or systolic under 90 or over 180||MAP زیر 60، یا سیستولیک زیر 90 یا بالای 180]]<sup>9</sup></li><li>[[Chest pain, dizziness, distress, exhaustion, or fighting the ventilator||درد سینه، سرگیجه، دیسترس، خستگی شدید یا ناهماهنگی با ونتیلاتور]]<sup>9</sup></li><li>[[A tube or line is pulled||کشیده شدن لوله یا کاتتر]]<sup>9</sup></li></ul><p>[[For a ventilated patient: at least three staff, one of them in charge of the airway tube.||برای بیمار تحت ونتیلاتور: دست‌کم سه نفر، یک نفر مسئول لوله راه هوایی.]]<sup>9</sup></p>"}]},
+{k:"score",t:"[[Braden & falls||برادن و سقوط]]",cards:[
+ {c:"blue",h:"[[Braden score (skin)||نمره برادن (پوست)]]",f:[
+  ["b1","Feels and reports discomfort||درک حسی",["1 · Completely limited||1 · کاملاً محدود","2 · Very limited||2 · بسیار محدود","3 · Slightly limited||3 · کمی محدود","4 · No impairment||4 · طبیعی"]],
+  ["b2","Moisture||رطوبت پوست",["1 · Constantly moist||1 · همیشه مرطوب","2 · Often moist||2 · اغلب مرطوب","3 · Occasionally moist||3 · گاهی مرطوب","4 · Rarely moist||4 · به‌ندرت مرطوب"]],
+  ["b3","Activity||فعالیت",["1 · Bedfast||1 · در تخت","2 · Chairfast||2 · روی صندلی","3 · Walks occasionally||3 · گاهی راه می‌رود","4 · Walks frequently||4 · زیاد راه می‌رود"]],
+  ["b4","Changes position||تغییر وضعیت",["1 · Completely immobile||1 · کاملاً بی‌حرکت","2 · Very limited||2 · بسیار محدود","3 · Slightly limited||3 · کمی محدود","4 · No limitation||4 · بدون محدودیت"]],
+  ["b5","Nutrition||تغذیه",["1 · Very poor||1 · بسیار ضعیف","2 · Probably inadequate||2 · احتمالاً ناکافی","3 · Adequate, or tube feeding meets needs||3 · کافی یا تغذیه لوله‌ای کامل","4 · Excellent||4 · عالی"]],
+  ["b6","Friction and shear||اصطکاک و کشش",["1 · Problem||1 · مشکل دارد","2 · Potential problem||2 · احتمال مشکل","3 · No apparent problem||3 · بدون مشکل"]]].map(function(x){return {id:x[0],l:"[["+x[1]+"]]",o:[["","[[Choose…||انتخاب کنید…]]"]].concat(x[2].map(function(t,i){return [String(i+1),"[["+t+"]]"]}))}}),
+  run:function(v){if(isNaN(v.brd)) return {l:"info",h:"[[Choose all six.||هر شش مورد را انتخاب کنید.]]"}; var b=v.brd, t=b<=9?"very high risk||خطر بسیار بالا":b<=12?"high risk||خطر بالا":b<=14?"moderate risk||خطر متوسط":b<=18?"mild risk||خطر کم":"not at risk by score||بر اساس نمره در معرض خطر نیست";
+   return {l:b<=12?"l3":b<=18?"l2":"l1",h:"<bdi dir=\"ltr\"><b class=\"big\">"+b+"</b> / 23</bdi>: [["+t+"]]. [[Low blood pressure, vasopressors and edema add risk that the score misses.||فشار پایین، وازوپرسور و ادم خطری اضافه می‌کنند که در نمره دیده نمی‌شود.]]<sup>10</sup>"}}},
+ {c:"amb",h:"[[Morse Fall Scale||مقیاس سقوط مورس]]",f:[
+  ["m1","Fell in the last 3 months||سقوط در 3 ماه اخیر",[["0","No||خیر"],["25","Yes||بله"]]],
+  ["m2","More than one diagnosis||بیش از یک تشخیص",[["0","No||خیر"],["15","Yes||بله"]]],
+  ["m3","Walking aid||وسیله کمکی راه رفتن",[["0","None, bedrest or nurse helps||ندارد، استراحت در تخت یا کمک پرستار"],["15","Crutches, cane, walker||عصا یا واکر"],["30","Holds on to furniture||گرفتن اسباب اتاق"]]],
+  ["m4","IV line||مسیر وریدی",[["0","No||خیر"],["20","Yes||بله"]]],
+  ["m5","Gait||راه رفتن",[["0","Normal, bedrest or wheelchair||طبیعی، در تخت یا ویلچر"],["10","Weak||ضعیف"],["20","Impaired||مختل"]]],
+  ["m6","Judgment||قضاوت بیمار",[["0","Knows own limits||محدودیت خود را می‌داند"],["15","Forgets or overestimates||فراموش می‌کند یا بیش از حد مطمئن است"]]]].map(function(x){return {id:x[0],l:"[["+x[1]+"]]",o:[["","[[Choose…||انتخاب کنید…]]"]].concat(x[2].map(function(t){return [t[0],"[["+t[1]+"]]"]}))}}),
+  run:function(v){if(isNaN(v.mrs)) return {l:"info",h:"[[Choose all six.||هر شش مورد را انتخاب کنید.]]"}; var m=v.mrs; return {l:m>=45?"l3":m>=25?"l2":"l1",h:"<b class=\"big\">"+m+"</b>: [["+(m>=45?"high risk||خطر بالا":m>=25?"moderate risk||خطر متوسط":"low risk||خطر کم")+"]]. [[Cutoffs differ by hospital. Act on each risk you ticked, not only the total.||حدود در بیمارستان‌ها متفاوت است. برای هر عامل خطر اقدام کنید، نه فقط جمع نمره.]]<sup>11</sup>"}}}]},
+{k:"lines",t:"[[Lines & catheters||کاتترها و سوند]]",cards:[
+ {c:"blue",h:"[[Good reasons to keep a urinary catheter||دلایل معتبر برای نگه داشتن سوند]]",b:"<ul><li>[[Hourly urine measurement in a critically ill patient, when it changes treatment||اندازه‌گیری ساعتی ادرار در بیمار بدحال، وقتی درمان را تغییر می‌دهد]]</li><li>[[Urinary retention or blockage||احتباس یا انسداد ادراری]]</li><li>[[Selected surgery||برخی جراحی‌ها]]</li><li>[[Open sacral or perineal wound with incontinence||زخم باز ساکروم یا پرینه همراه با بی‌اختیاری]]</li><li>[[Long immobilization, such as an unstable spine||بی‌حرکتی طولانی، مثل ستون فقرات ناپایدار]]</li><li>[[Comfort at the end of life||آسایش در پایان زندگی]]</li></ul><p>[[<b>Not a reason:</b> incontinence alone, convenience, or getting a sample from someone who can void.||<b>دلیل نیست:</b> بی‌اختیاری به‌تنهایی، راحتی کار، یا گرفتن نمونه از بیماری که می‌تواند ادرار کند.]]<sup>4</sup></p>"},
+ {c:"nav",h:"[[Do not do||انجام ندهید]]",b:"<ul><li>[[Change catheters or bags on a fixed schedule||تعویض سوند یا کیسه با برنامه ثابت]]<sup>4</sup></li><li>[[Clean the meatus with antiseptic, or irrigate routinely||تمیز کردن مجرا با ضدعفونی‌کننده یا شست‌وشوی معمول مثانه]]<sup>4</sup></li><li>[[Use chlorhexidine for mouth care||استفاده از کلرهگزیدین برای مراقبت دهان]]<sup>5</sup></li><li>[[Check gastric residuals only to prevent pneumonia||اندازه‌گیری حجم باقیمانده معده فقط برای پیشگیری از پنومونی]]<sup>5</sup></li><li>[[Keep turning intervals of 4 hours or more as routine||فاصله 4 ساعت یا بیشتر برای تغییر وضعیت به‌صورت معمول]]<sup>1</sup></li></ul>"},
+ {c:"amb",h:"[[Head of bed: two goals that conflict||سر تخت: دو هدف متضاد]]",b:"<p>[[Skin guidance suggests 30° or lower. Pneumonia guidance asks for 30° to 45° on a ventilator. At 30° both are met. Raise the knees slightly first, and check the sacrum.||راهنمای پوست 30° یا کمتر را پیشنهاد می‌کند. راهنمای پنومونی برای ونتیلاتور 30° تا 45° می‌خواهد. زاویه 30° هر دو را تأمین می‌کند. ابتدا زانوها را کمی بالا بیاورید و ساکروم را بررسی کنید.]]<sup>1,5</sup></p><p>[[Too unstable to turn? Use small shifts and try a full turn at least every 8 hours.||برای چرخاندن ناپایدار است؟ از جابه‌جایی‌های کوچک استفاده کنید و دست‌کم هر 8 ساعت چرخش کامل را امتحان کنید.]]<sup>1</sup></p>"}]}],
+review:["[[Missed bundle items do not turn the color yellow. They are listed as \"Still to do\".||موارد انجام‌نشده رنگ را زرد نمی‌کند و به‌صورت «باقی‌مانده» فهرست می‌شود.]]","[[A fall with head strike, a blood thinner or lower alertness is red. Every other fall is yellow.||سقوط با ضربه سر، مصرف ضد انعقاد یا کاهش هوشیاری قرمز است. سایر سقوط‌ها زرد است.]]","[[Fever with a central line is always yellow, even when another source is likely.||تب با کاتتر مرکزی همیشه زرد است، حتی اگر منبع دیگری محتمل باشد.]]","[[In the mobility check, how the published limits split into \"not now\" and \"ask first\" is this tool's choice.||در بررسی تحرک، تقسیم حدود منتشرشده به «الان نه» و «اول بپرسید» انتخاب این ابزار است.]]","[[Morse cutoffs of 25 and 45 are commonly used but vary by hospital.||حدود 25 و 45 در مقیاس مورس رایج است ولی در بیمارستان‌ها متفاوت است.]]"],
+refs:["NPIAP, EPUAP, PPPIA. International guideline: prevention and treatment of pressure ulcers/injuries, 4th edition. Repositioning and mobilization. 2026. internationalguideline.com","AHRQ. Preventing falls in hospitals: a toolkit. Universal fall precautions.","Buetti N, Marschall J, Drees M, et al. Strategies to prevent central line-associated bloodstream infections in acute-care hospitals: 2022 update (SHEA/IDSA/APIC). Infect Control Hosp Epidemiol. 2022;43(5):553–569.","CDC/HICPAC. Guideline for prevention of catheter-associated urinary tract infections: summary of recommendations.","Klompas M, Branson R, Cawcutt K, et al. Strategies to prevent ventilator-associated pneumonia, ventilator-associated events and nonventilator hospital-acquired pneumonia: 2022 update. Infect Control Hosp Epidemiol. 2022;43(6):687–713.","University of Nebraska Medical Center. Postfall clinical assessment.","Yokoe DS, Advani SD, Anderson DJ, et al. Executive summary: a compendium of strategies to prevent healthcare-associated infections: 2022 updates. Infect Control Hosp Epidemiol. 2023;44(10).","Hodgson CL, Stiller K, Needham DM, et al. Expert consensus and recommendations on safety criteria for active mobilization of mechanically ventilated critically ill adults. Crit Care. 2014;18:658.","NSW Agency for Clinical Innovation. Physical activity and mobilisation for critically ill patients: clinical practice guide.","Open RN Nursing Fundamentals. Braden Scale.","US Department of Veterans Affairs. Morse Fall Scale pocket card."],
+cases:[
+["[[Good round||راند کامل]]",{},["all","cvc","p1","p2","p3","p4","p5","p6","c1","c2","c3","c4","c5"]],
+["[[Gaps to close||موارد باقی‌مانده]]",{},["all","fol","vent","p1","p3","p4","p6","u2","u3","v1","v3","v4","v5"]],
+["[[Line infection?||عفونت کاتتر؟]]",{},["all","cvc","p1","p2","p3","p4","p5","p6","c2","c3","li2"]],
+["[[Fall||سقوط]]",{},["all","p1","p2","p4","p6","fa1"]]]
+});
+</script>
