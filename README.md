@@ -49,6 +49,35 @@ whole tool as one base64 string, and `npm run sync` decodes it into `sources/emb
 
 Then ship a new app version.
 
+## The nursing app: ICU RN POC Decision
+
+A second app for ICU nurses, in English and Farsi, that installs beside the first one (app ID
+`org.aliaraghimd.icurnpocdecision`). `nursing/` holds only what differs:
+
+| Part | Where |
+| --- | --- |
+| Name, version, languages, copyright line | `nursing/app.config.mjs` |
+| Opening screen, About page, photo | `nursing/app/` |
+| Icon and launch screen | `nursing/native/` |
+| Tools and their order | `standalone/icu-nursing-*.html`, `standalone/icu-nursing-tools.json` (built, see `standalone/icu-nursing-src/README.md`) |
+
+The menu, top bar, `android/` and `ios/` are shared: `scripts/nursing-native.mjs` copies the two projects
+into `nursing/` at build time and changes the app ID, name, version and icon. A new nursing tool appears in
+the app as soon as it is in `icu-nursing-tools.json`.
+
+```
+npm run nursing:build     # nursing/www
+npm run nursing:test      # every page offline, on a phone screen, in both languages
+npm run nursing:android   # nursing/android, ready for gradlew
+npm run nursing:ios       # nursing/ios
+```
+
+To release it, run the same two publish workflows with **app** set to `icu-rn`. Raise `VERSION_CODE` first.
+The Android file always has the same address, and never becomes the "latest" release that the first app's
+QR code opens:
+
+https://github.com/aliaraghi1965/POCDecision/releases/download/icu-rn-android/ICU-RN-POC-Decision.apk
+
 ## Commands
 
 ```
@@ -74,8 +103,10 @@ That link works for anyone only while the repository is public. On the phone: op
 download the file and open it; Android asks once to allow installs from the app you downloaded with.
 
 The APK is signed with Android's debug key, which is generated fresh on each build runner, so a new
-build may refuse to install over an older one. If that happens, uninstall the old app first. Giving
-the repository its own signing key (two repository secrets) would remove that step.
+build may refuse to install over an older one. If that happens, uninstall the old app first. The
+repository secret `ANDROID_SIGNING_KEY` removes that step: with it, both apps are signed with one lasting
+key. It holds the base64 text of a PKCS12 keystore (alias `poc`, store password `android`; the secret
+itself is what protects it). Keep a copy somewhere safe, because a lost key cannot be replaced.
 
 ### iPhone (TestFlight)
 
