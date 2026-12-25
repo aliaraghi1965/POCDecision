@@ -1,0 +1,254 @@
+<!--meta
+{"id":"sedation","order":3,"slug":"sedation-pain-delirium",
+"title":["Sedation, Pain & Delirium","آرام‌بخشی، درد و دلیریوم"],
+"sub":["RASS, CPOT, CAM-ICU, and awakening and breathing trial checks","RASS، CPOT، CAM-ICU و بررسی آزمون بیداری و تنفس خودبه‌خودی"],
+"updated":["DECEMBER 2026","دسامبر ۲۰۲۶"]}
+-->
+<section id="view-score" data-tab="[[1 · Score||۱ · امتیازدهی]]">
+<p class="intro">[[Score in this order: pain, then sedation, then delirium. Treat pain before you add a sedative.||به این ترتیب امتیاز بدهید: درد، سپس آرام‌بخشی، سپس دلیریوم. پیش از افزودن آرام‌بخش، درد را درمان کنید.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card redc"><h2><span class="step">1</span>[[Problems now||مشکلات فعلی]]</h2><div id="b-flags"></div></div>
+<div class="card nav"><h2><span class="step">2</span>[[The patient||بیمار]]</h2><div class="row">
+{{sel s-air;; [[Breathing support||حمایت تنفسی]];; vent=[[Ventilator||ونتیلاتور]];; none=[[Not ventilated||بدون ونتیلاتور]]}}
+{{sel s-para;; [[Paralytic drip running?||انفوزیون شل‌کننده عضلانی دارد؟]];; no=[[No||خیر]];; yes=[[Yes||بله]]}}
+</div>
+<div id="x-para" hidden><div class="out l2">[[<b>Paralyzed: RASS, CPOT and CAM-ICU cannot be scored.</b> A paralyzed patient can be awake, in pain and unable to show it.||<b>بیمار شل شده است: RASS، CPOT و CAM-ICU قابل امتیازدهی نیست.</b> بیمار ممکن است بیدار و دردمند باشد و نتواند نشان دهد.]]</div><div id="b-para"></div></div></div>
+<div id="x-score">
+<div class="card blue"><h2><span class="step">3</span>[[Pain||درد]]</h2><div class="row">
+{{sel p-mode;; [[Can the patient report pain?||بیمار می‌تواند شدت درد را بگوید؟]];; self=[[Yes, use 0–10||بله، مقیاس 0–10]];; cpot=[[No, use CPOT||خیر، CPOT]]}}
+</div>
+<div id="x-self" hidden><div class="row">{{num p-nrs;; [[Pain now, 0–10||درد فعلی، 0–10]]}}</div></div>
+<div id="x-cpot" hidden><div class="row">
+{{sel c-face;; [[Face||چهره]];; 0=[[0 · Relaxed||0 · آرام]];; 1=[[1 · Tense, frowning||1 · منقبض، اخم]];; 2=[[2 · Grimacing, eyes shut tight||2 · درهم‌کشیده، چشم‌ها محکم بسته]]}}
+{{sel c-body;; [[Body movements||حرکات بدن]];; 0=[[0 · None or normal position||0 · بدون حرکت یا وضعیت طبیعی]];; 1=[[1 · Protecting, touching the pain site||1 · محافظت یا لمس محل درد]];; 2=[[2 · Restless, pulling tubes, thrashing||2 · بی‌قرار، کشیدن لوله‌ها، تقلا]]}}
+{{sel c-musc;; [[Muscle tension (bend the arm)||سفتی عضله (خم کردن بازو)]];; 0=[[0 · Relaxed||0 · شل]];; 1=[[1 · Tense, resists||1 · سفت، مقاومت می‌کند]];; 2=[[2 · Very tense or rigid||2 · بسیار سفت]]}}
+{{sel c-vent;; [[Ventilator, or voice if no tube||هماهنگی با ونتیلاتور، یا صدا اگر لوله ندارد]];; 0=[[0 · Tolerates, or normal voice||0 · تحمل می‌کند، یا صدای طبیعی]];; 1=[[1 · Coughing, or sighing and moaning||1 · سرفه، یا آه و ناله]];; 2=[[2 · Fighting the ventilator, or crying out||2 · جنگ با ونتیلاتور، یا فریاد و گریه]]}}
+</div></div>
+<div class="out" id="o-pain" aria-live="polite"></div>
+<div id="b-tx"></div></div>
+<div class="card"><h2><span class="step">4</span>[[Sedation: RASS||آرام‌بخشی: RASS]]</h2><div class="row">
+<div class="fld"><label for="s-rass">[[RASS now||RASS فعلی]]</label><select id="s-rass"></select></div>
+<div class="fld"><label for="s-lo">[[Ordered goal, deepest||هدف دستور، عمیق‌ترین]]</label><select id="s-lo"></select></div>
+<div class="fld"><label for="s-hi">[[Ordered goal, lightest||هدف دستور، سبک‌ترین]]</label><select id="s-hi"></select></div>
+</div><p class="hint">[[Watch for 30 seconds. If not alert, say the name and ask for eye contact. If no response to voice, touch the shoulder, then use a stronger stimulus.<sup>1</sup>||حدود 30 ثانیه نگاه کنید. اگر هوشیار نیست، نامش را صدا بزنید و بخواهید نگاه کند. اگر به صدا پاسخ نداد، شانه را لمس کنید و سپس محرک قوی‌تر بدهید.<sup>1</sup>]]</p>
+<div class="out" id="o-rass" aria-live="polite"></div></div>
+<div class="card amb"><h2><span class="step">5</span>[[Delirium: CAM-ICU||دلیریوم: CAM-ICU]]</h2><div id="x-cam"><div class="row">
+{{sel m-1;; [[1 · New change from usual mental state, or up and down in 24 h||۱ · تغییر جدید نسبت به وضعیت ذهنی معمول، یا نوسان در 24 ساعت]];; no=[[No||خیر]];; yes=[[Yes||بله]]}}
+{{num m-2;; [[2 · Errors on 10 letters, 0–10||۲ · تعداد خطا در 10 حرف، 0–10]]}}
+{{num m-4;; [[4 · Errors on 4 questions and the command, 0–5||۴ · خطا در 4 پرسش و یک دستور، 0–5]]}}
+</div><p class="hint">[[Feature 2: say S A V E A H A A R T. The patient squeezes on every A. Count a missed A and a squeeze on another letter. Feature 3 (alertness) comes from the RASS above.<sup>4</sup>||مورد ۲: حروف S A V E A H A A R T را بگویید. بیمار باید با هر A دست شما را فشار دهد. فشار ندادن روی A و فشار دادن روی حرف دیگر، هر دو خطاست. برای بیمار فارسی‌زبان از نسخه فارسی معتبر بخش استفاده کنید. مورد ۳ (سطح هوشیاری) از RASS بالا گرفته می‌شود.<sup>4</sup>]]</p>
+<details><summary>[[Feature 4: the questions||مورد ۴: پرسش‌ها]]</summary><ul><li>[[Will a stone float on water?||آیا سنگ روی آب شناور می‌ماند؟]]</li><li>[[Are there fish in the sea?||آیا در دریا ماهی هست؟]]</li><li>[[Does one pound weigh more than two pounds?||آیا یک کیلو از دو کیلو سنگین‌تر است؟]]</li><li>[[Can you use a hammer to pound a nail?||آیا با چکش می‌توان میخ کوبید؟]]</li><li>[[Command: "Hold up this many fingers" (show two). Then "Now do the same with the other hand" (do not show).||دستور: «این تعداد انگشت را بالا بیاورید» (دو انگشت نشان دهید). سپس «حالا با دست دیگر همین کار را بکنید» (نشان ندهید).]]</li></ul></details></div>
+<div class="out" id="o-cam" aria-live="polite"></div><div id="b-known"></div></div>
+</div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button><button type="button" class="btn" data-v="trial">[[Awakening and breathing trials||آزمون بیداری و تنفس]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+
+<section id="view-trial" data-tab="[[2 · Awakening &amp; breathing||۲ · بیداری و تنفس]]" hidden>
+<p class="intro">[[For ventilated patients, every day, per order or unit protocol. Agree the timing with the respiratory therapist.<sup>5,6</sup>||برای بیماران زیر ونتیلاتور، هر روز، طبق دستور یا پروتکل بخش. زمان آن را با همکار مسئول ونتیلاتور هماهنگ کنید.<sup>5,6</sup>]]</p>
+<div class="two">
+<div class="card blue"><h2><span class="step">1</span>[[Awakening trial: safe to start?||آزمون بیداری: شروع آن ایمن است؟]]</h2><p class="hint">[[Tick anything that is true.||هر مورد درست را علامت بزنید.]]</p><div id="b-satx"></div><div class="out" id="o-sat" aria-live="polite"></div></div>
+<div class="card"><h2><span class="step">2</span>[[During the awakening trial||حین آزمون بیداری]]</h2><div class="row">{{sel a-res;; [[Result||نتیجه]];; run=[[Still running||در حال انجام]];; pass=[[Passed: follows 3 of 4 commands, or 4 h without sedation and no trouble||موفق: 3 دستور از 4 را انجام می‌دهد، یا 4 ساعت بدون آرام‌بخش و بدون مشکل]];; fail=[[Failed: one of the signs below||ناموفق: یکی از علائم زیر]]}}</div>
+<p>[[Commands: open eyes, look at me, squeeze my hand, put out your tongue.||دستورها: چشم‌ها را باز کنید، به من نگاه کنید، دستم را فشار دهید، زبانتان را بیرون بیاورید.]]</p>
+<ul><li>[[Anxiety, agitation or pain that does not settle||اضطراب، بی‌قراری یا دردی که آرام نمی‌شود]]</li><li>[[Breathing rate 35 or more for 5 minutes||تعداد تنفس 35 یا بیشتر به مدت 5 دقیقه]]</li><li>[[SpO₂ under 88% for 5 minutes||SpO₂ زیر 88% به مدت 5 دقیقه]]</li><li>[[New abnormal heart rhythm||آریتمی جدید]]</li><li>[[Two or more distress signs: heart rate over 130 or under 60, accessory muscles, belly moving in with each breath, sweating, marked breathlessness||دو یا چند علامت دیسترس: ضربان بالای 130 یا زیر 60، استفاده از عضلات فرعی، فرو رفتن شکم با هر دم، تعریق، تنگی نفس شدید]]</li></ul><div class="out" id="o-sat2" aria-live="polite"></div></div>
+<div class="card blue"><h2><span class="step">3</span>[[Breathing trial: safe to start?||آزمون تنفس: شروع آن ایمن است؟]]</h2><p class="hint">[[Tick anything that is true.||هر مورد درست را علامت بزنید.]]</p><div id="b-sbtx"></div><div class="out" id="o-sbt" aria-live="polite"></div></div>
+<div class="card"><h2><span class="step">4</span>[[During the breathing trial||حین آزمون تنفس]]</h2><div class="row">{{sel b-res;; [[Result||نتیجه]];; run=[[Still running||در حال انجام]];; pass=[[Passed: finished the ordered time without a sign below||موفق: زمان دستور داده‌شده بدون علائم زیر تمام شد]];; fail=[[Failed: one of the signs below||ناموفق: یکی از علائم زیر]]}}</div>
+<ul><li>[[Breathing rate over 35 or under 8 for 5 minutes||تعداد تنفس بالای 35 یا زیر 8 به مدت 5 دقیقه]]</li><li>[[SpO₂ under 88% for 5 minutes||SpO₂ زیر 88% به مدت 5 دقیقه]]</li><li>[[Sudden change in alertness||تغییر ناگهانی هوشیاری]]</li><li>[[New abnormal heart rhythm||آریتمی جدید]]</li><li>[[Two or more distress signs, as above||دو یا چند علامت دیسترس، مانند بالا]]</li></ul><div class="out" id="o-sbt2" aria-live="polite"></div></div>
+</div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button></div>
+</section>
+
+<!--decide:3-->
+
+<section id="view-rass" data-tab="[[RASS table||جدول RASS]]" hidden>
+<div class="card nav"><h2>[[Richmond Agitation-Sedation Scale||مقیاس بی‌قراری و آرام‌بخشی ریچموند (RASS)]]</h2><div class="tw"><table id="b-rasst"></table></div><p class="src">[[Source: Sessler 2002.<sup>1</sup>||منبع: Sessler 2002.<sup>1</sup>]]</p></div>
+</section>
+
+<section id="view-care" data-tab="[[Calm without drugs||آرام کردن بدون دارو]]" hidden>
+<div class="card amb"><h2>[[Agitated? Look for the cause first||بی‌قرار است؟ اول علت را پیدا کنید]]</h2><ul>
+<li>[[<b>Breathing:</b> low oxygen, high CO₂, tube blocked or moved, ventilator settings that do not fit.||<b>تنفس:</b> افت اکسیژن، CO₂ بالا، انسداد یا جابه‌جایی لوله، تنظیم نامناسب ونتیلاتور.]]</li>
+<li>[[<b>Circulation and sugar:</b> low blood pressure, low glucose.||<b>گردش خون و قند:</b> افت فشار، افت قند.]]</li>
+<li>[[<b>Pain and discomfort:</b> wound, position, full bladder, blocked catheter, constipation, thirst.||<b>درد و ناراحتی:</b> زخم، وضعیت بدن، مثانه پر، کاتتر مسدود، یبوست، تشنگی.]]</li>
+<li>[[<b>Withdrawal:</b> alcohol, opioids, benzodiazepines, nicotine, or a home drug that was stopped.||<b>ترک:</b> الکل، اوپیوئید، بنزودیازپین، نیکوتین یا داروی خانگی قطع‌شده.]]</li>
+<li>[[<b>Infection, fever, sleep loss, fear.</b>||<b>عفونت، تب، بی‌خوابی، ترس.</b>]]</li></ul></div>
+<div class="card grn"><h2>[[Every shift, for every patient||هر شیفت، برای هر بیمار]]</h2><ul>
+<li>[[Give glasses, hearing aids and dentures back. Offer a writing or picture board.<sup>7</sup>||عینک، سمعک و دندان مصنوعی را به بیمار بدهید. تخته نوشتن یا تصویر در اختیارش بگذارید.<sup>7</sup>]]</li>
+<li>[[Say who you are, where the patient is, and the day and time. Keep a clock in view.||خودتان، محل، روز و ساعت را به بیمار بگویید. ساعت در دید بیمار باشد.]]</li>
+<li>[[Lights and activity by day. Dark and quiet at night, with care grouped together.||روز روشن و پرتحرک؛ شب تاریک و آرام، با انجام یک‌جای مراقبت‌ها.]]</li>
+<li>[[Move early: passive movement, dangle, chair, walk, as orders and safety checks allow.<sup>3,7</sup>||تحرک زودهنگام: حرکت غیرفعال، نشستن لبه تخت، صندلی، راه رفتن، در حد دستور و بررسی ایمنی.<sup>3,7</sup>]]</li>
+<li>[[Ask each day which lines, tubes and restraints can come off.<sup>7</sup>||هر روز بپرسید کدام رگ، لوله یا مهار فیزیکی را می‌توان برداشت.<sup>7</sup>]]</li>
+<li>[[Welcome the family. Ask them what is normal for this person.||از حضور خانواده استقبال کنید. از آن‌ها بپرسید رفتار معمول بیمار چگونه است.]]</li></ul></div>
+<div class="card"><h2>[[Drug points to raise with the physician||نکته‌های دارویی برای گفتگو با پزشک]]</h2><ul>
+<li>[[When light sedation or less delirium is the priority, the 2025 guideline suggests dexmedetomidine over propofol.<sup>3</sup>||اگر آرام‌بخشی سبک یا کاهش دلیریوم اولویت دارد، راهنمای 2025 دکسمدتومیدین (dexmedetomidine) را بر پروپوفول (propofol) ترجیح می‌دهد.<sup>3</sup>]]</li>
+<li>[[The same guideline makes no recommendation for or against antipsychotics for delirium.<sup>3</sup>||همین راهنما درباره داروهای ضدروان‌پریشی برای دلیریوم توصیه‌ای له یا علیه ندارد.<sup>3</sup>]]</li>
+<li>[[Do not stop a long-running opioid or benzodiazepine suddenly. Ask for a weaning plan.||اوپیوئید یا بنزودیازپین طولانی‌مدت را ناگهانی قطع نکنید. برنامه کاهش تدریجی بخواهید.]]</li></ul></div>
+</section>
+
+<section id="view-refs" data-tab="[[References||منابع]]" hidden>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به نظر شما نیاز دارد]]</h2><ul>
+<li>[[RASS +4 shows red. RASS +2 or +3 above the ordered goal shows amber. RASS +1 above goal stays green, with steps.||RASS +4 قرمز است. RASS +2 یا +3 بالاتر از هدف، زرد است. RASS +1 بالاتر از هدف، سبز می‌ماند و گام‌ها نشان داده می‌شود.]]</li>
+<li>[[Not ventilated: RASS −3 or deeper shows red, and −2 below goal shows amber. Ventilated: −4 or −5 below goal shows amber.||بدون ونتیلاتور: RASS −3 یا عمیق‌تر قرمز، و −2 پایین‌تر از هدف زرد است. با ونتیلاتور: −4 یا −5 پایین‌تر از هدف زرد است.]]</li>
+<li>[[Pain of 4 or more out of 10, or CPOT of 3 or more, must be treated and scored again before the tool turns green.||درد 4 یا بیشتر از 10، یا CPOT برابر 3 یا بیشتر، باید درمان و دوباره امتیازدهی شود تا ابزار سبز شود.]]</li>
+<li>[[A new positive CAM-ICU shows amber. Delirium already in the plan stays green.||CAM-ICU مثبت جدید زرد است. دلیریومی که در برنامه درمان ثبت شده، سبز می‌ماند.]]</li>
+<li>[[The trial screens follow the 2008 ABC trial and the AHRQ protocol, including the low vasopressor limits. Replace them with your unit's own limits.||معیارهای آزمون‌ها از مطالعه ABC سال 2008 و پروتکل AHRQ است، از جمله حد پایین وازوپرسورها. در صورت نیاز با حدود بخش خود جایگزین کنید.]]</li>
+<li>[[The Farsi scale wording is a plain translation, not a validated Farsi version.||متن فارسی مقیاس‌ها ترجمه ساده است، نه نسخه فارسی اعتبارسنجی‌شده.]]</li></ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr">
+<li>Sessler CN, Gosnell MS, Grap MJ, et al. The Richmond Agitation-Sedation Scale. Am J Respir Crit Care Med. 2002;166(10):1338–1344.</li>
+<li>Afenigus AD, et al. Critical-Care Pain Observation Tool. Front Pain Res. 2024;5:1481085.</li>
+<li>Lewis K, Balas MC, et al. Focused update to the guidelines for pain, anxiety, agitation/sedation, delirium, immobility and sleep disruption in adult ICU patients (PADIS). Crit Care Med. 2025;53(3):e711–e727.</li>
+<li>Ely EW, Inouye SK, Bernard GR, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. JAMA. 2001;286(21):2703–2710.</li>
+<li>Girard TD, Kress JP, Fuchs BD, et al. Awakening and Breathing Controlled trial. Lancet. 2008;371(9607):126–134.</li>
+<li>AHRQ Safety Program for Mechanically Ventilated Patients. Daily SAT and SBT protocol.</li>
+<li>Mart MF, Williams Roberson S, Salas B, et al. Prevention and management of delirium in the ICU. Semin Respir Crit Care Med. 2021;42(1):112–126.</li>
+<li>Murray MJ, DeBlock H, Erstad B, et al. Guidelines for sustained neuromuscular blockade in the adult critically ill patient. Crit Care Med. 2016;44(11):2079–2103.</li>
+</ol></div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)}, on=RN.on, h=RN.h, P=function(a,b){return "[["+a+"||"+b+"]]"};
+/* RASS: value, name en, name fa, description en, fa */
+var R=[[4,"Combative","ستیزه‌جو","Violent, immediate danger to staff","خشن، خطر فوری برای کارکنان"],
+[3,"Very agitated","بسیار بی‌قرار","Pulls or removes tubes or catheters; aggressive","لوله یا کاتتر را می‌کشد؛ پرخاشگر"],
+[2,"Agitated","بی‌قرار","Frequent movements without purpose; fights the ventilator","حرکات مکرر بی‌هدف؛ با ونتیلاتور می‌جنگد"],
+[1,"Restless","ناآرام","Anxious, but movements are not aggressive","مضطرب، ولی حرکات پرخاشگرانه نیست"],
+[0,"Alert and calm","هوشیار و آرام","","" ],
+[-1,"Drowsy","خواب‌آلود","Wakes to voice, eye contact over 10 seconds","با صدا بیدار می‌شود، تماس چشمی بیش از 10 ثانیه"],
+[-2,"Light sedation","آرام‌بخشی سبک","Wakes briefly to voice, eye contact under 10 seconds","کوتاه با صدا بیدار می‌شود، تماس چشمی کمتر از 10 ثانیه"],
+[-3,"Moderate sedation","آرام‌بخشی متوسط","Moves or opens eyes to voice, no eye contact","با صدا حرکت می‌کند یا چشم باز می‌کند، بدون تماس چشمی"],
+[-4,"Deep sedation","آرام‌بخشی عمیق","No response to voice, moves to touch","به صدا پاسخ نمی‌دهد، با لمس حرکت می‌کند"],
+[-5,"Unarousable","بدون پاسخ","No response to voice or touch","به صدا و لمس پاسخ نمی‌دهد"]];
+function sg(n){return n>0?"+"+n:n<0?"−"+(-n):"0"}
+function opt(v,p){return '<option value="'+v+'" data-en="'+RN.t(p,"en")+'" data-fa="'+RN.t(p,"fa")+'">'+RN.t(p,"en")+"</option>"}
+var ch=opt("",P("Choose…","انتخاب کنید…"));
+$("s-rass").innerHTML=ch+R.map(function(r){return opt(r[0],P(sg(r[0])+" · "+r[1],sg(r[0])+" · "+r[2]))}).join("");
+["s-lo","s-hi"].forEach(function(i){$(i).innerHTML=ch+opt("none",P("No goal ordered","هدفی دستور داده نشده"))+R.slice(3).map(function(r){return opt(r[0],P(sg(r[0]),sg(r[0])))}).join("")});
+$("b-rasst").innerHTML="<tr><th>RASS</th><th>"+h(P("Name","نام"))+"</th><th>"+h(P("What you see","آنچه می‌بینید"))+"</th></tr>"+R.map(function(r){return '<tr><td><b class="ltr">'+sg(r[0])+"</b></td><td>"+h(P(r[1],r[2]))+"</td><td>"+(r[3]?h(P(r[3],r[4])):"")+"</td></tr>"}).join("");
+var FL=[
+["tube",3,P("Breathing tube pulled out, or a critical line pulled out","لوله تراشه یا یک رگ حیاتی کشیده و خارج شده")],
+["slow",3,P("Not ventilated, hard to wake, or breathing slowly","بدون ونتیلاتور، سخت بیدار می‌شود یا کند نفس می‌کشد")],
+["neuro",3,P("Sudden unexplained drop in alertness, new weakness, unequal pupils or a seizure","افت ناگهانی و بی‌دلیل هوشیاری، ضعف جدید، مردمک نابرابر یا تشنج")],
+["bare",3,P("Paralytic running and sedation has stopped","شل‌کننده در حال انفوزیون است و آرام‌بخش قطع شده")],
+["danger",3,P("Immediate danger to the patient or staff","خطر فوری برای بیمار یا کارکنان")],
+["hemo",2,P("Blood pressure or heart rate dropped after a sedative or opioid dose change","افت فشار یا ضربان پس از تغییر دوز آرام‌بخش یا اوپیوئید")],
+["wd",2,P("Possible withdrawal: tremor, sweating, fast heart rate, hallucinations","احتمال ترک: لرزش، تعریق، ضربان تند، توهم")],
+["max",2,P("Ordered steps or maximum dose used, and still in pain or not at goal","گام‌ها یا حداکثر دوز دستور استفاده شده، ولی درد دارد یا به هدف نرسیده")]];
+RN.flags("b-flags",FL);
+var PC=[P("Pain and sedation drips are running, with enough for the next hours","انفوزیون ضددرد و آرام‌بخش در جریان است و برای ساعت‌های آینده کافی است"),P("No signs of being awake: no unexplained fast heart rate, high blood pressure, sweating or tears","نشانه بیداری ندارد: ضربان تند، فشار بالا، تعریق یا اشک بی‌دلیل"),P("Train-of-four or other ordered depth check is done and within the order","Train-of-four یا بررسی دستور داده‌شده انجام شد و در محدوده دستور است"),P("Eyes lubricated and closed, skin and position checked","چشم‌ها چرب و بسته است، پوست و وضعیت بدن بررسی شد")];
+$("b-para").innerHTML=PC.map(function(c,i){return RN.row("z-"+i,0,c)}).join("");
+$("b-tx").innerHTML=RN.row("p-tx",0,P("I treated this pain within the order and will score it again at peak effect","این درد را در محدوده دستور درمان کردم و در زمان اوج اثر دوباره امتیاز می‌دهم"));
+$("b-known").innerHTML=RN.row("m-known",0,P("The physician already knows about this delirium and there is a plan","پزشک از این دلیریوم خبر دارد و برنامه درمان ثبت شده است"));
+var A=[["szr",P("Sedative is treating active seizures or alcohol withdrawal","آرام‌بخش برای تشنج فعال یا ترک الکل داده می‌شود")],["agi",P("Sedative dose is being raised for agitation","دوز آرام‌بخش به علت بی‌قراری در حال افزایش است")],["nmb",P("Paralytic running","شل‌کننده عضلانی در جریان است")],["mi",P("Heart ischemia in the last 24 hours","ایسکمی قلبی در 24 ساعت گذشته")],["icp",P("Raised intracranial pressure","فشار داخل جمجمه بالا")]];
+var B=[["ox",P("SpO₂ under 88%, or needs FiO₂ over 50% or PEEP over 8","SpO₂ زیر 88%، یا نیاز به FiO₂ بالای 50% یا PEEP بالای 8")],["eff",P("No breathing effort of their own in 5 minutes","در 5 دقیقه هیچ تلاش تنفسی خودبه‌خودی ندارد")],["ag",P("Agitated","بی‌قرار است")],["pre",P("Norepinephrine over 2 mcg/min, dopamine or dobutamine over 5 mcg/kg/min, or any vasopressin or milrinone","نوراپی‌نفرین بالای 2 mcg/min، دوپامین یا دوبوتامین بالای 5 mcg/kg/min، یا هر مقدار وازوپرسین یا میلرینون")],["mi",P("Heart ischemia in the last 24 hours","ایسکمی قلبی در 24 ساعت گذشته")],["icp",P("Raised intracranial pressure","فشار داخل جمجمه بالا")]];
+var NONE=P("<b>None of these.</b> I checked each one.","<b>هیچ‌کدام.</b> همه را بررسی کردم.");
+$("b-satx").innerHTML=A.map(function(a){return RN.row("a-"+a[0],0,a[1])}).join("")+RN.row("a-none",0,NONE);
+$("b-sbtx").innerHTML=B.map(function(a){return RN.row("b-"+a[0],0,a[1])}).join("")+RN.row("b-none",0,NONE);
+function iv(id){var v=$(id).value; return v===""||v==="none"?NaN:+v}
+function pain(){
+  var m=$("p-mode").value, r={l:0,m:m}; $("x-self").hidden=m!=="self"; $("x-cpot").hidden=m!=="cpot";
+  var n=RN.num("p-nrs",0,10);
+  if(m==="self"&&!isNaN(n)){r.v=n; r.yes=n>=4; r.t=P("Pain "+n+" out of 10","درد "+n+" از 10")}
+  if(m==="cpot"){var c=["c-face","c-body","c-musc","c-vent"].map(iv), s=c.reduce(function(a,b){return a+b},0); if(!isNaN(s)){r.v=s; r.yes=s>=3; r.t=P("CPOT "+s+" out of 8","CPOT برابر "+s+" از 8")}}
+  $("b-tx").hidden=!r.yes;
+  RN.out("o-pain",r.t?(r.yes?2:1):"info",!r.t?P("Score the pain.","درد را امتیازدهی کنید."):r.yes?r.t+P(". Significant pain. Treat it first, then score sedation and delirium.<sup>2</sup>",". درد قابل توجه. اول آن را درمان کنید، سپس آرام‌بخشی و دلیریوم را بسنجید.<sup>2</sup>"):r.t+P(". Continue comfort care and score again on schedule.",". مراقبت‌های آسایشی را ادامه دهید و طبق برنامه دوباره امتیاز بدهید."));
+  return r;
+}
+function sed(){
+  var v=iv("s-rass"), lo=iv("s-lo"), hi=iv("s-hi"), nogoal=$("s-lo").value==="none"||$("s-hi").value==="none", vent=$("s-air").value, r={v:v,lo:lo,hi:hi,l:0};
+  function set(l,t,ok){r.l=l; r.t=t; r.ok=ok}
+  if(isNaN(v)) r.t=P("Choose the RASS now.","RASS فعلی را انتخاب کنید.");
+  else if(v===4) set(3,P("RASS +4, combative: immediate danger. Get help now.","RASS +4، ستیزه‌جو: خطر فوری. همین حالا کمک بخواهید."));
+  else if(vent==="none"&&v<=-3) set(3,P("RASS "+sg(v)+" without a ventilator. The airway may not be safe.","RASS "+sg(v)+" بدون ونتیلاتور. راه هوایی ممکن است ایمن نباشد."));
+  else if(nogoal) set(2,P("No sedation goal is ordered. Ask for a target RASS.","هدف آرام‌بخشی دستور داده نشده است. RASS هدف را بپرسید."));
+  else if(isNaN(lo)||isNaN(hi)) r.t=P("Enter the ordered goal.","هدف دستور را وارد کنید.");
+  else if(lo>hi) r.t=P("The deepest goal is lighter than the lightest goal. Check the two boxes.","عمیق‌ترین هدف از سبک‌ترین هدف سبک‌تر است. دو خانه را بررسی کنید.");
+  else if(v>hi&&v>=2) set(2,P("RASS "+sg(v)+", well above the goal of "+sg(lo)+" to "+sg(hi)+".","RASS "+sg(v)+"، بسیار بالاتر از هدف "+sg(lo)+" تا "+sg(hi)+"."));
+  else if(v>hi) set(1,P("RASS "+sg(v)+" is lighter than the goal. Look for a cause and treat pain first, then adjust within the order.","RASS "+sg(v)+" سبک‌تر از هدف است. علت را پیدا و اول درد را درمان کنید، سپس در محدوده دستور تنظیم کنید."));
+  else if(v<lo&&(v<=-4||(vent==="none"&&v<=-2))) set(2,P("RASS "+sg(v)+", much deeper than the goal of "+sg(lo)+" to "+sg(hi)+".","RASS "+sg(v)+"، بسیار عمیق‌تر از هدف "+sg(lo)+" تا "+sg(hi)+"."));
+  else if(v<lo) set(1,P("RASS "+sg(v)+" is deeper than the goal. Lower the sedative within the order and check again.","RASS "+sg(v)+" عمیق‌تر از هدف است. آرام‌بخش را در محدوده دستور کم کنید و دوباره بسنجید."));
+  else set(1,P("RASS "+sg(v)+", at goal.","RASS "+sg(v)+"، در محدوده هدف."));
+  r.above=v>hi||v>=2; r.below=v<lo||(vent==="none"&&v<=-3); RN.out("o-rass",r.l||"info",r.t); return r;
+}
+/* CAM-ICU: 1 and 2, plus 3 or 4 */
+function cam(v){
+  var f1=$("m-1").value, e2=RN.num("m-2",0,10), e4=RN.num("m-4",0,5), r={l:0}, deep=v<=-4;
+  $("x-cam").hidden=deep;
+  if(deep){r.done=true; r.na=true; r.t=P("Too deep to assess at RASS "+sg(v)+". Chart \"unable to assess\" and try again at RASS −3 or lighter.","با RASS "+sg(v)+" قابل ارزیابی نیست. «غیرقابل ارزیابی» ثبت کنید و در RASS −3 یا سبک‌تر دوباره انجام دهید.")}
+  else if(isNaN(v)) r.t=P("Enter the RASS first.","ابتدا RASS را وارد کنید.");
+  else if(f1==="no"||(f1==="yes"&&e2<=2)||(f1==="yes"&&e2>2&&v===0&&e4<=1)){r.done=true; r.neg=true; r.t=P("CAM-ICU negative. Repeat each shift and with any change.","CAM-ICU منفی. هر شیفت و با هر تغییری تکرار کنید.")}
+  else if(f1==="yes"&&e2>2&&(v!==0||e4>1)){r.done=true; r.pos=true; r.t=P("CAM-ICU positive: delirium is present.","CAM-ICU مثبت: بیمار دلیریوم دارد.")}
+  else r.t=!f1?P("Answer feature 1.","به مورد ۱ پاسخ دهید."):isNaN(e2)?P("Enter the letter errors.","تعداد خطای حروف را وارد کنید."):P("RASS is 0, so enter the errors on the questions and command.","RASS صفر است، پس خطای پرسش‌ها و دستور را وارد کنید.");
+  $("b-known").hidden=!r.pos; r.known=r.pos&&on("m-known"); r.l=r.pos?(r.known?1:2):r.done?1:0;
+  RN.out("o-cam",r.l||"info",r.t); return r;
+}
+function screen(pre,list,box,okT){
+  var bad=list.filter(function(a){return on(pre+"-"+a[0])}), none=on(pre+"-none"), r={bad:bad};
+  if(bad.length&&none) RN.out(box,"info",P("You ticked a problem and also \"none\". Check again.","هم یک مشکل و هم «هیچ‌کدام» را علامت زده‌اید. دوباره بررسی کنید."));
+  else if(bad.length){r.no=true; RN.out(box,2,P("<b>Do not start now.</b> Tell the team on rounds and screen again tomorrow, or sooner if this resolves.","<b>فعلاً شروع نکنید.</b> در ویزیت به تیم بگویید و فردا، یا اگر مشکل زودتر برطرف شد همان زمان، دوباره بررسی کنید."))}
+  else if(none){r.ok=true; RN.out(box,1,okT)} else RN.out(box,"info",P("Check every line, then tick one or more.","همه موارد را بررسی و سپس علامت بزنید."));
+  return r;
+}
+function evaluate(){
+  var para=$("s-para").value==="yes", air=$("s-air").value, why=RN.ticked(FL).map(function(x){return{l:x.l,t:x.t+"."}}), todo=[];
+  $("x-para").hidden=!para; $("x-score").hidden=para;
+  var p=pain(), s=sed(), c=cam(s.v);
+  var sa=screen("a",A,"o-sat",P("<b>Passes the safety check.</b> Per protocol, stop the sedative. Keep an opioid only if it is needed for pain. Stay close.","<b>از نظر ایمنی قابل انجام است.</b> طبق پروتکل آرام‌بخش را قطع کنید. اوپیوئید را فقط اگر برای درد لازم است ادامه دهید. نزدیک بیمار بمانید.")),
+      sb=screen("b",B,"o-sbt",P("<b>Passes the safety check.</b> The breathing trial can start per order or protocol, with the respiratory therapist.","<b>از نظر ایمنی قابل انجام است.</b> آزمون تنفس می‌تواند طبق دستور یا پروتکل، همراه مسئول ونتیلاتور، شروع شود."));
+  var ar=$("a-res").value, br=$("b-res").value, W=P("Watch for the signs below without leaving the bedside.","بدون ترک بالین، مراقب علائم زیر باشید.");
+  RN.out("o-sat2",ar==="fail"?2:ar==="pass"?1:"info",ar==="fail"?P("<b>Restart the sedative at half the previous dose</b> per protocol, adjust to the goal, and tell the physician.<sup>5,6</sup>","<b>آرام‌بخش را طبق پروتکل با نصف دوز قبلی شروع کنید،</b> تا رسیدن به هدف تنظیم کنید و به پزشک خبر دهید.<sup>5,6</sup>"):ar==="pass"?P("Now do the breathing trial safety check.","حالا بررسی ایمنی آزمون تنفس را انجام دهید."):W);
+  RN.out("o-sbt2",br==="fail"?2:br==="pass"?1:"info",br==="fail"?P("<b>Go back to the previous ventilator settings now</b> and tell the physician.","<b>همین حالا به تنظیمات قبلی ونتیلاتور برگردید</b> و به پزشک خبر دهید."):br==="pass"?P("Tell the physician now so extubation can be decided. Do not extubate without an order.","همین حالا به پزشک خبر دهید تا درباره خارج کردن لوله تصمیم بگیرد. بدون دستور لوله را خارج نکنید."):W);
+  if(ar==="fail") why.push({l:2,t:P("Awakening trial failed.","آزمون بیداری ناموفق بود.")});
+  if(br==="fail") why.push({l:2,t:P("Breathing trial failed.","آزمون تنفس ناموفق بود.")});
+  if(br==="pass") why.push({l:2,t:P("Breathing trial passed: ready for an extubation decision.","آزمون تنفس موفق بود: آماده تصمیم‌گیری برای خارج کردن لوله.")});
+  if(!air) todo.push(P("choose the breathing support","حمایت تنفسی را انتخاب کنید"));
+  if(!$("s-para").value) todo.push(P("say whether a paralytic is running","مشخص کنید شل‌کننده در جریان است یا نه"));
+  if(para){
+    if(air==="none") why.push({l:3,t:P("Paralytic running without a ventilator.","شل‌کننده بدون ونتیلاتور در جریان است.")});
+    if(!PC.every(function(x,i){return on("z-"+i)})) todo.push(P("complete the checks for a paralyzed patient","بررسی‌های بیمار شل‌شده را کامل کنید")); else why.push({l:1,t:P("Paralyzed, with all comfort and safety checks done.","بیمار شل شده و همه بررسی‌های آسایش و ایمنی انجام شده است.")});
+  } else {
+    if(!p.t) todo.push(P("score the pain","درد را امتیازدهی کنید")); else {why.push({l:1,t:p.t+"."}); if(p.yes&&!on("p-tx")) todo.push(P("treat the pain within the order, then tick the box. If nothing is ordered, call","درد را در محدوده دستور درمان و سپس خانه را علامت بزنید. اگر دستوری ندارید، تماس بگیرید"))}
+    if(s.l) why.push({l:s.l,t:s.t}); else todo.push(s.t.replace(/\.(\|\||\]\])/g,"$1"));
+    if(c.done) why.push({l:c.l,t:c.known?P("Delirium present, already in the plan.","دلیریوم وجود دارد و در برنامه درمان ثبت شده است."):c.t}); else todo.push(P("finish the CAM-ICU","CAM-ICU را کامل کنید"));
+  }
+  var level=why.reduce(function(x,w){return w.l>1?Math.max(x,w.l):x},0); if(!level&&!todo.length) level=1;
+  return {level:level,why:why,todo:todo,p:p,s:s,c:c,para:para,sa:sa,sb:sb,ar:ar,br:br};
+}
+var ST=[
+"@f-tube@"+P("Open the airway, give 100% oxygen, bag if not breathing well, and press on any bleeding line site. Someone else calls.","راه هوایی را باز کنید، اکسیژن 100% بدهید، اگر تنفس کافی نیست با آمبوبگ تهویه کنید و روی محل خونریزی رگ فشار دهید. همکار دیگری تماس بگیرد."),
+"@f-slow@"+P("Stop the opioid or sedative, stimulate, open the airway and support breathing. Have naloxone ready and give it per order or protocol.","اوپیوئید یا آرام‌بخش را قطع کنید، بیمار را تحریک کنید، راه هوایی را باز و تنفس را حمایت کنید. نالوکسان (naloxone) را آماده و طبق دستور یا پروتکل بدهید."),
+"@f-neuro@"+P("Check glucose, pupils, limb movement and breathing now. Note the last time the patient was normal. Do not assume it is the sedative.","قند، مردمک‌ها، حرکت اندام‌ها و تنفس را همین حالا بررسی کنید. آخرین زمان طبیعی بودن بیمار را بنویسید. تصور نکنید علت، آرام‌بخش است."),
+"@f-bare@"+P("Restart sedation and pain medicine now, on a working line, under the existing order. Speak calmly to the patient; they may be awake.","آرام‌بخش و ضددرد را همین حالا از رگ سالم و طبق دستور موجود دوباره شروع کنید. با بیمار آرام صحبت کنید؛ ممکن است بیدار باشد."),
+"@f-danger@"+P("Keep yourself safe, call for more staff, protect the airway and lines, and check oxygen and glucose.","ایمنی خود را حفظ کنید، نیروی کمکی بخواهید، از راه هوایی و رگ‌ها محافظت کنید و اکسیژن و قند را بررسی کنید."),
+"@f-hemo@"+P("Stop or lower the drug per protocol, recheck the pressure, and look for bleeding or another cause.","دارو را طبق پروتکل قطع یا کم کنید، فشار را دوباره بگیرید و خونریزی یا علت دیگر را بررسی کنید."),
+"@f-wd@"+P("Ask the family about alcohol and home drugs. Start your unit's withdrawal score.","از خانواده درباره مصرف الکل و داروهای خانگی بپرسید. مقیاس ترک بخش را شروع کنید."),
+"@f-max@"+P("Have the doses given in the last hours ready before you call.","پیش از تماس، دوزهای داده‌شده در ساعت‌های اخیر را آماده کنید.")];
+function render(e){
+  var L=ST.slice(), s=e.s;
+  if(e.para) L.push(P("Never stop or run out of sedation or pain medicine while a paralytic is running.<sup>8</sup>","تا شل‌کننده در جریان است، هرگز نگذارید آرام‌بخش یا ضددرد قطع یا تمام شود.<sup>8</sup>"),P("Explain everything you do, as if the patient can hear.","هر کاری می‌کنید برای بیمار توضیح دهید، گویی می‌شنود."));
+  else {
+    if(s.v===4&&!on("f-danger")) L.push(ST[4].slice(10));
+    if(s.v<=-3&&$("s-air").value==="none"&&!on("f-slow")) L.push(ST[1].slice(8));
+    if(e.p.yes) L.push(P("Give the ordered pain medicine and score again at its peak effect. Reposition and check for a cause.","ضددرد دستور داده‌شده را بدهید و در زمان اوج اثر دوباره امتیاز بدهید. وضعیت بیمار را تغییر دهید و علت را بررسی کنید."));
+    if(s.above&&s.v<4) L.push(P("Look for a cause first: oxygen, tube, blood pressure, glucose, pain, bladder, withdrawal. Then titrate within the order.","اول دنبال علت بگردید: اکسیژن، لوله، فشار، قند، درد، مثانه، ترک دارو. سپس در محدوده دستور تنظیم کنید."));
+    if(s.below) L.push(P("Lower or hold the sedative within the order. If the patient does not wake as expected, check pupils and movement and call.","آرام‌بخش را در محدوده دستور کم یا متوقف کنید. اگر بیمار طبق انتظار بیدار نشد، مردمک‌ها و حرکت را بررسی و تماس بگیرید."));
+    if(e.c.pos) L.push(P("Look for causes of delirium: infection, low oxygen, drugs, withdrawal, retention, constipation, sleep loss. See <a href=\"#view-care\" data-v=\"care\">Calm without drugs</a>.","دنبال علت دلیریوم باشید: عفونت، افت اکسیژن، داروها، ترک، احتباس ادرار، یبوست، بی‌خوابی. بخش <a href=\"#view-care\" data-v=\"care\">آرام کردن بدون دارو</a> را ببینید."));
+  }
+  if(e.ar==="fail") L.push(P("Restart the sedative at half the previous dose per protocol.","آرام‌بخش را طبق پروتکل با نصف دوز قبلی شروع کنید."));
+  if(e.br==="fail") L.push(P("Return to the previous ventilator settings now.","همین حالا به تنظیمات قبلی ونتیلاتور برگردید."));
+  if(e.br==="pass") L.push(P("Keep the patient on the ordered support, suction ready, and prepare for the decision.","بیمار را روی حمایت دستور داده‌شده نگه دارید، ساکشن را آماده کنید و برای تصمیم آماده باشید."));
+  L.push(P("Chart the scores, the goal, what you did and the response. Score again after every change.","امتیازها، هدف، اقدام و پاسخ بیمار را ثبت کنید. پس از هر تغییر دوباره امتیاز بدهید."));
+  $("b-now").innerHTML=RN.steps(L);
+}
+function facts(e){var L=[],s=e.s;
+  if(e.para) L.push(P("Paralytic drip running","انفوزیون شل‌کننده در جریان است")); else {
+    if(!isNaN(s.v)) L.push(P("RASS "+sg(s.v)+(isNaN(s.lo)||isNaN(s.hi)?"":", ordered goal "+sg(s.lo)+" to "+sg(s.hi)),"RASS "+sg(s.v)+(isNaN(s.lo)||isNaN(s.hi)?"":"، هدف دستور "+sg(s.lo)+" تا "+sg(s.hi))));
+    if(e.p.t) L.push(e.p.t); if(e.c.pos) L.push(P("CAM-ICU positive","CAM-ICU مثبت")); if(e.c.neg) L.push(P("CAM-ICU negative","CAM-ICU منفی")); if(e.c.na) L.push(P("CAM-ICU cannot be assessed","CAM-ICU قابل ارزیابی نیست"))}
+  if($("s-air").value) L.push($("s-air").value==="vent"?P("On a ventilator","زیر ونتیلاتور"):P("Not ventilated","بدون ونتیلاتور")); return L}
+var V={"s-air":"vent","s-para":"no"}; function C(o){for(var k in V) if(!(k in o)) o[k]=V[k]; return o}
+RN.start({evaluate:evaluate,render:render,facts:facts,cases:[
+[P("At goal, no delirium","در محدوده هدف، بدون دلیریوم"),C({"p-mode":"cpot","c-face":"0","c-body":"0","c-musc":"1","c-vent":"0","s-rass":"-1","s-lo":"-2","s-hi":"0","m-1":"no"})],
+[P("New delirium","دلیریوم جدید"),C({"s-air":"none","p-mode":"self","p-nrs":2,"s-rass":"1","s-lo":"-1","s-hi":"1","m-1":"yes","m-2":5})],
+[P("Sleepy after an opioid","خواب‌آلود پس از اوپیوئید"),C({"s-air":"none","s-rass":"-3","s-lo":"-1","s-hi":"0","f-slow":true})],
+[P("Paralyzed and proned","شل‌شده و در وضعیت پرون"),C({"s-para":"yes","z-0":true,"z-1":true,"z-2":true,"z-3":true})]
+]});
+})();
+</script>

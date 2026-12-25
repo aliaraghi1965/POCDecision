@@ -11,15 +11,34 @@ const attr = s => s.replace(/&(?![a-z#]+;)/g, '&amp;').replace(/"/g, '&quot;');
 const P = '\\[\\[((?:(?!\\]\\]).)*?)\\|\\|((?:(?!\\]\\]).)*?)\\]\\]';
 function expand(html, f) {
   html = html
-    .replace(new RegExp(`<option([^>]*)>${P}</option>`, 'g'), (m, a, en, fa) => `<option${a} data-en="${attr(en)}" data-fa="${attr(fa)}">${en}</option>`)
+    .replace(new RegExp(`<option([^>]*)>${P}</option>`, 'g'), (m, a, en, fa) => `<option${a} data-en="${attr(en)}" data-fa="${attr(RN.t(`[[${en}||${fa}]]`, 'fa'))}">${en}</option>`)
     .replace(new RegExp(`placeholder="${P}"`, 'g'), (m, en, fa) => `placeholder="${attr(en)}" data-en="${attr(en)}" data-fa="${attr(fa)}"`);
   html = RN.h(html);
   if (/\[\[|\|\|/.test(html)) throw new Error(`${f}: a [[English||Farsi]] pair is not closed near "${html.slice(html.search(/\[\[|\|\|/), html.search(/\[\[|\|\|/) + 80)}"`);
   return html;
 }
+// Shorthand: {{num id;; label}} is a number field with an optional result line; <!--decide:3--> is the standard decision tab.
+const macros = s => s
+  .replace(/\{\{num ([\w-]+);;\s*([\s\S]*?)\}\}/g, '<div class="fld"><label for="$1">$2</label><input id="$1" type="text" inputmode="decimal" dir="ltr"></div>')
+  .replace(/\{\{neg ([\w-]+);;\s*([\s\S]*?)\}\}/g, '<div class="fld"><label for="$1">$2</label><input id="$1" type="text" dir="ltr" autocomplete="off"></div>')
+  .replace(/\{\{sel ([\w-]+);;\s*([\s\S]*?)\}\}/g, (m, id, rest) => { // {{sel id;; label;; value=[[text||متن]];; ...}}, starts with an empty "Choose"
+    const [label, ...o] = rest.split(';;').map(x => x.trim());
+    return `<div class="fld"><label for="${id}">${label}</label><select id="${id}"><option value="">[[Choose…||انتخاب کنید…]]</option>${o.map(x => `<option value="${x.slice(0, x.indexOf('='))}">${x.slice(x.indexOf('=') + 1)}</option>`).join('')}</select></div>`;
+  })
+  .replace(/<!--decide:(\d)-->/, (m, n) => `<section id="view-decide" data-tab="[[${n} · Decision &amp; call||${'۰۱۲۳۴۵۶۷۸۹'[n]} · تصمیم و تماس]]" hidden>
+<div data-verdict></div>
+<div class="two">
+<div class="card nav"><h2>[[Why||دلیل]]</h2><div data-why></div></div>
+<div class="card"><h2>[[Do now||همین حالا انجام دهید]]</h2><div id="b-now"></div><p class="hint">[[Matched to your findings. Do only what your scope, orders and unit protocols allow.||متناسب با یافته‌های شما. فقط کارهایی را انجام دهید که اختیارات حرفه‌ای، دستور پزشک و پروتکل بخش اجازه می‌دهد.]]</p></div>
+</div>
+<div class="card blue"><h2>[[If you call: a short script||اگر تماس می‌گیرید: متن کوتاه]]</h2>
+<div class="btns"><button type="button" class="btn" data-say>[[Show the script in the other language||نمایش متن به زبان دیگر]]</button></div>
+<pre class="sbar" id="b-text" data-call></pre>
+<div class="btns"><button type="button" class="btn solid" data-copy="b-text">[[Copy text||کپی متن]]</button><span role="status" class="hint"></span></div></div>
+</section>`);
 const list = [];
 for (const f of fs.readdirSync(path.join(here, 'tools')).filter(f => f.endsWith('.html')).sort()) {
-  const src = read('tools/' + f), m = /^<!--meta\s*([\s\S]*?)-->/.exec(src), meta = JSON.parse(m[1]);
+  const src = macros(read('tools/' + f)), m = /^<!--meta\s*([\s\S]*?)-->/.exec(src), meta = JSON.parse(m[1]);
   const cut = src.lastIndexOf('<script>'), body = src.slice(m[0].length, cut), script = src.slice(cut);
   const pair = a => `[[${a[0]}||${a[1]}]]`;
   const tabs = [...body.matchAll(/<section id="view-([\w-]+)" data-tab="([^"]*)"/g)];

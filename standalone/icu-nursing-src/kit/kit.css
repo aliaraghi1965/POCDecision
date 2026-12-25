@@ -67,7 +67,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 #rn td,#rn th{border-bottom:1px solid var(--line);text-align:start;padding:7px;vertical-align:top}
 #rn th{background:var(--grey-l)}
 #rn .hint{font-size:.88rem;color:var(--mute);margin:2px 0 8px}
-#rn sup{font-size:.7em;color:var(--mute)}
+#rn sup{font-size:.7em;color:var(--mute);direction:ltr;unicode-bidi:isolate}
 #rn summary{cursor:pointer;font-weight:600;color:var(--teal);padding:8px 0}
 #rn .refs{padding-inline-start:26px;font-size:.88rem}
 #rn .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 16px 40px;color:var(--mute);font-size:.84rem}
