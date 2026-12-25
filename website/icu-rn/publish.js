@@ -1,8 +1,8 @@
 // Paste-run in two browser tabs' consoles (or through a browser tool), after build + push.
-// 1. On this repo's GitHub page:  window.name = JSON.stringify(await load())
+// 1. On this repo's GitHub page:  window.name = JSON.stringify(await load('<commit sha>'))   (a branch name can serve old files)
 // 2. Same tab, at aliaraghimd.org/wp-admin/ while signed in:  await publish(JSON.parse(window.name))
 // Creates or updates one child page per finished tool, then the hub. Existing feedback form blocks are kept.
-async function load(branch = 'claude/project-thread-j5h5ku') {
+async function load(branch) {
   const get = async f => { const r = await fetch(`/aliaraghi1965/POCDecision/raw/${branch}/website/icu-rn/dist/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); };
   const pages = JSON.parse(await get('pages.json'));
   for (const p of pages) p.html = await get(p.slug + '.html');
