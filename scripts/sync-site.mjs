@@ -2,11 +2,11 @@
 // Pulls the published POC Decision pages from aliaraghimd.org into sources/site/.
 // Needs network access to the site. Run it whenever a tool changes on the website,
 // review the diff, then `npm run build`. The build itself never touches the network.
-import { mkdir, writeFile, rm } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
-import { SITE, SITE_PAGES, EMBED_PAGES } from './tools.config.mjs';
+import { SITE, SITE_PAGES, EMBED_PAGES, STANDALONE, TOOLS } from './tools.config.mjs';
 
 const OUT = path.resolve('sources/site');
 const EMBED_OUT = path.resolve('sources/embedded');
@@ -118,6 +118,30 @@ for (const page of EMBED_PAGES) {
   if (imgs.length) console.log(`         ${String(imgs.length).padStart(2)} images  ${(imgBytes / 1024 / 1024).toFixed(1)} MB  -> sources/embedded/${page.id}-img/`);
   manifest.embedded[page.id] = { url, bytes: tool.length, images: imgs.length, sha256: createHash('sha256').update(tool).digest('hex') };
   console.log(`decoded ${page.id.padEnd(16)} ${(tool.length / 1024).toFixed(0)} KB  ${url}`);
+}
+
+// ---------- tools written in this repository ----------
+// The app bundles standalone/<file>, and the website carries a pasted copy. Compare the two, so an
+// edit made only on the website is noticed. A differing website copy is saved next to the decoded
+// tools as <id>.site.html for review; the app keeps using the repository file.
+manifest.standalone = {};
+for (const sa of STANDALONE) {
+  const url = `https://${TOOLS.find(t => t.id === sa.id).links[0]}/`.replace('https://aliaraghimd.org', SITE);
+  const review = path.join(EMBED_OUT, `${sa.id}.site.html`);
+  await rm(review, { force: true });
+  let status;
+  try {
+    const m = (await get(url)).match(/srcdoc\s*=\s*\w+\(\s*["']([A-Za-z0-9+/=]{1000,})["']\s*\)/);
+    if (!m) status = 'no embedded tool found on the page';
+    else {
+      const live = Buffer.from(m[1], 'base64').toString('utf8');
+      const same = live.replace(/\r\n/g, '\n').trim() === (await readFile(path.resolve(sa.file), 'utf8')).replace(/\r\n/g, '\n').trim();
+      status = same ? 'same as website' : 'differs from website';
+      if (!same) await writeFile(review, live);
+    }
+  } catch (e) { status = `could not check: ${e.message}`; }
+  manifest.standalone[sa.id] = { url, status };
+  console.log(`checked ${sa.id.padEnd(28)} ${status}`);
 }
 
 await writeFile(path.join(OUT, 'manifest.json'), JSON.stringify(manifest, null, 2));
