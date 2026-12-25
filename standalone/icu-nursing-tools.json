@@ -24,5 +24,18 @@
       "en": "Dose and rate calculator, titrating within the order, compatibility and IV leaks",
       "fa": "محاسبه دوز و سرعت، تنظیم در محدوده دستور، سازگاری داروها و نشت از رگ"
     }
+  },
+  {
+    "id": "sedation",
+    "order": 3,
+    "file": "icu-nursing-sedation-pain-delirium.html",
+    "title": {
+      "en": "Sedation, Pain & Delirium",
+      "fa": "آرام‌بخشی، درد و دلیریوم"
+    },
+    "subtitle": {
+      "en": "RASS, CPOT, CAM-ICU, and awakening and breathing trial checks",
+      "fa": "RASS، CPOT، CAM-ICU و بررسی آزمون بیداری و تنفس خودبه‌خودی"
+    }
   }
 ]

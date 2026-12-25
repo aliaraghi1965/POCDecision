@@ -6,7 +6,7 @@ var RN=(function(){
 var root=document.getElementById("rn"), KEY="icurn-lang", lang="en", cfg=null, last=null;
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var LAT=/[<>≤≥±~+−]?[ ]?[A-Za-z0-9₀-₉](?:[A-Za-z0-9₀-₉%°\/.:+\-–×·₂ ]*[A-Za-z0-9₀-₉%+])?/g;
+var LAT=/[<>≤≥±~+−]?[ ]?[A-Za-z0-9₀-₉](?:[A-Za-z0-9₀-₉%°\/.:+\-−–×·₂ ]*[A-Za-z0-9₀-₉%+])?/g;
 function ltr(x){var lead=/^ /.test(x)?" ":""; return lead+'<bdi dir="ltr">'+x.replace(/^ /,"")+"</bdi>"}
 function iso(html){return html.replace(/(<[^>]*>|&[a-z#0-9]+;)|([^<&]+)/g,function(m,tag,text){return tag?({"&lt;":"&lt;","&gt;":"&gt;"}[tag]||tag):text.replace(LAT,ltr)})}
 var PAIR=/\[\[([\s\S]*?)\|\|([\s\S]*?)\]\]/g;
