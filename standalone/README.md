@@ -8,6 +8,7 @@ pasted into a WordPress Custom HTML block (or served as-is) and works offline.
 | --- | --- |
 | `polysubstance-intoxication-icu.html` | Polysubstance Intoxication & Withdrawal in the ICU |
 | `cardiometabolic-syndrome.html` | Cardiometabolic Syndrome (hypertension, dyslipidemia, diabetes, obesity) |
+| `icu-nursing-deterioration-escalation.html` | ICU nursing sample: NEWS2, red flags, escalation and SBAR (`#nde`). Draft for review: not on the website or in the app |
 
 Everything is namespaced under one id per page (`#psu`, `#cms`) so the site theme is not affected.
 

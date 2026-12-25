@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICU Nursing: Deterioration &amp; Escalation</title>
+<meta name="description" content="POC Decision for ICU nurses: NEWS2 early warning score, red flags by body system, when to call the provider or rapid response, bedside actions while you wait, and an SBAR call builder.">
+<style>
+body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#nde{--navy:#1d2b42;--navy2:#2b3d5c;--teal:#0d7a84;--teal-l:#e3f3f4;--bg:#f3f5f8;--line:#dde3ec;--ink:#1c2533;--mute:#5b6779;--blue:#2f6fd1;--blue-l:#eaf1fd;--green:#1d7a45;--green-l:#e8f6ee;--red:#b92b2b;--red-l:#fdeded;--amber:#b87d00;--amber-d:#7a5200;--amber-l:#fff5dc;--grey-l:#eef1f5;--r:10px;max-width:1240px;margin:0 auto;padding:16px 0 0;background:var(--bg);color:var(--ink);font-family:inherit;font-size:16px;line-height:1.5}
+#nde,#nde *{box-sizing:border-box}
+#nde h1,#nde h2{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:normal;text-transform:none}
+#nde h3{font-size:1rem;font-weight:700;color:var(--navy2);margin:14px 0 6px}
+#nde p{margin:0 0 8px}
+#nde a{color:var(--teal)}
+#nde ul,#nde ol{padding-left:20px;margin:4px 0 8px}#nde li{margin:4px 0}
+#nde [hidden]{display:none!important}
+#nde .kicker{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0 16px 10px}
+#nde .safety{background:#FFF8E8;border-left:5px solid #D69A2D;padding:14px 16px;border-radius:8px;margin:0 16px 18px;font-size:14px;line-height:1.6;color:#5B4A20}
+#nde .top{background:var(--navy);color:#fff;padding:18px 20px 14px;border-radius:12px 12px 0 0;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+#nde .top h1{font-size:1.55rem;color:#fff}
+#nde .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+#nde .badge{background:#e8b300;color:#1d2b42;font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:20px}
+#nde .stick{position:sticky;top:0;z-index:20;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#nde .tabs{display:flex;overflow-x:auto;background:var(--navy2);-webkit-overflow-scrolling:touch}
+#nde .tabs a{color:#cfd8e6;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.93rem}
+#nde .tabs a:hover{color:#fff}
+#nde .tabs a.on{color:#fff;border-bottom-color:#e8b300}
+#nde .strip{display:flex;gap:10px;align-items:center;justify-content:space-between;width:100%;border:0;font:inherit;text-align:left;cursor:pointer;padding:9px 16px;color:#fff;background:#5b6779}
+#nde .strip b{font-size:1rem}#nde .strip span{font-size:.86rem;white-space:nowrap}
+#nde .strip.l1{background:var(--green)}#nde .strip.l2{background:#ffd257;color:#3d2b00}#nde .strip.l3{background:var(--red)}
+#nde .main{padding:18px 16px 40px}
+#nde .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+#nde .card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--r);padding:16px 16px 12px;margin-bottom:14px;scroll-margin-top:110px}
+#nde .card h2{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#nde .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem/1 sans-serif;flex:none}
+#nde .blue{border-left-color:var(--blue)}#nde .blue .step{background:var(--blue)}
+#nde .redc{border-left-color:var(--red)}#nde .redc .step{background:var(--red)}
+#nde .amb{border-left-color:var(--amber)}#nde .amb .step{background:var(--amber)}
+#nde .grn{border-left-color:var(--green)}#nde .grn .step{background:var(--green)}
+#nde .nav{border-left-color:var(--navy2)}#nde .nav .step{background:var(--navy2)}
+#nde .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:start}
+@media(max-width:820px){#nde .two{grid-template-columns:minmax(0,1fr)}}
+#nde .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px 12px}
+#nde .fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#nde .fld label{font-size:.86rem;color:var(--mute);font-weight:600}
+#nde input:not([type=checkbox]),#nde select,#nde textarea{font:inherit;font-size:16px;padding:9px 10px;border:1px solid #aab5c5;border-radius:7px;background:#fff;width:100%;color:var(--ink);min-height:44px}
+#nde input:focus-visible,#nde select:focus-visible,#nde textarea:focus-visible,#nde button:focus-visible,#nde a:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+#nde input.bad{border-color:var(--red);background:var(--red-l)}
+#nde .pt{font-size:.8rem;font-weight:700;color:var(--mute);min-height:1.2em}
+#nde .pt.p1{color:var(--amber-d)}#nde .pt.p2{color:#9a4a00}#nde .pt.p3{color:var(--red)}
+#nde .chk{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;border-radius:7px;cursor:pointer;font-size:.95rem;min-height:44px}
+#nde .chk:hover{background:var(--grey-l)}
+#nde .chk input{margin:2px 0 0;accent-color:var(--teal);width:20px;height:20px;flex:none}
+#nde .chk:has(input:checked){background:var(--blue-l)}
+#nde .tag{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap}
+#nde .t2{background:#ffe9ad;color:#5c3f00}#nde .t3{background:#f9d3d3;color:#8d1c1c}
+#nde .out{border-left:5px solid var(--line);background:var(--grey-l);border-radius:8px;padding:10px 12px;margin:10px 0 6px;font-size:.95rem}
+#nde .out b.big{font-size:1.4rem;font-family:Georgia,serif}
+#nde .out.l1{border-left-color:var(--green);background:var(--green-l)}
+#nde .out.l2{border-left-color:var(--amber);background:var(--amber-l)}
+#nde .out.l3{border-left-color:var(--red);background:var(--red-l)}
+#nde .out.info{border-left-color:var(--blue);background:var(--blue-l)}
+#nde .verdict{border-radius:var(--r);padding:18px;margin-bottom:14px;color:#fff;background:#5b6779}
+#nde .verdict h2{font-size:1.5rem}#nde .verdict p{margin:6px 0 0}
+#nde .verdict.l1{background:var(--green)}#nde .verdict.l2{background:#ffd257;color:#3d2b00}#nde .verdict.l3{background:var(--red)}
+#nde .btn{font:inherit;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:9px 14px;border-radius:7px;font-weight:600;font-size:.92rem;min-height:44px}
+#nde .btn:hover{background:var(--teal-l)}
+#nde .btn.solid{background:var(--teal);color:#fff}#nde .btn.solid:hover{background:#0a636b}
+#nde .btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#nde .script{margin:6px 0;padding:8px 12px;border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;font-family:Georgia,serif}
+#nde pre.sbar{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:14px;margin:8px 0}
+#nde .tw{overflow-x:auto}
+#nde table{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 8px}
+#nde td,#nde th{border-bottom:1px solid var(--line);text-align:left;padding:7px;vertical-align:top}
+#nde th{background:var(--grey-l)}
+#nde .hint{font-size:.88rem;color:var(--mute);margin:2px 0 8px}
+#nde sup{font-size:.7em;color:var(--mute)}
+#nde summary{cursor:pointer;font-weight:600;color:var(--teal);padding:8px 0}
+#nde .refs{padding-left:26px;font-size:.88rem}
+#nde .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 16px 40px;color:var(--mute);font-size:.84rem}
+</style>
+</head>
+<body>
+<div id="nde">
+<p class="kicker">POC DECISION · ICU NURSING · SAMPLE FOR REVIEW · DECEMBER 2026</p>
+<div class="safety"><strong>Safety first:</strong> Educational decision support for registered nurses caring for critically ill adults. It does not replace your assessment, your unit's policies, your scope of practice or a provider's orders. <strong>If you are worried, call, whatever this tool shows.</strong> No pulse or not breathing normally: start CPR and call a code. Nothing you enter is stored or sent.</div>
+
+<div class="top"><div>
+<h1>Deterioration &amp; Escalation</h1>
+<p>What am I seeing? What can I do now? When do I call?</p>
+</div><span class="badge">DRAFT · NOT FOR PATIENT CARE</span></div>
+
+<div class="stick">
+<nav class="tabs" aria-label="Tool sections">
+<a href="#nde-vitals" data-v="vitals">1 · Vitals &amp; score</a>
+<a href="#nde-flags" data-v="flags">2 · Red flags</a>
+<a href="#nde-decide" data-v="decide">3 · Decision</a>
+<a href="#nde-sbar" data-v="sbar">4 · SBAR call</a>
+<a href="#nde-actions" data-v="actions">Bedside actions</a>
+<a href="#nde-refs" data-v="refs">How it decides &amp; references</a>
+</nav>
+<button type="button" class="strip" id="nde-strip" data-v="decide" aria-live="polite"></button>
+</div>
+
+<div class="main">
+
+<section id="view-vitals">
+<p class="intro">Enter a full set of vital signs. The score and the colored bar above update as you type. To see how it works, load a practice case.</p>
+<div class="btns" id="nde-cases"></div>
+<div class="card blue"><h2><span class="step">1</span>The patient</h2>
+<div class="row">
+<div class="fld"><label for="n-group">Patient group</label><select id="n-group"><option value="adult">Adult, not pregnant</option><option value="preg">Pregnant or recently delivered</option><option value="child">Under 16 years</option></select></div>
+<div class="fld"><label for="n-scale">SpO₂ target on order</label><select id="n-scale"><option value="1">Usual target (scale 1)</option><option value="2">88–92%, known CO₂ retainer (scale 2)</option></select></div>
+<div class="fld"><label for="n-mapt">MAP target on order (mmHg)</label><input id="n-mapt" type="number" inputmode="numeric" value="65" min="40" max="120"></div>
+</div>
+<label class="chk"><input type="checkbox" id="n-vent"><span>On a ventilator</span></label>
+<label class="chk"><input type="checkbox" id="n-sed"><span>On continuous sedation</span></label>
+<label class="chk"><input type="checkbox" id="n-press"><span>On a vasopressor or inotrope drip</span></label>
+</div>
+
+<div class="card"><h2><span class="step">2</span>Vital signs now</h2>
+<div class="row">
+<div class="fld"><label for="n-rr">Respiratory rate (/min)</label><input id="n-rr" type="number" inputmode="numeric"><span class="pt" id="p-rr"></span></div>
+<div class="fld"><label for="n-spo2">SpO₂ (%)</label><input id="n-spo2" type="number" inputmode="numeric"><span class="pt" id="p-spo2"></span></div>
+<div class="fld"><label for="n-o2">Breathing</label><select id="n-o2"><option value="">Choose…</option><option value="air">Room air</option><option value="o2">Oxygen or ventilator</option></select><span class="pt" id="p-o2"></span></div>
+<div class="fld"><label for="n-sbp">Systolic BP (mmHg)</label><input id="n-sbp" type="number" inputmode="numeric"><span class="pt" id="p-sbp"></span></div>
+<div class="fld"><label for="n-dbp">Diastolic BP (mmHg)</label><input id="n-dbp" type="number" inputmode="numeric"><span class="pt" id="p-dbp"></span></div>
+<div class="fld"><label for="n-hr">Heart rate (/min)</label><input id="n-hr" type="number" inputmode="numeric"><span class="pt" id="p-hr"></span></div>
+<div class="fld"><label for="n-loc">Consciousness</label><select id="n-loc"><option value="">Choose…</option><option value="A">Alert</option><option value="C">New confusion</option><option value="V">Responds to voice</option><option value="P">Responds to pain only</option><option value="U">Unresponsive</option></select><span class="pt" id="p-loc"></span></div>
+<div class="fld"><label for="n-temp">Temperature</label><input id="n-temp" type="number" inputmode="decimal" step="0.1"><span class="pt" id="p-temp"></span></div>
+<div class="fld"><label for="n-tu">Temperature unit</label><select id="n-tu"><option value="F">°F</option><option value="C">°C</option></select><span class="pt"></span></div>
+</div>
+<div class="out" id="nde-news" aria-live="polite"></div>
+</div>
+
+<div class="card amb"><h2><span class="step">3</span>Has the team already reviewed this?</h2>
+<p class="hint">NEWS2 was designed for hospital wards. A sedated, ventilated patient can score 5 before anything goes wrong, so in the ICU the change matters more than the number.<sup>1,2</sup></p>
+<div class="row">
+<div class="fld"><label for="n-rev">Provider review</label><select id="n-rev"><option value="no">No, or not sure</option><option value="yes">Yes: reviewed, written plan, no worse since</option></select></div>
+<div class="fld"><label for="n-prev">NEWS2 at that review (or last score)</label><input id="n-prev" type="number" inputmode="numeric" min="0" max="20"></div>
+</div></div>
+
+<div class="card nav"><h2><span class="step">4</span>Urine output check</h2>
+<div class="row">
+<div class="fld"><label for="n-wt">Weight (kg)</label><input id="n-wt" type="number" inputmode="decimal"></div>
+<div class="fld"><label for="n-uo">Urine (mL)</label><input id="n-uo" type="number" inputmode="numeric"></div>
+<div class="fld"><label for="n-uh">Over how many hours</label><input id="n-uh" type="number" inputmode="decimal"></div>
+</div><div class="out" id="nde-uo"></div></div>
+<div class="btns"><button type="button" class="btn solid" data-v="flags">Next: red flags</button><button type="button" class="btn" id="nde-clear">Clear everything</button></div>
+</section>
+
+<section id="view-flags" hidden>
+<p class="intro">Look at the patient, not only the monitor. Tick anything that is <b>new or getting worse</b>. <span class="tag t3">Rapid response</span> means get help to the bedside now. <span class="tag t2">Call provider</span> means call now, stay close and reassess.</p>
+<div class="two" id="nde-flagcards"></div>
+<div class="card grn"><h2><span class="step">✓</span>Finish the check</h2>
+<label class="chk"><input type="checkbox" id="n-all"><span>I checked every system above and ticked everything that applies.</span></label></div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">Next: decision</button></div>
+</section>
+
+<section id="view-decide" hidden>
+<div class="verdict" id="nde-verdict"></div>
+<div class="two">
+<div class="card nav"><h2>Why</h2><div id="nde-why"></div></div>
+<div class="card"><h2>Do now, while help is coming</h2><div id="nde-donow"></div></div>
+</div>
+<div class="card amb"><h2>If you call and are not heard</h2>
+<ol>
+<li><b>Say it twice.</b> State the concern again in different words. The other person should acknowledge it.<sup>13</sup></li>
+<li><b>Use CUS.</b><sup>13</sup><div class="script">"I am <b>C</b>oncerned. I am <b>U</b>ncomfortable. This is a <b>S</b>afety issue."</div></li>
+<li><b>Go up the chain.</b> Charge nurse, then the senior or attending physician, then the nursing supervisor, as your policy sets out.</li>
+<li><b>Call rapid response yourself.</b> Serious staff concern is a calling criterion on its own.<sup>3</sup></li>
+</ol>
+<p class="hint">No call back within your unit's time limit counts as not being heard. Chart each call: time, person, what you said and the reply.</p></div>
+<div class="btns"><button type="button" class="btn solid" data-v="sbar">Next: build the SBAR call</button></div>
+</section>
+
+<section id="view-sbar" hidden>
+<p class="intro">Vital signs, score and red flags are filled in for you. Add what the provider needs to know, then read the script out loud.<sup>12</sup> Use the room or bed number, not the patient's name.</p>
+<div class="two">
+<div class="card blue"><h2>Fill in</h2>
+<h3>Situation</h3>
+<div class="fld"><label for="s-me">Your name, role and unit</label><input id="s-me" type="text" placeholder="e.g. Sam, RN, medical ICU"></div>
+<div class="fld"><label for="s-pt">Room or bed, age</label><input id="s-pt" type="text" placeholder="e.g. bed 12, 58 years old"></div>
+<div class="fld"><label for="s-why">Main concern in one sentence</label><input id="s-why" type="text" placeholder="Left blank, your top finding is used"></div>
+<h3>Background</h3>
+<div class="fld"><label for="s-dx">Admitted for, ICU day, key history</label><textarea id="s-dx" rows="2"></textarea></div>
+<div class="fld"><label for="s-sup">Drips, oxygen or ventilator settings, recent changes</label><textarea id="s-sup" rows="2"></textarea></div>
+<div class="fld"><label for="s-lab">Relevant labs and results</label><textarea id="s-lab" rows="2"></textarea></div>
+<div class="fld"><label for="s-code">Code status and allergies</label><input id="s-code" type="text"></div>
+<h3>Assessment</h3>
+<div class="fld"><label for="s-think">I think the problem is</label><input id="s-think" type="text" placeholder="e.g. sepsis, bleeding, not sure but getting worse"></div>
+<div class="fld"><label for="s-did">What I have done, and the response</label><textarea id="s-did" rows="2"></textarea></div>
+<h3>Recommendation: what I need</h3>
+<div id="nde-asks"></div>
+<div class="fld"><label for="s-other">Anything else you want</label><input id="s-other" type="text"></div>
+</div>
+<div class="card"><h2>Your call</h2>
+<pre class="sbar" id="nde-text"></pre>
+<div class="btns"><button type="button" class="btn solid" id="nde-copy">Copy text</button><span id="nde-copied" role="status" class="hint"></span></div>
+<h3>Before you hang up</h3>
+<ul><li>Read every order back and get a "yes, correct".</li>
+<li>Ask: "What numbers should make me call you again, and by when will you be here?"</li>
+<li>Chart the time, who you spoke to, the orders and the plan.</li></ul></div>
+</div>
+</section>
+
+<section id="view-actions" hidden>
+<p class="intro">First steps for each system while help is coming. Do only what your scope, orders and unit protocols allow.</p>
+<div class="two" id="nde-actcards"></div>
+</section>
+
+<section id="view-refs" hidden>
+<div class="card nav"><h2>How the color is chosen</h2>
+<div class="tw"><table><tr><th>Color</th><th>What sets it</th></tr>
+<tr><td><span class="tag t3">Rapid response</span></td><td>NEWS2 of 7 or more<sup>1</sup>; respiratory rate under 8 or over 28, SpO₂ under 90% (under 88% on scale 2), heart rate under 40 or over 140, systolic BP under 90<sup>3</sup>; MAP below target with poor perfusion or suspected infection; responds only to pain, or unresponsive, when not sedated; or any red flag marked "Rapid response".</td></tr>
+<tr><td><span class="tag t2">Call provider</span></td><td>NEWS2 of 5–6, or 3 points in any one vital sign<sup>1</sup>; MAP below target; systolic BP over 180; low urine output; or any flag marked "Call provider".</td></tr>
+<tr><td><span class="tag" style="background:#cfeeda;color:#125c33">Continue</span></td><td>All vital signs entered, every system checked, and none of the above.</td></tr></table></div>
+<p>Findings the team has already reviewed step down only when you confirm a written plan and no worsening. A NEWS2 at or below the reviewed score then shows green. A vital sign past a rapid response limit still shows amber, never green. Red flags you tick are never stepped down.</p></div>
+<div class="card"><h2>NEWS2 scoring table<sup>1</sup></h2><div class="tw"><table>
+<tr><th>Vital sign</th><th>3</th><th>2</th><th>1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>Resp. rate</td><td>≤8</td><td></td><td>9–11</td><td>12–20</td><td></td><td>21–24</td><td>≥25</td></tr>
+<tr><td>SpO₂ scale 1</td><td>≤91</td><td>92–93</td><td>94–95</td><td>≥96</td><td></td><td></td><td></td></tr>
+<tr><td>SpO₂ scale 2</td><td>≤83</td><td>84–85</td><td>86–87</td><td>88–92, or ≥93 on air</td><td>93–94 on O₂</td><td>95–96 on O₂</td><td>≥97 on O₂</td></tr>
+<tr><td>Air or oxygen</td><td></td><td>Oxygen</td><td></td><td>Air</td><td></td><td></td><td></td></tr>
+<tr><td>Systolic BP</td><td>≤90</td><td>91–100</td><td>101–110</td><td>111–219</td><td></td><td></td><td>≥220</td></tr>
+<tr><td>Pulse</td><td>≤40</td><td></td><td>41–50</td><td>51–90</td><td>91–110</td><td>111–130</td><td>≥131</td></tr>
+<tr><td>Consciousness</td><td></td><td></td><td></td><td>Alert</td><td></td><td></td><td>New confusion, V, P, U</td></tr>
+<tr><td>Temp °C</td><td>≤35.0</td><td></td><td>35.1–36.0</td><td>36.1–38.0</td><td>38.1–39.0</td><td>≥39.1</td><td></td></tr>
+</table></div><p class="hint">Use scale 2 only when a qualified clinician has confirmed hypercapnic respiratory failure and ordered 88–92%. Not for patients under 16 or pregnant. Use with caution in spinal cord injury. Monitoring by score: 0, every 12 h; 1–4, every 4–6 h; 5–6 or a single 3, at least hourly; 7 or more, continuous. Your ICU's own schedule applies if it is more frequent.</p></div>
+<div class="card amb"><h2>For the reviewer: choices that need your judgment</h2>
+<p>These are not taken word for word from a guideline. This box comes out once the tool is approved.</p>
+<ul>
+<li>How a score the team has already reviewed steps down, described above. This is what stops every sedated, ventilated patient from staying red.</li>
+<li>Systolic BP over 180 and urine under 50 mL in 4 hours are rapid response criteria at the AHRQ source. Here they show amber, because ICU teams often manage them directly.</li>
+<li>A respiratory rate over 28 on a ventilator shows amber, since the set rate may be high on purpose.</li>
+<li>SpO₂ under 88% is the red limit when the ordered target is 88–92%.</li>
+<li>MAP below target turns red when poor perfusion or suspected infection is also ticked.</li>
+<li>Whether each finding is red or amber. A small number beside a finding is its source; findings without one follow common ICU practice.</li>
+<li>"Rapid response" may need another name in your unit, such as intensivist to bedside.</li>
+</ul></div>
+<div class="card nav"><h2>References</h2><ol class="refs" id="nde-reflist">
+<li>Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017. Scoring bands and response levels © Royal College of Physicians 2017.</li>
+<li>Zaidi H, Bader-El-Den M, McNicholas J. Using the National Early Warning Score (NEWS/NEWS 2) in different intensive care units to predict the discharge location of patients. BMC Public Health. 2019;19:1231. And: Welch J, Dean J, Hartin J. Using NEWS2: an essential component of reliable clinical assessment. Clin Med. 2022;22(6):509–513.</li>
+<li>AHRQ Patient Safety Network. Rapid Response Systems (primer): typical calling criteria. psnet.ahrq.gov/primer/rapid-response-systems</li>
+<li>Honarmand K, Wax RS, Penoyer D, et al. SCCM guidelines on recognizing and responding to clinical deterioration outside the ICU: 2023. Crit Care Med. 2024;52(2):314–330.</li>
+<li>Prescott H, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026. doi:10.1097/CCM.0000000000007075</li>
+<li>ANDROMEDA-SHOCK-2 Investigators. Personalized hemodynamic resuscitation targeting capillary refill time in early septic shock. JAMA. 2025. doi:10.1001/jama.2025.20402</li>
+<li>2025 American Heart Association Guidelines for CPR and ECC, Part 9: Adult Advanced Life Support.</li>
+<li>McCredie VA, Chavarría J, Baker AJ. How do we identify the crashing traumatic brain injury patient: the intensivist's view. Curr Opin Crit Care. 2021;27(3):320–327.</li>
+<li>Prabhakaran S, Gonzalez NR, et al. 2026 guideline for the early management of patients with acute ischemic stroke (AHA/ASA). Stroke. 2026. doi:10.1161/STR.0000000000000513</li>
+<li>McGrath BA, et al. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia. 2012;67(9):1025–1041.</li>
+<li>Tarpey A, Narechania S, Malesker M. What is the optimal approach to infiltration and extravasation of nonchemotherapy medications? Cleve Clin J Med. 2023;90(5):292–296.</li>
+<li>AHRQ TeamSTEPPS 3.0. Tool: SBAR. ahrq.gov/teamstepps-program</li>
+<li>American Hospital Association. Team Training Pocket Guide (CUS, two-challenge rule, closed-loop communication). 2024.</li>
+<li>Kellum JA, Lameire N. Diagnosis, evaluation, and management of acute kidney injury: a KDIGO summary (Part 1). Crit Care. 2013;17:204.</li>
+<li>American Diabetes Association. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2026. Diabetes Care. 2026;49(Suppl 1):S339. Read through: Idrees T, et al. BMJ Open Diabetes Res Care. 2026;14(5):e006533.</li>
+<li>Afenigus AD. Evaluating pain in non-verbal critical care patients: a narrative review of the CPOT. Front Pain Res. 2024;5:1481085.</li>
+<li>Douw G, Schoonhoven L, Holwerda T, et al. Nurses' worry or concern and early recognition of deteriorating patients on general wards: a systematic review. Crit Care. 2015;19:230.</li>
+<li>McCutcheon JA. Transfusion of blood and blood products. In: Clinical Procedures for Safer Patient Care. BCcampus; 2015.</li>
+<li>WTCS Open Press. Nursing Advanced Skills, section 6.3: chest tube drainage systems.</li>
+<li>WikEM. Deterioration after intubation (DOPES). wikem.org</li>
+</ol></div>
+</section>
+</div>
+<div class="disc"><b>Disclaimer.</b> Draft educational tool, pending clinical review. Thresholds are general adult values. Written orders and your hospital's rapid response policy come first. Scope of practice differs by state and employer. Do not enter patient names or record numbers.</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+var root=document.getElementById("nde");
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function on(id){return $(id).checked}
+function txt(id){return $(id).value.trim()}
+/* 3 = rapid response, 2 = call provider. [id, level, finding, reference] */
+var SYS=[
+{k:"air",n:"Airway & breathing",f:[
+ ["aw",3,"Threatened airway: stridor, gurgling, cannot clear secretions","3"],
+ ["tube",3,"Breathing tube or trach out, moved or blocked, or CO₂ waveform lost",""],
+ ["wob",3,"Severe work of breathing, or cannot speak in full sentences",""],
+ ["narc",3,"Hard to wake with slow or shallow breathing",""],
+ ["ptx",3,"Sudden high airway pressure or hard to bag, or breath sounds gone on one side","20"],
+ ["o2up",2,"Needs more oxygen or PEEP than earlier to hold the same SpO₂",""],
+ ["alarm",2,"Ventilator alarm keeps returning after your checks",""],
+ ["sec",2,"New bloody, thick or much heavier secretions",""]],
+ d:["Sit the patient up if safe. Give oxygen to reach the ordered SpO₂ and check it is truly connected.",
+ "On a ventilator, sudden change: disconnect and bag with 100% oxygen, then run DOPES: tube <b>D</b>isplaced, <b>O</b>bstructed, <b>P</b>neumothorax, <b>E</b>quipment, <b>S</b>tacked breaths.<sup>20</sup>",
+ "Trach trouble: oxygen to the face and the stoma, remove the speaking valve or cap and the inner cannula, then pass a suction catheter. If it will not pass, deflate the cuff and get airway help. After a laryngectomy, oxygenate through the stoma: the mouth no longer connects to the lungs.<sup>10</sup>",
+ "Call respiratory therapy. Bring the airway cart, suction and bag-mask to the bed."]},
+{k:"circ",n:"Heart & circulation",f:[
+ ["pmax",3,"Vasopressor at the ordered maximum and MAP still below target",""],
+ ["rhy",3,"New fast or slow rhythm with low BP, chest pain, confusion or heart failure","7"],
+ ["cp",3,"New chest pain or pressure that could be cardiac","3"],
+ ["perf",2,"Poor perfusion: capillary refill over 3 seconds, mottled or cold skin","6"],
+ ["pup",2,"Vasopressor dose keeps rising",""],
+ ["rhy2",2,"New rhythm change, patient stable",""],
+ ["lac",2,"Lactate high or rising","5"],
+ ["extra",2,"Vasopressor IV leaking, swollen, pale or painful","11"]],
+ d:["Check the patient and a cuff pressure first. Re-level and re-zero the arterial line and look for a dampened waveform.",
+ "Trace every drip from bag to vein: empty, kinked, disconnected or paused?",
+ "Titrate vasopressors only within the ordered range. Call before you reach the maximum.",
+ "Chest pain or new rhythm: 12-lead ECG at once per protocol, pads and defibrillator to the bed.",
+ "Vasopressor leak: move the drip to another working line so the pressure does not drop. Stop the leaking site, leave the catheter in, do not flush, and ask about the antidote (phentolamine).<sup>11</sup>"]},
+{k:"neuro",n:"Brain & behavior",f:[
+ ["stroke",3,"Sudden face droop, arm or leg weakness, speech or vision change, or worst headache","9"],
+ ["gcs",3,"Harder to wake than before, or GCS motor score down by 1 or more","8"],
+ ["pup2",3,"New unequal pupil, or a pupil that stopped reacting","8"],
+ ["cush",3,"Rising BP with slowing heart rate and irregular breathing","8"],
+ ["icp",3,"ICP stays above 22 mmHg after the ordered steps","8"],
+ ["seiz",3,"Seizure","3"],
+ ["del",2,"New confusion, or CAM-ICU newly positive",""],
+ ["agit",2,"Agitation that puts lines, tubes or people at risk",""],
+ ["pain",2,"Pain not controlled, or CPOT above 2 after treatment","16"]],
+ d:["Check glucose with any change in thinking or behavior.",
+ "Possible stroke: write down the exact time last known well and call your stroke alert.",
+ "Repeat GCS and pupils. Tell the provider which sedatives were running, and pause sedation only on order or protocol.",
+ "Raised ICP: head up 30° and midline if allowed, loosen anything tight at the neck, avoid clustered care.",
+ "Seizure: protect the airway, turn on the side if safe, oxygen, time it, and have the ordered benzodiazepine ready."]},
+{k:"inf",n:"Infection & sepsis",f:[
+ ["inf",2,"Known or suspected infection and the patient looks worse","1"],
+ ["rig",2,"Shaking chills, new fever or new low temperature",""]],
+ d:["Say the word \"sepsis\" in the call. With infection, a NEWS2 of 5 or more should prompt the question.<sup>1</sup>",
+ "Septic shock or probable sepsis: antibiotics ideally within 1 hour of recognition. Draw cultures if ordered, but do not let them delay the antibiotic.<sup>5</sup>",
+ "Have ready: IV access, lactate, cultures, the time you first noticed. Look at every line, wound and drain."]},
+{k:"bleed",n:"Bleeding, blood & allergy",f:[
+ ["bl",3,"Heavy or uncontrolled bleeding from any site",""],
+ ["trx",3,"Reaction during a transfusion: fever, chills, breathlessness, back pain, low BP","18"],
+ ["ana",3,"Hives or swelling with wheeze or low BP",""],
+ ["ct",2,"Chest tube over your unit's hourly limit, suddenly stopped, or new air leak","19"],
+ ["hgb",2,"Hemoglobin dropping, or new blood in stool, urine or drain",""]],
+ d:["Bleeding: direct pressure, note the amount and time, check two large IVs and a current type and screen.",
+ "Transfusion reaction: stop the blood, keep the vein open with normal saline through new tubing, recheck the ID and labels, save the bag, call the blood bank.<sup>18</sup>",
+ "Severe allergy: stop the trigger, call at once, have epinephrine at the bedside and give it per order or protocol.",
+ "Chest tube disconnected: put the end under sterile water. Tube out: cover the site and tape three sides, per policy. Do not clamp routinely.<sup>19</sup>"]},
+{k:"ren",n:"Kidneys, labs & glucose",f:[
+ ["kecg",3,"High potassium with ECG changes: peaked T waves or wide QRS",""],
+ ["glu3",3,"Glucose below 54, or low glucose with confusion or drowsiness","15"],
+ ["glu2",2,"Glucose 54–69","15"],
+ ["gluh",2,"Glucose stays at or above 180","15"],
+ ["uo",2,"Little or no urine after checking the catheter","14"],
+ ["lab",2,"Critical lab result the provider does not know about",""]],
+ d:["Low glucose: stop insulin and treat at once by your hypoglycemia protocol. Recheck in 15 minutes.<sup>15</sup>",
+ "Low urine: check for a kinked or blocked catheter, flush only if ordered, and bladder scan.",
+ "High potassium: 12-lead ECG, stop potassium in fluids and feeds, and check the sample was not hemolyzed.",
+ "Have ready: intake and output trend, last creatinine and potassium, nephrotoxic drugs."]},
+{k:"abd",n:"Abdomen, limbs & skin",f:[
+ ["limb",3,"Limb newly cold, pale, numb or without a pulse",""],
+ ["comp",3,"Limb tense and swollen with severe pain",""],
+ ["rigid",2,"Abdomen newly rigid, swollen or very painful",""],
+ ["ngt",2,"Repeated vomiting, or feeding tube may have moved",""]],
+ d:["Limb: check pulses with Doppler, loosen dressings, restraints and cuffs, and note the time it started.",
+ "Abdomen: stop tube feeding and keep nothing by mouth until reviewed. Measure bladder pressure if ordered."]},
+{k:"worry",n:"Your concern & the family's",f:[
+ ["wr3",3,"I am seriously worried, even if the numbers look fine","3"],
+ ["wr2",2,"Something is not right, or the patient is not progressing as expected","17"],
+ ["fam",2,"Patient or family says something is wrong","4"]],
+ d:["Trust it. Nurse worry often comes before the vital signs change.<sup>17</sup>",
+ "Say what you see: breathing, color, sweating, restlessness, \"not themselves\".",
+ "Repeat a full set of vital signs now, and ask a colleague to look with you."]}
+];
+var ASKS=[["bed","Come to the bedside now"],["ord","Orders for labs, ECG or imaging"],["tx","Treatment orders or a change in the current drips"],["tgt","New targets: MAP, SpO₂, urine output"],["rt","Respiratory therapy or anesthesia at the bedside"],["goc","A talk with the family about goals of care"]];
+
+function row(id,lvl,t,ref){return '<label class="chk"><input type="checkbox" id="'+id+'"><span>'+t+(ref?"<sup>"+ref+"</sup>":"")+' '+(lvl?'<span class="tag t'+lvl+'">'+(lvl===3?"Rapid response":"Call provider")+'</span>':"")+'</span></label>'}
+$("nde-flagcards").innerHTML=SYS.map(function(s){return '<div class="card blue"><h2>'+esc(s.n)+'</h2>'+s.f.map(function(f){return row("f-"+f[0],f[1],f[2],f[3])}).join("")+'</div>'}).join("");
+$("nde-actcards").innerHTML=SYS.map(function(s){return '<div class="card"><h2>'+esc(s.n)+'</h2><ul><li>'+s.d.join("</li><li>")+'</li></ul></div>'}).join("");
+$("nde-asks").innerHTML=ASKS.map(function(a){return row("k-"+a[0],0,a[1])}).join("");
+
+/* ---- reading and scoring ---- */
+var LIM={rr:[0,80],spo2:[30,100],sbp:[20,300],dbp:[5,200],hr:[0,300],prev:[0,20],mapt:[40,120],wt:[25,350],uo:[0,20000],uh:[0.25,48]};
+function num(k){
+  var el=$("n-"+k), v=el.value===""?NaN:parseFloat(el.value), l=LIM[k], bad=(el.value===""&&el.validity&&el.validity.badInput)||(!isNaN(v)&&(v<l[0]||v>l[1]));
+  el.classList.toggle("bad",!!bad); return bad?NaN:v;
+}
+function readTemp(){
+  var el=$("n-temp"), v=el.value===""?NaN:parseFloat(el.value), f=$("n-tu").value==="F";
+  var c=f?(v-32)*5/9:v, bad=!isNaN(v)&&(c<24||c>44); el.classList.toggle("bad",bad);
+  return bad||isNaN(v)?NaN:Math.round(c*10)/10;
+}
+function band(v,b){for(var i=0;i<b.length;i++) if(v<=b[i][0]) return b[i][1]}
+function points(v){
+  var I=Infinity,p={};
+  if(!isNaN(v.rr)) p.rr=band(v.rr,[[8,3],[11,1],[20,0],[24,2],[I,3]]);
+  if(!isNaN(v.spo2)){
+    if(v.scale===1) p.spo2=band(v.spo2,[[91,3],[93,2],[95,1],[I,0]]);
+    else if(v.spo2<=92) p.spo2=band(v.spo2,[[83,3],[85,2],[87,1],[92,0]]);
+    else if(v.o2==="air") p.spo2=0;
+    else if(v.o2==="o2") p.spo2=band(v.spo2,[[94,1],[96,2],[I,3]]);
+  }
+  if(v.o2) p.o2=v.o2==="o2"?2:0;
+  if(!isNaN(v.sbp)) p.sbp=band(v.sbp,[[90,3],[100,2],[110,1],[219,0],[I,3]]);
+  if(!isNaN(v.hr)) p.hr=band(v.hr,[[40,3],[50,1],[90,0],[110,1],[130,2],[I,3]]);
+  if(v.loc) p.loc=v.loc==="A"?0:3;
+  if(!isNaN(v.temp)) p.temp=band(v.temp,[[35,3],[36,1],[38,0],[39,1],[I,2]]);
+  return p;
+}
+var KEYS=["rr","spo2","o2","sbp","hr","loc","temp"], NAMES={rr:"respiratory rate",spo2:"SpO₂",o2:"air or oxygen",sbp:"a valid blood pressure",hr:"heart rate",loc:"consciousness",temp:"temperature"};
+function evaluate(){
+  var v={group:$("n-group").value,scale:+$("n-scale").value,o2:$("n-o2").value,loc:$("n-loc").value,temp:readTemp(),vent:on("n-vent"),sed:on("n-sed"),press:on("n-press")};
+  ["rr","spo2","sbp","dbp","hr","prev","mapt","wt","uo","uh"].forEach(function(k){v[k]=num(k)});
+  if(isNaN(v.mapt)) v.mapt=65;
+  var bpbad=!isNaN(v.sbp)&&!isNaN(v.dbp)&&v.dbp>=v.sbp; if(bpbad) $("n-dbp").classList.add("bad");
+  v.map=isNaN(v.sbp)||isNaN(v.dbp)||bpbad?NaN:Math.round((v.sbp+2*v.dbp)/3);
+  var p=points(v), missing=KEYS.filter(function(k){return p[k]===undefined||(k==="sbp"&&bpbad)}), total=0, threes=[];
+  KEYS.forEach(function(k){if(p[k]){total+=p[k]; if(p[k]===3) threes.push(k==="sbp"?"systolic BP":NAMES[k])}});
+  var rev=$("n-rev").value==="yes", full=!missing.length, valid=v.group==="adult", why=[], add=function(l,t){why.push({l:l,t:t})};
+  var steady=rev&&full&&!isNaN(v.prev)&&total<=v.prev;
+  if(v.group==="child") return {v:v,p:{},level:-1,why:[],flags:[],sys:[],missing:[],total:0,valid:false};
+  if(valid){
+    var label="NEWS2 "+(full?"is ":"is already at least ")+total;
+    if(total>=5||threes.length){
+      var l=total>=7?3:2, tail=threes.length?", with 3 points for "+(threes.length>1?threes.slice(0,-1).join(", ")+" and ":"")+threes[threes.length-1]:"";
+      if(steady) add(1,label+tail+", not above the reviewed score of "+v.prev+". Continue the written plan.");
+      else if(rev&&full&&isNaN(v.prev)) add(2,label+tail+". Enter the score at the last review to show it is not rising.");
+      else add(l,label+tail+(!isNaN(v.prev)&&total>v.prev?" (was "+v.prev+")":"")+".");
+    } else if(full) add(1,label+(!isNaN(v.prev)&&total>v.prev?", up from "+v.prev+". Recheck sooner.":"."));
+  }
+  /* single-parameter calling criteria */
+  function crit(t,l){l=l||3; if(rev&&l===3) add(2,t+". This passes a rapid response limit: confirm the written plan covers this value."); else add(l,t+".")}
+  if(v.rr<8) crit("Respiratory rate "+v.rr);
+  if(v.rr>28) crit("Respiratory rate "+v.rr+(v.vent?" on the ventilator: compare with the set rate and look for distress":""),v.vent?2:3);
+  var lo=v.scale===2?88:90;
+  if(v.spo2<lo){ if(v.o2==="air") add(3,"SpO₂ "+v.spo2+"% on room air. Start oxygen per protocol now."); else crit("SpO₂ "+v.spo2+"%"+(v.o2?" despite oxygen":"")); }
+  if(v.hr<40||v.hr>140) crit("Heart rate "+v.hr);
+  if(v.sbp<90) crit("Systolic BP "+v.sbp);
+  if(v.sbp>180) crit("Systolic BP "+v.sbp,2);
+  if((v.loc==="P"||v.loc==="U")&&!v.sed) crit(v.loc==="P"?"Responds only to pain, not on sedation":"Unresponsive, not on sedation");
+  var flags=[],sys=[];
+  SYS.forEach(function(s){var hit=false; s.f.forEach(function(f){if(on("f-"+f[0])){hit=true; flags.push(f[2]); add(f[1],f[2]+".")}}); if(hit) sys.push(s.k)});
+  if(v.map<v.mapt){
+    var bad=on("f-perf")||on("f-inf");
+    add(bad?3:2,"MAP "+v.map+", below the target of "+v.mapt+(bad?", with "+(on("f-perf")?"poor perfusion":"suspected infection"):"")+".");
+  }
+  var uo=null;
+  if(!isNaN(v.uo)&&!isNaN(v.uh)){
+    var r=isNaN(v.wt)?NaN:v.uo/v.wt/v.uh, low=(v.uh>=6&&r<0.5)||(v.uh>=4&&v.uo/v.uh<12.5);
+    uo={r:r,low:low,h:v.uh,t:"Urine "+v.uo+" mL over "+v.uh+" h"+(isNaN(r)?"":" ("+r.toFixed(2)+" mL/kg/h)")};
+    if(low) add(2,uo.t+".");
+  }
+  function touch(k,c){if(c&&sys.indexOf(k)<0) sys.push(k)}
+  touch("air",v.rr<8||v.rr>28||v.spo2<lo||p.spo2>=2);
+  touch("circ",v.sbp<90||v.map<v.mapt||v.hr<40||v.hr>140);
+  touch("neuro",!v.sed&&p.loc===3); touch("ren",uo&&uo.low);
+  why.sort(function(a,b){return b.l-a.l});
+  var level=why.length?why[0].l:0;
+  if(level<2) level=full&&valid&&on("n-all")?1:0;
+  return {v:v,p:p,total:total,missing:missing,threes:threes,full:full,valid:valid,why:why,flags:flags,sys:sys,level:level,uo:uo,rev:rev,steady:steady};
+}
+
+/* ---- drawing ---- */
+var V={
+ "-1":["Not for this patient","This tool is for adults. Use your pediatric early warning score and call criteria."],
+ 0:["Not finished yet",""],
+ 1:["Continue and reassess","No trigger found. Keep to the plan and repeat the full check on your ICU's schedule, or sooner if anything changes."],
+ 2:["Call the provider now","Call now with an SBAR. Stay close, keep monitoring continuously and repeat the full check within the hour. If there is a delay, no improvement or a new finding, call rapid response."],
+ 3:["Call rapid response now","Get the rapid response or ICU team to the bedside now, by your unit's emergency number. Stay with the patient and send someone else to call. No pulse or not breathing normally: start CPR and call a code."]};
+var last;
+function render(){
+  var e=last=evaluate(), v=e.v, c=Math.max(e.level,0);
+  KEYS.forEach(function(k){var el=$("p-"+k),x=e.p[k]; el.textContent=!e.valid||x===undefined?"":x+(x===1?" point":" points"); el.className="pt p"+(x||0)});
+  $("p-dbp").textContent=isNaN(v.map)?"":"MAP "+v.map;
+  if(e.valid&&!e.full&&KEYS.length>e.missing.length||e.valid&&e.full){
+    $("nde-news").className="out l"+(e.total>=7?3:e.total>=5||e.threes.length?2:e.full?1:0);
+    $("nde-news").innerHTML='NEWS2 <b class="big">'+e.total+'</b>'+(e.full?"":" so far")+(e.full&&!isNaN(v.prev)?" · was "+v.prev+(e.total>v.prev?" · <b>rising</b>":e.total<v.prev?" · falling":" · same"):"")+(e.full?"":"<br>Still needed: "+e.missing.map(function(k){return NAMES[k]}).join(", ")+".")+(v.sed&&e.p.loc===3?"<br>3 of these points come from consciousness while sedated. Compare with the ordered RASS target.":"");
+  } else {
+    $("nde-news").className="out info";
+    $("nde-news").textContent=v.group==="preg"?"NEWS2 is not valid in pregnancy. Use your obstetric early warning score. The limits and red flags here still work, but obstetric call limits may be tighter.":v.group==="child"?V[-1][1]:"Enter the vital signs to see the NEWS2 score.";
+  }
+  var u=$("nde-uo");
+  if(!e.uo){u.className="out info";u.textContent="Optional. Low is under 0.5 mL/kg/h for 6 hours, or under 50 mL in 4 hours."}
+  else{u.className="out "+(e.uo.low?"l2":"l1"); u.textContent=e.uo.t+". "+(e.uo.low?"Low: check the catheter, then call the provider.":e.uo.r<0.5?"Under 0.5 mL/kg/h, but not yet for 6 hours. Keep hourly totals.":"Not below the limits."); if(!e.uo.low&&(e.uo.r<0.5||isNaN(e.uo.r))) u.className="out info"}
+  var t=V[e.level], sub=t[1];
+  if(e.level===0){var todo=[]; if(!e.valid) todo.push("add your obstetric early warning score, because this tool cannot give an all-clear in pregnancy"); else if(!e.full) todo.push("enter "+e.missing.map(function(k){return NAMES[k]}).join(", ")); if(!on("n-all")) todo.push("check every system under Red flags and tick the box at the end"); sub="To finish: "+todo.join("; ")+"."}
+  if(e.level===1&&e.steady&&e.total>=5) sub="The score is high but not above the one the team reviewed. Continue the written plan with continuous monitoring, and call if anything changes.";
+  $("nde-verdict").className="verdict l"+c; $("nde-verdict").innerHTML="<h2>"+t[0]+"</h2><p>"+esc(sub)+"</p>";
+  $("nde-strip").className="strip l"+c;
+  $("nde-strip").innerHTML="<b>"+t[0]+"</b><span>"+(e.valid&&KEYS.length>e.missing.length?"NEWS2 "+(e.full?"":"≥")+e.total+" · ":"")+"See why ›</span>";
+  $("nde-why").innerHTML=e.why.length?"<ul>"+e.why.map(function(w){return "<li>"+(w.l>1?'<span class="tag t'+w.l+'">'+(w.l===3?"Rapid response":"Call provider")+"</span> ":"")+esc(w.t)+"</li>"}).join("")+"</ul>"+(e.why.filter(function(w){return w.l===2}).length>1&&e.level===2?"<p><b>Several findings together</b> mean more than any one alone. Have a low threshold for rapid response.</p>":""):"<p>Nothing found so far.</p>";
+  $("nde-donow").innerHTML=e.level>1?SYS.filter(function(s){return e.sys.indexOf(s.k)>=0}).map(function(s){return "<h3>"+esc(s.n)+"</h3><ul><li>"+s.d.join("</li><li>")+"</li></ul>"}).join("")||"<ul><li>Repeat the full set of vital signs and check the abnormal one by hand.</li><li>Look at breathing, color, skin and alertness.</li><li>Tell your charge nurse.</li></ul>":"<ul><li>Keep alarms on and set to this patient's limits.</li><li>Chart the score and the time of the next check.</li><li>Know today's targets: MAP, SpO₂, RASS and urine output.</li></ul>";
+  $("nde-text").textContent=sbar(e);
+}
+function end(s){s=s.trim(); return s?(/[.!?]$/.test(s)?s:s+"."):""}
+function sbar(e){
+  var v=e.v, g=function(id,d){return txt(id)||d}, L=[], top=e.why.filter(function(w){return w.l>1&&w.l===e.level}), body=top.filter(function(w){return w.t.indexOf("NEWS2")!==0}); if(body.length) top=body;
+  L.push("SITUATION","This is "+g("s-me","[your name, role, unit]")+". I am calling about "+g("s-pt","[room or bed, age]")+". "+end(txt("s-why")?"My concern: "+txt("s-why"):top.length?"My concern: "+top.slice(0,3).map(function(w){return w.t.replace(/\.$/,"")}).join("; "):"My concern: [say it in one sentence]")+(e.level===3?" This is urgent.":""));
+  L.push("","BACKGROUND",end(g("s-dx","[admitted for, ICU day, key history]")));
+  var sup=[]; if(v.vent) sup.push("on a ventilator"); if(v.sed) sup.push("on continuous sedation"); if(v.press) sup.push("on a vasopressor or inotrope");
+  if(sup.length) L.push("Currently "+sup.join(", ")+".");
+  if(txt("s-sup")) L.push(end("Support and recent changes: "+txt("s-sup")));
+  if(txt("s-lab")) L.push(end("Results: "+txt("s-lab")));
+  L.push(end("Code status and allergies: "+g("s-code","[fill in]")));
+  var a=[],n=function(k,s){if(!isNaN(v[k])) a.push(s)};
+  n("rr","RR "+v.rr); if(!isNaN(v.spo2)) a.push("SpO₂ "+v.spo2+"%"+(v.o2==="o2"?(v.vent?" on the ventilator":" on oxygen"):v.o2==="air"?" on room air":""));
+  if(!isNaN(v.sbp)) a.push("BP "+v.sbp+(isNaN(v.map)?" systolic":"/"+v.dbp+", MAP "+v.map)); n("hr","HR "+v.hr);
+  if(!isNaN(v.temp)) a.push("temp "+$("n-temp").value+" °"+$("n-tu").value);
+  if(v.loc) a.push({A:"alert",C:"newly confused",V:"responds to voice",P:"responds only to pain",U:"unresponsive"}[v.loc]);
+  L.push("","ASSESSMENT","Vital signs: "+(a.length?a.join(", "):"[enter in step 1]")+".");
+  if(e.valid&&e.full) L.push("NEWS2 is "+e.total+(isNaN(v.prev)?"":", was "+v.prev)+".");
+  if(e.uo) L.push(e.uo.t+".");
+  if(e.flags.length) L.push("New or worse:",e.flags.map(function(f){return "- "+f}).join("\n"));
+  L.push(end("I think the problem is "+g("s-think","[your impression, or \"I am not sure, but the patient is getting worse\"]")));
+  if(txt("s-did")) L.push(end("I have already: "+txt("s-did")));
+  var k=ASKS.filter(function(x){return on("k-"+x[0])}).map(function(x){return "- "+x[1]}); if(txt("s-other")) k.push("- "+txt("s-other"));
+  L.push("","RECOMMENDATION","I need:",k.length?k.join("\n"):e.level===3?"- Come to the bedside now":"- [tick what you need]");
+  L.push("When will you be here, and what should make me call you again? Let me read the orders back to you.");
+  return L.join("\n");
+}
+
+/* ---- practice cases ---- */
+var CASES=[
+["Stable",{rr:18,spo2:97,o2:"o2",sbp:122,dbp:70,hr:84,loc:"A",temp:98.8,wt:70,uo:280,uh:6},["n-all"],{"s-pt":"bed 4, 62 years old","s-dx":"Day 1 after bowel surgery","s-code":"Full code, no known allergies"}],
+["Early change",{rr:22,spo2:95,o2:"o2",sbp:114,dbp:64,hr:88,loc:"A",temp:100.2,prev:3},["n-all","f-o2up","f-inf"],{"s-pt":"bed 7, 71 years old","s-dx":"ICU day 2, pneumonia, COPD without known CO₂ retention","s-sup":"Nasal cannula from 2 to 5 L in the last 3 hours","s-think":"the pneumonia is getting worse, possible sepsis","s-code":"Full code, allergic to penicillin"}],
+["Crashing",{rr:30,spo2:89,o2:"o2",sbp:84,dbp:46,hr:132,loc:"C",temp:102.6,prev:6,wt:80,uo:60,uh:6},["n-all","f-perf","f-inf","f-lac","k-bed","k-tx"],{"s-pt":"bed 12, 58 years old","s-dx":"ICU day 1, urinary infection","s-lab":"Lactate 4.1, was 2.2","s-think":"septic shock","s-did":"Raised oxygen, checked the lines and repeated the cuff pressure. No improvement","s-code":"Full code, no known allergies"}],
+["High score, already reviewed",{rr:20,spo2:95,o2:"o2",sbp:104,dbp:58,hr:96,loc:"V",temp:99.1,rev:"yes",prev:8},["n-all","n-vent","n-sed","n-press"],{"s-pt":"bed 9, 49 years old","s-dx":"ICU day 3, ARDS from influenza","s-code":"Full code, no known allergies"}]];
+$("nde-cases").innerHTML=CASES.map(function(c,i){return '<button type="button" class="btn" data-case="'+i+'">Practice: '+c[0]+"</button>"}).join("");
+function clear(){
+  root.querySelectorAll("input,select,textarea").forEach(function(el){if(el.type==="checkbox") el.checked=false; else if(el.tagName==="SELECT") el.selectedIndex=0; else el.value=el.id==="n-mapt"?"65":""});
+}
+function load(c){clear(); Object.keys(c[1]).forEach(function(k){$("n-"+k).value=c[1][k]}); c[2].forEach(function(i){$(i).checked=true}); Object.keys(c[3]).forEach(function(k){$(k).value=c[3][k]}); render()}
+
+/* ---- navigation ---- */
+var VIEWS=["vitals","flags","decide","sbar","actions","refs"];
+function show(id,scroll){
+  VIEWS.forEach(function(x){$("view-"+x).hidden=x!==id});
+  root.querySelectorAll(".tabs a").forEach(function(a){var o=a.dataset.v===id; a.classList.toggle("on",o); if(o){a.setAttribute("aria-current","page"); var b=a.parentNode; b.scrollLeft=a.offsetLeft-b.offsetLeft-40} else a.removeAttribute("aria-current")});
+  if(scroll){var y=root.querySelector(".main").getBoundingClientRect().top+window.pageYOffset-root.querySelector(".stick").offsetHeight; if(window.pageYOffset>y) window.scrollTo(0,y)}
+}
+root.addEventListener("click",function(ev){
+  var t=ev.target.closest("[data-v],[data-case]"); if(!t) return;
+  if(t.dataset.case!==undefined){load(CASES[+t.dataset.case]); return}
+  ev.preventDefault(); show(t.dataset.v,true);
+});
+$("nde-clear").addEventListener("click",function(){clear();render()});
+$("nde-copy").addEventListener("click",function(){
+  var pre=$("nde-text"), done=function(){$("nde-copied").textContent="Copied."; setTimeout(function(){$("nde-copied").textContent=""},3000)};
+  function manual(){var r=document.createRange(); r.selectNodeContents(pre); var s=getSelection(); s.removeAllRanges(); s.addRange(r); var ok=false; try{ok=document.execCommand("copy")}catch(x){} if(ok) done(); else $("nde-copied").textContent="Text selected: press Ctrl+C, or hold and tap Copy."}
+  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(pre.textContent).then(done,manual); else manual();
+});
+root.addEventListener("input",render); root.addEventListener("change",render);
+show("vitals"); render();
+})();
+</script>
+</body>
+</html>
