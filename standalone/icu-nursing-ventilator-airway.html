@@ -211,7 +211,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 
 <section id="view-refs" hidden>
 <div class="card amb"><h2><span lang="en">For the reviewer: choices that need your judgment</span><span lang="fa">برای بازبین: مواردی که به نظر شما نیاز دارد</span></h2><ul>
-<li><span lang="en">SpO₂ under 88% shows red. Below the ordered limit but 88% or more shows amber.</span><span lang="fa"><bdi dir="ltr">SpO₂</bdi> زیر <bdi dir="ltr">88%</bdi> قرمز است. پایین‌تر از حد دستور ولی <bdi dir="ltr">88%</bdi> یا بیشتر، زرد است.</span></li>
+<li><span lang="en">SpO₂ under 90% shows red, or under 88% when the order allows 88%. This matches the escalation tool. Below the ordered limit but above that shows amber.</span><span lang="fa"><bdi dir="ltr">SpO₂</bdi> زیر <bdi dir="ltr">90%</bdi> قرمز است، یا زیر <bdi dir="ltr">88%</bdi> وقتی دستور تا <bdi dir="ltr">88%</bdi> را مجاز می‌داند. این با ابزار درخواست کمک یکسان است. پایین‌تر از حد دستور ولی بالاتر از این مرز، زرد است.</span></li>
 <li><span lang="en">Amber limits: peak over 40, plateau over 30 cmH₂O, breathing rate 35 or more, tidal volume over 8 mL/kg of predicted weight.</span><span lang="fa">حدود زرد: پیک بالای <bdi dir="ltr">40</bdi>، پلاتو بالای <bdi dir="ltr">30 cmH₂O</bdi>، تعداد تنفس <bdi dir="ltr">35</bdi> یا بیشتر، حجم جاری بالای <bdi dir="ltr">8 mL/kg</bdi> وزن پیش‌بینی‌شده.</span></li>
 <li><span lang="en">The one-week caution for a new trach, and who may remove a blocked trach on your unit.</span><span lang="fa">احتیاط یک‌هفته‌ای برای تراکئوستومی تازه، و اینکه در بخش شما چه کسی اجازه خارج کردن لوله مسدود را دارد.</span></li>
 <li><span lang="en">The list of reasons to stop and ask before proning.</span><span lang="fa">فهرست مواردی که پیش از پرون باید توقف کرد و پرسید.</span></li>
@@ -379,11 +379,11 @@ function evaluate(){
   var air=$("v-air").value, sp=RN.num("v-spo",30,100), go=RN.num("v-goal",80,100), rr=RN.num("v-rr",0,80), pip=RN.num("v-pip",0,120), pl=RN.num("v-pl",0,100), cf=RN.num("v-cuff",0,120), ht=RN.num("v-ht",130,220), vt=RN.num("v-vt",50,1500), sx=$("v-sex").value;
   var why=RN.ticked(FL).map(function(x){return{l:x.l,t:x.t+"."}}), todo=[], n=[], bad=!isNaN(pl)&&!isNaN(pip)&&pl>pip;
   function w(l,a,b){why.push({l:l,t:P(a,b)}); n.push([l,P(a,b)])}
-  if(sp<88) w(3,"SpO₂ "+sp+"% is under 88%.","SpO₂ برابر "+sp+"% و زیر 88% است."); else if(sp<go) w(2,"SpO₂ "+sp+"% is below the ordered "+go+"%.","SpO₂ برابر "+sp+"% و پایین‌تر از حد دستور یعنی "+go+"% است.");
+  var floor=go<=88?88:90; if(sp<floor) w(3,"SpO₂ "+sp+"% is under "+floor+"%.","SpO₂ برابر "+sp+"% و زیر "+floor+"% است."); else if(sp<go) w(2,"SpO₂ "+sp+"% is below the ordered "+go+"%.","SpO₂ برابر "+sp+"% و پایین‌تر از حد دستور یعنی "+go+"% است.");
   if(rr>=35) w(2,"Breathing rate "+rr+".","تعداد تنفس "+rr+" است."); else if(rr===0) w(3,"No breaths are being delivered.","هیچ تنفسی به بیمار نمی‌رسد.");
   if(!bad){
     if(pl>30) w(2,"Plateau "+pl+" cmH₂O is over 30: stiff lungs, collapsed lung, deep tube, fluid or trapped air.<sup>1,7</sup>","پلاتو "+pl+" cmH₂O و بالای 30 است: سفتی ریه، پنوموتوراکس، لوله عمیق، مایع یا هوای محبوس.<sup>1,7</sup>");
-    else if(pip>40&&!isNaN(pl)) w(2,"Peak "+pip+" with plateau "+pl+": a blockage or tight airways. Check for biting, kinks, water, mucus and wheeze.<sup>1</sup>","پیک "+pip+" با پلاتو "+pl+": انسداد یا تنگی راه هوایی. گاز گرفتن، تا خوردن، آب، خلط و ویز را بررسی کنید.<sup>1</sup>");
+    else if(pip>40&&!isNaN(pl)) w(2,"Peak "+pip+" with plateau "+pl+": a blockage or tight airways.<sup>1</sup>","پیک "+pip+" با پلاتو "+pl+": انسداد یا تنگی راه هوایی.<sup>1</sup>");
     else if(pip>40) w(2,"Peak "+pip+" cmH₂O is over 40. A plateau pressure is needed to find the cause.<sup>1</sup>","پیک "+pip+" cmH₂O و بالای 40 است. برای یافتن علت، فشار پلاتو لازم است.<sup>1</sup>");
   }
   var pbw=NaN, mk=NaN; if(sx&&!isNaN(ht)){pbw=(sx==="m"?50:45.5)+0.91*(ht-152.4); mk=vt/pbw}
@@ -417,7 +417,7 @@ var ST=[
 "@f-sec@"+P("Note the color and amount, check temperature, and ask whether a sample is wanted.","رنگ و مقدار را ثبت کنید، دما را بگیرید و بپرسید نمونه لازم است یا نه."),
 "@f-leak@"+P("Check the tube depth and CO₂ waveform. Do not keep adding air. The cuff may be torn or the tube too high.","عمق لوله و موج CO₂ را بررسی کنید. مدام هوا اضافه نکنید. ممکن است کاف پاره یا لوله بالا آمده باشد.")];
 function render(e){var L=ST.slice();
-  if(e.sp<88||e.sp<e.go) L.push(P("Give 100% oxygen per protocol, check the tube, suction if needed, and listen to both sides.","طبق پروتکل اکسیژن 100% بدهید، لوله را بررسی کنید، در صورت نیاز ساکشن کنید و هر دو طرف را گوش دهید."));
+  if(e.sp<90||e.sp<e.go) L.push(P("Give 100% oxygen per protocol, check the tube, suction if needed, and listen to both sides.","طبق پروتکل اکسیژن 100% بدهید، لوله را بررسی کنید، در صورت نیاز ساکشن کنید و هر دو طرف را گوش دهید."));
   if(e.rr===0&&!on("f-dist")) L.push(P("Bag the patient now.","همین حالا بیمار را با آمبوبگ تهویه کنید."));
   if(e.pip>40||e.pl>30) L.push(P("Work through the high pressure steps in <a href=\"#view-alarm\" data-v=\"alarm\">Alarm help</a>.","گام‌های فشار بالا را در <a href=\"#view-alarm\" data-v=\"alarm\">راهنمای آلارم</a> انجام دهید."));
   if(e.rr>=35) L.push(P("Look for pain, fear, fever, secretions and trapped air.","درد، ترس، تب، ترشح و هوای محبوس را بررسی کنید."));
@@ -428,7 +428,7 @@ function facts(e){var L=[]; if(e.air) L.push(e.air==="ett"?P("Breathing tube, on
   if(!isNaN(e.sp)) L.push(P("SpO₂ "+e.sp+"%"+(isNaN(e.go)?"":", lowest allowed "+e.go+"%"),"SpO₂ برابر "+e.sp+"%"+(isNaN(e.go)?"":"، کمترین حد مجاز "+e.go+"%")));
   if(!isNaN(e.rr)) L.push(P("Breathing rate "+e.rr,"تعداد تنفس "+e.rr));
   if(!isNaN(e.pip)) L.push(P("Peak pressure "+e.pip+" cmH₂O"+(isNaN(e.pl)?", plateau not measured":", plateau "+e.pl+" cmH₂O"),"فشار پیک "+e.pip+" cmH₂O"+(isNaN(e.pl)?"، پلاتو اندازه‌گیری نشده":"، پلاتو "+e.pl+" cmH₂O")));
-  if(!isNaN(e.mk)) L.push(P("Tidal volume "+RN.fmt(e.mk)+" mL/kg predicted weight","حجم جاری "+RN.fmt(e.mk)+" mL/kg وزن پیش‌بینی‌شده")); L.push(P("FiO₂ and PEEP: [read from the ventilator]","FiO₂ و PEEP: [از روی دستگاه بخوانید]")); return L}
+  if(!isNaN(e.mk)) L.push(P("Tidal volume "+RN.fmt(e.mk)+" mL/kg predicted weight","حجم جاری "+RN.fmt(e.mk)+" mL/kg وزن پیش‌بینی‌شده")); L.push(P("FiO₂ and PEEP: (read from the ventilator)","FiO₂ و PEEP: (از روی دستگاه بخوانید)")); return L}
 function C(o){for(var i=0;i<6;i++) o["q-"+i]=true; return o}
 RN.start({evaluate:evaluate,render:render,facts:facts,cases:[
 [P("Routine check","بررسی معمول"),C({"v-air":"ett","v-spo":96,"v-goal":92,"v-rr":18,"v-pip":24,"v-pl":19,"v-cuff":26})],

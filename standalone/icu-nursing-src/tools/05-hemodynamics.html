@@ -1,0 +1,188 @@
+<!--meta
+{"id":"hemodynamics","order":5,"slug":"hemodynamics-lines",
+"title":["Hemodynamics & Lines","همودینامیک و مسیرهای عروقی"],
+"sub":["Arterial line accuracy, waveform problems, central line care, air embolism and PA catheters","دقت آرترلاین، مشکلات موج، مراقبت از کاتتر ورید مرکزی، آمبولی هوا و کاتتر شریان ریوی"],
+"updated":["DECEMBER 2026","دسامبر ۲۰۲۶"]}
+-->
+<section id="view-check" data-tab="[[1 · Pressures &amp; lines||۱ · فشارها و مسیرها]]">
+<p class="intro">[[First make sure the number is real. Then act on it.||اول مطمئن شوید عدد واقعی است، سپس بر اساس آن اقدام کنید.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card redc"><h2><span class="step">1</span>[[Problems now||مشکلات فعلی]]</h2><div id="b-flags"></div></div>
+<div class="card blue"><h2><span class="step">2</span>[[Is the arterial line telling the truth?||آرترلاین درست نشان می‌دهد؟]]</h2><div class="row">
+{{sel h-art;; [[Arterial line||آرترلاین]];; yes=[[Yes||دارد]];; no=[[No, cuff only||ندارد، فقط کاف]]}}
+<div id="x-fl">{{sel h-flush;; [[Fast-flush test||تست فلاش سریع]];; ok=[[Normal: 1–2 bounces||طبیعی: 1–2 نوسان]];; over=[[Overdamped: slow, 0–1 bounce||بیش‌میرا (overdamped): کند، 0–1 نوسان]];; under=[[Underdamped: more than 2 bounces||کم‌میرا (underdamped): بیش از 2 نوسان]]}}</div>
+</div><div id="b-lev"></div><div class="out" id="o-true" aria-live="polite"></div></div>
+<div class="card"><h2><span class="step">3</span>[[Numbers now||اعداد فعلی]]</h2><div class="row">
+{{num h-sbp;; [[Systolic||سیستولیک]]}}{{num h-dbp;; [[Diastolic||دیاستولیک]]}}{{num h-map;; [[MAP on the monitor||MAP روی مانیتور]]}}
+<div id="x-cuff">{{num h-cuff;; [[Cuff MAP, to compare||MAP با کاف، برای مقایسه]]}}</div>
+<div class="fld"><label for="h-goal">[[MAP target on order||هدف MAP طبق دستور]]</label><input id="h-goal" type="text" inputmode="decimal" dir="ltr" value="65" data-default="65"></div>
+{{num h-hr;; [[Heart rate||ضربان قلب]]}}
+</div><div class="out" id="o-num" aria-live="polite"></div><div id="b-diff"></div></div>
+<div class="card grn"><h2><span class="step">4</span>[[Line safety check||بررسی ایمنی مسیرها]]</h2><div id="b-checks"></div>
+<div class="row">{{sel d-line;; [[Central line||کاتتر ورید مرکزی]];; no=[[None||ندارد]];; yes=[[Yes (CVC or PICC)||دارد (CVC یا PICC)]]}}<div id="x-dt">{{sel d-type;; [[Dressing||پانسمان]];; clear=[[Clear film||شفاف]];; gauze=[[Gauze||گاز]]}}</div><div id="x-dd">{{num d-days;; [[Days since changed||روز از آخرین تعویض]]}}</div></div>
+<div class="out" id="o-dress" aria-live="polite"></div></div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button><button type="button" class="btn" data-v="wave">[[Waveform help||راهنمای موج]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+
+<section id="view-wave" data-tab="[[2 · Waveform help||۲ · راهنمای موج]]" hidden>
+<div class="card nav"><h2>[[Level, zero, flush||تراز، صفر، فلاش]]</h2><ol>
+<li>[[<b>Level</b> the stopcock to the heart: 4th space, middle of the chest, side to side view (phlebostatic axis).<sup>1</sup>||<b>تراز کنید:</b> سه‌راهی را هم‌سطح قلب قرار دهید: فضای چهارم بین دنده‌ای، وسط ضخامت قفسه سینه (محور فلبواستاتیک).<sup>1</sup>]]</li>
+<li>[[<b>Zero</b> it open to air. Close, and check that the wave comes back.||<b>صفر کنید:</b> سه‌راهی را رو به هوا باز و صفر کنید. سپس ببندید و مطمئن شوید موج برگشته است.]]</li>
+<li>[[<b>Flush</b> for one second and count the bounces before the wave returns.||<b>فلاش کنید:</b> یک ثانیه فلاش سریع و شمارش نوسان‌ها تا برگشت موج.]]</li>
+<li>[[<b>Do it again</b> each shift, after every position or bed change, and whenever the number surprises you.||<b>تکرار کنید:</b> هر شیفت، پس از هر تغییر وضعیت بیمار یا تخت، و هر وقت عدد عجیب بود.]]</li></ol></div>
+<div class="card blue"><h2>[[How wrong is it if the level is off?||اگر تراز نباشد، خطا چقدر است؟]]</h2><div class="row">{{num l-cm;; [[Distance from heart level (cm)||فاصله از سطح قلب (cm)]]}}{{sel l-dir;; [[The transducer is||ترانسدیوسر]];; below=[[Below the heart||پایین‌تر از قلب است]];; above=[[Above the heart||بالاتر از قلب است]]}}</div><div class="out info" id="o-lev"></div></div>
+<div class="card"><h2>[[What the flush test looks like||شکل تست فلاش]]</h2><div class="grid3" id="b-wave"></div></div>
+<div class="card amb"><h2>[[Common problems||مشکلات رایج]]</h2><div class="tw"><table><tr><th>[[You see||آنچه می‌بینید]]</th><th>[[Think of||به این فکر کنید]]</th><th>[[Do||اقدام]]</th></tr>
+<tr><td>[[Flat line||خط صاف]]</td><td>[[<b>Check the pulse first.</b> Then stopcock, disconnection, clot||<b>اول نبض را بگیرید.</b> سپس سه‌راهی، جدا شدن، لخته]]</td><td>[[No pulse: start CPR. Pulse present: cuff pressure, then trace the line||نبض ندارد: CPR. نبض دارد: فشار با کاف، سپس بررسی مسیر]]</td></tr>
+<tr><td>[[Low, rounded wave||موج کوتاه و گرد]]</td><td>[[Air, clot, kink, bent wrist, low bag pressure, or truly low pressure||هوا، لخته، تا خوردن، خم بودن مچ، فشار کم کیسه، یا افت واقعی فشار]]</td><td>[[Cuff pressure. Straighten the wrist, remove air, bag at 300 mmHg, aspirate then flush gently||فشار با کاف. مچ را صاف کنید، هوا را خارج کنید، کیسه را به 300 mmHg برسانید، آسپیره و سپس آرام فلاش کنید]]</td></tr>
+<tr><td>[[Tall, spiky wave||موج بلند و تیز]]</td><td>[[Tubing too long, extra parts, fast heart rate||ست بلند، اتصالات اضافی، ضربان تند]]</td><td>[[Trust the MAP more than the systolic. Remove extra parts||به MAP بیشتر از سیستولیک اعتماد کنید. اتصالات اضافی را بردارید]]</td></tr>
+<tr><td>[[Blood backing up||برگشت خون در مسیر]]</td><td>[[Low bag pressure or a loose joint||فشار کم کیسه یا اتصال شل]]</td><td>[[Tighten, repressurize, flush until clear||محکم کنید، فشار کیسه را بالا ببرید، تا شفاف شدن فلاش کنید]]</td></tr></table></div>
+<p>[[<b>Never flush hard against resistance.</b> A clot can travel. <b>Never give drugs through an arterial line.</b>||<b>هرگز در برابر مقاومت با فشار فلاش نکنید؛</b> لخته ممکن است حرکت کند. <b>هرگز از آرترلاین دارو ندهید.</b>]]</p></div>
+</section>
+
+<!--decide:3-->
+
+<section id="view-cvc" data-tab="[[Central line care||مراقبت کاتتر مرکزی]]" hidden>
+<div class="two"><div class="card grn"><h2>[[Every day||هر روز]]</h2><ul>
+<li>[[Ask: does the patient still need this line? If not, ask for it to come out.||بپرسید: بیمار هنوز به این کاتتر نیاز دارد؟ اگر نه، درخواست خروج کنید.]]</li>
+<li>[[Scrub the hub for at least 5 seconds with alcohol or alcoholic chlorhexidine, every time.<sup>2</sup>||هر بار سر اتصال را دست‌کم 5 ثانیه با الکل یا کلرهگزیدین الکلی بسابید.<sup>2</sup>]]</li>
+<li>[[Clear dressing: change within 7 days. Gauze: every 2 days. Damp, loose or dirty: now.<sup>2</sup>||پانسمان شفاف: حداکثر هر 7 روز. گاز: هر 2 روز. مرطوب، شل یا کثیف: همین حالا.<sup>2</sup>]]</li>
+<li>[[Daily chlorhexidine bath per unit protocol.<sup>2</sup>||حمام روزانه با کلرهگزیدین طبق پروتکل بخش.<sup>2</sup>]]</li>
+<li>[[Change tubing on your unit's schedule. Tubing for blood, lipid and propofol is changed sooner.||ست‌ها را طبق برنامه بخش عوض کنید. ست خون، لیپید و پروپوفول زودتر عوض می‌شود.]]</li></ul></div>
+<div class="card"><h2>[[Taking a central line out||خارج کردن کاتتر مرکزی]]</h2><p class="hint">[[Only if your scope and an order allow it.||فقط اگر اختیارات حرفه‌ای و دستور پزشک اجازه می‌دهد.]]</p><ol>
+<li>[[Check clotting first. Ask before removal if INR is over 1.5 or platelets are under 50,000.<sup>3</sup>||اول انعقاد را بررسی کنید. اگر INR بالای 1.5 یا پلاکت زیر 50,000 است، پیش از خروج بپرسید.<sup>3</sup>]]</li>
+<li>[[Lay the patient flat or slightly head down.<sup>3</sup>||بیمار را صاف یا کمی سر پایین بخوابانید.<sup>3</sup>]]</li>
+<li>[[Pull while the patient holds a breath. On a ventilator, pull at the end of a breath in.<sup>3</sup>||هنگام حبس نفس بیمار بیرون بکشید. در بیمار زیر ونتیلاتور، در پایان دم.<sup>3</sup>]]</li>
+<li>[[Press for at least 5 minutes, then an airtight dressing.<sup>3</sup>||دست‌کم 5 دقیقه فشار دهید، سپس پانسمان کاملاً بسته بگذارید.<sup>3</sup>]]</li>
+<li>[[Flat for at least 1 hour, or 2 hours after a femoral line.<sup>3</sup> Check that the tip is whole.||دست‌کم 1 ساعت، و برای فمورال 2 ساعت، صاف بماند.<sup>3</sup> سالم بودن نوک کاتتر را بررسی کنید.]]</li></ol></div></div>
+<div class="card redc"><h2>[[Air embolism: suspect it, act in seconds||آمبولی هوا: شک کنید و در چند ثانیه اقدام کنید]]</h2><p>[[Sudden breathlessness, fast heart rate, low pressure or confusion, during or after a central line is opened, disconnected or removed.<sup>4</sup>||تنگی نفس ناگهانی، ضربان تند، افت فشار یا گیجی، حین یا پس از باز شدن، جدا شدن یا خروج کاتتر مرکزی.<sup>4</sup>]]</p><ol>
+<li>[[<b>Close the way in:</b> clamp the line, or cover the site with a gloved hand and an airtight dressing.||<b>راه ورود هوا را ببندید:</b> مسیر را کلمپ کنید، یا محل را با دست دستکش‌دار و پانسمان کاملاً بسته بپوشانید.]]</li>
+<li>[[<b>Call rapid response.</b> Give 100% oxygen.||<b>تیم واکنش سریع را خبر کنید.</b> اکسیژن 100% بدهید.]]</li>
+<li>[[<b>Turn onto the left side, head down.</b><sup>4</sup> If the patient arrests, lay flat and start CPR.||<b>بیمار را به پهلوی چپ و سر پایین بچرخانید.</b><sup>4</sup> در ایست قلبی، صاف بخوابانید و CPR را شروع کنید.]]</li>
+<li>[[Leave the line in. The physician may aspirate air through it.||کاتتر را خارج نکنید. ممکن است پزشک هوا را از آن آسپیره کند.]]</li></ol></div>
+</section>
+
+<section id="view-pa" data-tab="[[PA catheter||کاتتر شریان ریوی]]" hidden>
+<div class="card nav"><h2>[[Pulmonary artery catheter: safe habits||کاتتر شریان ریوی: عادت‌های ایمن]]</h2><ul>
+<li>[[Know the wave. The PA wave must be on the screen all the time, with its alarm on.||موج را بشناسید. موج PA باید همیشه روی صفحه و آلارم آن روشن باشد.]]</li>
+<li>[[Read all pressures at the end of a breath out, leveled and zeroed.<sup>5</sup>||همه فشارها را در پایان بازدم، پس از تراز و صفر کردن بخوانید.<sup>5</sup>]]</li>
+<li>[[Wedge only if ordered and allowed: up to 1.5 mL of air, slowly, stop as soon as the wave changes, a few breaths only. Let the balloon empty by itself.<sup>5</sup>||وج (wedge) فقط با دستور و اجازه: حداکثر 1.5 mL هوا، آرام، با تغییر موج متوقف کنید و فقط چند تنفس. بگذارید بالون خودبه‌خود خالی شود.<sup>5</sup>]]</li>
+<li>[[Never leave the balloon up. Never fill it with fluid.||بالون را هرگز پر نگه ندارید. هرگز با مایع پر نکنید.]]</li>
+<li>[[Chart the depth in cm each shift.||عمق کاتتر را هر شیفت به cm ثبت کنید.]]</li></ul>
+<div class="tw"><table><tr><th>[[Problem||مشکل]]</th><th>[[What it looks like||شکل ظاهری]]</th><th>[[Do||اقدام]]</th></tr>
+<tr><td>[[Stuck in wedge||گیر کردن در وج]]</td><td>[[PA wave turns flat and lower, balloon is down||موج PA کوتاه و صاف می‌شود، بالون خالی است]]</td><td>[[Check the balloon is empty, straighten the patient, ask for a cough. <b>Do not flush.</b> Call now||خالی بودن بالون را بررسی کنید، بیمار را صاف کنید، بخواهید سرفه کند. <b>فلاش نکنید.</b> همین حالا تماس بگیرید]]</td></tr>
+<tr><td>[[Slipped back into the right ventricle||برگشت به بطن راست]]</td><td>[[Diastolic pressure falls, no notch, extra beats||فشار دیاستولیک می‌افتد، بریدگی موج نیست، ضربان‌های نابجا]]</td><td>[[Balloon down. Call now. Treat a dangerous rhythm by protocol||بالون خالی باشد. همین حالا تماس بگیرید. آریتمی خطرناک را طبق پروتکل درمان کنید]]</td></tr>
+<tr><td>[[Coughing up blood||سرفه خونی]]</td><td>[[May be a torn artery||ممکن است پارگی شریان باشد]]</td><td>[[Rapid response. 100% oxygen. Balloon down. Bleeding side down if known||واکنش سریع. اکسیژن 100%. بالون خالی. اگر سمت خونریزی معلوم است، همان سمت پایین]]</td></tr></table></div>
+<p class="hint">[[Who may move a PA catheter differs between hospitals. Follow your policy.||اجازه جابه‌جا کردن این کاتتر در بیمارستان‌ها متفاوت است. طبق مقررات عمل کنید.]]</p></div>
+</section>
+
+<section id="view-refs" data-tab="[[References||منابع]]" hidden>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به نظر شما نیاز دارد]]</h2><ul>
+<li>[[Red: systolic under 90, heart rate under 40 or over 140, or MAP below target with poor perfusion. Same as the escalation tool.||قرمز: سیستولیک زیر 90، ضربان زیر 40 یا بالای 140، یا MAP پایین‌تر از هدف همراه پرفیوژن ضعیف. مانند ابزار درخواست کمک.]]</li>
+<li>[[Amber: MAP below target, systolic over 180, or heart rate divided by systolic over 1.0.<sup>6</sup>||زرد: MAP پایین‌تر از هدف، سیستولیک بالای 180، یا نسبت ضربان به سیستولیک بالای 1.0.<sup>6</sup>]]</li>
+<li>[[Cuff and arterial MAP more than 10 mmHg apart: the tool asks for a recheck, then a clear decision on which to follow.||اختلاف بیش از 10 mmHg بین MAP کاف و آرترلاین: ابزار بررسی دوباره و سپس تعیین مبنای درمان را می‌خواهد.]]</li>
+<li>[[Clotting limits and flat time for line removal come from one Canadian hospital.<sup>3</sup>||حدود انعقاد و زمان خوابیدن پس از خروج کاتتر از یک بیمارستان کانادایی است.<sup>3</sup>]]</li>
+<li>[[A cold or pale hand beyond the arterial line shows amber, call now.||دست سرد یا رنگ‌پریده پس از محل آرترلاین، زرد است: همین حالا تماس بگیرید.]]</li>
+<li>[[The Farsi wording.||متن فارسی.]]</li></ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr">
+<li>Life in the Fast Lane. Arterial line and pressure transducer. REBEL EM. Arterial line waveforms and damping.</li>
+<li>Buetti N, Marschall J, Drees M, et al. Strategies to prevent central line-associated bloodstream infections: 2022 update. Infect Control Hosp Epidemiol. 2022;43(5):553–569.</li>
+<li>London Health Sciences Centre, Critical Care. Procedures: arterial line care and central venous catheter removal.</li>
+<li>Ruiz J. Air embolism. American Nurse. 2008.</li>
+<li>London Health Sciences Centre, Critical Care. Procedures: pulmonary artery catheter.</li>
+<li>Koch E, Lovett S, Nghiem T, et al. Shock index in the emergency department. Open Access Emerg Med. 2019;11:179–199.</li>
+<li>Surviving Sepsis Campaign. International guidelines 2026: MAP target 65 mmHg, or 60–65 mmHg at age 65 and over.</li>
+</ol></div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)}, on=RN.on, h=RN.h, P=function(a,b){return "[["+a+"||"+b+"]]"};
+var FL=[
+["air",3,P("Sudden breathlessness, low pressure or confusion after a central line was opened, disconnected or removed","تنگی نفس ناگهانی، افت فشار یا گیجی پس از باز شدن، جدا شدن یا خروج کاتتر مرکزی"),"4"],
+["bleed",3,P("Line disconnected or out, with heavy bleeding","مسیر جدا یا خارج شده، با خونریزی شدید"),""],
+["perf",3,P("Low pressure with mottled or cold skin, new confusion or very little urine","افت فشار همراه پوست مرمری یا سرد، گیجی جدید یا ادرار بسیار کم"),""],
+["hem",3,P("Coughing up blood with a PA catheter in place","سرفه خونی در بیمار دارای کاتتر شریان ریوی"),"5"],
+["inj",3,P("A drug was given into an arterial line","دارو اشتباهاً به داخل آرترلاین تزریق شده"),""],
+["vt",3,P("Fast wide rhythm that does not stop","ریتم تند با کمپلکس پهن که قطع نمی‌شود"),""],
+["limb",2,P("Hand or foot beyond the arterial line is cold, pale, blue, numb or painful","دست یا پای بعد از محل آرترلاین سرد، رنگ‌پریده، کبود، بی‌حس یا دردناک است"),"3"],
+["wedge",2,P("PA catheter stuck in wedge, or a right ventricle wave","کاتتر شریان ریوی در وج گیر کرده، یا موج بطن راست دیده می‌شود"),"5"],
+["inf",2,P("Line site red, swollen or with pus, or new fever with a central line","محل کاتتر قرمز، متورم یا چرکی، یا تب جدید با کاتتر مرکزی"),"2"],
+["occ",2,P("Line will not flush or draw, or looks pulled back","کاتتر فلاش نمی‌شود، خون نمی‌دهد یا بیرون‌زده به نظر می‌رسد"),""]];
+RN.flags("b-flags",FL);
+$("b-lev").innerHTML=RN.row("h-lev",0,P("Leveled at the heart and zeroed since the last position change","از آخرین تغییر وضعیت، هم‌سطح قلب تراز و صفر شده است"));
+$("b-diff").innerHTML=RN.row("h-diff",0,P("I repeated level, zero, flush and cuff size. The physician has said which pressure to follow","تراز، صفر، فلاش و اندازه کاف را دوباره بررسی کردم. پزشک تعیین کرده کدام فشار مبنا باشد"));
+var CH=[P("Hand or foot beyond the arterial line is warm with good color, or no arterial line","دست یا پای بعد از آرترلاین گرم و خوش‌رنگ است، یا آرترلاین ندارد"),P("Flush bag at 300 mmHg with fluid left, no air in the tubing","کیسه فلاش روی 300 mmHg و دارای مایع است، هوا در مسیر نیست"),P("Alarms on, limits set around the target","آلارم‌ها روشن و حدود بر اساس هدف تنظیم است"),P("Every site clean and dry, every joint tight, every line labeled","همه محل‌ها تمیز و خشک، همه اتصال‌ها محکم و همه مسیرها برچسب‌دار است"),P("I asked today whether each line is still needed","امروز پرسیدم که آیا هر مسیر هنوز لازم است")];
+$("b-checks").innerHTML=CH.map(function(c,i){return RN.row("q-"+i,0,c)}).join("");
+/* fast-flush sketches: square flush, then bounces, then two beats */
+function wave(k){
+  var p="M4 70 L4 62 L10 40 L18 62 L24 66 L30 66 L30 10 L66 10 ", b="";
+  if(k==="ok") p+="L70 84 L76 50 L82 66 "; if(k==="under") p+="L69 92 L74 28 L79 88 L84 38 L89 78 L94 52 L98 66 "; if(k==="over") p+="C74 40 84 62 100 64 ";
+  var x=k==="ok"?86:104, top=k==="under"?14:k==="over"?52:34;
+  for(var i=0;i<2;i++){b+="L"+x+" 66 "+(k==="over"?"C"+(x+6)+" "+top+" "+(x+14)+" "+top+" "+(x+28)+" 66 ":"L"+(x+7)+" "+top+" L"+(x+14)+" 54 L"+(x+17)+" 50 L"+(x+28)+" 66 "); x+=30}
+  return '<svg viewBox="0 0 170 100" style="width:100%;max-width:260px;direction:ltr" role="img" aria-hidden="true"><path d="'+p+b+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+}
+$("b-wave").innerHTML=[["ok",P("<b>Normal.</b> 1–2 bounces, then a clear wave. Use the number.<sup>1</sup>","<b>طبیعی.</b> 1–2 نوسان و سپس موج واضح. عدد قابل استفاده است.<sup>1</sup>")],["over",P("<b>Overdamped.</b> No bounce, rounded wave. Systolic reads too low, diastolic too high.<sup>1</sup>","<b>بیش‌میرا (overdamped).</b> بدون نوسان و موج گرد. سیستولیک کمتر و دیاستولیک بیشتر از واقعیت.<sup>1</sup>")],["under",P("<b>Underdamped.</b> Many bounces, spiky wave. Systolic reads too high, diastolic too low.<sup>1</sup>","<b>کم‌میرا (underdamped).</b> نوسان زیاد و موج تیز. سیستولیک بیشتر و دیاستولیک کمتر از واقعیت.<sup>1</sup>")]].map(function(w){return "<div>"+wave(w[0])+"<p>"+h(w[1])+"</p></div>"}).join("");
+function evaluate(){
+  var art=$("h-art").value, fl=$("h-flush").value, lev=on("h-lev"), s=RN.num("h-sbp",20,300), d=RN.num("h-dbp",5,200), m=RN.num("h-map",10,250), c=RN.num("h-cuff",10,250), g=RN.num("h-goal",40,120), hr=RN.num("h-hr",0,300);
+  var why=RN.ticked(FL).map(function(x){return{l:x.l,t:x.t+"."}}), todo=[], n=[], isA=art==="yes";
+  ["x-fl","b-lev","x-cuff"].forEach(function(i){$(i).hidden=!isA});
+  function w(l,a,b){why.push({l:l,t:P(a,b)}); n.push([l,P(a,b)])}
+  var bad=d>=s||(!isNaN(m)&&(m>s||m<d)); if(isNaN(m)&&!isNaN(s)&&!isNaN(d)&&!bad) m=Math.round((s+2*d)/3);
+  var damp=isA&&(fl==="over"||fl==="under"), good=art==="no"||(isA&&fl==="ok"&&lev);
+  RN.out("o-true",!isA?"info":good?1:damp?2:"info",!art?P("Choose whether there is an arterial line.","مشخص کنید آرترلاین دارد یا نه."):!isA?P("Use the right cuff size at heart level.","از کاف با اندازه مناسب و هم‌سطح قلب استفاده کنید."):fl==="over"?P("<b>Do not trust the systolic.</b> It reads too low. Look for air, a clot, a kink, a bent wrist or low bag pressure. Use the cuff until fixed.<sup>1</sup>","<b>به سیستولیک اعتماد نکنید.</b> کمتر از واقعیت نشان می‌دهد. هوا، لخته، تا خوردن، خم بودن مچ یا فشار کم کیسه را بررسی کنید. تا رفع مشکل از کاف استفاده کنید.<sup>1</sup>"):fl==="under"?P("<b>Do not trust the systolic.</b> It reads too high. The MAP is changed little. Remove extra tubing and joints.<sup>1</sup>","<b>به سیستولیک اعتماد نکنید.</b> بیشتر از واقعیت نشان می‌دهد. MAP کمتر تغییر می‌کند. لوله و اتصال اضافی را بردارید.<sup>1</sup>"):good?P("The line can be trusted. Treat the number.","آرترلاین قابل اعتماد است. بر اساس عدد اقدام کنید."):P("Level, zero, then do the fast-flush test.","تراز و صفر کنید، سپس تست فلاش سریع انجام دهید."));
+  /* a doubtful low number still counts until the cuff proves it wrong */
+  var use=isA&&!good&&!isNaN(c)?c:m, src=isA&&!good&&!isNaN(c)?P("Cuff MAP ","MAP با کاف "):"MAP ", sysOk=!(isA&&damp&&!isNaN(c));
+  if(!bad){
+    if(sysOk&&s<90) w(3,"Systolic "+s+" is under 90.","سیستولیک "+s+" و زیر 90 است."); else if(sysOk&&s>180&&fl!=="under") w(2,"Systolic "+s+" is over 180.","سیستولیک "+s+" و بالای 180 است.");
+    if(use<g){var L=on("f-perf")?3:2, t=src+P(use+", below the target of "+g+".",use+"، پایین‌تر از هدف "+g+"."); why.push({l:L,t:t}); n.push([L,t])}
+    if(sysOk&&fl!=="under"&&s>=90&&hr/s>1) w(2,"Heart rate "+hr+" is higher than the systolic "+s+". This can be early shock.<sup>6</sup>","ضربان "+hr+" از سیستولیک "+s+" بیشتر است. ممکن است شروع شوک باشد.<sup>6</sup>");
+  }
+  if(hr<40||hr>140) w(3,"Heart rate "+hr+".","ضربان قلب "+hr+".");
+  if(damp) why.push({l:1,t:fl==="over"?P("Arterial wave is overdamped, so its systolic reads too low.","موج آرترلاین بیش‌میراست و سیستولیک آن کمتر از واقعیت است."):P("Arterial wave is underdamped, so its systolic reads too high.","موج آرترلاین کم‌میراست و سیستولیک آن بیشتر از واقعیت است.")});
+  var diff=isA&&!isNaN(c)&&!isNaN(m)&&!bad&&Math.abs(c-m)>10; $("b-diff").hidden=!diff;
+  if(!art) todo.push(P("say whether there is an arterial line","مشخص کنید آرترلاین دارد یا نه"));
+  if(isA&&!lev) todo.push(P("level and zero the line","آرترلاین را تراز و صفر کنید"));
+  if(isA&&fl!=="ok") todo.push(damp?P("fix the damped line, or use the cuff and ask for a new line","مشکل موج را رفع کنید، یا از کاف استفاده و درخواست آرترلاین جدید کنید"):P("do the fast-flush test","تست فلاش سریع را انجام دهید"));
+  if(isA&&isNaN(c)) todo.push(P("take one cuff pressure to compare","یک بار فشار را با کاف برای مقایسه بگیرید"));
+  if(diff&&!on("h-diff")) todo.push(P("cuff and arterial MAP differ by "+Math.abs(c-m)+": check both, and ask which to follow","اختلاف MAP کاف و آرترلاین "+Math.abs(c-m)+" است: هر دو را بررسی کنید و بپرسید کدام مبنا باشد"));
+  if(bad) todo.push(P("the pressures do not fit together: check them","فشارها با هم نمی‌خوانند: بررسی کنید")); else if([s,d,g,hr].some(isNaN)) todo.push(P("enter the pressures, target and heart rate","فشارها، هدف و ضربان را وارد کنید"));
+  var cl=$("d-line").value, ty=$("d-type").value, dd=RN.num("d-days",0,60), lim=ty==="gauze"?2:7, due=lim-dd; $("x-dt").hidden=$("x-dd").hidden=cl!=="yes";
+  if(!cl) todo.push(P("say whether there is a central line","مشخص کنید کاتتر مرکزی دارد یا نه")); else if(cl==="yes"){if(!ty||isNaN(dd)) todo.push(P("enter the dressing type and days","نوع پانسمان و تعداد روز را وارد کنید")); else if(due<=0) todo.push(P("change the central line dressing","پانسمان کاتتر مرکزی را عوض کنید"))}
+  RN.out("o-dress",cl==="yes"&&ty&&!isNaN(dd)?(due<=0?2:1):"info",cl!=="yes"?P("Dressing dates are for central lines.","تاریخ پانسمان برای کاتتر مرکزی است."):!ty||isNaN(dd)?P("Enter the dressing type and days.","نوع پانسمان و تعداد روز را وارد کنید."):due<=0?P("Dressing is due now.<sup>2</sup>","زمان تعویض پانسمان رسیده است.<sup>2</sup>"):P("Change within "+due+" more day(s), or at once if damp, loose or dirty.<sup>2</sup>","حداکثر تا "+due+" روز دیگر عوض کنید، یا اگر مرطوب، شل یا کثیف شد همان لحظه.<sup>2</sup>"));
+  if(!CH.every(function(x,i){return on("q-"+i)})) todo.push(P("complete the line safety check","بررسی ایمنی مسیرها را کامل کنید"));
+  n.sort(function(a,b){return b[0]-a[0]}); var miss=[s,d,g,hr].some(isNaN);
+  RN.out("o-num",n.length?n[0][0]:bad||miss?"info":diff?2:1,(n.length?n.map(function(x){return x[1]}).join("<br>"):bad?P("These pressures do not fit together. Check them.","این فشارها با هم نمی‌خوانند. بررسی کنید."):miss?P("Enter the numbers.","اعداد را وارد کنید."):"MAP "+m+P(", at or above the target of "+g+".","، برابر یا بالاتر از هدف "+g+"."))+(diff?"<br>"+P("Cuff and arterial MAP are "+Math.abs(c-m)+" mmHg apart.","اختلاف MAP کاف و آرترلاین "+Math.abs(c-m)+" mmHg است."):""));
+  var cm=RN.num("l-cm",0,100), di=$("l-dir").value, er=RN.fmt(cm*0.735,0);
+  RN.out("o-lev","info",isNaN(cm)||!di?P("Enter the distance and direction. Every 10 cm changes the reading by about 7 mmHg.","فاصله و جهت را وارد کنید. هر 10 cm حدود 7 mmHg خطا ایجاد می‌کند."):di==="below"?P("The screen reads about <b>"+er+" mmHg too high</b>. A low pressure can be hidden.","مانیتور حدود <b>"+er+" mmHg بیشتر</b> از واقعیت نشان می‌دهد. ممکن است افت فشار پنهان بماند."):P("The screen reads about <b>"+er+" mmHg too low</b>.","مانیتور حدود <b>"+er+" mmHg کمتر</b> از واقعیت نشان می‌دهد."));
+  var level=why.reduce(function(x,y){return Math.max(x,y.l)},0); if(level<2) level=todo.length?0:1;
+  return {level:level,why:why,todo:todo,isA:isA,good:good,damp:damp,s:s,d:d,m:m,c:c,g:g,hr:hr,low:use<g||(sysOk&&s<90),bad:bad,note:isNaN(m)||bad?"":"MAP "+m};
+}
+var ST=[
+"@f-air@"+P("Close the way in, 100% oxygen, left side and head down. See <a href=\"#view-cvc\" data-v=\"cvc\">Air embolism</a>.","راه ورود هوا را ببندید، اکسیژن 100%، پهلوی چپ و سر پایین. بخش <a href=\"#view-cvc\" data-v=\"cvc\">آمبولی هوا</a> را ببینید."),
+"@f-bleed@"+P("Press hard on the site, clamp or reconnect a clean line, and move vasopressors to another line. Lay the patient flat.","محل را محکم فشار دهید، مسیر را کلمپ یا با اتصال تمیز وصل کنید و وازوپرسورها را به مسیر دیگری ببرید. بیمار را صاف بخوابانید."),
+"@f-hem@"+P("100% oxygen, balloon down, do not flush the PA line. Bleeding side down if known.","اکسیژن 100%، بالون خالی، مسیر PA را فلاش نکنید. اگر سمت خونریزی معلوم است، همان سمت پایین باشد."),
+"@f-inj@"+P("Stop. Leave the catheter in place. Say which drug and how much. Watch the hand for color, pain and pulse.","متوقف کنید. کاتتر را خارج نکنید. نام و مقدار دارو را بگویید. رنگ، درد و نبض دست را زیر نظر بگیرید."),
+"@f-vt@"+P("Check the pulse. No pulse: CPR and call a code. Pulse present: bring the defibrillator. Make sure any PA balloon is down.","نبض را بگیرید. نبض ندارد: CPR و کد احیا. نبض دارد: دفیبریلاتور را بیاورید. خالی بودن بالون PA را بررسی کنید."),
+"@f-limb@"+P("Compare with the other side, loosen tape and splint, straighten the wrist. The line may need to come out now.","با سمت مقابل مقایسه کنید، چسب و آتل را شل و مچ را صاف کنید. ممکن است لازم باشد آرترلاین همین حالا خارج شود."),
+"@f-wedge@"+P("Make sure the balloon is empty. Do not flush. See <a href=\"#view-pa\" data-v=\"pa\">PA catheter</a>.","از خالی بودن بالون مطمئن شوید. فلاش نکنید. بخش <a href=\"#view-pa\" data-v=\"pa\">کاتتر شریان ریوی</a> را ببینید."),
+"@f-inf@"+P("Ask about blood cultures and whether the line should come out. Do not start a new drug through a suspect site.","درباره کشت خون و خارج کردن کاتتر بپرسید. از محل مشکوک داروی جدید شروع نکنید."),
+"@f-occ@"+P("Check clamps and kinks. Do not force a flush. Do not use a line that has moved until the tip is confirmed.","کلمپ‌ها و تا خوردن را بررسی کنید. با فشار فلاش نکنید. از کاتتری که جابه‌جا شده تا تأیید محل نوک استفاده نکنید.")];
+function render(e){var L=ST.slice();
+  if(e.low&&!e.bad) L.push(P("Check the patient: alertness, skin, urine, bleeding. Confirm with a cuff, but do not wait if the patient looks unwell.","بیمار را بررسی کنید: هوشیاری، پوست، ادرار، خونریزی. با کاف تأیید کنید، ولی اگر حال بیمار بد است منتظر نمانید."),P("Check that vasopressors are running and the line is open. Titrate within the order.","مطمئن شوید وازوپرسور در جریان و مسیر باز است. در محدوده دستور تنظیم کنید."));
+  if(e.isA&&!e.good) L.push(P("Level, zero and flush the arterial line. Use the cuff until the wave is right.","آرترلاین را تراز، صفر و فلاش کنید. تا درست شدن موج از کاف استفاده کنید."));
+  if(e.s>180&&!e.low) L.push(P("Repeat the pressure at rest. Look for pain, agitation, a full bladder, or a vasopressor running too fast.","فشار را در حالت آرامش دوباره بگیرید. درد، بی‌قراری، مثانه پر یا وازوپرسور بیش از حد را بررسی کنید."));
+  L.push(P("Chart the pressure, which method you used, the waveform and what you did.","فشار، روش اندازه‌گیری، شکل موج و اقدام خود را ثبت کنید.")); $("b-now").innerHTML=RN.steps(L)}
+function facts(e){var L=[]; if(e.bad) return L;
+  if(!isNaN(e.s)&&!isNaN(e.d)) L.push(e.isA?P("Arterial line "+e.s+"/"+e.d+" mmHg, MAP "+e.m,"آرترلاین "+e.s+"/"+e.d+" mmHg، MAP "+e.m):P("Cuff "+e.s+"/"+e.d+" mmHg, MAP "+e.m,"فشار با کاف "+e.s+"/"+e.d+" mmHg، MAP "+e.m));
+  if(e.isA&&!isNaN(e.c)) L.push(P("Cuff MAP "+e.c,"MAP با کاف "+e.c)); if(!isNaN(e.g)&&L.length) L.push(P("MAP target "+e.g,"هدف MAP برابر "+e.g)); if(!isNaN(e.hr)) L.push(P("Heart rate "+e.hr,"ضربان قلب "+e.hr));
+  if(e.isA) L.push(e.good?P("Line leveled and zeroed, flush test normal","آرترلاین تراز و صفر شده، تست فلاش طبیعی"):P("The arterial line is not yet confirmed as accurate","دقت آرترلاین هنوز تأیید نشده است")); return L}
+function C(o){for(var i=0;i<5;i++) o["q-"+i]=true; return o}
+RN.start({evaluate:evaluate,render:render,facts:facts,cases:[
+[P("Accurate line, at target","آرترلاین دقیق، در محدوده هدف"),C({"h-art":"yes","h-flush":"ok","h-lev":true,"h-sbp":118,"h-dbp":62,"h-map":80,"h-cuff":77,"h-hr":84,"d-line":"yes","d-type":"clear","d-days":3})],
+[P("Damped wave, cuff is normal","موج میرا، فشار کاف طبیعی"),C({"h-art":"yes","h-flush":"over","h-lev":true,"h-sbp":86,"h-dbp":58,"h-map":67,"h-cuff":79,"h-hr":88,"d-line":"no"})],
+[P("Heart rate above systolic","ضربان بالاتر از سیستولیک"),C({"h-art":"no","h-sbp":98,"h-dbp":56,"h-hr":118,"d-line":"no"})],
+[P("Breathless after line removal","تنگی نفس پس از خروج کاتتر"),{"f-air":true,"h-art":"no","h-sbp":82,"h-dbp":48,"h-hr":128,"d-line":"no"}]
+]});
+})();
+</script>

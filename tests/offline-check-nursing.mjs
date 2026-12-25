@@ -34,7 +34,7 @@ const report = (name, problems) => {
 };
 const browser = await chromium.launch();
 
-for (const lang of ['en', 'fa']) {
+await Promise.all(['en', 'fa'].map(async lang => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'en-US' });
   const problems = [];
   await ctx.route('**/*', r => {
@@ -104,7 +104,7 @@ for (const lang of ['en', 'fa']) {
   } catch (e) { problems.push(e.message.split('\n')[0]); }
   report(`${lang} to ${other} and back inside a tool`, problems.splice(0));
   await ctx.close();
-}
+}));
 
 // A phone set to Farsi starts in Farsi.
 {

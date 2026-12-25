@@ -52,6 +52,19 @@
     }
   },
   {
+    "id": "hemodynamics",
+    "order": 5,
+    "file": "icu-nursing-hemodynamics-lines.html",
+    "title": {
+      "en": "Hemodynamics & Lines",
+      "fa": "همودینامیک و مسیرهای عروقی"
+    },
+    "subtitle": {
+      "en": "Arterial line accuracy, waveform problems, central line care, air embolism and PA catheters",
+      "fa": "دقت آرترلاین، مشکلات موج، مراقبت از کاتتر ورید مرکزی، آمبولی هوا و کاتتر شریان ریوی"
+    }
+  },
+  {
     "id": "sepsis",
     "order": 6,
     "file": "icu-nursing-sepsis-shock.html",
@@ -82,7 +95,7 @@
     "order": 8,
     "file": "icu-nursing-labs-electrolytes-glucose.html",
     "title": {
-      "en": "Labs, Electrolytes &amp; Glucose",
+      "en": "Labs, Electrolytes & Glucose",
       "fa": "آزمایش‌ها، الکترولیت‌ها و قند خون"
     },
     "subtitle": {
