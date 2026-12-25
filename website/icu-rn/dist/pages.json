@@ -15,6 +15,16 @@
   "excerpt": "For ICU nurses, in English and Farsi. RASS, CPOT and CAM-ICU, with safety screens for awakening and breathing trials."
  },
  {
+  "slug": "ventilator-airway",
+  "title": "ICU RN: Ventilator & Airway",
+  "excerpt": "For ICU nurses, in English and Farsi. Alarm troubleshooting, desaturation steps, suctioning, proning checks, and tube or trach emergencies."
+ },
+ {
+  "slug": "hemodynamics-lines",
+  "title": "ICU RN: Hemodynamics & Lines",
+  "excerpt": "For ICU nurses, in English and Farsi. Arterial line leveling, waveform problems and central line care."
+ },
+ {
   "slug": "sepsis-shock",
   "title": "ICU RN: Sepsis & Shock",
   "excerpt": "For ICU nurses, in English and Farsi. Timed bundle checklist and perfusion checks."
