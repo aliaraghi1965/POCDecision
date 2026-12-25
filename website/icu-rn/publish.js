@@ -3,7 +3,7 @@
 // 2. Same tab, at aliaraghimd.org/wp-admin/ while signed in:  await publish(JSON.parse(window.name))
 // Creates or updates one child page per finished tool, then the hub. Existing feedback form blocks are kept.
 async function load(branch = 'claude/project-thread-j5h5ku') {
-  const get = async f => { const r = await fetch(`/aliaraghi1965/POCDecision/raw/${branch}/website/icu-rn/dist/${f}`); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); };
+  const get = async f => { const r = await fetch(`/aliaraghi1965/POCDecision/raw/${branch}/website/icu-rn/dist/${f}`, { cache: 'no-store' }); if (!r.ok) throw new Error(f + ' ' + r.status); return r.text(); };
   const pages = JSON.parse(await get('pages.json'));
   for (const p of pages) p.html = await get(p.slug + '.html');
   return { hub: await get('hub.html'), pages };
