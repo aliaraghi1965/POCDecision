@@ -162,7 +162,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 <div class="verdict" id="nde-verdict"></div>
 <div class="two">
 <div class="card nav"><h2>Why</h2><div id="nde-why"></div></div>
-<div class="card"><h2>Do now, while help is coming</h2><div id="nde-donow"></div></div>
+<div class="card"><h2>Do now, while help is coming</h2><div id="nde-donow"></div><p class="hint">Matched to your findings. The full list is under <a href="#nde-actions" data-v="actions">Bedside actions</a>.</p></div>
 </div>
 <div class="card amb"><h2>If you call and are not heard</h2>
 <ol>
@@ -274,6 +274,8 @@ function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function on(id){return $(id).checked}
 function txt(id){return $(id).value.trim()}
+/* A step written "@ids@text" shows on the Decision tab only when one of those boxes is ticked. */
+function steps(s,all){return "<ul>"+s.d.map(function(d){var m=/^@([^@]*)@(.*)$/.exec(d); if(!m) return "<li>"+d+"</li>"; return all||m[1].split(" ").some(on)?"<li>"+m[2]+"</li>":""}).join("")+"</ul>"}
 /* 3 = rapid response, 2 = call provider. [id, level, finding, reference] */
 var SYS=[
 {k:"air",n:"Airway & breathing",f:[
@@ -286,8 +288,8 @@ var SYS=[
  ["alarm",2,"Ventilator alarm keeps returning after your checks",""],
  ["sec",2,"New bloody, thick or much heavier secretions",""]],
  d:["Sit the patient up if safe. Give oxygen to reach the ordered SpO₂ and check it is truly connected.",
- "On a ventilator, sudden change: disconnect and bag with 100% oxygen, then run DOPES: tube <b>D</b>isplaced, <b>O</b>bstructed, <b>P</b>neumothorax, <b>E</b>quipment, <b>S</b>tacked breaths.<sup>20</sup>",
- "Trach trouble: oxygen to the face and the stoma, remove the speaking valve or cap and the inner cannula, then pass a suction catheter. If it will not pass, deflate the cuff and get airway help. After a laryngectomy, oxygenate through the stoma: the mouth no longer connects to the lungs.<sup>10</sup>",
+ "@n-vent f-ptx f-alarm@On a ventilator, sudden change: disconnect and bag with 100% oxygen, then run DOPES: tube <b>D</b>isplaced, <b>O</b>bstructed, <b>P</b>neumothorax, <b>E</b>quipment, <b>S</b>tacked breaths.<sup>20</sup>",
+ "@f-tube@Trach trouble: oxygen to the face and the stoma, remove the speaking valve or cap and the inner cannula, then pass a suction catheter. If it will not pass, deflate the cuff and get airway help. After a laryngectomy, oxygenate through the stoma: the mouth no longer connects to the lungs.<sup>10</sup>",
  "Call respiratory therapy. Bring the airway cart, suction and bag-mask to the bed."]},
 {k:"circ",n:"Heart & circulation",f:[
  ["pmax",3,"Vasopressor at the ordered maximum and MAP still below target",""],
@@ -299,10 +301,10 @@ var SYS=[
  ["lac",2,"Lactate high or rising","5"],
  ["extra",2,"Vasopressor IV leaking, swollen, pale or painful","11"]],
  d:["Check the patient and a cuff pressure first. Re-level and re-zero the arterial line and look for a dampened waveform.",
- "Trace every drip from bag to vein: empty, kinked, disconnected or paused?",
- "Titrate vasopressors only within the ordered range. Call before you reach the maximum.",
- "Chest pain or new rhythm: 12-lead ECG at once per protocol, pads and defibrillator to the bed.",
- "Vasopressor leak: move the drip to another working line so the pressure does not drop. Stop the leaking site, leave the catheter in, do not flush, and ask about the antidote (phentolamine).<sup>11</sup>"]},
+ "@n-press@Trace every drip from bag to vein: empty, kinked, disconnected or paused?",
+ "@n-press f-pmax f-pup@Titrate vasopressors only within the ordered range. Call before you reach the maximum.",
+ "@f-rhy f-cp f-rhy2@Chest pain or new rhythm: 12-lead ECG at once per protocol, pads and defibrillator to the bed.",
+ "@f-extra@Vasopressor leak: move the drip to another working line so the pressure does not drop. Stop the leaking site, leave the catheter in, do not flush, and ask about the antidote (phentolamine).<sup>11</sup>"]},
 {k:"neuro",n:"Brain & behavior",f:[
  ["stroke",3,"Sudden face droop, arm or leg weakness, speech or vision change, or worst headache","9"],
  ["gcs",3,"Harder to wake than before, or GCS motor score down by 1 or more","8"],
@@ -314,15 +316,15 @@ var SYS=[
  ["agit",2,"Agitation that puts lines, tubes or people at risk",""],
  ["pain",2,"Pain not controlled, or CPOT above 2 after treatment","16"]],
  d:["Check glucose with any change in thinking or behavior.",
- "Possible stroke: write down the exact time last known well and call your stroke alert.",
+ "@f-stroke@Possible stroke: write down the exact time last known well and call your stroke alert.",
  "Repeat GCS and pupils. Tell the provider which sedatives were running, and pause sedation only on order or protocol.",
- "Raised ICP: head up 30° and midline if allowed, loosen anything tight at the neck, avoid clustered care.",
- "Seizure: protect the airway, turn on the side if safe, oxygen, time it, and have the ordered benzodiazepine ready."]},
+ "@f-icp f-cush f-pup2@Raised ICP: head up 30° and midline if allowed, loosen anything tight at the neck, avoid clustered care.",
+ "@f-seiz@Seizure: protect the airway, turn on the side if safe, oxygen, time it, and have the ordered benzodiazepine ready."]},
 {k:"inf",n:"Infection & sepsis",f:[
  ["inf",2,"Known or suspected infection and the patient looks worse","1"],
  ["rig",2,"Shaking chills, new fever or new low temperature",""]],
  d:["Say the word \"sepsis\" in the call. With infection, a NEWS2 of 5 or more should prompt the question.<sup>1</sup>",
- "Septic shock or probable sepsis: antibiotics ideally within 1 hour of recognition. Draw cultures if ordered, but do not let them delay the antibiotic.<sup>5</sup>",
+ "@f-inf@Septic shock or probable sepsis: antibiotics ideally within 1 hour of recognition. Draw cultures if ordered, but do not let them delay the antibiotic.<sup>5</sup>",
  "Have ready: IV access, lactate, cultures, the time you first noticed. Look at every line, wound and drain."]},
 {k:"bleed",n:"Bleeding, blood & allergy",f:[
  ["bl",3,"Heavy or uncontrolled bleeding from any site",""],
@@ -330,10 +332,10 @@ var SYS=[
  ["ana",3,"Hives or swelling with wheeze or low BP",""],
  ["ct",2,"Chest tube over your unit's hourly limit, suddenly stopped, or new air leak","19"],
  ["hgb",2,"Hemoglobin dropping, or new blood in stool, urine or drain",""]],
- d:["Bleeding: direct pressure, note the amount and time, check two large IVs and a current type and screen.",
- "Transfusion reaction: stop the blood, keep the vein open with normal saline through new tubing, recheck the ID and labels, save the bag, call the blood bank.<sup>18</sup>",
- "Severe allergy: stop the trigger, call at once, have epinephrine at the bedside and give it per order or protocol.",
- "Chest tube disconnected: put the end under sterile water. Tube out: cover the site and tape three sides, per policy. Do not clamp routinely.<sup>19</sup>"]},
+ d:["@f-bl f-hgb@Bleeding: direct pressure, note the amount and time, check two large IVs and a current type and screen.",
+ "@f-trx@Transfusion reaction: stop the blood, keep the vein open with normal saline through new tubing, recheck the ID and labels, save the bag, call the blood bank.<sup>18</sup>",
+ "@f-ana@Severe allergy: stop the trigger, call at once, have epinephrine at the bedside and give it per order or protocol.",
+ "@f-ct@Chest tube disconnected: put the end under sterile water. Tube out: cover the site and tape three sides, per policy. Do not clamp routinely.<sup>19</sup>"]},
 {k:"ren",n:"Kidneys, labs & glucose",f:[
  ["kecg",3,"High potassium with ECG changes: peaked T waves or wide QRS",""],
  ["glu3",3,"Glucose below 54, or low glucose with confusion or drowsiness","15"],
@@ -341,17 +343,17 @@ var SYS=[
  ["gluh",2,"Glucose stays at or above 180","15"],
  ["uo",2,"Little or no urine after checking the catheter","14"],
  ["lab",2,"Critical lab result the provider does not know about",""]],
- d:["Low glucose: stop insulin and treat at once by your hypoglycemia protocol. Recheck in 15 minutes.<sup>15</sup>",
+ d:["@f-glu3 f-glu2@Low glucose: stop insulin and treat at once by your hypoglycemia protocol. Recheck in 15 minutes.<sup>15</sup>",
  "Low urine: check for a kinked or blocked catheter, flush only if ordered, and bladder scan.",
- "High potassium: 12-lead ECG, stop potassium in fluids and feeds, and check the sample was not hemolyzed.",
+ "@f-kecg@High potassium: 12-lead ECG, stop potassium in fluids and feeds, and check the sample was not hemolyzed.",
  "Have ready: intake and output trend, last creatinine and potassium, nephrotoxic drugs."]},
 {k:"abd",n:"Abdomen, limbs & skin",f:[
  ["limb",3,"Limb newly cold, pale, numb or without a pulse",""],
  ["comp",3,"Limb tense and swollen with severe pain",""],
  ["rigid",2,"Abdomen newly rigid, swollen or very painful",""],
  ["ngt",2,"Repeated vomiting, or feeding tube may have moved",""]],
- d:["Limb: check pulses with Doppler, loosen dressings, restraints and cuffs, and note the time it started.",
- "Abdomen: stop tube feeding and keep nothing by mouth until reviewed. Measure bladder pressure if ordered."]},
+ d:["@f-limb f-comp@Limb: check pulses with Doppler, loosen dressings, restraints and cuffs, and note the time it started.",
+ "@f-rigid f-ngt@Abdomen: stop tube feeding and keep nothing by mouth until reviewed. Measure bladder pressure if ordered."]},
 {k:"worry",n:"Your concern & the family's",f:[
  ["wr3",3,"I am seriously worried, even if the numbers look fine","3"],
  ["wr2",2,"Something is not right, or the patient is not progressing as expected","17"],
@@ -364,7 +366,7 @@ var ASKS=[["bed","Come to the bedside now"],["ord","Orders for labs, ECG or imag
 
 function row(id,lvl,t,ref){return '<label class="chk"><input type="checkbox" id="'+id+'"><span>'+t+(ref?"<sup>"+ref+"</sup>":"")+' '+(lvl?'<span class="tag t'+lvl+'">'+(lvl===3?"Rapid response":"Call provider")+'</span>':"")+'</span></label>'}
 $("nde-flagcards").innerHTML=SYS.map(function(s){return '<div class="card blue"><h2>'+esc(s.n)+'</h2>'+s.f.map(function(f){return row("f-"+f[0],f[1],f[2],f[3])}).join("")+'</div>'}).join("");
-$("nde-actcards").innerHTML=SYS.map(function(s){return '<div class="card"><h2>'+esc(s.n)+'</h2><ul><li>'+s.d.join("</li><li>")+'</li></ul></div>'}).join("");
+$("nde-actcards").innerHTML=SYS.map(function(s){return '<div class="card"><h2>'+esc(s.n)+'</h2>'+steps(s,true)+'</div>'}).join("");
 $("nde-asks").innerHTML=ASKS.map(function(a){return row("k-"+a[0],0,a[1])}).join("");
 
 /* ---- reading and scoring ---- */
@@ -477,7 +479,7 @@ function render(){
   $("nde-strip").className="strip l"+c;
   $("nde-strip").innerHTML="<b>"+t[0]+"</b><span>"+(e.valid&&KEYS.length>e.missing.length?"NEWS2 "+(e.full?"":"≥")+e.total+" · ":"")+"See why ›</span>";
   $("nde-why").innerHTML=e.why.length?"<ul>"+e.why.map(function(w){return "<li>"+(w.l>1?'<span class="tag t'+w.l+'">'+(w.l===3?"Rapid response":"Call provider")+"</span> ":"")+esc(w.t)+"</li>"}).join("")+"</ul>"+(e.why.filter(function(w){return w.l===2}).length>1&&e.level===2?"<p><b>Several findings together</b> mean more than any one alone. Have a low threshold for rapid response.</p>":""):"<p>Nothing found so far.</p>";
-  $("nde-donow").innerHTML=e.level>1?SYS.filter(function(s){return e.sys.indexOf(s.k)>=0}).map(function(s){return "<h3>"+esc(s.n)+"</h3><ul><li>"+s.d.join("</li><li>")+"</li></ul>"}).join("")||"<ul><li>Repeat the full set of vital signs and check the abnormal one by hand.</li><li>Look at breathing, color, skin and alertness.</li><li>Tell your charge nurse.</li></ul>":"<ul><li>Keep alarms on and set to this patient's limits.</li><li>Chart the score and the time of the next check.</li><li>Know today's targets: MAP, SpO₂, RASS and urine output.</li></ul>";
+  $("nde-donow").innerHTML=e.level>1?SYS.filter(function(s){return e.sys.indexOf(s.k)>=0}).map(function(s){return "<h3>"+esc(s.n)+"</h3>"+steps(s,false)}).join("")||"<ul><li>Repeat the full set of vital signs and check the abnormal one by hand.</li><li>Look at breathing, color, skin and alertness.</li><li>Tell your charge nurse.</li></ul>":"<ul><li>Keep alarms on and set to this patient's limits.</li><li>Chart the score and the time of the next check.</li><li>Know today's targets: MAP, SpO₂, RASS and urine output.</li></ul>";
   $("nde-text").textContent=sbar(e);
 }
 function end(s){s=s.trim(); return s?(/[.!?]$/.test(s)?s:s+"."):""}
