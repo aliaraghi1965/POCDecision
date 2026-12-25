@@ -10,6 +10,13 @@ const src = path.resolve(process.argv[2] || path.join(here, '../../standalone'))
 const dist = path.join(here, 'dist');
 const BASE = '/poc-decision/icu-rn-poc-decision/';
 const tools = JSON.parse(fs.readFileSync(path.join(here, 'tools.json'), 'utf8'));
+// Titles come from the tools' own list once a tool is in it, so page, tool and app agree.
+const listFile = path.join(src, 'icu-nursing-tools.json');
+const list = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')) : [];
+tools.forEach((t, i) => {
+  const m = list.find(x => x.order === i + 1);
+  if (m) { t.file = m.file; t.en[0] = m.title.en; t.fa[0] = m.title.fa; }
+});
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // WordPress turns a blank line inside some blocks into a paragraph, so none are emitted.
 const block = html => `<!-- wp:html -->\n${html.replace(/\n\s*\n+/g, '\n').trim()}\n<!-- /wp:html -->\n`;
