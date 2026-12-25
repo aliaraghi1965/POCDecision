@@ -1,6 +1,6 @@
 // Builds the WordPress markup for the "ICU RN POC Decision" page and its tool subpages.
 //   node website/icu-rn/build.mjs [folder holding the tool HTML files, default standalone/]
-// Output (git-ignored): website/icu-rn/dist/hub.html and dist/<slug>.html, each one wp:html block.
+// Output (committed, so it can be moved into WordPress from GitHub): website/icu-rn/dist/hub.html and dist/<slug>.html, each one wp:html block.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
