@@ -1,0 +1,42 @@
+[
+ {
+  "slug": "deterioration-escalation",
+  "title": "ICU RN: Deterioration & Escalation",
+  "excerpt": "For ICU nurses, in English and Farsi. Early warning score, red flags by body system, when to call, and an SBAR script to read on the phone."
+ },
+ {
+  "slug": "drips-titration",
+  "title": "ICU RN: Drips & Titration",
+  "excerpt": "For ICU nurses, in English and Farsi. Dose and pump-rate calculators, titration within the ordered range, compatibility and extravasation steps."
+ },
+ {
+  "slug": "sedation-pain-delirium",
+  "title": "ICU RN: Sedation, Pain & Delirium",
+  "excerpt": "For ICU nurses, in English and Farsi. RASS, CPOT and CAM-ICU, with safety screens for awakening and breathing trials."
+ },
+ {
+  "slug": "sepsis-shock",
+  "title": "ICU RN: Sepsis & Shock",
+  "excerpt": "For ICU nurses, in English and Farsi. Timed bundle checklist and perfusion checks."
+ },
+ {
+  "slug": "neuro-checks",
+  "title": "ICU RN: Neuro Checks",
+  "excerpt": "For ICU nurses, in English and Farsi. GCS, pupils, stroke scale and signs of rising intracranial pressure."
+ },
+ {
+  "slug": "labs-electrolytes-glucose",
+  "title": "ICU RN: Labs, Electrolytes & Glucose",
+  "excerpt": "For ICU nurses, in English and Farsi. Critical values, replacement checks and insulin safety."
+ },
+ {
+  "slug": "prevention",
+  "title": "ICU RN: Preventing ICU Harm",
+  "excerpt": "For ICU nurses, in English and Farsi. Pressure injury, falls, CLABSI, CAUTI, VAP and early mobility."
+ },
+ {
+  "slug": "devices",
+  "title": "ICU RN: Bedside Devices",
+  "excerpt": "For ICU nurses, in English and Farsi. CRRT, chest tubes and temporary pacing."
+ }
+]

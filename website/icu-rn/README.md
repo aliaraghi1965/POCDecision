@@ -7,3 +7,4 @@ and one child page per nursing tool, English and Farsi.
 - `node build.mjs [tool folder]`: writes `dist/hub.html` and `dist/<slug>.html`. Paste or POST each as a page's content.
 - Language: `?lang=fa` on any page. Tool pages pass it into the tool as `<html data-start-lang="fa">` and
   follow `postMessage({type:"rn-lang", lang})` from the tool.
+- `publish.js`: moves `dist/` from GitHub into WordPress; steps are at the top of the file.

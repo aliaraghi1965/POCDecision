@@ -11,11 +11,12 @@ const dist = path.join(here, 'dist');
 const BASE = '/poc-decision/icu-rn-poc-decision/';
 const tools = JSON.parse(fs.readFileSync(path.join(here, 'tools.json'), 'utf8'));
 // Titles come from the tools' own list once a tool is in it, so page, tool and app agree.
+const plain = s => s.replace(/&amp;/g, "&");
 const listFile = path.join(src, 'icu-nursing-tools.json');
 const list = fs.existsSync(listFile) ? JSON.parse(fs.readFileSync(listFile, 'utf8')) : [];
 tools.forEach((t, i) => {
   const m = list.find(x => x.order === i + 1);
-  if (m) { t.file = m.file; t.en[0] = m.title.en; t.fa[0] = m.title.fa; }
+  if (m) { t.file = m.file; t.en[0] = plain(m.title.en); t.fa[0] = plain(m.title.fa); }
 });
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 // WordPress turns a blank line inside some blocks into a paragraph, so none are emitted.
@@ -43,3 +44,5 @@ for (const t of tools.filter(t => t.ready)) {
   fs.writeFileSync(path.join(dist, `${t.slug}.html`), block(out));
 }
 console.log(`hub + ${tools.filter(t => t.ready).length} of ${tools.length} tools -> ${dist}`);
+fs.writeFileSync(path.join(dist, 'pages.json'), JSON.stringify(tools.filter(t => t.ready).map(t =>
+  ({ slug: t.slug, title: `ICU RN: ${t.en[0]}`, excerpt: `For ICU nurses, in English and Farsi. ${t.en[1]}` })), null, 1) + '\n');
