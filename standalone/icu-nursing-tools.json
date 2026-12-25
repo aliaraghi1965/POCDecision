@@ -50,5 +50,18 @@
       "en": "Alarms, falling oxygen, suctioning, tube and trach emergencies, and proning",
       "fa": "آلارم‌ها، افت اکسیژن، ساکشن، اورژانس لوله تراشه و تراکئوستومی، و وضعیت پرون"
     }
+  },
+  {
+    "id": "hemodynamics",
+    "order": 5,
+    "file": "icu-nursing-hemodynamics-lines.html",
+    "title": {
+      "en": "Hemodynamics & Lines",
+      "fa": "همودینامیک و مسیرهای عروقی"
+    },
+    "subtitle": {
+      "en": "Arterial line accuracy, waveform problems, central line care, air embolism and PA catheters",
+      "fa": "دقت آرترلاین، مشکلات موج، مراقبت از کاتتر ورید مرکزی، آمبولی هوا و کاتتر شریان ریوی"
+    }
   }
 ]
