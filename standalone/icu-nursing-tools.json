@@ -63,5 +63,70 @@
       "en": "Arterial line accuracy, waveform problems, central line care, air embolism and PA catheters",
       "fa": "دقت آرترلاین، مشکلات موج، مراقبت از کاتتر ورید مرکزی، آمبولی هوا و کاتتر شریان ریوی"
     }
+  },
+  {
+    "id": "sepsis",
+    "order": 6,
+    "file": "icu-nursing-sepsis-shock.html",
+    "title": {
+      "en": "Sepsis & Shock",
+      "fa": "سپسیس و شوک"
+    },
+    "subtitle": {
+      "en": "Is this sepsis or another shock? What is due now? When do I call?",
+      "fa": "آیا این سپسیس است یا نوع دیگری از شوک؟ الان چه کاری باید انجام شود؟ چه زمانی تماس بگیرم؟"
+    }
+  },
+  {
+    "id": "neuro",
+    "order": 7,
+    "file": "icu-nursing-neuro-checks.html",
+    "title": {
+      "en": "Neuro Checks",
+      "fa": "بررسی عصبی"
+    },
+    "subtitle": {
+      "en": "Is the brain getting worse? What can I do now? When do I call?",
+      "fa": "آیا وضعیت مغز بدتر می‌شود؟ الان چه کنم؟ چه زمانی تماس بگیرم؟"
+    }
+  },
+  {
+    "id": "labs",
+    "order": 8,
+    "file": "icu-nursing-labs-electrolytes-glucose.html",
+    "title": {
+      "en": "Labs, Electrolytes &amp; Glucose",
+      "fa": "آزمایش‌ها، الکترولیت‌ها و قند خون"
+    },
+    "subtitle": {
+      "en": "Is this result dangerous? What do I check first? When do I call?",
+      "fa": "آیا این نتیجه خطرناک است؟ اول چه چیزی را بررسی کنم؟ چه زمانی تماس بگیرم؟"
+    }
+  },
+  {
+    "id": "prevention",
+    "order": 9,
+    "file": "icu-nursing-prevention.html",
+    "title": {
+      "en": "Preventing ICU Harm",
+      "fa": "پیشگیری از آسیب در ICU"
+    },
+    "subtitle": {
+      "en": "Skin, falls, lines, catheters, ventilator and mobility in one daily round",
+      "fa": "پوست، سقوط، کاتترها، سوند، ونتیلاتور و تحرک در یک راند روزانه"
+    }
+  },
+  {
+    "id": "devices",
+    "order": 10,
+    "file": "icu-nursing-devices.html",
+    "title": {
+      "en": "Bedside Devices",
+      "fa": "دستگاه‌های بالین"
+    },
+    "subtitle": {
+      "en": "CRRT, chest tubes and temporary pacing: what is wrong, what to do first, when to call",
+      "fa": "CRRT، چست تیوب و پیس‌میکر موقت: مشکل چیست، اول چه کنم، چه زمانی تماس بگیرم"
+    }
   }
 ]
