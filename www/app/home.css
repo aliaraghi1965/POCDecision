@@ -1,0 +1,33 @@
+/* Opening screen. Phone: photo on top, text below. Wide or landscape: photo beside the text. */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#1d2b42;color:#fff;font:17px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.home{flex:1;display:grid;grid-template-rows:minmax(220px,1fr) auto auto}
+/* Out of flow inside its grid cell, so the photo fills the space left over and never sets the height. */
+.home-photo{width:100%;height:0;min-height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.home-text{padding:28px 24px 20px;max-width:560px}
+h1{margin:0 0 10px;font:600 38px/1.1 Newsreader,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+.home-lede{color:#d5deea}
+.home-open{appearance:none;border:0;margin:22px 0 20px;width:100%;min-height:52px;padding:12px 24px;border-radius:10px;
+  background:#8fd3dc;color:#10203a;font-family:inherit;font-size:17px;font-weight:700;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.home-open:active{background:#b4e3e9}
+.home-open:focus-visible,.home-note a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.home-note{font-size:14px;color:#b9c6d8}
+.home-note a{color:#8fd3dc;display:inline-block;padding:4px 0}
+.home-foot{padding:14px 24px 18px;border-top:1px solid #3a4a66;color:#d5deea}
+.home-copy{font-size:15px;font-weight:600}
+.home-credit{font-size:12px;color:#a9b8cc}
+.home-credit a{color:inherit}
+@media (min-width:700px) and (orientation:landscape),(min-width:900px){
+  .home{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto}
+  .home-photo{grid-row:1/3}
+  .home-text{align-self:center;padding:32px 40px}
+  .home-foot{padding-inline:40px}
+  .home-open{width:auto}
+}
+/* Room for the docked menu (see shell.js). */
+.pocapp-docked .home{margin-left:340px}
+.pocapp-docked .home-open{display:none}
+.pocapp-docked .home-lede{margin-bottom:20px}
+@media print{.home-photo{max-height:300px}}

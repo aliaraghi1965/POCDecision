@@ -9,7 +9,8 @@ no connection and the clinical logic is exactly what is published.
 
 | Tool | Published at | Snapshot in this repo |
 | --- | --- | --- |
-| Home screen | aliaraghimd.org/poc-decision/ | `sources/site/home.json` |
+| Opening screen | app only | `sources/app/home.html`, `www/app/home.css`, `www/app/img/home.jpg` |
+| About, disclaimer and guidance | aliaraghimd.org/poc-decision/ | `sources/site/home.json` |
 | 01 Empirical Antibiotic Therapy | Claude artifact | `sources/artifacts/01-antibiotics.html` |
 | 02 Pulmonary Embolism Console | Claude artifact | `sources/artifacts/02-pe.html` |
 | 03 PEEP Optimization (obese ARDS) | aliaraghimd.org/poc-peep-optimization-obese-ards/ | `sources/site/03-peep.json` |
@@ -23,10 +24,14 @@ The build only adds what an app needs around the tools:
 
 - the website theme's CSS and the Inter font, saved locally, so pages look as they do on the site;
 - local copies of the Google Fonts the two artifact tools use;
-- a small "‹ ICU POC Decision" back bar on each tool page, and Android back-button handling;
-- links on the home page pointing at the bundled tools, and the "may require a Claude.ai sign-in"
+- a top bar with a menu button on every page, opening a left sidebar that lists every tool (built from
+  `TOOLS` in `scripts/tools.config.mjs`, so a new tool appears by itself), and Android back-button handling;
+- links on the About page pointing at the bundled tools, and the "may require a Claude.ai sign-in"
   sentences replaced with "All tools run on this device and work offline";
 - reference links (PubMed, DOI, articles) open in the phone's browser when online.
+
+The opening-screen photo is [Clinicians in Intensive Care Unit](https://commons.wikimedia.org/wiki/File:Clinicians_in_Intensive_Care_Unit.jpg)
+by Calleamanecer, CC BY-SA 3.0, resized. Its license requires the credit line on that screen to stay.
 
 ## Updating a tool
 

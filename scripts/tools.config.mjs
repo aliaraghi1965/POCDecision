@@ -1,6 +1,8 @@
 // Single source of truth for which tools ship in the app and where they come from.
 // App name shown on the home screen, under the app icon and in the back bar (Ali, 2026-11-19).
 export const APP_NAME = 'ICU POC Decision';
+// Shown at the bottom of the opening screen and of the sidebar menu (Ali, 2026-12-25).
+export const COPYRIGHT = '© 2026 Developed by Ali Araghi, MD';
 
 export const SITE = process.env.POC_SITE || 'https://aliaraghimd.org';
 
