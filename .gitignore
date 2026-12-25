@@ -9,3 +9,9 @@ www/app/fonts/
 www/app/artifact-fonts.css
 www/build-info.json
 .DS_Store
+# generated for the nursing app by scripts/build-nursing.mjs and scripts/nursing-native.mjs
+nursing/www/
+nursing/android/
+nursing/ios/
+nursing/package.json
+nursing/node_modules

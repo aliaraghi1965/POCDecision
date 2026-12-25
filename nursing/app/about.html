@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-poc-about>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About {{APP_NAME}}</title>
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/nursing.css">
+</head>
+<body class="about">
+<main>
+<article class="en" lang="en" dir="ltr">
+  <h1>About {{APP_NAME}}</h1>
+  <p>Point-of-care decision support for registered nurses caring for critically ill adults. Everything is stored in the app and works without a connection.</p>
+  <h2>What the colors mean</h2>
+  <ul class="levels">
+    <li class="g"><b>Green: continue and reassess.</b> Shown only when everything the tool needs has been entered and checked.</li>
+    <li class="a"><b>Amber: call the physician.</b> Call now, stay close and reassess.</li>
+    <li class="r"><b>Red: call rapid response.</b> Get help to the bedside now.</li>
+  </ul>
+  <p><strong>If you are worried, call, whatever a tool shows.</strong> If there is no pulse or the patient is not breathing normally, start CPR and call a code.</p>
+  <h2>How to use it</h2>
+  <ul>
+    <li>Look at the patient first, then the monitor, then the tool.</li>
+    <li>Anything that needs an order says "per order or protocol". Follow the written order and your unit's protocol when they differ from the tool.</li>
+    <li>Check every drug dose and pump setting against the order and the label, with a second nurse when your policy asks for it.</li>
+    <li>Switch between English and Farsi at any time. What you have typed stays.</li>
+  </ul>
+  <h2>Disclaimer</h2>
+  <p>These tools are for education and decision support for qualified health professionals. They do not make a diagnosis, prescribe treatment, or replace nursing assessment, physician orders, hospital policy or professional judgment. Scope of practice differs by country, state and employer. Thresholds are general adult values. Clinical decisions remain the responsibility of the treating team.</p>
+  <h2>Privacy</h2>
+  <p>What you enter is not saved or sent anywhere. Only your language choice is kept on this device. Do not enter patient names or record numbers.</p>
+  <h2>Tools</h2>
+  {{TOOL_LIST_EN}}
+  <p class="copy">{{COPYRIGHT_EN}} · Version {{VERSION}}</p>
+</article>
+<article class="fa" lang="fa" dir="rtl">
+  <h1>درباره <bdi>{{APP_NAME}}</bdi></h1>
+  <p>ابزار کمک به تصمیم‌گیری در بالین برای پرستارانی که از بیماران بزرگسال بدحال مراقبت می‌کنند. همه محتوا داخل برنامه ذخیره شده است و بدون اینترنت کار می‌کند.</p>
+  <h2>معنی رنگ‌ها</h2>
+  <ul class="levels">
+    <li class="g"><b>سبز: ادامه مراقبت و ارزیابی مجدد.</b> فقط وقتی نشان داده می‌شود که همه موارد لازم وارد و بررسی شده باشد.</li>
+    <li class="a"><b>زرد: تماس با پزشک.</b> همین حالا تماس بگیرید، نزدیک بیمار بمانید و دوباره ارزیابی کنید.</li>
+    <li class="r"><b>قرمز: فراخوان تیم واکنش سریع.</b> همین حالا کمک را به بالین بیاورید.</li>
+  </ul>
+  <p><strong>اگر نگران بیمار هستید، تماس بگیرید؛ هر چه ابزار نشان دهد.</strong> اگر بیمار نبض ندارد یا طبیعی نفس نمی‌کشد، CPR را شروع کنید و کد احیا اعلام کنید.</p>
+  <h2>روش استفاده</h2>
+  <ul>
+    <li>اول بیمار را ببینید، بعد مانیتور و بعد ابزار را.</li>
+    <li>هر کاری که به دستور نیاز دارد با عبارت «طبق دستور یا پروتکل» مشخص شده است. اگر دستور کتبی یا پروتکل بخش با ابزار تفاوت دارد، دستور و پروتکل را اجرا کنید.</li>
+    <li>هر دوز دارو و هر تنظیم پمپ را با دستور پزشک و برچسب دارو مطابقت دهید و اگر سیاست بیمارستان می‌خواهد، با پرستار دوم بررسی کنید.</li>
+    <li>هر زمان می‌توانید بین فارسی و انگلیسی جابه‌جا شوید. آنچه وارد کرده‌اید باقی می‌ماند.</li>
+  </ul>
+  <h2>سلب مسئولیت</h2>
+  <p>این ابزارها برای آموزش و کمک به تصمیم‌گیری متخصصان سلامت تهیه شده‌اند. تشخیص نمی‌دهند، درمان تجویز نمی‌کنند و جای ارزیابی پرستاری، دستور پزشک، سیاست بیمارستان یا قضاوت حرفه‌ای را نمی‌گیرند. حدود اختیارات حرفه‌ای در کشورها، ایالت‌ها و مراکز مختلف متفاوت است. آستانه‌ها مقادیر کلی بزرگسالان هستند. مسئولیت تصمیم بالینی با تیم درمان است.</p>
+  <h2>حریم خصوصی</h2>
+  <p>آنچه وارد می‌کنید ذخیره یا ارسال نمی‌شود. فقط زبان انتخابی شما روی این دستگاه نگه داشته می‌شود. نام بیمار یا شماره پرونده را وارد نکنید.</p>
+  <h2>ابزارها</h2>
+  {{TOOL_LIST_FA}}
+  <p class="copy">{{COPYRIGHT_FA}} · نسخه <bdi>{{VERSION}}</bdi></p>
+</article>
+</main>
+<script src="app/tools.js"></script><script src="app/shell.js"></script>
+</body>
+</html>

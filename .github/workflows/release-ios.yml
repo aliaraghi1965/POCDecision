@@ -6,14 +6,25 @@ name: Publish the iPhone app to TestFlight
 #   APPSTORE_KEY_ID      the key's "Key ID"
 #   APPSTORE_ISSUER_ID   the "Issuer ID" shown above the key list
 #   APPSTORE_API_KEY     the full text of the downloaded AuthKey_XXXX.p8 file
+# app "icu-rn" builds the nursing app, ICU RN POC Decision, which has its own App Store Connect record.
 # The key must have the Admin role so the build can create its own signing certificate.
 on:
   workflow_dispatch:
     inputs:
+      app:
+        description: Which app to build
+        type: choice
+        options: [icu-poc, icu-rn]
+        default: icu-poc
       notes:
         description: What changed in this build (shown to testers)
         type: string
-        default: Updated build of the ICU POC Decision app.
+        default: Updated build of the app.
+
+# Where the app's capacitor.config.json is: the repository root, or nursing/.
+env:
+  APP: ${{ inputs.app }}
+  APP_DIR: ${{ inputs.app == 'icu-rn' && 'nursing' || '.' }}
 
 concurrency:
   group: release-ios
@@ -29,12 +40,15 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       # The apps must work with no connection, so never publish a build that fails this.
-      - run: npm run build:strict
       - name: Offline check (all network blocked)
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
-          node tests/offline-check.mjs
+          if [ "$APP" = icu-rn ]; then
+            npm run nursing:build && npm run nursing:test
+          else
+            npm run build:strict && npm test
+          fi
 
   testflight:
     name: Build and upload to TestFlight
@@ -88,14 +102,16 @@ jobs:
 
       - name: Check the app is set up in App Store Connect
         id: asc
-        run: node scripts/ios/prepare.mjs
+        working-directory: ${{ env.APP_DIR }}
+        run: node "$GITHUB_WORKSPACE/scripts/ios/prepare.mjs"
 
       - run: npm ci
-      - run: npm run cap:sync -- ios
+      - run: if [ "$APP" = icu-rn ]; then npm run nursing:ios; else npm run cap:sync -- ios; fi
 
       - name: Create temporary signing certificate and profile
+        working-directory: ${{ env.APP_DIR }}
         run: |
-          node scripts/ios/signing.mjs create "$SIGN_DIR"
+          node "$GITHUB_WORKSPACE/scripts/ios/signing.mjs" create "$SIGN_DIR"
           KC="$RUNNER_TEMP/signing.keychain-db"
           security create-keychain -p ci "$KC"
           security set-keychain-settings -lut 7200 "$KC"
@@ -111,9 +127,10 @@ jobs:
       - name: Archive
         env:
           TEAM_ID: ${{ steps.asc.outputs.team_id }}
-        working-directory: ios/App
+        working-directory: ${{ env.APP_DIR }}/ios/App
         run: |
           VERSION=$(node -p "require('../../package.json').version")
+          APP_ID=$(node -p "require('../../capacitor.config.json').appId")
           PROFILE=$(cat "$SIGN_DIR/profile-name.txt")
           # Manual signing for the app target only; the CocoaPods frameworks are re-signed when embedded.
           perl -0pi -e "s/CODE_SIGN_STYLE = Automatic;/CODE_SIGN_STYLE = Manual;\n\t\t\t\tDEVELOPMENT_TEAM = $TEAM_ID;\n\t\t\t\tPROVISIONING_PROFILE_SPECIFIER = \"$PROFILE\";\n\t\t\t\t\"CODE_SIGN_IDENTITY[sdk=iphoneos*]\" = \"Apple Distribution\";/g" App.xcodeproj/project.pbxproj
@@ -130,7 +147,7 @@ jobs:
             <key>signingStyle</key><string>manual</string>
             <key>teamID</key><string>$TEAM_ID</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
-            <key>provisioningProfiles</key><dict><key>org.aliaraghimd.pocdecision</key><string>$PROFILE</string></dict>
+            <key>provisioningProfiles</key><dict><key>$APP_ID</key><string>$PROFILE</string></dict>
             <key>uploadSymbols</key><true/>
           </dict></plist>
           PLIST

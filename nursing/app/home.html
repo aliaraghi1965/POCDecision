@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-poc-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{APP_NAME}}</title>
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/home.css">
+<link rel="stylesheet" href="app/nursing.css">
+</head>
+<body>
+<main class="home">
+  <img class="home-photo" src="app/img/home.jpg" alt="An ICU nurse at the bedside of a ventilated patient, drawing from an arterial line">
+  <section class="home-text">
+    <div class="home-langs" role="group" aria-label="Language / زبان">
+      <button type="button" lang="en" data-pocapp-lang="en">English</button>
+      <button type="button" lang="fa" data-pocapp-lang="fa">فارسی</button>
+    </div>
+    <h1 lang="en" dir="ltr">{{APP_NAME}}</h1>
+    <p class="home-lede"><span class="en" lang="en">For ICU nurses: what am I seeing, what can I do now, and when do I call? {{TOOL_COUNT}} tools, all working offline.</span><span class="fa" lang="fa">برای پرستاران ICU: چه می‌بینم، همین حالا چه کاری می‌توانم انجام دهم و چه زمانی باید تماس بگیرم؟ {{TOOL_COUNT_FA}} ابزار، همه بدون اینترنت.</span></p>
+    <button class="home-open" type="button" data-pocapp-menu><span class="en" lang="en">Choose a tool</span><span class="fa" lang="fa">انتخاب ابزار</span></button>
+    <p class="home-note"><span class="en" lang="en">For registered nurses. These tools support, and do not replace, your assessment, physician orders and unit protocols. If you are worried, call. <a href="about.html">Full disclaimer and guidance</a></span><span class="fa" lang="fa">ویژه پرستاران. این ابزارها پشتیبان ارزیابی شما، دستور پزشک و پروتکل بخش هستند و جای آن‌ها را نمی‌گیرند. اگر نگران بیمار هستید، تماس بگیرید. <a href="about.html">متن کامل سلب مسئولیت و راهنما</a></span></p>
+  </section>
+  <footer class="home-foot">
+    <p class="home-copy"><span class="en" lang="en">{{COPYRIGHT_EN}}</span><span class="fa" lang="fa">{{COPYRIGHT_FA}}</span></p>
+    <p class="home-credit" lang="en" dir="ltr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Clinicians_in_Intensive_Care_Unit.jpg">Calleamanecer, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</p>
+  </footer>
+</main>
+<script src="app/tools.js"></script><script src="app/shell.js"></script>
+</body>
+</html>

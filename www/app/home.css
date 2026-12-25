@@ -27,7 +27,7 @@ p{margin:0}
   .home-open{width:auto}
 }
 /* Room for the docked menu (see shell.js). */
-.pocapp-docked .home{margin-left:340px}
+.pocapp-docked .home{margin-inline-start:340px}
 .pocapp-docked .home-open{display:none}
 .pocapp-docked .home-lede{margin-bottom:20px}
 @media print{.home-photo{max-height:300px}}

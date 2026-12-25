@@ -3,17 +3,29 @@ name: Publish the Android app
 # Builds the app and attaches the APK to a GitHub release, so it can be downloaded on a phone
 # from https://github.com/aliaraghi1965/POCDecision/releases/latest/download/ICU-POC-Decision.apk
 # (that link only works for other people once the repository is public).
+#
+# app "icu-rn" builds the nursing app, ICU RN POC Decision. It always goes to the one prerelease
+# "icu-rn-android" and is never marked latest, because "latest" is what the first app's QR code opens:
+#   https://github.com/aliaraghi1965/POCDecision/releases/download/icu-rn-android/ICU-RN-POC-Decision.apk
+#
+# Optional repository secret ANDROID_SIGNING_KEY (base64 of a PKCS12 keystore, alias "poc"): signs every
+# build with the same key, so updates install over the old version.
 on:
   workflow_dispatch:
     inputs:
+      app:
+        description: Which app to build
+        type: choice
+        options: [icu-poc, icu-rn]
+        default: icu-poc
       tag:
-        description: Release tag, for example android-2026-11-28
+        description: Release tag, for example android-2026-11-28 (not used for icu-rn)
         type: string
-        required: true
+        default: ''
       notes:
         description: One line describing what changed in this build
         type: string
-        default: Updated build of the ICU POC Decision app.
+        default: Updated build of the app.
 
 permissions:
   contents: write
@@ -21,6 +33,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      APP: ${{ inputs.app }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -30,17 +44,37 @@ jobs:
       - run: npm ci
 
       # The apps must work with no connection, so never publish a build that fails this.
-      - run: npm run build:strict
       - name: Offline check (all network blocked)
         run: |
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
-          node tests/offline-check.mjs
+          if [ "$APP" = icu-rn ]; then
+            npm run nursing:build && npm run nursing:test
+          else
+            npm run build:strict && npm test
+          fi
 
-      - run: npm run cap:sync -- android
-      - run: ./gradlew assembleDebug
-        working-directory: android
-      - run: cp android/app/build/outputs/apk/debug/app-debug.apk ICU-POC-Decision.apk
+      - name: Build the APK
+        env:
+          SIGNING_KEY: ${{ secrets.ANDROID_SIGNING_KEY }}
+        run: |
+          if [ "$APP" = icu-rn ]; then
+            npm run nursing:android; DIR=nursing/android; APK=ICU-RN-POC-Decision.apk
+          else
+            npm run cap:sync -- android; DIR=android; APK=ICU-POC-Decision.apk
+          fi
+          BUILD=debug
+          if [ -n "$SIGNING_KEY" ]; then
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/signing.p12"
+            printf '%s' "$SIGNING_KEY" | tr -d '[:space:]' | base64 -d > "$ANDROID_KEYSTORE_FILE"
+            BUILD=release
+          else
+            echo "::warning::No ANDROID_SIGNING_KEY secret, so this build gets a throwaway key and will not install over an older one."
+          fi
+          (cd "$DIR" && ./gradlew "assemble${BUILD^}")
+          cp "$DIR/app/build/outputs/apk/$BUILD/app-$BUILD.apk" "$APK"
+          rm -f "$RUNNER_TEMP/signing.p12"
+          echo "APK=$APK" >> "$GITHUB_ENV"
 
       - name: Publish the release
         env:
@@ -48,11 +82,17 @@ jobs:
           TAG: ${{ inputs.tag }}
           NOTES: ${{ inputs.notes }}
         run: |
-          BODY=$(printf '%s\n\n%s\n' "$NOTES" 'Android only. Open this page on the phone, download **ICU-POC-Decision.apk**, and open it. Android asks once to allow installs from the app you downloaded with; allow it, then tap Install. Every tool works with no connection.')
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" ICU-POC-Decision.apk --clobber
-            gh release edit "$TAG" --notes "$BODY" --latest
+          BODY=$(printf '%s\n\n%s\n' "$NOTES" "Android only. Open this page on the phone, download **$APK**, and open it. Android asks once to allow installs from the app you downloaded with; allow it, then tap Install. Every tool works with no connection.")
+          if [ "$APP" = icu-rn ]; then
+            TAG=icu-rn-android; TITLE="ICU RN POC Decision"; MARK="--prerelease --latest=false"
           else
-            gh release create "$TAG" ICU-POC-Decision.apk --title "ICU POC Decision $TAG" --notes "$BODY" --latest
+            [ -n "$TAG" ] || { echo "::error::Give a release tag, for example android-2026-11-28."; exit 1; }
+            TITLE="ICU POC Decision $TAG"; MARK="--latest"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+            gh release edit "$TAG" --notes "$BODY" $MARK
+          else
+            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "$TITLE" --notes "$BODY" $MARK
           fi
           gh release view "$TAG" --json url,assets

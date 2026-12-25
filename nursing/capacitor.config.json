@@ -1,0 +1,8 @@
+{
+  "appId": "org.aliaraghimd.icurnpocdecision",
+  "appName": "ICU RN POC Decision",
+  "webDir": "www",
+  "ios": { "contentInset": "always", "scheme": "ICU RN POC Decision" },
+  "android": { "adjustMarginsForEdgeToEdge": "force", "allowMixedContent": false },
+  "plugins": { "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#0d7a84", "showSpinner": false } }
+}
