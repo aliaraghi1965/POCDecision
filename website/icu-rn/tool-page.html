@@ -10,7 +10,7 @@
 <script>
 (function(){
 var f=document.getElementById("rntool-frame"),up=document.getElementById("rntool-up"),base=up.getAttribute("href"),en=f.title;
-function page(l){up.href=base+(l==="fa"?"?lang=fa":"");up.textContent=l==="fa"?"→ ابزارهای پرستاران ICU":"← ICU RN POC Decision";f.title=l==="fa"?f.getAttribute("data-fa"):en}
+function page(l){up.href=base+(l==="fa"?"?lang=fa":"");up.textContent=l==="fa"?"→ ابزارهای پرستاران ICU":"← ICU RN POC Decision";f.title=l==="fa"?f.getAttribute("data-fa"):en;up.parentNode.dir=l==="fa"?"rtl":"ltr"}
 var lang=new URLSearchParams(location.search).get("lang")==="fa"?"fa":"en";page(lang);
 /* srcdoc frames have no address of their own, so the language goes in as an attribute */
 var s=atob("{{B64}}"),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
