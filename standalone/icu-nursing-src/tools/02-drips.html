@@ -1,0 +1,265 @@
+<!--meta
+{"id":"drips","order":2,"slug":"drips-titration",
+"title":["Drips & Titration","انفوزیون‌ها و تنظیم دوز"],
+"sub":["Dose and rate calculator, titrating within the order, compatibility and IV leaks","محاسبه دوز و سرعت، تنظیم در محدوده دستور، سازگاری داروها و نشت از رگ"],
+"updated":["DECEMBER 2026","دسامبر ۲۰۲۶"]}
+-->
+<section id="view-calc" data-tab="[[1 · Dose &amp; rate||۱ · دوز و سرعت]]">
+<p class="intro">[[Work out the pump rate from a dose, or the dose from a pump rate. Use it as a second check of your smart pump, never in place of it.||سرعت پمپ را از دوز، یا دوز را از سرعت پمپ حساب کنید. این محاسبه برای کنترل دوباره پمپ است، نه جایگزین آن.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card blue"><h2><span class="step">1</span>[[The drip||انفوزیون]]</h2>
+<div class="row">
+<div class="fld"><label for="d-drug">[[Drug||دارو]]</label><select id="d-drug"></select></div>
+<div class="fld"><label for="d-unit">[[Dose unit||واحد دوز]]</label><select id="d-unit"></select></div>
+{{num d-conc;; [[Concentration (per mL)||غلظت (در هر mL)]]}}
+<div class="fld"><label for="d-cu">[[Concentration unit||واحد غلظت]]</label><select id="d-cu"><option>mcg/mL</option><option>mg/mL</option><option>units/mL</option></select></div>
+{{num d-wt;; [[Weight used on the order (kg)||وزن طبق دستور (kg)]]}}
+</div>
+<p class="hint" id="o-std"></p>
+<details><summary>[[Work out the concentration from the bag label||محاسبه غلظت از برچسب سرم]]</summary><div class="row">
+{{num d-amt;; [[Drug in the bag||مقدار دارو در سرم]]}}
+<div class="fld"><label for="d-au">[[Unit||واحد]]</label><select id="d-au"><option>mg</option><option>mcg</option><option>units</option></select></div>
+{{num d-vol;; [[Bag volume (mL)||حجم سرم (mL)]]}}</div>
+<div class="btns"><button type="button" class="btn" id="d-use">[[Use this concentration||استفاده از این غلظت]]</button></div><div class="out info" id="o-bag"></div></details>
+</div>
+<div class="two">
+<div class="card"><h2><span class="step">2</span>[[Dose → pump rate||دوز ← سرعت پمپ]]</h2>{{num d-dose;; [[Ordered dose||دوز دستور داده‌شده]]}}<div class="out" id="o-rate"></div></div>
+<div class="card"><h2><span class="step">3</span>[[Pump rate → dose||سرعت پمپ ← دوز]]</h2>{{num d-rate;; [[Pump rate (mL/h)||سرعت پمپ (mL/h)]]}}<div class="out" id="o-dose"></div></div>
+</div>
+<div class="btns"><button type="button" class="btn solid" data-v="titrate">[[Next: titration check||بعدی: بررسی تنظیم دوز]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+
+<section id="view-titrate" data-tab="[[2 · Titration &amp; safety||۲ · تنظیم دوز و ایمنی]]" hidden>
+<p class="intro">[[Copy the numbers from the written order. A titration order needs a starting rate, step size, how often you may change it, a maximum and a measurable goal.<sup>1</sup>||اعداد را از دستور کتبی وارد کنید. دستور تنظیم دوز باید سرعت شروع، اندازه هر تغییر، فاصله مجاز بین تغییرها، حداکثر دوز و هدف قابل اندازه‌گیری داشته باشد.<sup>1</sup>]]</p>
+<div class="card"><h2><span class="step">1</span>[[The order||دستور]]</h2>
+<div class="row">
+<div class="fld"><label for="t-dir">[[When the dose goes up, the number should||با افزایش دوز، عدد هدف باید]]</label><select id="t-dir"><option value="up">[[Rise (vasopressor and MAP)||بالا برود (وازوپرسور و MAP)]]</option><option value="down">[[Fall (BP drug, sedative and RASS)||پایین بیاید (داروی فشار، آرام‌بخش و RASS)]]</option></select></div>
+{{num t-cur;; [[Current dose||دوز فعلی]]}}
+{{num t-step;; [[Step size||اندازه هر تغییر]]}}
+{{num t-int;; [[Wait between changes (min)||فاصله بین تغییرها (دقیقه)]]}}
+{{num t-max;; [[Maximum dose||حداکثر دوز]]}}
+{{neg t-lo;; [[Goal, lowest||هدف، کمترین]]}}
+{{neg t-hi;; [[Goal, highest||هدف، بیشترین]]}}
+</div><p class="hint">[[Use one dose unit throughout. Goals can be negative, such as RASS −2 to 0.||در همه خانه‌ها از یک واحد دوز استفاده کنید. هدف می‌تواند منفی باشد، مثلاً RASS از −2 تا 0.]]</p></div>
+<div class="card blue"><h2><span class="step">2</span>[[The patient now||وضعیت فعلی بیمار]]</h2><div class="row">
+{{neg t-val;; [[Value now (MAP, RASS, BP…)||مقدار فعلی (MAP، RASS، فشار…)]]}}
+{{num t-since;; [[Minutes since last change||دقیقه از آخرین تغییر]]}}</div>
+<div class="out" id="o-tit" aria-live="polite"></div></div>
+<div class="two">
+<div class="card redc"><h2><span class="step">3</span>[[Problems now||مشکلات فعلی]]</h2><div id="b-flags"></div></div>
+<div class="card grn"><h2><span class="step">4</span>[[Before any change||پیش از هر تغییر]]</h2><div id="b-checks"></div></div>
+</div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button></div>
+</section>
+
+<!--decide:3-->
+
+<section id="view-leak" data-tab="[[IV leak||نشت از رگ]]" hidden>
+<div class="card redc"><h2>[[Vesicant drug leaking under the skin||نشت داروی آسیب‌رسان به زیر پوست]]</h2>
+<ol>
+<li>[[<b>Stop the infusion at that site.</b> For a vasopressor, start it on another working line at once so the pressure does not drop.<sup>2,3</sup>||<b>انفوزیون را در همان محل قطع کنید.</b> اگر وازوپرسور است، فوراً آن را از رگ سالم دیگری شروع کنید تا فشار نیفتد.<sup>2,3</sup>]]</li>
+<li>[[<b>Leave the catheter in.</b> Disconnect the tubing, do not flush, and gently aspirate what you can.<sup>2</sup>||<b>کاتتر را خارج نکنید.</b> ست را جدا کنید، فلاش نکنید و هر مقدار که می‌شود به‌آرامی آسپیره کنید.<sup>2</sup>]]</li>
+<li>[[<b>Call the physician and pharmacy</b> for the antidote. Phentolamine for norepinephrine works best within 12 hours.<sup>3</sup>||<b>با پزشک و داروخانه تماس بگیرید</b> تا آنتی‌دوت تعیین شود. فنتولامین (phentolamine) برای نوراپی‌نفرین در 12 ساعت اول بهترین اثر را دارد.<sup>3</sup>]]</li>
+<li>[[<b>Raise the limb.</b> Use the compress in the table. Do not press or rub.||<b>اندام را بالا نگه دارید.</b> کمپرس را طبق جدول بگذارید. فشار یا ماساژ ندهید.]]</li>
+<li>[[<b>Mark the edge, photograph if allowed, and chart</b> the time, drug, size, color, pain, pulses and who you called. Recheck often.||<b>حدود ناحیه را علامت بزنید، اگر مجاز است عکس بگیرید و ثبت کنید:</b> ساعت، دارو، اندازه، رنگ، درد، نبض‌ها و فردی که خبر دادید. مرتب دوباره بررسی کنید.]]</li>
+</ol>
+<div class="tw"><table><tr><th>[[Drug||دارو]]</th><th>[[Compress||کمپرس]]</th><th>[[Antidote to ask about (needs an order)||آنتی‌دوت مورد پرسش (با دستور پزشک)]]</th></tr>
+<tr><td>[[Norepinephrine, epinephrine, phenylephrine, dopamine, dobutamine||نوراپی‌نفرین، اپی‌نفرین، فنیل‌افرین، دوپامین، دوبوتامین]]</td><td>[[Warm||گرم]]</td><td>[[Phentolamine; if not available, nitroglycerin ointment or terbutaline||فنتولامین (phentolamine)؛ در نبود آن پماد نیتروگلیسیرین یا تربوتالین]]</td></tr>
+<tr><td>[[Vasopressin||وازوپرسین]]</td><td>[[Warm||گرم]]</td><td>[[Nitroglycerin ointment||پماد نیتروگلیسیرین]]</td></tr>
+<tr><td>[[Calcium, high-dose potassium, dextrose 10% or more, 3% saline, bicarbonate 8.4%||کلسیم، پتاسیم غلیظ، دکستروز 10% یا بیشتر، سالین 3%، بیکربنات 8.4%]]</td><td>[[Warm or cold||گرم یا سرد]]</td><td>[[Hyaluronidase; sodium thiosulfate for calcium||هیالورونیداز (hyaluronidase)؛ برای کلسیم سدیم تیوسولفات]]</td></tr>
+<tr><td>[[Amiodarone, esmolol, phenytoin, vancomycin||آمیودارون، اسمولول، فنی‌توئین، وانکومایسین]]</td><td>[[Dry heat||گرمای خشک]]</td><td>[[Hyaluronidase||هیالورونیداز (hyaluronidase)]]</td></tr>
+<tr><td>[[Propofol, lipids||پروپوفول، لیپید]]</td><td>[[Warm||گرم]]</td><td>[[Hyaluronidase||هیالورونیداز (hyaluronidase)]]</td></tr></table></div>
+<p class="src">[[Compress and antidote choices vary between sources.<sup>4</sup> Follow your hospital's extravasation protocol.||انتخاب کمپرس و آنتی‌دوت در منابع متفاوت است.<sup>4</sup> پروتکل نشت دارویی بیمارستان خود را اجرا کنید.]]</p></div>
+</section>
+
+<section id="view-mix" data-tab="[[Compatibility||سازگاری داروها]]" hidden>
+<div class="card amb"><h2>[[Can these share a line?||می‌توانند از یک مسیر بروند؟]]</h2>
+<p class="hint">[[This checks only the clashes printed in the drug labels below. It never tells you a pair is safe. If a pair is not listed, use your pharmacy's compatibility chart or call the pharmacist.||این بخش فقط ناسازگاری‌هایی را بررسی می‌کند که در بروشور رسمی داروها آمده است و هرگز نمی‌گوید یک ترکیب بی‌خطر است. اگر ترکیبی در فهرست نبود، از جدول سازگاری داروخانه استفاده کنید یا با داروساز تماس بگیرید.]]</p>
+<div class="row"><div class="fld"><label for="m-a">[[First drug or fluid||دارو یا سرم اول]]</label><select id="m-a"></select></div><div class="fld"><label for="m-b">[[Second drug or fluid||دارو یا سرم دوم]]</label><select id="m-b"></select></div></div>
+<div class="out" id="o-mix" aria-live="polite"></div></div>
+<div class="card"><h2>[[Known clashes from the labels||ناسازگاری‌های ثبت‌شده در بروشورها]]</h2><div id="b-mix"></div>
+<h3>[[Line habits that prevent trouble||عادت‌هایی که از مشکل پیشگیری می‌کند]]</h3>
+<ul><li>[[Keep one lumen for vasopressors only. Never bolus or flush through it.||یک لومن را فقط برای وازوپرسور نگه دارید. از آن مسیر هرگز بولوس یا فلاش نکنید.]]</li>
+<li>[[Label every line near the patient and near the pump. Trace from bag to vein before you connect.||هر مسیر را هم نزدیک بیمار و هم نزدیک پمپ برچسب بزنید. پیش از اتصال، مسیر را از سرم تا رگ دنبال کنید.]]</li>
+<li>[[Cloudy, colored or grainy fluid: stop, clamp, do not flush it in, change the tubing and call.||مایع کدر، رنگی یا دانه‌دار: قطع کنید، کلمپ کنید، به داخل رگ فلاش نکنید، ست را عوض کنید و تماس بگیرید.]]</li>
+<li>[[Change propofol tubing and vials every 12 hours. Do not run blood or plasma through the same catheter.<sup>8</sup>||ست و ویال پروپوفول را هر 12 ساعت عوض کنید. خون یا پلاسما را از همان کاتتر ندهید.<sup>8</sup>]]</li></ul></div>
+</section>
+
+<section id="view-refs" data-tab="[[Drug table &amp; references||جدول داروها و منابع]]" hidden>
+<div class="card nav"><h2>[[Common ICU drips||انفوزیون‌های رایج ICU]]</h2>
+<div class="tw"><table id="b-table"></table></div>
+<p class="hint">[[Standard concentrations: ASHP Standardize 4 Safety, December 2026.<sup>5</sup> Dose ranges come from one hospital's adult drip chart, adjusted with drug labels and a second ICU chart.<sup>6,7,8</sup> They are for spotting errors, not for choosing a dose. Your order and your hospital's limits come first.||غلظت‌های استاندارد: ASHP Standardize 4 Safety، دسامبر 2026.<sup>5</sup> محدوده دوز از جدول انفوزیون بزرگسالان یک بیمارستان، بروشور داروها و جدول یک ICU دیگر گرفته شده است.<sup>6,7,8</sup> این اعداد برای پیدا کردن خطاست، نه انتخاب دوز. دستور پزشک و محدوده بیمارستان شما اولویت دارد.]]</p></div>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به نظر شما نیاز دارد]]</h2><ul>
+<li>[[The dose ranges, which differ widely between hospitals. Please replace them with your own limits if you have them.||محدوده دوزها، که بین بیمارستان‌ها بسیار متفاوت است. اگر محدوده بیمارستان خود را دارید، جایگزین کنید.]]</li>
+<li>[[When the next step would reach the ordered maximum, the tool says to call before making it.||اگر تغییر بعدی به حداکثر دوز دستور برسد، ابزار می‌گوید پیش از آن تماس بگیرید.]]</li>
+<li>[[A vasopressor already at maximum with the goal not met shows red.||وازوپرسوری که به حداکثر رسیده و هنوز به هدف نرسیده، قرمز نشان داده می‌شود.]]</li>
+<li>[[The Farsi drug names and wording.||نام فارسی داروها و متن فارسی.]]</li></ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr">
+<li>The Joint Commission. Standards FAQ: medication administration, titration orders (required elements).</li>
+<li>Tarpey A, Narechania S, Malesker M. What is the optimal approach to infiltration and extravasation of nonchemotherapy medications? Cleve Clin J Med. 2023;90(5):292–296.</li>
+<li>Norepinephrine bitartrate injection. US prescribing information, NDA 214313; 2026. Dosing, extravasation, incompatibility and abrupt withdrawal.</li>
+<li>University of Illinois Chicago Drug Information Group. What are current recommendations for treatment of drug extravasation? 2021.</li>
+<li>ASHP Standardize 4 Safety. Adult Continuous Infusion Standards. Updated December 2026.</li>
+<li>SUNY Downstate Pharmacy. Standard adult continuous IV drip chart. July 2026.</li>
+<li>Vanderbilt University Medical Center. VIM Book: MICU/CCU drips.</li>
+<li>Propofol injectable emulsion. US prescribing information, NDA 019627; 2022.</li>
+<li>Amiodarone hydrochloride injection. US prescribing information (DailyMed), Y-site incompatibility table.</li>
+<li>Phenytoin sodium injection. US prescribing information (DailyMed).</li>
+<li>Milrinone lactate injection. US prescribing information (DailyMed).</li>
+<li>Calcium gluconate injection. US prescribing information (DailyMed).</li>
+<li>Ceftriaxone for injection. US prescribing information (DailyMed).</li>
+<li>Idrees T, et al. Management of dysglycemia in critically ill adults. BMJ Open Diabetes Res Care. 2026;14(5):e006533.</li>
+</ol></div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)}, on=RN.on, h=RN.h, P=function(a,b){return "[["+a+"||"+b+"]]"};
+/* id, English, Farsi, dose unit, standard concentrations, concentration unit, usual low, high, unit of that range */
+var D=[
+["nor","Norepinephrine","نوراپی‌نفرین","mcg/kg/min",[16,32,64],"mcg/mL",1,30,"mcg/min"],
+["epi","Epinephrine","اپی‌نفرین","mcg/kg/min",[20,40],"mcg/mL",1,10,"mcg/min"],
+["vas","Vasopressin","وازوپرسین","units/min",[0.2,0.4,1],"units/mL",0.03,0.04,"units/min"],
+["phe","Phenylephrine","فنیل‌افرین","mcg/kg/min",[80,400],"mcg/mL",10,400,"mcg/min"],
+["dop","Dopamine","دوپامین","mcg/kg/min",[1600,3200],"mcg/mL",2,20,"mcg/kg/min"],
+["dob","Dobutamine","دوبوتامین","mcg/kg/min",[2000,4000],"mcg/mL",1,20,"mcg/kg/min"],
+["mil","Milrinone","میلرینون","mcg/kg/min",[200],"mcg/mL",0.125,0.75,"mcg/kg/min"],
+["ami","Amiodarone","آمیودارون","mg/min",[1.8],"mg/mL",0.5,1,"mg/min"],
+["dil","Diltiazem","دیلتیازم","mg/h",[1],"mg/mL",5,15,"mg/h"],
+["esm","Esmolol","اسمولول","mcg/kg/min",[10,20],"mg/mL",25,300,"mcg/kg/min"],
+["nic","Nicardipine","نیکاردیپین","mg/h",[0.1,0.2,0.5],"mg/mL",5,15,"mg/h"],
+["nit","Nitroglycerin","نیتروگلیسیرین","mcg/min",[100,200,400],"mcg/mL",10,400,"mcg/min"],
+["pro","Propofol","پروپوفول","mcg/kg/min",[10],"mg/mL",5,50,"mcg/kg/min"],
+["dex","Dexmedetomidine","دکسمدتومیدین","mcg/kg/h",[4],"mcg/mL",0.1,1.5,"mcg/kg/h"],
+["mid","Midazolam","میدازولام","mg/h",[1,5],"mg/mL",0.25,25,"mg/h"],
+["fen","Fentanyl","فنتانیل","mcg/h",[10,50],"mcg/mL",25,150,"mcg/h"],
+["ket","Ketamine","کتامین","mg/kg/h",[2,10],"mg/mL",0.2,2,"mg/kg/h"],
+["cis","Cisatracurium","سیس‌آتراکوریوم","mcg/kg/min",[2],"mg/mL",0.5,5,"mcg/kg/min"],
+["ins","Insulin, regular","انسولین رگولار","units/h",[1],"units/mL",0,0,""],
+["hep","Heparin","هپارین","units/kg/h",[100],"units/mL",0,0,""],
+["oth","Other","سایر","mg/h",[],"mg/mL",0,0,""]];
+var UN=["mcg/kg/min","mcg/kg/h","mcg/min","mcg/h","mg/kg/h","mg/min","mg/h","units/kg/h","units/kg/min","units/h","units/min"];
+function dn(d){return P(d[1],d[2]+(d[0]==="oth"?"":" ("+d[1].toLowerCase()+")"))}
+function opt(v,p){var m=/^\[\[([\s\S]*)\|\|([\s\S]*)\]\]$/.exec(p); return '<option value="'+v+'" data-en="'+m[1]+'" data-fa="'+m[2]+'">'+m[1]+"</option>"}
+$("d-drug").innerHTML=opt("",P("Choose…","انتخاب کنید…"))+D.map(function(d){return opt(d[0],dn(d))}).join("");
+$("d-unit").innerHTML=UN.map(function(u){return "<option>"+u+"</option>"}).join("");
+function drug(){var v=$("d-drug").value; return D.filter(function(d){return d[0]===v})[0]}
+/* amount per hour in mcg or units for a dose of 1 */
+function factor(u,wt){var a=u.split("/"), k=a.indexOf("kg")>0; return (a[0]==="mg"?1000:1)*(k?wt:1)*(a[a.length-1]==="min"?60:1)}
+function kind(u){return u.indexOf("units")===0?"units":"mass"}
+function sig(x){return x===0?"0":x>=100?String(Math.round(x)):x>=10?String(+x.toFixed(1)):String(+x.toPrecision(3))}
+var FL=[
+["free",3,"[[Drug ran in too fast, or wrong drug or concentration, and the patient is affected||دارو خیلی سریع رفته، یا دارو یا غلظت اشتباه بوده و بیمار دچار علامت شده]]",""],
+["dry",3,"[[Vasopressor stopped or ran out and BP is falling||وازوپرسور قطع یا تمام شده و فشار در حال افت است]]","3"],
+["brady",3,"[[New severe low BP, very slow heart rate or fainting on the drip||افت شدید فشار، کندی شدید قلب یا سنکوپ جدید حین انفوزیون]]",""],
+["resp",3,"[[Hard to wake or breathing slowly on an opioid or sedative, not ventilated||با اوپیوئید یا آرام‌بخش سخت بیدار می‌شود یا کند نفس می‌کشد و ونتیلاتور ندارد]]",""],
+["bleed",3,"[[Heavy bleeding or new neurologic change on heparin||خونریزی شدید یا تغییر عصبی جدید با هپارین]]",""],
+["g54",3,"[[Glucose under 54, or low with symptoms, on insulin||قند کمتر از 54 mg/dL، یا قند پایین با علامت، حین انسولین]]","14"],
+["pris",3,"[[On propofol: new acidosis, high potassium, dark urine or rising CK, or heart failure||با پروپوفول: اسیدوز جدید، پتاسیم بالا، ادرار تیره یا CK رو به افزایش، یا نارسایی قلب]]","8"],
+["leak",2,"[[IV site swollen, pale, cold, blistered or painful||محل رگ متورم، رنگ‌پریده، سرد، تاول‌زده یا دردناک]]","2"],
+["g70",2,"[[Glucose 54–69 on insulin||قند 54–69 mg/dL حین انسولین]]","14"],
+["ppt",2,"[[Cloudy or grainy fluid in the tubing||مایع کدر یا دانه‌دار در ست]]",""],
+["err",2,"[[Drug, dose or rate error found, patient not affected||خطای دارو، دوز یا سرعت پیدا شده، بیمار علامتی ندارد]]",""],
+["bag",2,"[[Next bag will not arrive before this one runs out||سرم بعدی پیش از تمام شدن این سرم نمی‌رسد]]",""]];
+RN.flags("b-flags",FL);
+var CH=["[[Right patient, drug, concentration, dose unit and weight on the pump match the order||بیمار، دارو، غلظت، واحد دوز و وزن روی پمپ با دستور یکی است]]","[[Line traced from bag to vein, and the site looks healthy||مسیر از سرم تا رگ دنبال شد و محل رگ سالم است]]","[[The number I am titrating to is real: patient checked, cuff or line confirmed||عددی که بر اساس آن تنظیم می‌کنم واقعی است: بیمار بررسی و کاف یا آرترلاین تأیید شد]]","[[Second-nurse check done where my unit requires it||در مواردی که بخش لازم می‌داند، کنترل پرستار دوم انجام شد]]"];
+$("b-checks").innerHTML=CH.map(function(c,i){return RN.row("q-"+i,0,c)}).join("");
+var ST=[
+"@f-free f-brady@[[Stop or slow the drip per protocol, keep the line in, take a full set of vital signs and call for help. Keep the bag, tubing and pump settings for review.||طبق پروتکل انفوزیون را قطع یا کند کنید، رگ را نگه دارید، علائم حیاتی کامل بگیرید و کمک بخواهید. سرم، ست و تنظیمات پمپ را برای بررسی نگه دارید.]]",
+"@f-dry@[[Restart the vasopressor on a working line now. Lay the patient flat if safe. Use any emergency order you already have.||وازوپرسور را همین حالا از رگ سالم دوباره شروع کنید. اگر خطری ندارد بیمار را صاف بخوابانید. از دستور اضطراری موجود استفاده کنید.]]",
+"@f-resp@[[Stop the opioid or sedative, open the airway, give oxygen and support breathing. Have naloxone ready and give it per order or protocol.||اوپیوئید یا آرام‌بخش را قطع کنید، راه هوایی را باز کنید، اکسیژن بدهید و تنفس را حمایت کنید. نالوکسان (naloxone) را آماده کنید و طبق دستور یا پروتکل بدهید.]]",
+"@f-bleed@[[Stop heparin per protocol, press on any site you can reach, check neurologic signs and send the ordered clotting tests. Ask about protamine.||هپارین را طبق پروتکل قطع کنید، روی محل‌های در دسترس فشار بیاورید، وضعیت عصبی را بررسی و آزمایش‌های انعقادی دستور داده‌شده را بفرستید. درباره پروتامین (protamine) بپرسید.]]",
+"@f-g54 f-g70@[[Stop insulin and treat at once by your hypoglycemia protocol. Recheck in about 15 minutes.<sup>14</sup>||انسولین را قطع و فوراً طبق پروتکل هیپوگلیسمی درمان کنید. حدود 15 دقیقه بعد دوباره چک کنید.<sup>14</sup>]]",
+"@f-pris@[[Tell the physician you are worried about propofol infusion syndrome. It must be stopped at once and another sedative ordered.<sup>8</sup>||به پزشک بگویید نگران سندرم انفوزیون پروپوفول هستید. باید فوراً قطع و آرام‌بخش دیگری دستور داده شود.<sup>8</sup>]]",
+"@f-leak@[[Stop at the leaking site, move a vasopressor to another line, leave the catheter in and do not flush. Then follow the <a href=\"#view-leak\" data-v=\"leak\">IV leak</a> steps.||در محل نشت قطع کنید، وازوپرسور را به رگ دیگری ببرید، کاتتر را خارج و فلاش نکنید. سپس مراحل بخش <a href=\"#view-leak\" data-v=\"leak\">نشت از رگ</a> را انجام دهید.]]",
+"@f-ppt@[[Stop and clamp. Do not flush the fluid into the patient. Change the tubing and check compatibility with the pharmacy.||قطع و کلمپ کنید. مایع را به داخل بدن بیمار فلاش نکنید. ست را عوض و سازگاری را با داروخانه بررسی کنید.]]",
+"@f-err@[[Correct the pump, watch the patient closely, tell the physician and report it by your hospital's process.||پمپ را اصلاح کنید، بیمار را دقیق زیر نظر بگیرید، به پزشک خبر دهید و طبق روال بیمارستان گزارش کنید.]]",
+"@f-bag@[[Call the pharmacy as urgent. Never let a vasopressor run dry.||با داروخانه به‌صورت فوری تماس بگیرید. هرگز نگذارید وازوپرسور تمام شود.]]"];
+/* clashes printed in labels: [a, b, note, ref] */
+var M={ami:"Amiodarone|آمیودارون (amiodarone)",nor:"Norepinephrine|نوراپی‌نفرین (norepinephrine)",hep:"Heparin|هپارین (heparin)",bic:"Sodium bicarbonate|سدیم بیکربنات (sodium bicarbonate)",fur:"Furosemide|فوروسماید (furosemide)",mil:"Milrinone|میلرینون (milrinone)",phy:"Phenytoin|فنی‌توئین (phenytoin)",d5:"Dextrose fluids|سرم‌های دکستروز (dextrose)",cal:"Calcium gluconate or calcium-containing fluid|کلسیم گلوکونات یا سرم کلسیم‌دار (calcium)",cef:"Ceftriaxone|سفتریاکسون (ceftriaxone)",pho:"Phosphate|فسفات (phosphate)",pip:"Piperacillin-tazobactam|پیپراسیلین-تازوباکتام (piperacillin-tazobactam)",cfz:"Cefazolin|سفازولین (cefazolin)",cfd:"Ceftazidime|سفتازیدیم (ceftazidime)",imi:"Imipenem-cilastatin|ایمی‌پنم-سیلاستاتین (imipenem-cilastatin)",amp:"Ampicillin-sulbactam|آمپی‌سیلین-سولباکتام (ampicillin-sulbactam)",mag:"Magnesium sulfate|منیزیم سولفات (magnesium sulfate)",dig:"Digoxin|دیگوکسین (digoxin)",ntp:"Nitroprusside|نیتروپروساید (nitroprusside)",arg:"Argatroban|آرگاتروبان (argatroban)",van:"Vancomycin|وانکومایسین (vancomycin)",flu:"Fluconazole|فلوکونازول (fluconazole)",pro:"Propofol|پروپوفول (propofol)",blo:"Blood or plasma|خون یا پلاسما (blood)",iro:"Iron salts|املاح آهن (iron)"};
+function mn(k){var a=M[k].split("|"); return P(a[0],a[1])}
+var SOLID="[[Forms a solid (precipitate). Use separate lines.||رسوب تشکیل می‌دهد. از مسیر جداگانه بدهید.]]", SEQ="[[Never at the same time, even through a Y-site. One after the other only, with a full flush between.||هرگز همزمان ندهید، حتی از Y-site. فقط پشت سر هم و با فلاش کامل بین دو دارو.]]";
+var MX=["hep","bic","fur","pip","cfz","cfd","imi","amp","mag","dig","ntp","arg","pho"].map(function(b){return ["ami",b,SOLID,9]}).concat([
+["nor","bic","[[Alkaline fluid breaks norepinephrine down. Use separate lines.||مایع قلیایی نوراپی‌نفرین را تخریب می‌کند. از مسیر جداگانه بدهید.]]",3],["nor","iro","[[Avoid contact. Use separate lines.||نباید با هم تماس داشته باشند. از مسیر جداگانه بدهید.]]",3],["nor","blo","[[Give blood or plasma separately.||خون یا پلاسما را جداگانه بدهید.]]",3],
+["mil","fur",SOLID,11],["phy","d5","[[Forms a solid. Dilute phenytoin in normal saline only, use a 0.22–0.55 micron filter, and give no faster than 50 mg/min.||رسوب می‌دهد. فنی‌توئین را فقط در نرمال سالین رقیق کنید، فیلتر 0.22–0.55 میکرون به کار ببرید و سریع‌تر از 50 mg/min ندهید.]]",10],
+["cal","bic",SOLID,12],["cal","pho",SOLID,12],["cal","cef",SEQ,13],["cef","van","[[Do not mix. Give one after the other with a full flush between.||مخلوط نکنید. پشت سر هم و با فلاش کامل بین دو دارو بدهید.]]",13],["cef","flu","[[Do not mix. Give one after the other with a full flush between.||مخلوط نکنید. پشت سر هم و با فلاش کامل بین دو دارو بدهید.]]",13],["pro","blo","[[Clumps can form. Do not use the same catheter.||ممکن است توده تشکیل شود. از یک کاتتر ندهید.]]",8]]);
+["m-a","m-b"].forEach(function(i){$(i).innerHTML=opt("",P("Choose…","انتخاب کنید…"))+Object.keys(M).map(function(k){return opt(k,mn(k))}).join("")});
+$("b-mix").innerHTML='<div class="tw"><table><tr><th>'+h(P("Pair","ترکیب"))+"</th><th>"+h(P("What happens, what to do","چه می‌شود و چه باید کرد"))+"</th></tr>"+MX.map(function(m){return "<tr><td>"+h(mn(m[0])+" + "+mn(m[1]))+"</td><td>"+h(m[2])+"<sup>"+m[3]+"</sup></td></tr>"}).join("")+"</table></div>";
+$("b-table").innerHTML="<tr><th>"+[P("Drug","دارو"),P("Standard concentrations","غلظت‌های استاندارد"),P("Pump unit","واحد پمپ"),P("Range for error checking","محدوده برای یافتن خطا")].map(h).join("</th><th>")+"</th></tr>"+D.slice(0,-1).map(function(d){return "<tr><td>"+h(dn(d))+'</td><td><span class="ltr">'+d[4].join(", ")+" "+d[5]+'</span></td><td><span class="ltr">'+d[3]+"</span></td><td>"+(d[8]?'<span class="ltr">'+d[6]+"–"+d[7]+" "+d[8]+"</span>":h(P("By protocol","طبق پروتکل")))+"</td></tr>"}).join("");
+
+function range(d,u,dose,wt){ /* null when it cannot be compared */
+  if(!d||!d[8]||kind(u)!==kind(d[8])) return null;
+  var a=factor(u,wt)*dose, f=factor(d[8],wt); if(isNaN(a)||isNaN(f)) return null; var x=a/f;
+  return {x:x,hi:x>d[7]*1.0001,lo:x<d[6]*0.9999,t:'<span class="ltr">'+d[6]+"–"+d[7]+" "+d[8]+"</span>"};
+}
+function conc(){var c=RN.num("d-conc",0.0001,100000), u=$("d-cu").value; return {v:c,u:u,mcg:c*(u==="mg/mL"?1000:1),kind:u==="units/mL"?"units":"mass"}}
+function calc(){
+  var d=drug(), u=$("d-unit").value, c=conc(), wt=RN.num("d-wt",25,350), dose=RN.num("d-dose",0,100000), rate=RN.num("d-rate",0,2000), need=u.indexOf("/kg")>0, r={d:d,u:u};
+  $("d-wt").parentNode.style.opacity=need||(d&&d[8].indexOf("kg")>0)?1:.55;
+  $("o-std").innerHTML=d&&d[4].length?h(P("Standard concentrations: ","غلظت‌های استاندارد: "))+'<span class="ltr">'+d[4].join(", ")+" "+d[5]+"</span>. "+h(P("Check the bag label.","برچسب سرم را بررسی کنید.")):"";
+  var amt=RN.num("d-amt",0.001,1000000), vol=RN.num("d-vol",1,5000), au=$("d-au").value;
+  r.bag=amt/vol; RN.out("o-bag","info",isNaN(r.bag)?P("Enter the amount and volume.","مقدار و حجم را وارد کنید."):'<span class="ltr">'+sig(r.bag)+" "+au+"/mL</span>");
+  var why=isNaN(c.v)?P("Enter the concentration.","غلظت را وارد کنید."):c.kind!==kind(u)?P("The dose unit and concentration unit do not match.","واحد دوز و واحد غلظت با هم نمی‌خواند."):need&&isNaN(wt)?P("Enter the weight.","وزن را وارد کنید."):"";
+  function show(id,x,unit,g,dv){
+    var html='<b class="big ltr">'+sig(x)+" "+unit+"</b>", l="info";
+    var odd=d&&d[4].length&&d[4].indexOf(c.v)<0;
+    if(g){if(g.hi||g.lo){l=2; html+="<br>"+(g.hi?P("<b>Above</b> the usual range of ","<b>بالاتر</b> از محدوده معمول "):P("<b>Below</b> the usual range of ","<b>پایین‌تر</b> از محدوده معمول "))+g.t+P(". Stop and recheck the unit, weight and concentration.",". دست نگه دارید و واحد، وزن و غلظت را دوباره بررسی کنید.")}
+      else html+="<br>"+P("Inside the usual range of ","در محدوده معمول ")+g.t+"."}
+    if(odd){l=2; html+="<br>"+P("This is not a standard concentration. Read the bag label again.","این غلظت استاندارد نیست. برچسب سرم را دوباره بخوانید.")}
+    RN.out(id,l,html);
+  }
+  if(why){RN.out("o-rate","info",why); RN.out("o-dose","info",why); return r}
+  var f=factor(u,wt);
+  if(isNaN(dose)) RN.out("o-rate","info",P("Enter the ordered dose.","دوز دستور را وارد کنید.")); else {r.rate=dose*f/c.mcg; r.g=range(d,u,dose,wt); show("o-rate",r.rate,"mL/h",r.g)}
+  if(isNaN(rate)) RN.out("o-dose","info",P("Enter the pump rate.","سرعت پمپ را وارد کنید.")); else {r.dose=rate*c.mcg/f; r.g2=range(d,u,r.dose,wt); show("o-dose",r.dose,u,r.g2)}
+  r.rx=dose; r.pump=rate; return r;
+}
+function titrate(){
+  var v={}; ["cur","step","int","max","lo","hi","val","since"].forEach(function(k){v[k]=RN.num("t-"+k,k==="lo"||k==="hi"||k==="val"?-5:0,100000)});
+  var up=$("t-dir").value==="up", any=Object.keys(v).some(function(k){return !isNaN(v[k])}), miss=[], r={v:v,any:any,l:0};
+  if(!any) return r;
+  [["step","step size","اندازه تغییر"],["int","time between changes","فاصله تغییرها"],["max","maximum dose","حداکثر دوز"],["lo","goal","هدف"]].forEach(function(x){if(isNaN(v[x[0]])&&!(x[0]==="lo"&&!isNaN(v.hi))) miss.push(x)});
+  if(miss.length){r.l=2; r.t=P("Not entered from the order: "+miss.map(function(x){return x[1]}).join(", ")+". If the order does not state it, call and clarify before you titrate.","از دستور وارد نشده: "+miss.map(function(x){return x[2]}).join("، ")+". اگر در دستور نیامده است، پیش از تنظیم دوز تماس بگیرید و روشن کنید."); r.miss=true; return r}
+  if(!isNaN(v.lo)&&!isNaN(v.hi)&&v.lo>v.hi){r.t=P("The lowest goal is above the highest goal. Check the numbers.","کمترین هدف از بیشترین هدف بالاتر است. اعداد را بررسی کنید."); return r}
+  if(isNaN(v.cur)||isNaN(v.val)){r.t=P("Enter the current dose and the value now.","دوز فعلی و مقدار فعلی را وارد کنید."); return r}
+  var low=!isNaN(v.lo)&&v.val<v.lo, high=!isNaN(v.hi)&&v.val>v.hi, more=up?low:high, less=up?high:low, wait=isNaN(v.since)?NaN:v.int-v.since;
+  if(v.cur>v.max+1e-9){r.l=2; r.t=P("The dose is above the ordered maximum. Call now for a new order.","دوز از حداکثر دستور بالاتر است. همین حالا برای دستور جدید تماس بگیرید."); return r}
+  if(!more&&!less){r.l=1; r.t=P("At goal. Keep the dose at "+sig(v.cur)+". Recheck on schedule and ask whether it can be weaned.","به هدف رسیده است. دوز را "+sig(v.cur)+" نگه دارید. طبق برنامه دوباره بررسی کنید و بپرسید آیا می‌توان دوز را کم کرد."); return r}
+  if(more&&v.cur>=v.max-1e-9){r.l=up?3:2; r.t=P("At the ordered maximum and the goal is not met. You need a new order or another drug now.","به حداکثر دوز دستور رسیده و هدف حاصل نشده است. همین حالا دستور جدید یا داروی دیگر لازم است."); return r}
+  if(isNaN(v.since)){r.t=P("Enter the minutes since the last change.","زمان گذشته از آخرین تغییر را وارد کنید."); return r}
+  if(wait>0){r.l=1; r.t=P((more?"Not at goal yet. ":"Past the goal. ")+"Wait "+sig(wait)+" more min before the next change allowed by the order. If the patient looks worse, call now.",(more?"هنوز به هدف نرسیده است. ":"از هدف گذشته است. ")+"طبق دستور باید "+sig(wait)+" دقیقه دیگر تا تغییر بعدی صبر کنید. اگر حال بیمار بدتر شد، همین حالا تماس بگیرید."); return r}
+  if(more){var n=Math.min(v.cur+v.step,v.max); r.next=n;
+    if(n>=v.max-1e-9){r.l=2; r.t=P("The next step reaches the ordered maximum of "+sig(v.max)+". Call before you make it, so a plan is ready.","تغییر بعدی به حداکثر دستور یعنی "+sig(v.max)+" می‌رسد. پیش از انجام آن تماس بگیرید تا برنامه بعدی آماده باشد.")}
+    else{r.l=1; r.t=P("Increase one step: "+sig(v.cur)+" to "+sig(n)+". Recheck in "+sig(v.int)+" min.","یک پله افزایش دهید: از "+sig(v.cur)+" به "+sig(n)+". پس از "+sig(v.int)+" دقیقه دوباره بررسی کنید.")}
+  } else {n=Math.max(v.cur-v.step,0); r.next=n; r.l=1; r.t=P("Decrease one step: "+sig(v.cur)+" to "+sig(n)+". Recheck in "+sig(v.int)+" min. Do not stop suddenly.","یک پله کاهش دهید: از "+sig(v.cur)+" به "+sig(n)+". پس از "+sig(v.int)+" دقیقه دوباره بررسی کنید. ناگهانی قطع نکنید.")}
+  return r;
+}
+function evaluate(){
+  var c=calc(), t=titrate(), k=RN.ticked(FL), why=k.map(function(x){return{l:x.l,t:x.t+"."}}), all=CH.every(function(x,i){return on("q-"+i)});
+  RN.out("o-tit",t.l||"info",t.t||P("Enter the order and the value now to see the next step.","دستور و مقدار فعلی را وارد کنید تا گام بعدی نشان داده شود."));
+  if(t.l) why.push({l:t.l,t:t.t});
+  [c.g,c.g2].forEach(function(g){if(g&&(g.hi||g.lo)) why.push({l:2,t:P("The calculated "+(c.d[1])+" dose is "+(g.hi?"above":"below")+" the usual range of "+g.t+". Recheck the pump before you call.","دوز محاسبه‌شده "+c.d[2]+" "+(g.hi?"بالاتر":"پایین‌تر")+" از محدوده معمول "+g.t+" است. پیش از تماس، پمپ را دوباره بررسی کنید.")})});
+  if(c.d&&c.d[0]==="pro"){var wt=RN.num("d-wt",25,350), mk=function(x){return x*factor(c.u,wt)/1000/wt}, p=Math.max(mk(c.rx)||0,mk(c.dose)||0); if(p>4.0001) why.push({l:2,t:P("Propofol "+sig(p)+" mg/kg/h is over 4 mg/kg/h. The label advises against it unless the benefit outweighs the risk.","پروپوفول "+sig(p)+" mg/kg/h بیشتر از 4 mg/kg/h است. بروشور دارو آن را توصیه نمی‌کند مگر سود آن بیش از خطر باشد.")})}
+  var a=$("m-a").value,b=$("m-b").value,m=MX.filter(function(x){return(x[0]===a&&x[1]===b)||(x[0]===b&&x[1]===a)})[0];
+  if(!a||!b) RN.out("o-mix","info",P("Choose two.","دو مورد را انتخاب کنید.")); else if(a===b) RN.out("o-mix","info",P("Choose two different drugs.","دو داروی متفاوت انتخاب کنید."));
+  else if(m) RN.out("o-mix",3,P("<b>Do not run together.</b> ","<b>با هم ندهید.</b> ")+m[2]); else RN.out("o-mix",2,P("<b>Not in this list.</b> That does not mean it is safe. Ask the pharmacist before sharing a line.","<b>در این فهرست نیست.</b> این به معنی بی‌خطر بودن نیست. پیش از استفاده از یک مسیر، از داروساز بپرسید."));
+  var level=why.reduce(function(x,w){return Math.max(x,w.l)},0), todo=[], sub;
+  if(level<2){ if(!t.l) todo.push(P("complete the titration check","بررسی تنظیم دوز را کامل کنید")); if(!all) todo.push(P("tick every item under \"Before any change\"","همه موارد «پیش از هر تغییر» را علامت بزنید")); level=todo.length?0:1; if(level) sub=t.t}
+  return {level:level,why:why,todo:todo,sub:sub,c:c,t:t};
+}
+function render(e){$("b-now").innerHTML=RN.steps(ST.concat(e.t.miss?[P("Read the written order again. Ask for every missing part, then read it back.","دستور کتبی را دوباره بخوانید. همه بخش‌های ناقص را بپرسید و سپس بازخوانی کنید.")]:[],[P("Recheck the patient, the pump screen and the line together.","بیمار، صفحه پمپ و مسیر رگ را با هم دوباره بررسی کنید."),P("Chart the time, old dose, new dose, reason and response.","ساعت، دوز قبلی، دوز جدید، دلیل و پاسخ بیمار را ثبت کنید.")]))}
+function facts(e){var L=[],c=e.c,v=e.t.v; if(c.d&&!isNaN(c.pump)&&c.dose) L.push(P(c.d[1]+" running at "+sig(c.pump)+" mL/h, which is "+sig(c.dose)+" "+c.u,c.d[2]+" با سرعت "+sig(c.pump)+" mL/h، معادل "+sig(c.dose)+" "+c.u)); else if(c.d&&c.rate) L.push(P(c.d[1]+" ordered at "+sig(c.rx)+" "+c.u,c.d[2]+" با دوز "+sig(c.rx)+" "+c.u));
+  if(!isNaN(v.cur)) L.push(P("Current dose "+sig(v.cur)+(isNaN(v.max)?"":", ordered maximum "+sig(v.max)),"دوز فعلی "+sig(v.cur)+(isNaN(v.max)?"":"، حداکثر دستور "+sig(v.max))));
+  if(!isNaN(v.val)) L.push(P("Value now "+v.val+(isNaN(v.lo)?"":", goal from "+v.lo)+(isNaN(v.hi)?"":" up to "+v.hi),"مقدار فعلی "+v.val+(isNaN(v.lo)?"":"، هدف از "+v.lo)+(isNaN(v.hi)?"":" تا "+v.hi))); return L}
+$("d-drug").addEventListener("change",function(){var d=drug(); if(!d) return; $("d-unit").value=d[3]; $("d-cu").value=d[5]; $("d-conc").value=d[4].length===1?d[4][0]:""});
+$("d-use").addEventListener("click",function(){var a=parseFloat($("d-amt").value)/parseFloat($("d-vol").value); if(!(a>0)) return; $("d-conc").value=sig(a); $("d-cu").value=$("d-au").value+"/mL"; RN.render()});
+var OK={"q-0":true,"q-1":true,"q-2":true,"q-3":true};
+function C(o){for(var k in OK) o[k]=true; return o}
+RN.start({evaluate:evaluate,render:render,facts:facts,cases:[
+["[[Norepinephrine, one step up||نوراپی‌نفرین، یک پله افزایش]]",C({"d-drug":"nor","d-unit":"mcg/kg/min","d-conc":16,"d-cu":"mcg/mL","d-wt":80,"d-dose":0.08,"d-rate":24,"t-dir":"up","t-cur":0.08,"t-step":0.02,"t-int":5,"t-max":0.3,"t-lo":65,"t-hi":75,"t-val":61,"t-since":6})],
+["[[Vasopressor at maximum||وازوپرسور در حداکثر دوز]]",C({"d-drug":"nor","d-unit":"mcg/kg/min","d-conc":32,"d-cu":"mcg/mL","d-wt":70,"d-rate":39.4,"t-dir":"up","t-cur":0.3,"t-step":0.02,"t-int":5,"t-max":0.3,"t-lo":65,"t-hi":75,"t-val":57,"t-since":8})],
+["[[Propofol, wrong weight||پروپوفول، وزن اشتباه]]",{"d-drug":"pro","d-unit":"mcg/kg/min","d-conc":10,"d-cu":"mg/mL","d-wt":45,"d-rate":27,"t-dir":"down"}],
+["[[Leaking IV site||نشت از محل رگ]]",{"d-drug":"nor","d-unit":"mcg/kg/min","d-conc":16,"d-cu":"mcg/mL","d-wt":70,"d-dose":0.06,"f-leak":true}]
+]});
+})();
+</script>
