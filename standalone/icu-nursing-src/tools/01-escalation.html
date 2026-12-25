@@ -1,0 +1,385 @@
+<!--meta
+{"id":"escalation","order":1,"slug":"deterioration-escalation",
+"title":["Deterioration & Escalation","بدحال شدن بیمار و درخواست کمک"],
+"sub":["Early warning score, red flags, when to call, and an SBAR script","امتیاز هشدار زودهنگام، علائم خطر، زمان تماس و متن گزارش SBAR"],
+"updated":["DECEMBER 2026","دسامبر ۲۰۲۶"]}
+-->
+<section id="view-vitals" data-tab="[[1 · Vitals &amp; score||۱ · علائم حیاتی و امتیاز]]">
+<p class="intro">[[Enter a full set of vital signs. The score and the colored bar above update as you type. To see how it works, load a practice case.||علائم حیاتی را کامل وارد کنید. امتیاز و نوار رنگی بالا همزمان به‌روز می‌شود. برای آشنایی، یکی از تمرین‌ها را باز کنید.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card blue"><h2><span class="step">1</span>[[The patient||بیمار]]</h2>
+<div class="row">
+<div class="fld"><label for="n-group">[[Patient group||گروه بیمار]]</label><select id="n-group"><option value="adult">[[Adult, not pregnant||بزرگسال، غیرباردار]]</option><option value="preg">[[Pregnant or recently delivered||باردار یا تازه زایمان‌کرده]]</option><option value="child">[[Under 16 years||زیر ۱۶ سال]]</option></select></div>
+<div class="fld"><label for="n-scale">[[SpO₂ target on order||هدف SpO₂ طبق دستور]]</label><select id="n-scale"><option value="1">[[Usual target (scale 1)||هدف معمول (مقیاس ۱)]]</option><option value="2">[[88–92%, known CO₂ retainer (scale 2)||۸۸ تا ۹۲٪، احتباس CO₂ (مقیاس ۲)]]</option></select></div>
+<div class="fld"><label for="n-mapt">[[MAP target on order (mmHg)||هدف MAP طبق دستور (mmHg)]]</label><input id="n-mapt" type="text" inputmode="numeric" dir="ltr" value="65" data-default="65"></div>
+</div>
+<label class="chk"><input type="checkbox" id="n-vent"><span>[[On a ventilator||زیر ونتیلاتور است]]</span></label>
+<label class="chk"><input type="checkbox" id="n-sed"><span>[[On continuous sedation||انفوزیون مداوم آرام‌بخش دارد]]</span></label>
+<label class="chk"><input type="checkbox" id="n-press"><span>[[On a vasopressor or inotrope drip||انفوزیون وازوپرسور یا اینوتروپ دارد]]</span></label>
+</div>
+<div class="card"><h2><span class="step">2</span>[[Vital signs now||علائم حیاتی فعلی]]</h2>
+<div class="row">
+<div class="fld"><label for="n-rr">[[Respiratory rate (/min)||تعداد تنفس (در دقیقه)]]</label><input id="n-rr" type="text" inputmode="numeric" dir="ltr"><span class="pt" id="p-rr"></span></div>
+<div class="fld"><label for="n-spo2">SpO₂ (%)</label><input id="n-spo2" type="text" inputmode="numeric" dir="ltr"><span class="pt" id="p-spo2"></span></div>
+<div class="fld"><label for="n-o2">[[Breathing||نحوه تنفس]]</label><select id="n-o2"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="air">[[Room air||هوای اتاق]]</option><option value="o2">[[Oxygen or ventilator||اکسیژن یا ونتیلاتور]]</option></select><span class="pt" id="p-o2"></span></div>
+<div class="fld"><label for="n-sbp">[[Systolic BP (mmHg)||فشار سیستولیک (mmHg)]]</label><input id="n-sbp" type="text" inputmode="numeric" dir="ltr"><span class="pt" id="p-sbp"></span></div>
+<div class="fld"><label for="n-dbp">[[Diastolic BP (mmHg)||فشار دیاستولیک (mmHg)]]</label><input id="n-dbp" type="text" inputmode="numeric" dir="ltr"><span class="pt" id="p-dbp"></span></div>
+<div class="fld"><label for="n-hr">[[Heart rate (/min)||ضربان قلب (در دقیقه)]]</label><input id="n-hr" type="text" inputmode="numeric" dir="ltr"><span class="pt" id="p-hr"></span></div>
+<div class="fld"><label for="n-loc">[[Consciousness||سطح هوشیاری]]</label><select id="n-loc"><option value="">[[Choose…||انتخاب کنید…]]</option><option value="A">[[Alert||هوشیار]]</option><option value="C">[[New confusion||گیجی جدید]]</option><option value="V">[[Responds to voice||پاسخ به صدا]]</option><option value="P">[[Responds to pain only||فقط پاسخ به درد]]</option><option value="U">[[Unresponsive||بدون پاسخ]]</option></select><span class="pt" id="p-loc"></span></div>
+<div class="fld"><label for="n-temp">[[Temperature||دمای بدن]]</label><input id="n-temp" type="text" inputmode="decimal" dir="ltr"><span class="pt" id="p-temp"></span></div>
+<div class="fld"><label for="n-tu">[[Temperature unit||واحد دما]]</label><select id="n-tu"><option value="F">°F</option><option value="C">°C</option></select><span class="pt"></span></div>
+</div>
+<div class="out" id="o-news" aria-live="polite"></div>
+</div>
+<div class="card amb"><h2><span class="step">3</span>[[Has the team already reviewed this?||آیا تیم درمان این وضعیت را دیده است؟]]</h2>
+<p class="hint">[[NEWS2 was designed for hospital wards. A sedated, ventilated patient can score 5 before anything goes wrong, so in the ICU the change matters more than the number.<sup>1,2</sup>||NEWS2 برای بخش‌های عادی طراحی شده است. بیمار زیر ونتیلاتور و آرام‌بخش ممکن است بدون هیچ مشکل تازه‌ای امتیاز 5 بگیرد؛ پس در ICU تغییر امتیاز مهم‌تر از خود عدد است.<sup>1,2</sup>]]</p>
+<div class="row">
+<div class="fld"><label for="n-rev">[[Physician review||بازبینی پزشک]]</label><select id="n-rev"><option value="no">[[No, or not sure||نه، یا مطمئن نیستم]]</option><option value="yes">[[Yes: reviewed, written plan, no worse since||بله: دیده شده، برنامه مکتوب دارد و بدتر نشده]]</option></select></div>
+<div class="fld"><label for="n-prev">[[NEWS2 at that review (or last score)||NEWS2 در آن بازبینی (یا آخرین امتیاز)]]</label><input id="n-prev" type="text" inputmode="numeric" dir="ltr"></div>
+</div></div>
+<div class="card nav"><h2><span class="step">4</span>[[Urine output check||بررسی حجم ادرار]]</h2>
+<div class="row">
+<div class="fld"><label for="n-wt">[[Weight (kg)||وزن (kg)]]</label><input id="n-wt" type="text" inputmode="decimal" dir="ltr"></div>
+<div class="fld"><label for="n-uo">[[Urine (mL)||ادرار (mL)]]</label><input id="n-uo" type="text" inputmode="numeric" dir="ltr"></div>
+<div class="fld"><label for="n-uh">[[Over how many hours||در چند ساعت]]</label><input id="n-uh" type="text" inputmode="decimal" dir="ltr"></div>
+</div><div class="out" id="o-uo"></div></div>
+<div class="btns"><button type="button" class="btn solid" data-v="flags">[[Next: red flags||بعدی: علائم خطر]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+
+<section id="view-flags" data-tab="[[2 · Red flags||۲ · علائم خطر]]" hidden>
+<p class="intro">[[Look at the patient, not only the monitor. Tick anything that is <b>new or getting worse</b>. <span class="tag t3">Rapid response</span> means get help to the bedside now. <span class="tag t2">Call physician</span> means call now, stay close and reassess.||به خود بیمار نگاه کنید، نه فقط به مانیتور. هر چیزی را که <b>تازه یا رو به بدتر شدن</b> است علامت بزنید. <span class="tag t3">واکنش سریع</span> یعنی همین حالا کمک را به بالین بیاورید. <span class="tag t2">تماس با پزشک</span> یعنی همین حالا تماس بگیرید، نزدیک بمانید و دوباره ارزیابی کنید.]]</p>
+<div class="two" id="b-flags"></div>
+<div class="card grn"><h2><span class="step">✓</span>[[Finish the check||پایان بررسی]]</h2>
+<label class="chk"><input type="checkbox" id="n-all"><span>[[I checked every system above and ticked everything that applies.||همه سیستم‌های بالا را بررسی کردم و هر مورد مرتبط را علامت زدم.]]</span></label></div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button></div>
+</section>
+
+<section id="view-decide" data-tab="[[3 · Decision||۳ · تصمیم]]" hidden>
+<div data-verdict></div>
+<div class="two">
+<div class="card nav"><h2>[[Why||دلیل]]</h2><div data-why></div></div>
+<div class="card"><h2>[[Do now, while help is coming||تا رسیدن کمک انجام دهید]]</h2><div id="b-now"></div><p class="hint">[[Matched to your findings. The full list is under <a href="#view-actions" data-v="actions">Bedside actions</a>.||متناسب با یافته‌های شما. فهرست کامل در بخش <a href="#view-actions" data-v="actions">اقدامات بالینی</a> است.]]</p></div>
+</div>
+<div class="card amb"><h2>[[If you call and are not heard||اگر تماس گرفتید و جدی گرفته نشد]]</h2>
+<ol>
+<li>[[<b>Say it twice.</b> State the concern again in different words. The other person should acknowledge it.<sup>13</sup>||<b>دو بار بگویید.</b> نگرانی خود را با جمله‌ای دیگر تکرار کنید. طرف مقابل باید آن را تأیید کند.<sup>13</sup>]]</li>
+<li>[[<b>Use CUS.</b><sup>13</sup>||<b>از روش CUS استفاده کنید.</b><sup>13</sup>]]<div class="script">[["I am <b>C</b>oncerned. I am <b>U</b>ncomfortable. This is a <b>S</b>afety issue."||«من نگرانم. با این وضعیت راحت نیستم. این موضوع به ایمنی بیمار مربوط است.»]]</div></li>
+<li>[[<b>Go up the chain.</b> Charge nurse, then the senior or attending physician, then the nursing supervisor, as your policy sets out.||<b>به رده بالاتر اطلاع دهید.</b> طبق مقررات مرکز: سرپرستار یا مسئول شیفت، سپس پزشک ارشد یا اتند، سپس سوپروایزر پرستاری.]]</li>
+<li>[[<b>Call rapid response yourself.</b> Serious staff concern is a calling criterion on its own.<sup>3</sup>||<b>خودتان تیم واکنش سریع را خبر کنید.</b> نگرانی جدی کارکنان به‌تنهایی معیار تماس است.<sup>3</sup>]]</li>
+</ol>
+<p class="hint">[[No call back within your unit's time limit counts as not being heard. Chart each call: time, person, what you said and the reply.||اگر در مهلت تعیین‌شده بخش پاسخی نگرفتید، یعنی شنیده نشده‌اید. هر تماس را ثبت کنید: ساعت، نام فرد، آنچه گفتید و پاسخ او.]]</p></div>
+<div class="btns"><button type="button" class="btn solid" data-v="sbar">[[Next: build the SBAR call||بعدی: ساخت گزارش SBAR]]</button></div>
+</section>
+
+<section id="view-sbar" data-tab="[[4 · SBAR call||۴ · گزارش SBAR]]" hidden>
+<p class="intro">[[Vital signs, score and red flags are filled in for you. Add what the physician needs to know, then read the script out loud.<sup>12</sup> Use the room or bed number, not the patient's name.||علائم حیاتی، امتیاز و علائم خطر خودکار وارد شده‌اند. آنچه پزشک باید بداند اضافه کنید و متن را بلند بخوانید.<sup>12</sup> به‌جای نام بیمار، شماره اتاق یا تخت را بنویسید.]]</p>
+<div class="two">
+<div class="card blue"><h2>[[Fill in||تکمیل کنید]]</h2>
+<h3>[[Situation||وضعیت (Situation)]]</h3>
+<div class="fld"><label for="s-me">[[Your name, role and unit||نام، سمت و بخش شما]]</label><input id="s-me" type="text" placeholder="[[e.g. Sam, RN, medical ICU||مثلاً: سام، پرستار، ICU داخلی]]"></div>
+<div class="fld"><label for="s-pt">[[Room or bed, age||اتاق یا تخت، سن]]</label><input id="s-pt" type="text" placeholder="[[e.g. bed 12, 58 years old||مثلاً: تخت ۱۲، ۵۸ ساله]]"></div>
+<div class="fld"><label for="s-why">[[Main concern in one sentence||نگرانی اصلی در یک جمله]]</label><input id="s-why" type="text" placeholder="[[Left blank, your top finding is used||اگر خالی بماند، مهم‌ترین یافته نوشته می‌شود]]"></div>
+<h3>[[Background||سابقه (Background)]]</h3>
+<div class="fld"><label for="s-dx">[[Admitted for, ICU day, key history||علت بستری، روز چندم ICU، سابقه مهم]]</label><textarea id="s-dx" rows="2"></textarea></div>
+<div class="fld"><label for="s-sup">[[Drips, oxygen or ventilator settings, recent changes||انفوزیون‌ها، تنظیم اکسیژن یا ونتیلاتور، تغییرات اخیر]]</label><textarea id="s-sup" rows="2"></textarea></div>
+<div class="fld"><label for="s-lab">[[Relevant labs and results||آزمایش‌ها و نتایج مرتبط]]</label><textarea id="s-lab" rows="2"></textarea></div>
+<div class="fld"><label for="s-code">[[Code status and allergies||وضعیت احیا و حساسیت‌ها]]</label><input id="s-code" type="text"></div>
+<h3>[[Assessment||ارزیابی (Assessment)]]</h3>
+<div class="fld"><label for="s-think">[[I think the problem is||به نظر من مشکل این است]]</label><input id="s-think" type="text" placeholder="[[e.g. sepsis, bleeding, not sure but getting worse||مثلاً: سپسیس، خونریزی، مطمئن نیستم ولی بدتر می‌شود]]"></div>
+<div class="fld"><label for="s-did">[[What I have done, and the response||چه کرده‌ام و پاسخ بیمار]]</label><textarea id="s-did" rows="2"></textarea></div>
+<h3>[[Recommendation: what I need||درخواست (Recommendation)]]</h3>
+<div id="b-asks"></div>
+<div class="fld"><label for="s-other">[[Anything else you want||هر درخواست دیگر]]</label><input id="s-other" type="text"></div>
+</div>
+<div class="card"><h2>[[Your call||متن تماس شما]]</h2>
+<div class="btns"><button type="button" class="btn" data-say>[[Show the script in the other language||نمایش متن به زبان دیگر]]</button></div>
+<pre class="sbar" id="b-text"></pre>
+<div class="btns"><button type="button" class="btn solid" data-copy="b-text">[[Copy text||کپی متن]]</button><span role="status" class="hint"></span></div>
+<h3>[[Before you hang up||پیش از قطع تماس]]</h3>
+<ul><li>[[Read every order back and get a "yes, correct".||همه دستورها را بازخوانی کنید و تأیید «درست است» بگیرید.]]</li>
+<li>[[Ask: "What numbers should make me call you again, and by when will you be here?"||بپرسید: «با چه اعدادی دوباره تماس بگیرم و چه ساعتی می‌رسید؟»]]</li>
+<li>[[Chart the time, who you spoke to, the orders and the plan.||ساعت تماس، نام فرد، دستورها و برنامه را ثبت کنید.]]</li></ul></div>
+</div>
+</section>
+
+<section id="view-actions" data-tab="[[Bedside actions||اقدامات بالینی]]" hidden>
+<p class="intro">[[First steps for each system while help is coming. Do only what your scope, orders and unit protocols allow.||اولین اقدام‌ها برای هر سیستم تا رسیدن کمک. فقط کارهایی را انجام دهید که اختیارات حرفه‌ای، دستور پزشک و پروتکل بخش اجازه می‌دهد.]]</p>
+<div class="two" id="b-actions"></div>
+</section>
+
+<section id="view-refs" data-tab="[[How it decides &amp; references||روش تصمیم‌گیری و منابع]]" hidden>
+<div class="card nav"><h2>[[How the color is chosen||رنگ چگونه تعیین می‌شود]]</h2>
+<div class="tw"><table><tr><th>[[Color||رنگ]]</th><th>[[What sets it||چه چیزی آن را تعیین می‌کند]]</th></tr>
+<tr><td><span class="tag t3">[[Rapid response||واکنش سریع]]</span></td><td>[[NEWS2 of 7 or more<sup>1</sup>; respiratory rate under 8 or over 28, SpO₂ under 90% (under 88% on scale 2), heart rate under 40 or over 140, systolic BP under 90<sup>3</sup>; MAP below target with poor perfusion or suspected infection; responds only to pain, or unresponsive, when not sedated; or any red flag marked "Rapid response".||NEWS2 برابر 7 یا بیشتر<sup>1</sup>؛ تعداد تنفس کمتر از 8 یا بیشتر از 28، SpO₂ کمتر از 90% (در مقیاس ۲ کمتر از 88%)، ضربان قلب کمتر از 40 یا بیشتر از 140، فشار سیستولیک کمتر از 90<sup>3</sup>؛ MAP پایین‌تر از هدف همراه با پرفیوژن ضعیف یا شک به عفونت؛ پاسخ فقط به درد یا بدون پاسخ، بدون آرام‌بخش؛ یا هر علامت خطر با برچسب «واکنش سریع».]]</td></tr>
+<tr><td><span class="tag t2">[[Call physician||تماس با پزشک]]</span></td><td>[[NEWS2 of 5–6, or 3 points in any one vital sign<sup>1</sup>; MAP below target; systolic BP over 180; low urine output; or any flag marked "Call physician".||NEWS2 برابر 5 یا 6، یا امتیاز 3 در هر یک از علائم حیاتی<sup>1</sup>؛ MAP پایین‌تر از هدف؛ فشار سیستولیک بیشتر از 180؛ کاهش ادرار؛ یا هر علامت با برچسب «تماس با پزشک».]]</td></tr>
+<tr><td><span class="tag g">[[Continue||ادامه مراقبت]]</span></td><td>[[All vital signs entered, every system checked, and none of the above.||همه علائم حیاتی وارد شده، همه سیستم‌ها بررسی شده و هیچ‌یک از موارد بالا وجود ندارد.]]</td></tr></table></div>
+<p>[[Findings the team has already reviewed step down only when you confirm a written plan and no worsening. A NEWS2 at or below the reviewed score then shows green. A vital sign past a rapid response limit still shows amber, never green. Red flags you tick are never stepped down.||یافته‌هایی که تیم درمان قبلاً دیده است فقط وقتی یک درجه پایین می‌آید که وجود برنامه مکتوب و بدتر نشدن بیمار را تأیید کنید. در این حالت NEWS2 مساوی یا کمتر از امتیاز بازبینی‌شده سبز می‌شود. علامت حیاتی خارج از حد واکنش سریع همچنان زرد می‌ماند و هرگز سبز نمی‌شود. علائم خطری که علامت می‌زنید هرگز پایین نمی‌آید.]]</p></div>
+<div class="card"><h2>[[NEWS2 scoring table||جدول امتیازدهی NEWS2]]<sup>1</sup></h2><div class="tw" dir="ltr"><table>
+<tr><th>[[Vital sign||علامت حیاتی]]</th><th>3</th><th>2</th><th>1</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>[[Resp. rate||تعداد تنفس]]</td><td>≤8</td><td></td><td>9–11</td><td>12–20</td><td></td><td>21–24</td><td>≥25</td></tr>
+<tr><td>[[SpO₂ scale 1||SpO₂ مقیاس ۱]]</td><td>≤91</td><td>92–93</td><td>94–95</td><td>≥96</td><td></td><td></td><td></td></tr>
+<tr><td>[[SpO₂ scale 2||SpO₂ مقیاس ۲]]</td><td>≤83</td><td>84–85</td><td>86–87</td><td>[[88–92, or ≥93 on air||88–92 یا ≥93 با هوای اتاق]]</td><td>[[93–94 on O₂||93–94 با اکسیژن]]</td><td>[[95–96 on O₂||95–96 با اکسیژن]]</td><td>[[≥97 on O₂||≥97 با اکسیژن]]</td></tr>
+<tr><td>[[Air or oxygen||هوا یا اکسیژن]]</td><td></td><td>[[Oxygen||اکسیژن]]</td><td></td><td>[[Air||هوا]]</td><td></td><td></td><td></td></tr>
+<tr><td>[[Systolic BP||فشار سیستولیک]]</td><td>≤90</td><td>91–100</td><td>101–110</td><td>111–219</td><td></td><td></td><td>≥220</td></tr>
+<tr><td>[[Pulse||نبض]]</td><td>≤40</td><td></td><td>41–50</td><td>51–90</td><td>91–110</td><td>111–130</td><td>≥131</td></tr>
+<tr><td>[[Consciousness||هوشیاری]]</td><td></td><td></td><td></td><td>[[Alert||هوشیار]]</td><td></td><td></td><td>[[New confusion, V, P, U||گیجی جدید، پاسخ به صدا یا درد، بدون پاسخ]]</td></tr>
+<tr><td>[[Temp °C||دما °C]]</td><td>≤35.0</td><td></td><td>35.1–36.0</td><td>36.1–38.0</td><td>38.1–39.0</td><td>≥39.1</td><td></td></tr>
+</table></div><p class="hint">[[Use scale 2 only when a qualified clinician has confirmed hypercapnic respiratory failure and ordered 88–92%. Not for patients under 16 or pregnant. Use with caution in spinal cord injury. Monitoring by score: 0, every 12 h; 1–4, every 4–6 h; 5–6 or a single 3, at least hourly; 7 or more, continuous. Your ICU's own schedule applies if it is more frequent.||مقیاس ۲ فقط زمانی به کار می‌رود که پزشک نارسایی تنفسی هایپرکاپنیک را تأیید و هدف 88–92% را دستور داده باشد. برای زیر 16 سال و بارداری معتبر نیست. در آسیب نخاعی با احتیاط استفاده کنید. فاصله پایش بر اساس امتیاز: صفر، هر 12 ساعت؛ 1–4، هر 4–6 ساعت؛ 5–6 یا یک امتیاز 3، دست‌کم هر ساعت؛ 7 یا بیشتر، مداوم. اگر برنامه ICU شما پایش بیشتری می‌خواهد، همان ملاک است.]]</p></div>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به نظر شما نیاز دارد]]</h2>
+<p>[[These are not taken word for word from a guideline. This box comes out once the tool is approved.||این موارد عیناً از راهنما گرفته نشده است. پس از تأیید ابزار، این کادر حذف می‌شود.]]</p>
+<ul>
+<li>[[A respiratory rate over 28 on a ventilator shows amber, since the set rate may be high on purpose.||تعداد تنفس بیشتر از 28 زیر ونتیلاتور زرد است، چون ممکن است عمداً بالا تنظیم شده باشد.]]</li>
+<li>[[SpO₂ under 88% is the red limit when the ordered target is 88–92%.||وقتی هدف 88–92% است، حد قرمز SpO₂ کمتر از 88% است.]]</li>
+<li>[[MAP below target turns red when poor perfusion or suspected infection is also ticked.||MAP پایین‌تر از هدف، همراه با پرفیوژن ضعیف یا شک به عفونت، قرمز می‌شود.]]</li>
+<li>[[Whether each finding is red or amber. A small number beside a finding is its source; findings without one follow common ICU practice.||قرمز یا زرد بودن هر یافته. عدد کوچک کنار یافته، شماره منبع است؛ یافته‌های بدون عدد بر اساس روش رایج ICU است.]]</li>
+<li>[["Rapid response" may need another name in your unit, such as intensivist to bedside.||«واکنش سریع» شاید در بخش شما نام دیگری داشته باشد، مثلاً فراخوان اینتنسیویست به بالین.]]</li>
+<li>[[The Farsi wording throughout.||متن فارسی در همه بخش‌ها.]]</li>
+</ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr">
+<li>Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. London: RCP; 2017. Scoring bands and response levels © Royal College of Physicians 2017.</li>
+<li>Zaidi H, Bader-El-Den M, McNicholas J. Using the National Early Warning Score (NEWS/NEWS 2) in different intensive care units to predict the discharge location of patients. BMC Public Health. 2019;19:1231. And: Welch J, Dean J, Hartin J. Using NEWS2: an essential component of reliable clinical assessment. Clin Med. 2022;22(6):509–513.</li>
+<li>AHRQ Patient Safety Network. Rapid Response Systems (primer): typical calling criteria. psnet.ahrq.gov/primer/rapid-response-systems</li>
+<li>Honarmand K, Wax RS, Penoyer D, et al. SCCM guidelines on recognizing and responding to clinical deterioration outside the ICU: 2023. Crit Care Med. 2024;52(2):314–330.</li>
+<li>Prescott H, Antonelli M, Alhazzani W, et al. Surviving Sepsis Campaign: international guidelines for management of sepsis and septic shock 2026. Crit Care Med. 2026. doi:10.1097/CCM.0000000000007075</li>
+<li>ANDROMEDA-SHOCK-2 Investigators. Personalized hemodynamic resuscitation targeting capillary refill time in early septic shock. JAMA. 2025. doi:10.1001/jama.2025.20402</li>
+<li>2025 American Heart Association Guidelines for CPR and ECC, Part 9: Adult Advanced Life Support.</li>
+<li>McCredie VA, Chavarría J, Baker AJ. How do we identify the crashing traumatic brain injury patient: the intensivist's view. Curr Opin Crit Care. 2021;27(3):320–327.</li>
+<li>Prabhakaran S, Gonzalez NR, et al. 2026 guideline for the early management of patients with acute ischemic stroke (AHA/ASA). Stroke. 2026. doi:10.1161/STR.0000000000000513</li>
+<li>McGrath BA, et al. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia. 2012;67(9):1025–1041.</li>
+<li>Tarpey A, Narechania S, Malesker M. What is the optimal approach to infiltration and extravasation of nonchemotherapy medications? Cleve Clin J Med. 2023;90(5):292–296.</li>
+<li>AHRQ TeamSTEPPS 3.0. Tool: SBAR. ahrq.gov/teamstepps-program</li>
+<li>American Hospital Association. Team Training Pocket Guide (CUS, two-challenge rule, closed-loop communication). 2024.</li>
+<li>Kellum JA, Lameire N. Diagnosis, evaluation, and management of acute kidney injury: a KDIGO summary (Part 1). Crit Care. 2013;17:204.</li>
+<li>American Diabetes Association. 16. Diabetes care in the hospital: Standards of Care in Diabetes—2026. Diabetes Care. 2026;49(Suppl 1):S339. Read through: Idrees T, et al. BMJ Open Diabetes Res Care. 2026;14(5):e006533.</li>
+<li>Afenigus AD. Evaluating pain in non-verbal critical care patients: a narrative review of the CPOT. Front Pain Res. 2024;5:1481085.</li>
+<li>Douw G, Schoonhoven L, Holwerda T, et al. Nurses' worry or concern and early recognition of deteriorating patients on general wards: a systematic review. Crit Care. 2015;19:230.</li>
+<li>McCutcheon JA. Transfusion of blood and blood products. In: Clinical Procedures for Safer Patient Care. BCcampus; 2015.</li>
+<li>WTCS Open Press. Nursing Advanced Skills, section 6.3: chest tube drainage systems.</li>
+<li>WikEM. Deterioration after intubation (DOPES). wikem.org</li>
+</ol></div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)}, on=RN.on, h=RN.h;
+var SYS=[
+{k:"air",n:"[[Airway &amp; breathing||راه هوایی و تنفس]]",f:[
+ ["aw",3,"[[Threatened airway: stridor, gurgling, cannot clear secretions||راه هوایی در خطر: استریدور، صدای غرغره، ناتوانی در دفع ترشحات]]","3"],
+ ["tube",3,"[[Breathing tube or trach out, moved or blocked, or CO₂ waveform lost||لوله تراشه یا تراکئوستومی خارج، جابه‌جا یا مسدود شده، یا موج CO₂ قطع شده]]",""],
+ ["wob",3,"[[Severe work of breathing, or cannot speak in full sentences||تلاش تنفسی شدید، یا ناتوانی در گفتن جمله کامل]]",""],
+ ["narc",3,"[[Hard to wake with slow or shallow breathing||سخت بیدار می‌شود و تنفس کند یا سطحی دارد]]",""],
+ ["ptx",3,"[[Sudden high airway pressure or hard to bag, or breath sounds gone on one side||فشار راه هوایی ناگهان بالا، آمبوبگ سفت، یا حذف صدای ریه در یک طرف]]","20"],
+ ["o2up",2,"[[Needs more oxygen or PEEP than earlier to hold the same SpO₂||برای حفظ همان SpO₂ به اکسیژن یا PEEP بیشتری نیاز دارد]]",""],
+ ["alarm",2,"[[Ventilator alarm keeps returning after your checks||آلارم ونتیلاتور پس از بررسی شما باز تکرار می‌شود]]",""],
+ ["sec",2,"[[New bloody, thick or much heavier secretions||ترشحات تازه خونی، غلیظ یا بسیار بیشتر از قبل]]",""]],
+ d:["[[Sit the patient up if safe. Give oxygen to reach the ordered SpO₂ and check it is truly connected.||اگر خطری ندارد بیمار را بنشانید. تا رسیدن به SpO₂ هدف اکسیژن بدهید و مطمئن شوید واقعاً وصل است.]]",
+ "@n-vent f-ptx f-alarm@[[On a ventilator, sudden change: disconnect and bag with 100% oxygen, then run DOPES: tube <b>D</b>isplaced, <b>O</b>bstructed, <b>P</b>neumothorax, <b>E</b>quipment, <b>S</b>tacked breaths.<sup>20</sup>||تغییر ناگهانی زیر ونتیلاتور: بیمار را جدا کنید و با آمبوبگ و اکسیژن 100% تهویه کنید، سپس DOPES را بررسی کنید: جابه‌جایی لوله، انسداد، پنوموتوراکس، خرابی دستگاه، حبس هوا (Stacked breaths).<sup>20</sup>]]",
+ "@f-tube@[[Trach trouble: oxygen to the face and the stoma, remove the speaking valve or cap and the inner cannula, then pass a suction catheter. If it will not pass, deflate the cuff and get airway help. After a laryngectomy, oxygenate through the stoma: the mouth no longer connects to the lungs.<sup>10</sup>||مشکل تراکئوستومی: به صورت و استوما اکسیژن بدهید، دریچه گفتاری یا درپوش و کانول داخلی را بردارید و کاتتر ساکشن را رد کنید. اگر رد نشد، کاف را خالی کنید و کمک راه هوایی بخواهید. پس از لارنژکتومی فقط از استوما اکسیژن بدهید؛ دهان دیگر به ریه راه ندارد.<sup>10</sup>]]",
+ "[[Call respiratory therapy. Bring the airway cart, suction and bag-mask to the bed.||مسئول مراقبت تنفسی را خبر کنید. ترالی راه هوایی، ساکشن و آمبوبگ را کنار تخت بیاورید.]]"]},
+{k:"circ",n:"[[Heart &amp; circulation||قلب و گردش خون]]",f:[
+ ["pmax",3,"[[Vasopressor at the ordered maximum and MAP still below target||وازوپرسور به حداکثر دوز دستور رسیده و MAP هنوز زیر هدف است]]",""],
+ ["rhy",3,"[[New fast or slow rhythm with low BP, chest pain, confusion or heart failure||ریتم تند یا کند جدید همراه با افت فشار، درد قفسه سینه، گیجی یا نارسایی قلب]]","7"],
+ ["cp",3,"[[New chest pain or pressure that could be cardiac||درد یا فشار جدید قفسه سینه با احتمال منشأ قلبی]]","3"],
+ ["perf",2,"[[Poor perfusion: capillary refill over 3 seconds, mottled or cold skin||پرفیوژن ضعیف: پرشدگی مویرگی بیش از 3 ثانیه، پوست لکه‌لکه یا سرد]]","6"],
+ ["pup",2,"[[Vasopressor dose keeps rising||دوز وازوپرسور مرتب بالا می‌رود]]",""],
+ ["rhy2",2,"[[New rhythm change, patient stable||تغییر ریتم جدید، بیمار پایدار]]",""],
+ ["lac",2,"[[Lactate high or rising||لاکتات بالا یا رو به افزایش]]","5"],
+ ["extra",2,"[[Vasopressor IV leaking, swollen, pale or painful||محل تزریق وازوپرسور نشت، تورم، رنگ‌پریدگی یا درد دارد]]","11"]],
+ d:["[[Check the patient and a cuff pressure first. Re-level and re-zero the arterial line and look for a dampened waveform.||اول خود بیمار و فشار با کاف را بررسی کنید. آرترلاین را دوباره هم‌سطح و صفر کنید و ببینید موج صاف‌شده نباشد.]]",
+ "@n-press@[[Trace every drip from bag to vein: empty, kinked, disconnected or paused?||مسیر هر انفوزیون را از سرم تا رگ دنبال کنید: خالی، تاخورده، جدا یا متوقف نشده؟]]",
+ "@n-press f-pmax f-pup@[[Titrate vasopressors only within the ordered range. Call before you reach the maximum.||وازوپرسور را فقط در محدوده دستور تنظیم کنید. پیش از رسیدن به حداکثر دوز تماس بگیرید.]]",
+ "@f-rhy f-cp f-rhy2@[[Chest pain or new rhythm: 12-lead ECG at once per protocol, pads and defibrillator to the bed.||درد قفسه سینه یا ریتم جدید: طبق پروتکل فوراً نوار قلب ۱۲ لید بگیرید و پد و دفیبریلاتور را کنار تخت بیاورید.]]",
+ "@f-extra@[[Vasopressor leak: move the drip to another working line so the pressure does not drop. Stop the leaking site, leave the catheter in, do not flush, and ask about the antidote (phentolamine).<sup>11</sup>||نشت وازوپرسور: انفوزیون را به رگ سالم دیگری منتقل کنید تا فشار نیفتد. محل نشت را متوقف کنید، کاتتر را در جای خود بگذارید، فلاش نکنید و درباره آنتی‌دوت (phentolamine) بپرسید.<sup>11</sup>]]"]},
+{k:"neuro",n:"[[Brain &amp; behavior||مغز و رفتار]]",f:[
+ ["stroke",3,"[[Sudden face droop, arm or leg weakness, speech or vision change, or worst headache||کجی ناگهانی صورت، ضعف دست یا پا، تغییر گفتار یا دید، یا شدیدترین سردرد]]","9"],
+ ["gcs",3,"[[Harder to wake than before, or GCS motor score down by 1 or more||سخت‌تر از قبل بیدار می‌شود، یا نمره حرکتی GCS یک نمره یا بیشتر کم شده]]","8"],
+ ["pup2",3,"[[New unequal pupil, or a pupil that stopped reacting||نابرابری جدید مردمک‌ها، یا مردمکی که دیگر واکنش ندارد]]","8"],
+ ["cush",3,"[[Rising BP with slowing heart rate and irregular breathing||افزایش فشار خون با کند شدن قلب و تنفس نامنظم]]","8"],
+ ["icp",3,"[[ICP stays above 22 mmHg after the ordered steps||ICP پس از اقدامات دستور داده‌شده بالای 22 mmHg مانده]]","8"],
+ ["seiz",3,"[[Seizure||تشنج]]","3"],
+ ["del",2,"[[New confusion, or CAM-ICU newly positive||گیجی جدید، یا مثبت شدن تازه CAM-ICU]]",""],
+ ["agit",2,"[[Agitation that puts lines, tubes or people at risk||بی‌قراری که لوله‌ها، کاتترها یا افراد را به خطر می‌اندازد]]",""],
+ ["pain",2,"[[Pain not controlled, or CPOT above 2 after treatment||درد کنترل نشده، یا CPOT بالاتر از 2 پس از درمان]]","16"]],
+ d:["[[Check glucose with any change in thinking or behavior.||با هر تغییر در هوشیاری یا رفتار، قند خون را چک کنید.]]",
+ "@f-stroke@[[Possible stroke: write down the exact time last known well and call your stroke alert.||احتمال سکته مغزی: آخرین زمان دقیقی را که بیمار سالم دیده شده یادداشت و کد سکته را فعال کنید.]]",
+ "[[Repeat GCS and pupils. Tell the physician which sedatives were running, and pause sedation only on order or protocol.||GCS و مردمک‌ها را دوباره بررسی کنید. به پزشک بگویید کدام آرام‌بخش‌ها در جریان بوده و آن‌ها را فقط با دستور یا پروتکل قطع کنید.]]",
+ "@f-icp f-cush f-pup2@[[Raised ICP: head up 30° and midline if allowed, loosen anything tight at the neck, avoid clustered care.||ICP بالا: اگر مجاز است سر را 30° بالا و در خط وسط نگه دارید، هر چیز تنگ دور گردن را شل کنید و مراقبت‌ها را پشت سر هم انجام ندهید.]]",
+ "@f-seiz@[[Seizure: protect the airway, turn on the side if safe, oxygen, time it, and have the ordered benzodiazepine ready.||تشنج: راه هوایی را حفظ کنید، اگر خطری ندارد بیمار را به پهلو بچرخانید، اکسیژن بدهید، زمان بگیرید و بنزودیازپین دستور داده‌شده را آماده کنید.]]"]},
+{k:"inf",n:"[[Infection &amp; sepsis||عفونت و سپسیس]]",f:[
+ ["inf",2,"[[Known or suspected infection and the patient looks worse||عفونت قطعی یا مشکوک و بیمار بدحال‌تر به نظر می‌رسد]]","1"],
+ ["rig",2,"[[Shaking chills, new fever or new low temperature||لرز شدید، تب جدید یا افت جدید دما]]",""]],
+ d:["[[Say the word \"sepsis\" in the call. With infection, a NEWS2 of 5 or more should prompt the question.<sup>1</sup>||در تماس کلمه «سپسیس» را به زبان بیاورید. در بیمار عفونی، NEWS2 برابر 5 یا بیشتر باید شما را به فکر سپسیس بیندازد.<sup>1</sup>]]",
+ "@f-inf@[[Septic shock or probable sepsis: antibiotics ideally within 1 hour of recognition. Draw cultures if ordered, but do not let them delay the antibiotic.<sup>5</sup>||شوک سپتیک یا سپسیس محتمل: آنتی‌بیوتیک ترجیحاً ظرف 1 ساعت از تشخیص. اگر دستور کشت دارید بگیرید، ولی نگذارید آنتی‌بیوتیک را عقب بیندازد.<sup>5</sup>]]",
+ "[[Have ready: IV access, lactate, cultures, the time you first noticed. Look at every line, wound and drain.||آماده داشته باشید: رگ مناسب، لاکتات، کشت‌ها و ساعتی که اولین بار متوجه شدید. همه کاتترها، زخم‌ها و درن‌ها را نگاه کنید.]]"]},
+{k:"bleed",n:"[[Bleeding, blood &amp; allergy||خونریزی، تزریق خون و حساسیت]]",f:[
+ ["bl",3,"[[Heavy or uncontrolled bleeding from any site||خونریزی شدید یا مهارنشده از هر محل]]",""],
+ ["trx",3,"[[Reaction during a transfusion: fever, chills, breathlessness, back pain, low BP||واکنش هنگام تزریق خون: تب، لرز، تنگی نفس، کمردرد، افت فشار]]","18"],
+ ["ana",3,"[[Hives or swelling with wheeze or low BP||کهیر یا تورم همراه با خس‌خس یا افت فشار]]",""],
+ ["ct",2,"[[Chest tube over your unit's hourly limit, suddenly stopped, or new air leak||درناژ چست‌تیوب بیش از حد ساعتی بخش، قطع ناگهانی، یا نشت هوای جدید]]","19"],
+ ["hgb",2,"[[Hemoglobin dropping, or new blood in stool, urine or drain||افت هموگلوبین، یا خون جدید در مدفوع، ادرار یا درن]]",""]],
+ d:["@f-bl f-hgb@[[Bleeding: direct pressure, note the amount and time, check two large IVs and a current type and screen.||خونریزی: فشار مستقیم، ثبت حجم و ساعت، بررسی دو رگ محیطی درشت و معتبر بودن آزمایش گروه خون و کراس‌مچ.]]",
+ "@f-trx@[[Transfusion reaction: stop the blood, keep the vein open with normal saline through new tubing, recheck the ID and labels, save the bag, call the blood bank.<sup>18</sup>||واکنش تزریق خون: خون را قطع کنید، رگ را با نرمال سالین و ست جدید باز نگه دارید، هویت بیمار و برچسب‌ها را دوباره چک کنید، کیسه را نگه دارید و به بانک خون خبر دهید.<sup>18</sup>]]",
+ "@f-ana@[[Severe allergy: stop the trigger, call at once, have epinephrine at the bedside and give it per order or protocol.||حساسیت شدید: عامل را قطع کنید، فوراً کمک بخواهید، اپی‌نفرین (epinephrine) را کنار تخت آماده کنید و طبق دستور یا پروتکل بدهید.]]",
+ "@f-ct@[[Chest tube disconnected: put the end under sterile water. Tube out: cover the site and tape three sides, per policy. Do not clamp routinely.<sup>19</sup>||جدا شدن اتصال چست‌تیوب: انتهای لوله را زیر آب استریل بگذارید. خارج شدن لوله: محل را بپوشانید و طبق مقررات سه طرف پانسمان را بچسبانید. به‌طور معمول کلمپ نکنید.<sup>19</sup>]]"]},
+{k:"ren",n:"[[Kidneys, labs &amp; glucose||کلیه، آزمایش‌ها و قند خون]]",f:[
+ ["kecg",3,"[[High potassium with ECG changes: peaked T waves or wide QRS||پتاسیم بالا با تغییر نوار قلب: موج T نوک‌تیز یا QRS پهن]]",""],
+ ["glu3",3,"[[Glucose below 54, or low glucose with confusion or drowsiness||قند کمتر از 54 mg/dL، یا قند پایین همراه با گیجی یا خواب‌آلودگی]]","15"],
+ ["glu2",2,"[[Glucose 54–69||قند 54–69 mg/dL]]","15"],
+ ["gluh",2,"[[Glucose stays at or above 180||قند به‌طور مداوم 180 mg/dL یا بیشتر]]","15"],
+ ["uo",2,"[[Little or no urine after checking the catheter||ادرار کم یا قطع، پس از بررسی سوند]]","14"],
+ ["lab",2,"[[Critical lab result the physician does not know about||جواب بحرانی آزمایش که پزشک از آن خبر ندارد]]",""]],
+ d:["@f-glu3 f-glu2@[[Low glucose: stop insulin and treat at once by your hypoglycemia protocol. Recheck in 15 minutes.<sup>15</sup>||قند پایین: انسولین را قطع و فوراً طبق پروتکل هیپوگلیسمی درمان کنید. پس از 15 دقیقه دوباره چک کنید.<sup>15</sup>]]",
+ "[[Low urine: check for a kinked or blocked catheter, flush only if ordered, and bladder scan.||ادرار کم: سوند را از نظر تاخوردگی یا انسداد بررسی کنید، فقط با دستور شست‌وشو دهید و اسکن مثانه انجام دهید.]]",
+ "@f-kecg@[[High potassium: 12-lead ECG, stop potassium in fluids and feeds, and check the sample was not hemolyzed.||پتاسیم بالا: نوار قلب ۱۲ لید، قطع پتاسیم در سرم و تغذیه، و اطمینان از همولیز نبودن نمونه.]]",
+ "[[Have ready: intake and output trend, last creatinine and potassium, nephrotoxic drugs.||آماده داشته باشید: روند جذب و دفع، آخرین کراتینین و پتاسیم، و داروهای نفروتوکسیک.]]"]},
+{k:"abd",n:"[[Abdomen, limbs &amp; skin||شکم، اندام‌ها و پوست]]",f:[
+ ["limb",3,"[[Limb newly cold, pale, numb or without a pulse||اندامی که تازه سرد، رنگ‌پریده، بی‌حس یا بدون نبض شده]]",""],
+ ["comp",3,"[[Limb tense and swollen with severe pain||اندام سفت و متورم با درد شدید]]",""],
+ ["rigid",2,"[[Abdomen newly rigid, swollen or very painful||شکم تازه سفت، متورم یا بسیار دردناک]]",""],
+ ["ngt",2,"[[Repeated vomiting, or feeding tube may have moved||استفراغ مکرر، یا احتمال جابه‌جایی لوله تغذیه]]",""]],
+ d:["@f-limb f-comp@[[Limb: check pulses with Doppler, loosen dressings, restraints and cuffs, and note the time it started.||اندام: نبض‌ها را با داپلر بررسی کنید، پانسمان، مهاربند و کاف را شل کنید و ساعت شروع را یادداشت کنید.]]",
+ "@f-rigid f-ngt@[[Abdomen: stop tube feeding and keep nothing by mouth until reviewed. Measure bladder pressure if ordered.||شکم: تغذیه لوله‌ای را قطع و بیمار را تا بازبینی NPO نگه دارید. اگر دستور دارید فشار مثانه را اندازه بگیرید.]]"]},
+{k:"worry",n:"[[Your concern &amp; the family's||نگرانی شما و خانواده]]",f:[
+ ["wr3",3,"[[I am seriously worried, even if the numbers look fine||به‌شدت نگرانم، حتی اگر اعداد خوب به نظر برسند]]","3"],
+ ["wr2",2,"[[Something is not right, or the patient is not progressing as expected||یک جای کار درست نیست، یا بیمار طبق انتظار بهتر نمی‌شود]]","17"],
+ ["fam",2,"[[Patient or family says something is wrong||بیمار یا خانواده می‌گوید مشکلی هست]]","4"]],
+ d:["[[Trust it. Nurse worry often comes before the vital signs change.<sup>17</sup>||به آن اعتماد کنید. نگرانی پرستار اغلب پیش از تغییر علائم حیاتی پیدا می‌شود.<sup>17</sup>]]",
+ "[[Say what you see: breathing, color, sweating, restlessness, \"not themselves\".||آنچه می‌بینید بگویید: تنفس، رنگ، تعریق، بی‌قراری، «مثل همیشه نیست».]]",
+ "[[Repeat a full set of vital signs now, and ask a colleague to look with you.||همین حالا علائم حیاتی را کامل تکرار کنید و از همکارتان بخواهید بیمار را با شما ببیند.]]"]}
+];
+var ASKS=[["bed","[[Come to the bedside now||همین حالا بر بالین بیمار بیایید]]"],["ord","[[Orders for labs, ECG or imaging||دستور آزمایش، نوار قلب یا تصویربرداری]]"],["tx","[[Treatment orders or a change in the current drips||دستور درمان یا تغییر انفوزیون‌های فعلی]]"],["tgt","[[New targets: MAP, SpO₂, urine output||اهداف جدید: MAP، SpO₂ و ادرار]]"],["rt","[[Respiratory therapy or anesthesia at the bedside||حضور مسئول مراقبت تنفسی یا بیهوشی بر بالین]]"],["goc","[[A talk with the family about goals of care||گفت‌وگو با خانواده درباره اهداف مراقبت]]"]];
+$("b-flags").innerHTML=SYS.map(function(s){return '<div class="card blue"><h2>'+h(s.n)+'</h2>'+s.f.map(function(f){return RN.row("f-"+f[0],f[1],f[2],f[3])}).join("")+'</div>'}).join("");
+$("b-actions").innerHTML=SYS.map(function(s){return '<div class="card"><h2>'+h(s.n)+'</h2>'+RN.steps(s.d,true)+'</div>'}).join("");
+$("b-asks").innerHTML=ASKS.map(function(a){return RN.row("k-"+a[0],0,a[1])}).join("");
+
+var LIM={rr:[0,80],spo2:[30,100],sbp:[20,300],dbp:[5,200],hr:[0,300],prev:[0,20],mapt:[40,120],wt:[25,350],uo:[0,20000],uh:[0.25,48]};
+function readTemp(){var f=$("n-tu").value==="F", v=f?RN.num("n-temp",75,111.2):RN.num("n-temp",24,44); return isNaN(v)?NaN:Math.round((f?(v-32)*5/9:v)*10)/10}
+function band(v,b){for(var i=0;i<b.length;i++) if(v<=b[i][0]) return b[i][1]}
+function points(v){
+  var I=Infinity,p={};
+  if(!isNaN(v.rr)) p.rr=band(v.rr,[[8,3],[11,1],[20,0],[24,2],[I,3]]);
+  if(!isNaN(v.spo2)){
+    if(v.scale===1) p.spo2=band(v.spo2,[[91,3],[93,2],[95,1],[I,0]]);
+    else if(v.spo2<=92) p.spo2=band(v.spo2,[[83,3],[85,2],[87,1],[92,0]]);
+    else if(v.o2==="air") p.spo2=0;
+    else if(v.o2==="o2") p.spo2=band(v.spo2,[[94,1],[96,2],[I,3]]);
+  }
+  if(v.o2) p.o2=v.o2==="o2"?2:0;
+  if(!isNaN(v.sbp)) p.sbp=band(v.sbp,[[90,3],[100,2],[110,1],[219,0],[I,3]]);
+  if(!isNaN(v.hr)) p.hr=band(v.hr,[[40,3],[50,1],[90,0],[110,1],[130,2],[I,3]]);
+  if(v.loc) p.loc=v.loc==="A"?0:3;
+  if(!isNaN(v.temp)) p.temp=band(v.temp,[[35,3],[36,1],[38,0],[39,1],[I,2]]);
+  return p;
+}
+var KEYS=["rr","spo2","o2","sbp","hr","loc","temp"];
+var NM={rr:["respiratory rate","تعداد تنفس"],spo2:["SpO₂","SpO₂"],o2:["air or oxygen","هوا یا اکسیژن"],sbp:["systolic BP","فشار سیستولیک"],hr:["heart rate","ضربان قلب"],loc:["consciousness","هوشیاری"],temp:["temperature","دما"]};
+function names(ks,i){var a=ks.map(function(k){return NM[k][i]}), n=a.length; return n>1?a.slice(0,-1).join(i?"، ":", ")+(i?" و ":" and ")+a[n-1]:a[0]}
+function P(en,fa){return "[["+en+"||"+fa+"]]"}
+function evaluate(){
+  var v={group:$("n-group").value,scale:+$("n-scale").value,o2:$("n-o2").value,loc:$("n-loc").value,temp:readTemp(),vent:on("n-vent"),sed:on("n-sed"),press:on("n-press")};
+  Object.keys(LIM).forEach(function(k){v[k]=RN.num("n-"+k,LIM[k][0],LIM[k][1])});
+  if(isNaN(v.mapt)) v.mapt=65;
+  var bpbad=!isNaN(v.sbp)&&!isNaN(v.dbp)&&v.dbp>=v.sbp; if(bpbad) $("n-dbp").classList.add("bad");
+  v.map=isNaN(v.sbp)||isNaN(v.dbp)||bpbad?NaN:Math.round((v.sbp+2*v.dbp)/3);
+  var p=points(v), missing=KEYS.filter(function(k){return p[k]===undefined||(k==="sbp"&&bpbad)}), total=0, threes=[];
+  KEYS.forEach(function(k){if(p[k]){total+=p[k]; if(p[k]===3) threes.push(k)}});
+  var rev=$("n-rev").value==="yes", full=!missing.length, valid=v.group==="adult", why=[], add=function(l,t){why.push({l:l,t:t})};
+  var steady=rev&&full&&!isNaN(v.prev)&&total<=v.prev, any=KEYS.length>missing.length;
+  if(v.group==="child") return {v:v,p:{},level:-1,why:[],flags:[],sys:[],missing:[],total:0,valid:false};
+  if(valid){
+    var th=threes.length, en="NEWS2 "+(full?"is ":"is already at least ")+total+(th?", with 3 points for "+names(threes,0):""), fa="NEWS2 "+(full?"برابر ":"دست‌کم ")+total+" است"+(th?" و "+names(threes,1)+" امتیاز 3 دارد":"");
+    var up=!isNaN(v.prev)&&total>v.prev;
+    if(total>=5||th){
+      if(steady) add(1,P(en+", not above the reviewed score of "+v.prev+". Continue the written plan.",fa+" و از امتیاز بازبینی‌شده "+v.prev+" بالاتر نیست. برنامه مکتوب را ادامه دهید."));
+      else if(rev&&full&&isNaN(v.prev)) add(2,P(en+". Enter the score at the last review to show it is not rising.",fa+". امتیاز آخرین بازبینی را وارد کنید تا معلوم شود بالا نرفته است."));
+      else add(total>=7?3:2,P(en+(up?" (was "+v.prev+")":"")+".",fa+(up?" (قبلاً "+v.prev+")":"")+"."));
+    } else if(full) add(1,P(en+(up?", up from "+v.prev+". Recheck sooner.":"."),fa+(up?" و از "+v.prev+" بالاتر رفته است. زودتر دوباره بررسی کنید.":".")));
+  }
+  function crit(l,en,fa){if(rev&&l===3) add(2,P(en+". This passes a rapid response limit: confirm the written plan covers this value.",fa+". این مقدار از حد واکنش سریع گذشته است: مطمئن شوید برنامه مکتوب این مقدار را در نظر گرفته است.")); else add(l,P(en+".",fa+"."))}
+  if(v.rr<8||(v.rr>28&&!v.vent)) crit(3,"Respiratory rate "+v.rr,"تعداد تنفس "+v.rr);
+  else if(v.rr>28) crit(2,"Respiratory rate "+v.rr+" on the ventilator: compare with the set rate and look for distress","تعداد تنفس "+v.rr+" زیر ونتیلاتور: با تعداد تنظیم‌شده مقایسه کنید و دیسترس تنفسی را بررسی کنید");
+  var lo=v.scale===2?88:90;
+  if(v.spo2<lo){ if(v.o2==="air") add(3,P("SpO₂ "+v.spo2+"% on room air. Start oxygen per protocol now.","SpO₂ برابر "+v.spo2+"% با هوای اتاق. همین حالا طبق پروتکل اکسیژن بدهید.")); else crit(3,"SpO₂ "+v.spo2+"%"+(v.o2?" despite oxygen":""),"SpO₂ برابر "+v.spo2+"%"+(v.o2?" با وجود اکسیژن":"")); }
+  if(v.hr<40||v.hr>140) crit(3,"Heart rate "+v.hr,"ضربان قلب "+v.hr);
+  if(v.sbp<90) crit(3,"Systolic BP "+v.sbp,"فشار سیستولیک "+v.sbp);
+  if(v.sbp>180) crit(2,"Systolic BP "+v.sbp,"فشار سیستولیک "+v.sbp);
+  if((v.loc==="P"||v.loc==="U")&&!v.sed) crit(3,v.loc==="P"?"Responds only to pain, not on sedation":"Unresponsive, not on sedation",v.loc==="P"?"فقط به درد پاسخ می‌دهد و آرام‌بخش ندارد":"بدون پاسخ است و آرام‌بخش ندارد");
+  var fl=[],sys=[];
+  SYS.forEach(function(s){var k=RN.ticked(s.f); if(k.length) sys.push(s.k); k.forEach(function(x){fl.push(x.t); add(x.l,x.t+".")})});
+  if(v.map<v.mapt){
+    var a=on("f-perf"), b=on("f-inf");
+    add(a||b?3:2,P("MAP "+v.map+", below the target of "+v.mapt+(a?", with poor perfusion":b?", with suspected infection":"")+".","MAP برابر "+v.map+"، پایین‌تر از هدف "+v.mapt+(a?"، همراه با پرفیوژن ضعیف":b?"، همراه با شک به عفونت":"")+"."));
+  }
+  var uo=null;
+  if(!isNaN(v.uo)&&!isNaN(v.uh)){
+    var r=isNaN(v.wt)?NaN:v.uo/v.wt/v.uh, low=(v.uh>=6&&r<0.5)||(v.uh>=4&&v.uo/v.uh<12.5), q=isNaN(r)?"":" ("+r.toFixed(2)+" mL/kg/h)";
+    uo={r:r,low:low,t:P("Urine "+v.uo+" mL over "+v.uh+" h"+q,"ادرار "+v.uo+" mL در "+v.uh+" ساعت"+q)};
+    if(low) add(2,uo.t+".");
+  }
+  function touch(k,c){if(c&&sys.indexOf(k)<0) sys.push(k)}
+  touch("air",v.rr<8||v.rr>28||v.spo2<lo||p.spo2>=2);
+  touch("circ",v.sbp<90||v.map<v.mapt||v.hr<40||v.hr>140);
+  touch("neuro",!v.sed&&p.loc===3); touch("ren",uo&&uo.low);
+  var level=why.reduce(function(m,w){return Math.max(m,w.l)},0), todo=[], sub;
+  if(level<2) level=full&&valid&&on("n-all")?1:0;
+  if(!valid) todo.push(P("add your obstetric early warning score, because this tool cannot give an all-clear in pregnancy","امتیاز هشدار مامایی را هم حساب کنید، چون این ابزار در بارداری نمی‌تواند بیمار را بی‌خطر اعلام کند"));
+  else if(!full) todo.push(P("enter "+names(missing,0)+(bpbad?" (diastolic must be lower than systolic)":""),"وارد کنید: "+names(missing,1)+(bpbad?" (دیاستولیک باید کمتر از سیستولیک باشد)":"")));
+  if(!on("n-all")) todo.push(P("check every system under Red flags and tick the box at the end","همه سیستم‌ها را در بخش علائم خطر بررسی کنید و کادر پایانی را علامت بزنید"));
+  if(level===1&&steady&&total>=5) sub=P("The score is high but not above the one the team reviewed. Continue the written plan with continuous monitoring, and call if anything changes.","امتیاز بالاست ولی از امتیازی که تیم درمان دیده بالاتر نیست. برنامه مکتوب را با پایش مداوم ادامه دهید و با هر تغییری تماس بگیرید.");
+  return {v:v,p:p,total:total,missing:missing,threes:threes,full:full,any:any,valid:valid,why:why,flags:fl,sys:sys,level:level,uo:uo,todo:todo,sub:sub,note:valid&&any?"NEWS2 "+(full?"":"≥")+total:""};
+}
+function render(e){
+  var v=e.v;
+  KEYS.forEach(function(k){var x=$("p-"+k),n=e.p[k]; x.innerHTML=!e.valid||n===undefined?"":h(P(n+(n===1?" point":" points"),n+" امتیاز")); x.className="pt p"+(n||0)});
+  $("p-dbp").textContent=isNaN(v.map)?"":"MAP "+v.map;
+  if(e.valid&&e.any){
+    var tr=e.full&&!isNaN(v.prev)?P(" · was "+v.prev+(e.total>v.prev?" · <b>rising</b>":e.total<v.prev?" · falling":" · same")," · قبلاً "+v.prev+(e.total>v.prev?" · <b>رو به افزایش</b>":e.total<v.prev?" · رو به کاهش":" · بدون تغییر")):"";
+    RN.out("o-news",e.total>=7?3:e.total>=5||e.threes.length?2:e.full?1:0,'NEWS2 <b class="big">'+e.total+"</b>"+(e.full?"":P(" so far"," تا اینجا"))+tr+(e.full?"":"<br>"+P("Still needed: "+names(e.missing,0)+".","هنوز لازم است: "+names(e.missing,1)+"."))+(v.sed&&e.p.loc===3?"<br>"+P("3 of these points come from consciousness while sedated. Compare with the ordered RASS target.","3 امتیاز از این مجموع مربوط به هوشیاری زیر آرام‌بخش است. با هدف RASS دستور داده‌شده مقایسه کنید."):""));
+  } else RN.out("o-news","info",v.group==="preg"?P("NEWS2 is not valid in pregnancy. Use your obstetric early warning score. The limits and red flags here still work, but obstetric call limits may be tighter.","NEWS2 در بارداری معتبر نیست. از امتیاز هشدار مامایی استفاده کنید. حدها و علائم خطر این ابزار همچنان کار می‌کند، ولی حدود تماس در مامایی ممکن است سخت‌گیرانه‌تر باشد."):v.group==="child"?P("This tool is for adults.","این ابزار برای بزرگسالان است."):P("Enter the vital signs to see the NEWS2 score.","برای دیدن امتیاز NEWS2 علائم حیاتی را وارد کنید."));
+  var u=e.uo;
+  if(!u) RN.out("o-uo","info",P("Optional. Low is under 0.5 mL/kg/h for 6 hours, or under 50 mL in 4 hours.","اختیاری. ادرار کم یعنی کمتر از 0.5 mL/kg/h به مدت 6 ساعت، یا کمتر از 50 mL در 4 ساعت."));
+  else RN.out("o-uo",u.low?2:u.r>=0.5?1:"info",u.t+". "+(u.low?P("Low: check the catheter, then call the physician.","کم است: سوند را بررسی کنید و سپس با پزشک تماس بگیرید."):u.r<0.5?P("Under 0.5 mL/kg/h, but not yet for 6 hours. Keep hourly totals.","کمتر از 0.5 mL/kg/h است ولی هنوز 6 ساعت نشده. حجم ساعتی را ثبت کنید."):P("Not below the limits.","کمتر از حد نیست.")));
+  $("b-now").innerHTML=e.level>1?SYS.filter(function(s){return e.sys.indexOf(s.k)>=0}).map(function(s){return "<h3>"+h(s.n)+"</h3>"+RN.steps(s.d)}).join("")||RN.steps(["[[Repeat the full set of vital signs and check the abnormal one by hand.||علائم حیاتی را کامل تکرار کنید و مورد غیرطبیعی را دستی بسنجید.]]","[[Look at breathing, color, skin and alertness.||تنفس، رنگ، پوست و هوشیاری را ببینید.]]","[[Tell your charge nurse.||به مسئول شیفت اطلاع دهید.]]"]):RN.steps(["[[Keep alarms on and set to this patient's limits.||آلارم‌ها را روشن و متناسب با همین بیمار تنظیم کنید.]]","[[Chart the score and the time of the next check.||امتیاز و ساعت ارزیابی بعدی را ثبت کنید.]]","[[Know today's targets: MAP, SpO₂, RASS and urine output.||اهداف امروز را بدانید: MAP، SpO₂، RASS و ادرار.]]"]);
+  $("b-text").textContent=sbar(e);
+}
+function end(s){s=s.trim(); return s?(/[.!?؟]$/.test(s)?s:s+"."):""}
+function sbar(e){
+  var l=RN.sayLang(), T=function(s){return RN.t(s,l)}, v=e.v, L=[], g=function(id,en,fa){return RN.val(id)||T(P("["+en+"]","["+fa+"] ")).trim()}, V=function(id){return RN.val(id)};
+  var top=e.why.filter(function(w){return w.l>1&&w.l===e.level}), body=top.filter(function(w){return w.t.indexOf("[[NEWS2")!==0}); if(body.length) top=body;
+  var pre=T(P("My concern: ","نگرانی من: ")), sep=l==="fa"?"؛ ":"; ";
+  L.push(T(P("SITUATION","وضعیت (Situation)")), T(P("This is ","من "))+g("s-me","your name, role, unit","نام، سمت، بخش")+T(P(". I am calling about "," هستم. درباره بیمار "))+g("s-pt","room or bed, age","اتاق یا تخت، سن")+T(P("."," تماس می‌گیرم.")),
+   end(pre+(V("s-why")||(top.length?top.slice(0,3).map(function(w){return T(w.t).replace(/\.$/,"")}).join(sep):g("s-why","say it in one sentence","در یک جمله بگویید"))))+(e.level===3?T(P(" This is urgent."," وضعیت اورژانسی است.")):""));
+  L.push("",T(P("BACKGROUND","سابقه (Background)")),end(g("s-dx","admitted for, ICU day, key history","علت بستری، روز ICU، سابقه مهم")));
+  var sup=[]; if(v.vent) sup.push(P("on a ventilator","زیر ونتیلاتور")); if(v.sed) sup.push(P("on continuous sedation","با انفوزیون آرام‌بخش")); if(v.press) sup.push(P("on a vasopressor or inotrope","با وازوپرسور یا اینوتروپ"));
+  var c=l==="fa"?"، ":", ";
+  if(sup.length) L.push(T(P("Currently ","در حال حاضر "))+sup.map(T).join(c)+".");
+  if(V("s-sup")) L.push(end(T(P("Support and recent changes: ","حمایت‌ها و تغییرات اخیر: "))+V("s-sup")));
+  if(V("s-lab")) L.push(end(T(P("Results: ","نتایج: "))+V("s-lab")));
+  L.push(end(T(P("Code status and allergies: ","وضعیت احیا و حساسیت‌ها: "))+g("s-code","fill in","تکمیل شود")));
+  var a=[], n=function(k,en,fa){if(!isNaN(v[k])) a.push(P(en,fa))};
+  n("rr","RR "+v.rr,"تنفس "+v.rr);
+  if(!isNaN(v.spo2)) a.push(P("SpO₂ "+v.spo2+"%"+(v.o2==="o2"?(v.vent?" on the ventilator":" on oxygen"):v.o2==="air"?" on room air":""),"SpO₂ "+v.spo2+"%"+(v.o2==="o2"?(v.vent?" زیر ونتیلاتور":" با اکسیژن"):v.o2==="air"?" با هوای اتاق":"")));
+  if(!isNaN(v.sbp)) a.push(P("BP "+v.sbp+(isNaN(v.map)?" systolic":"/"+v.dbp+", MAP "+v.map),"فشار خون "+v.sbp+(isNaN(v.map)?" سیستولیک":"/"+v.dbp+"، MAP "+v.map)));
+  n("hr","HR "+v.hr,"ضربان قلب "+v.hr);
+  if(!isNaN(v.temp)) a.push(P("temp ","دما ")+P(RN.val("n-temp")+" °"+$("n-tu").value,RN.val("n-temp")+" °"+$("n-tu").value));
+  if(v.loc) a.push({A:P("alert","هوشیار"),C:P("newly confused","گیجی جدید"),V:P("responds to voice","پاسخ به صدا"),P:P("responds only to pain","پاسخ فقط به درد"),U:P("unresponsive","بدون پاسخ")}[v.loc]);
+  L.push("",T(P("ASSESSMENT","ارزیابی (Assessment)")),T(P("Vital signs: ","علائم حیاتی: "))+(a.length?a.map(T).join(c):T(P("(enter in step 1)","(در مرحله ۱ وارد کنید)")))+".");
+  if(e.valid&&e.full) L.push(T(P("NEWS2 is "+e.total+(isNaN(v.prev)?"":", was "+v.prev)+".","NEWS2 برابر "+e.total+(isNaN(v.prev)?"":"، قبلاً "+v.prev)+".")));
+  if(e.uo) L.push(T(e.uo.t)+".");
+  if(e.flags.length) L.push(T(P("New or worse:","تازه یا بدتر:")),e.flags.map(function(f){return "- "+T(f)}).join("\n"));
+  L.push(end(T(P("I think the problem is ","به نظر من مشکل این است: "))+g("s-think","your impression, or \"I am not sure, but the patient is getting worse\"","نظر شما، یا «مطمئن نیستم ولی بیمار بدتر می‌شود»")));
+  if(V("s-did")) L.push(end(T(P("I have already: ","تا الان انجام داده‌ام: "))+V("s-did")));
+  var k=ASKS.filter(function(x){return on("k-"+x[0])}).map(function(x){return "- "+T(x[1])}); if(V("s-other")) k.push("- "+V("s-other"));
+  L.push("",T(P("RECOMMENDATION","درخواست (Recommendation)")),T(P("I need:","درخواست من:")),k.length?k.join("\n"):"- "+T(e.level===3?ASKS[0][1]:P("(tick what you need)","(موارد لازم را علامت بزنید)")));
+  L.push(T(P("When will you be here, and what should make me call you again? Let me read the orders back to you.","چه ساعتی می‌رسید و در چه صورتی دوباره تماس بگیرم؟ اجازه بدهید دستورها را بازخوانی کنم.")));
+  return L.join("\n");
+}
+var FC="[[Full code, no known allergies||احیای کامل، بدون حساسیت شناخته‌شده]]";
+RN.start({evaluate:evaluate,render:render,cases:[
+["[[Stable||پایدار]]",{"n-rr":18,"n-spo2":97,"n-o2":"o2","n-sbp":122,"n-dbp":70,"n-hr":84,"n-loc":"A","n-temp":98.8,"n-wt":70,"n-uo":280,"n-uh":6,"n-all":true,"s-pt":"[[bed 4, 62 years old||تخت ۴، ۶۲ ساله]]","s-dx":"[[Day 1 after bowel surgery||روز اول پس از جراحی روده]]","s-code":FC}],
+["[[Early change||تغییر زودهنگام]]",{"n-rr":22,"n-spo2":95,"n-o2":"o2","n-sbp":114,"n-dbp":64,"n-hr":88,"n-loc":"A","n-temp":100.2,"n-prev":3,"n-all":true,"f-o2up":true,"f-inf":true,"s-pt":"[[bed 7, 71 years old||تخت ۷، ۷۱ ساله]]","s-dx":"[[ICU day 2, pneumonia, COPD without known CO₂ retention||روز دوم ICU، پنومونی، COPD بدون احتباس CO₂]]","s-sup":"[[Nasal cannula from 2 to 5 L in the last 3 hours||کانول بینی از 2 به 5 L در 3 ساعت گذشته]]","s-think":"[[the pneumonia is getting worse, possible sepsis||پنومونی رو به بدتر شدن است، احتمال سپسیس]]","s-code":"[[Full code, allergic to penicillin||احیای کامل، حساسیت به پنی‌سیلین]]"}],
+["[[Crashing||بدحال شدن سریع]]",{"n-rr":30,"n-spo2":89,"n-o2":"o2","n-sbp":84,"n-dbp":46,"n-hr":132,"n-loc":"C","n-temp":102.6,"n-prev":6,"n-wt":80,"n-uo":60,"n-uh":6,"n-all":true,"f-perf":true,"f-inf":true,"f-lac":true,"k-bed":true,"k-tx":true,"s-pt":"[[bed 12, 58 years old||تخت ۱۲، ۵۸ ساله]]","s-dx":"[[ICU day 1, urinary infection||روز اول ICU، عفونت ادراری]]","s-lab":"[[Lactate 4.1, was 2.2||لاکتات 4.1، قبلاً 2.2]]","s-think":"[[septic shock||شوک سپتیک]]","s-did":"[[Raised oxygen, checked the lines and repeated the cuff pressure. No improvement||اکسیژن را بالا بردم، مسیرها را بررسی و فشار با کاف را تکرار کردم. بهتر نشد]]","s-code":FC}],
+["[[High score, already reviewed||امتیاز بالا، قبلاً بازبینی شده]]",{"n-rr":20,"n-spo2":95,"n-o2":"o2","n-sbp":104,"n-dbp":58,"n-hr":96,"n-loc":"V","n-temp":99.1,"n-rev":"yes","n-prev":8,"n-all":true,"n-vent":true,"n-sed":true,"n-press":true,"s-pt":"[[bed 9, 49 years old||تخت ۹، ۴۹ ساله]]","s-dx":"[[ICU day 3, ARDS from influenza||روز سوم ICU، ARDS ناشی از آنفلوانزا]]","s-code":FC}]
+]});
+})();
+</script>

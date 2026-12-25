@@ -1,0 +1,15 @@
+[
+  {
+    "id": "escalation",
+    "order": 1,
+    "file": "icu-nursing-deterioration-escalation.html",
+    "title": {
+      "en": "Deterioration & Escalation",
+      "fa": "بدحال شدن بیمار و درخواست کمک"
+    },
+    "subtitle": {
+      "en": "Early warning score, red flags, when to call, and an SBAR script",
+      "fa": "امتیاز هشدار زودهنگام، علائم خطر، زمان تماس و متن گزارش SBAR"
+    }
+  }
+]
