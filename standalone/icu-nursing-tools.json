@@ -11,5 +11,31 @@
       "en": "Early warning score, red flags, when to call, and an SBAR script",
       "fa": "امتیاز هشدار زودهنگام، علائم خطر، زمان تماس و متن گزارش SBAR"
     }
+  },
+  {
+    "id": "sepsis",
+    "order": 6,
+    "file": "icu-nursing-sepsis-shock.html",
+    "title": {
+      "en": "Sepsis & Shock",
+      "fa": "سپسیس و شوک"
+    },
+    "subtitle": {
+      "en": "Is this sepsis or another shock? What is due now? When do I call?",
+      "fa": "آیا این سپسیس است یا نوع دیگری از شوک؟ الان چه کاری باید انجام شود؟ چه زمانی تماس بگیرم؟"
+    }
+  },
+  {
+    "id": "neuro",
+    "order": 7,
+    "file": "icu-nursing-neuro-checks.html",
+    "title": {
+      "en": "Neuro Checks",
+      "fa": "بررسی عصبی"
+    },
+    "subtitle": {
+      "en": "Is the brain getting worse? What can I do now? When do I call?",
+      "fa": "آیا وضعیت مغز بدتر می‌شود؟ الان چه کنم؟ چه زمانی تماس بگیرم؟"
+    }
   }
 ]
