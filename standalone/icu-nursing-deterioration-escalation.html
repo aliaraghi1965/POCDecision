@@ -77,7 +77,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 #rn td,#rn th{border-bottom:1px solid var(--line);text-align:start;padding:7px;vertical-align:top}
 #rn th{background:var(--grey-l)}
 #rn .hint{font-size:.88rem;color:var(--mute);margin:2px 0 8px}
-#rn sup{font-size:.7em;color:var(--mute)}
+#rn sup{font-size:.7em;color:var(--mute);direction:ltr;unicode-bidi:isolate}
 #rn summary{cursor:pointer;font-weight:600;color:var(--teal);padding:8px 0}
 #rn .refs{padding-inline-start:26px;font-size:.88rem}
 #rn .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 16px 40px;color:var(--mute);font-size:.84rem}
@@ -120,7 +120,7 @@ body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"S
 <div class="card blue"><h2><span class="step">1</span><span lang="en">The patient</span><span lang="fa">بیمار</span></h2>
 <div class="row">
 <div class="fld"><label for="n-group"><span lang="en">Patient group</span><span lang="fa">گروه بیمار</span></label><select id="n-group"><option value="adult" data-en="Adult, not pregnant" data-fa="بزرگسال، غیرباردار">Adult, not pregnant</option><option value="preg" data-en="Pregnant or recently delivered" data-fa="باردار یا تازه زایمان‌کرده">Pregnant or recently delivered</option><option value="child" data-en="Under 16 years" data-fa="زیر ۱۶ سال">Under 16 years</option></select></div>
-<div class="fld"><label for="n-scale"><span lang="en">SpO₂ target on order</span><span lang="fa">هدف <bdi dir="ltr">SpO₂</bdi> طبق دستور</span></label><select id="n-scale"><option value="1" data-en="Usual target (scale 1)" data-fa="هدف معمول (مقیاس ۱)">Usual target (scale 1)</option><option value="2" data-en="88–92%, known CO₂ retainer (scale 2)" data-fa="۸۸ تا ۹۲٪، احتباس CO₂ (مقیاس ۲)">88–92%, known CO₂ retainer (scale 2)</option></select></div>
+<div class="fld"><label for="n-scale"><span lang="en">SpO₂ target on order</span><span lang="fa">هدف <bdi dir="ltr">SpO₂</bdi> طبق دستور</span></label><select id="n-scale"><option value="1" data-en="Usual target (scale 1)" data-fa="هدف معمول (مقیاس ۱)">Usual target (scale 1)</option><option value="2" data-en="88–92%, known CO₂ retainer (scale 2)" data-fa="۸۸ تا ۹۲٪، احتباس ⁦CO₂⁩ (مقیاس ۲)">88–92%, known CO₂ retainer (scale 2)</option></select></div>
 <div class="fld"><label for="n-mapt"><span lang="en">MAP target on order (mmHg)</span><span lang="fa">هدف <bdi dir="ltr">MAP</bdi> طبق دستور (<bdi dir="ltr">mmHg</bdi>)</span></label><input id="n-mapt" type="text" inputmode="numeric" dir="ltr" value="65" data-default="65"></div>
 </div>
 <label class="chk"><input type="checkbox" id="n-vent"><span><span lang="en">On a ventilator</span><span lang="fa">زیر ونتیلاتور است</span></span></label>
@@ -291,7 +291,7 @@ function t(s,l){l=l||lang; return plain(String(s).replace(/<sup>.*?<\/sup>/g,"")
 function el(id){return $(id)}
 function on(id){var e=$(id); return !!e&&e.checked}
 function val(id){return $(id).value.trim()}
-function digits(s){return s.replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,".")}
+function digits(s){return s.replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,".").replace(/[−–]/g,"-")}
 function num(id,lo,hi){ /* NaN when empty, not a number or outside the plausible range (field turns red) */
   var e=$(id), s=e.value.trim(), v=/^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN, bad=s!==""&&(isNaN(v)||(lo!==undefined&&(v<lo||v>hi)));
   e.classList.toggle("bad",bad); e.setAttribute("aria-invalid",bad); return bad?NaN:v;
@@ -376,7 +376,7 @@ root.addEventListener("click",function(ev){
   else if(g("data-copy")!==null) copy($(g("data-copy")),b.parentNode.querySelector("[role=status]"));
   else{ev.preventDefault(); show(g("data-v"),true)}
 });
-root.addEventListener("input",function(e){var x=e.target; if(x.inputMode==="decimal"||x.inputMode==="numeric"){var d=digits(x.value); if(d!==x.value) x.value=d} render()});
+root.addEventListener("input",function(e){var x=e.target; if(x.type==="text"&&x.dir==="ltr"){var d=digits(x.value); if(d!==x.value) x.value=d} render()});
 root.addEventListener("change",render);
 function start(c){
   cfg=c;

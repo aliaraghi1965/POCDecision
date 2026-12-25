@@ -17,7 +17,7 @@ function t(s,l){l=l||lang; return plain(String(s).replace(/<sup>.*?<\/sup>/g,"")
 function el(id){return $(id)}
 function on(id){var e=$(id); return !!e&&e.checked}
 function val(id){return $(id).value.trim()}
-function digits(s){return s.replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,".")}
+function digits(s){return s.replace(/[۰-۹]/g,function(c){return c.charCodeAt(0)-1776}).replace(/[٠-٩]/g,function(c){return c.charCodeAt(0)-1632}).replace(/٫/g,".").replace(/[−–]/g,"-")}
 function num(id,lo,hi){ /* NaN when empty, not a number or outside the plausible range (field turns red) */
   var e=$(id), s=e.value.trim(), v=/^-?(\d+\.?\d*|\.\d+)$/.test(s)?parseFloat(s):NaN, bad=s!==""&&(isNaN(v)||(lo!==undefined&&(v<lo||v>hi)));
   e.classList.toggle("bad",bad); e.setAttribute("aria-invalid",bad); return bad?NaN:v;
@@ -102,7 +102,7 @@ root.addEventListener("click",function(ev){
   else if(g("data-copy")!==null) copy($(g("data-copy")),b.parentNode.querySelector("[role=status]"));
   else{ev.preventDefault(); show(g("data-v"),true)}
 });
-root.addEventListener("input",function(e){var x=e.target; if(x.inputMode==="decimal"||x.inputMode==="numeric"){var d=digits(x.value); if(d!==x.value) x.value=d} render()});
+root.addEventListener("input",function(e){var x=e.target; if(x.type==="text"&&x.dir==="ltr"){var d=digits(x.value); if(d!==x.value) x.value=d} render()});
 root.addEventListener("change",render);
 function start(c){
   cfg=c;

@@ -11,5 +11,18 @@
       "en": "Early warning score, red flags, when to call, and an SBAR script",
       "fa": "امتیاز هشدار زودهنگام، علائم خطر، زمان تماس و متن گزارش SBAR"
     }
+  },
+  {
+    "id": "drips",
+    "order": 2,
+    "file": "icu-nursing-drips-titration.html",
+    "title": {
+      "en": "Drips & Titration",
+      "fa": "انفوزیون‌ها و تنظیم دوز"
+    },
+    "subtitle": {
+      "en": "Dose and rate calculator, titrating within the order, compatibility and IV leaks",
+      "fa": "محاسبه دوز و سرعت، تنظیم در محدوده دستور، سازگاری داروها و نشت از رگ"
+    }
   }
 ]

@@ -29,3 +29,9 @@ Helpers: `RN.h` (pair to HTML), `RN.t` (pair to plain text), `RN.num(id,lo,hi)`,
 - A switch in the tool saves `icurn-lang`, fires `CustomEvent("icurn-lang",{detail:"fa"})` on `document` and, in a frame,
   posts `{type:"rn-lang",lang:"fa"}` to the parent. The tool obeys the same event and the same message. Typed values are kept.
 - `lang` and `dir` are set on `#rn` only. Vazirmatn (OFL, `kit/vazirmatn-OFL.txt`) is embedded in each page.
+
+## Shorthand the build expands
+- `{{num field-id;; [[Label||برچسب]]}}` is a number field.
+- `{{neg field-id;; label}}` is the same for values that can be negative (phone number pads have no minus sign).
+- `{{sel field-id;; label;; value=[[Text||متن]];; value=[[Text||متن]]}}` is a dropdown that starts with an empty "Choose…".
+- `<!--decide:3-->` is the standard decision tab (tab number 3): verdict, reasons, `<div id="b-now">` for your steps, and the call script.
