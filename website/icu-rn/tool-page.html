@@ -1,0 +1,21 @@
+<style>
+#rntool .bar{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 10px;font-size:1rem}
+#rntool .bar a{color:#176b87;font-weight:600;padding:8px 0}
+#rntool iframe{display:block;width:100%;height:86vh;min-height:620px;border:1px solid #d5e1ea;border-radius:12px;background:#f3f5f8}
+</style>
+<div id="rntool">
+<div class="bar"><a id="rntool-up" href="{{BASE}}">← ICU RN POC Decision</a></div>
+<iframe id="rntool-frame" title="{{EN}}" data-fa="{{FA}}" allow="clipboard-write"></iframe>
+</div>
+<script>
+(function(){
+var f=document.getElementById("rntool-frame"),up=document.getElementById("rntool-up"),base=up.getAttribute("href"),en=f.title;
+function page(l){up.href=base+(l==="fa"?"?lang=fa":"");up.textContent=l==="fa"?"→ ابزارهای پرستاران ICU":"← ICU RN POC Decision";f.title=l==="fa"?f.getAttribute("data-fa"):en}
+var lang=new URLSearchParams(location.search).get("lang")==="fa"?"fa":"en";page(lang);
+/* srcdoc frames have no address of their own, so the language goes in as an attribute */
+var s=atob("{{B64}}"),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
+f.srcdoc=new TextDecoder().decode(a).replace(/<html/i,'<html data-start-lang="'+lang+'"');
+window.addEventListener("message",function(e){if(e.source!==f.contentWindow||!e.data||e.data.type!=="rn-lang")return;var l=e.data.lang==="fa"?"fa":"en",u=new URL(location.href);page(l);
+if(l==="fa")u.searchParams.set("lang","fa");else u.searchParams.delete("lang");history.replaceState(null,"",u)});
+})();
+</script>
