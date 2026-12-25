@@ -93,6 +93,6 @@ jobs:
             gh release upload "$TAG" "$APK" --clobber
             gh release edit "$TAG" --notes "$BODY" $MARK
           else
-            gh release create "$TAG" "$APK" --target "$GITHUB_SHA" --title "$TITLE" --notes "$BODY" $MARK
+            gh release create "$TAG" "$APK" --title "$TITLE" --notes "$BODY" $MARK
           fi
           gh release view "$TAG" --json url,assets
