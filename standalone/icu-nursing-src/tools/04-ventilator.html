@@ -1,0 +1,201 @@
+<!--meta
+{"id":"ventilator","order":4,"slug":"ventilator-airway",
+"title":["Ventilator & Airway","ونتیلاتور و راه هوایی"],
+"sub":["Alarms, falling oxygen, suctioning, tube and trach emergencies, and proning","آلارم‌ها، افت اکسیژن، ساکشن، اورژانس لوله تراشه و تراکئوستومی، و وضعیت پرون"],
+"updated":["DECEMBER 2026","دسامبر ۲۰۲۶"]}
+-->
+<section id="view-check" data-tab="[[1 · Bedside check||۱ · بررسی بالین]]">
+<p class="intro">[[For patients with a breathing tube or trach on a ventilator. Look at the patient before the machine.||برای بیمار دارای لوله تراشه یا تراکئوستومی که زیر ونتیلاتور است. پیش از دستگاه، به بیمار نگاه کنید.]]</p>
+<div class="btns" id="rn-cases"></div>
+<div class="card redc"><h2><span class="step">1</span>[[Problems now||مشکلات فعلی]]</h2><p><b>[[In trouble and the cause is not clear? Take the patient off the ventilator and bag with 100% oxygen while help comes.<sup>1</sup>||حال بیمار بد است و علت معلوم نیست؟ بیمار را از ونتیلاتور جدا کنید و تا رسیدن کمک با آمبوبگ و اکسیژن 100% تهویه کنید.<sup>1</sup>]]</b></p><div id="b-flags"></div></div>
+<div class="card blue"><h2><span class="step">2</span>[[Numbers now||اعداد فعلی]]</h2><div class="row">
+{{sel v-air;; [[Airway||راه هوایی]];; ett=[[Breathing tube (ETT)||لوله تراشه (ETT)]];; trach=[[Trach||تراکئوستومی]]}}
+{{num v-spo;; SpO₂ (%)}}
+{{num v-goal;; [[Lowest SpO₂ allowed by the order (%)||کمترین SpO₂ مجاز طبق دستور (%)]]}}
+{{num v-rr;; [[Total breathing rate (per min)||تعداد کل تنفس (در دقیقه)]]}}
+{{num v-pip;; [[Peak pressure (cmH₂O)||فشار پیک (cmH₂O)]]}}
+{{num v-pl;; [[Plateau pressure, if measured||فشار پلاتو، اگر اندازه‌گیری شده]]}}
+{{num v-cuff;; [[Cuff pressure (cmH₂O)||فشار کاف (cmH₂O)]]}}
+</div><div class="out" id="o-num" aria-live="polite"></div>
+<details><summary>[[Check the breath size (tidal volume) for this patient||بررسی حجم جاری برای این بیمار]]</summary><div class="row">
+{{sel v-sex;; [[Sex for the formula||جنس برای فرمول]];; m=[[Male||مرد]];; f=[[Female||زن]]}}
+{{num v-ht;; [[Height (cm)||قد (cm)]]}}
+{{num v-vt;; [[Tidal volume (mL)||حجم جاری (mL)]]}}
+</div><div class="out info" id="o-vt"></div></details></div>
+<div class="card grn"><h2><span class="step">3</span>[[Safety check||بررسی ایمنی]]</h2><div id="b-checks"></div></div>
+<div class="btns"><button type="button" class="btn solid" data-v="decide">[[Next: decision||بعدی: تصمیم]]</button><button type="button" class="btn" data-v="alarm">[[Alarm help||راهنمای آلارم]]</button><button type="button" class="btn" data-clear>[[Clear everything||پاک کردن همه]]</button></div>
+</section>
+
+<section id="view-alarm" data-tab="[[2 · Alarm help||۲ · راهنمای آلارم]]" hidden>
+<div class="card blue"><h2>[[Which alarm?||کدام آلارم؟]]</h2><div class="row">{{sel a-type;; [[Alarm||آلارم]];; hp=[[High pressure||فشار بالا]];; lp=[[Low pressure or low volume||فشار پایین یا حجم پایین]];; ap=[[Apnea||آپنه]];; rr=[[High breathing rate||تعداد تنفس بالا]];; ox=[[Falling SpO₂||افت SpO₂]]}}</div><div id="o-alarm" aria-live="polite"></div></div>
+<div class="card amb"><h2>[[Sudden trouble: think DOPES||بدحالی ناگهانی: DOPES را به یاد بیاورید]]</h2><div class="tw"><table>
+<tr><th></th><th>[[What||چه چیزی]]</th><th>[[Check||بررسی]]</th></tr>
+<tr><td><b>D</b></td><td>[[Displaced tube||جابه‌جایی لوله]]</td><td>[[CO₂ waveform, depth at the teeth, both sides of the chest||موج CO₂، عمق لوله در محل دندان، هر دو طرف قفسه سینه]]</td></tr>
+<tr><td><b>O</b></td><td>[[Obstruction||انسداد]]</td><td>[[Biting, kink, mucus: does a suction catheter pass?||گاز گرفتن، تا خوردن، خلط: کاتتر ساکشن رد می‌شود؟]]</td></tr>
+<tr><td><b>P</b></td><td>[[Pneumothorax||پنوموتوراکس]]</td><td>[[One side silent, pressure high, blood pressure falling||یک طرف بی‌صدا، فشار راه هوایی بالا، فشار خون رو به افت]]</td></tr>
+<tr><td><b>E</b></td><td>[[Equipment||تجهیزات]]</td><td>[[Off the ventilator, does bagging feel easy and does the patient improve?||پس از جدا کردن از ونتیلاتور، تهویه با آمبوبگ آسان است و بیمار بهتر می‌شود؟]]</td></tr>
+<tr><td><b>S</b></td><td>[[Stacked breaths||روی هم افتادن تنفس‌ها]]</td><td>[[Breath out not finished before the next one. If pressure drops, a short disconnection lets the air out||بازدم پیش از تنفس بعدی کامل نمی‌شود. اگر فشار افت کرده، جدا کردن کوتاه از دستگاه هوا را خارج می‌کند]]</td></tr></table></div><p class="src">DOPES.<sup>2</sup></p></div>
+</section>
+
+<!--decide:3-->
+
+<section id="view-tube" data-tab="[[Tube &amp; trach emergency||اورژانس لوله و تراکئوستومی]]" hidden>
+<div class="card redc"><h2>[[Breathing tube came out||لوله تراشه خارج شده]]</h2><ol>
+<li>[[<b>Call for help now</b> and ask for the difficult airway cart. Stay with the patient.<sup>3</sup>||<b>همین حالا کمک بخواهید</b> و ترالی راه هوایی دشوار را درخواست کنید. کنار بیمار بمانید.<sup>3</sup>]]</li>
+<li>[[<b>Never push a half-out tube back in.</b> No CO₂ waveform means the tube is not in the airway until proven otherwise.||<b>لوله نیمه‌خارج را هرگز به داخل فشار ندهید.</b> نبود موج CO₂ یعنی لوله در راه هوایی نیست، مگر خلاف آن ثابت شود.]]</li>
+<li>[[<b>Breathing well:</b> sit up, suction the mouth, give high-flow or mask oxygen. Over half of these patients do not need the tube again.<sup>3</sup>||<b>خوب نفس می‌کشد:</b> بیمار را بنشانید، دهان را ساکشن کنید و اکسیژن با ماسک یا جریان بالا بدهید. بیش از نیمی از این بیماران دوباره به لوله نیاز ندارند.<sup>3</sup>]]</li>
+<li>[[<b>Not breathing well:</b> head tilt or jaw thrust, bag-mask with 100% oxygen, two people if you can.||<b>خوب نفس نمی‌کشد:</b> سر را عقب ببرید یا فک را جلو بیاورید، با آمبوبگ و ماسک و اکسیژن 100% تهویه کنید؛ در صورت امکان دونفره.]]</li>
+<li>[[Chart the time, the cause, the signs and who came.||ساعت، علت، علائم و افراد حاضر را ثبت کنید.]]</li></ol></div>
+<div class="card redc"><h2>[[Trach blocked or out||تراکئوستومی مسدود یا خارج شده]]</h2><p class="src">[[Follows the UK tracheostomy guideline.<sup>4</sup>||بر اساس راهنمای تراکئوستومی بریتانیا.<sup>4</sup>]]</p><ol>
+<li>[[<b>Call for airway help.</b> Look, listen and feel at the mouth and at the neck. Use a CO₂ waveform if you can.||<b>کمک تخصصی راه هوایی بخواهید.</b> در دهان و گردن نگاه کنید، گوش دهید و حس کنید. در صورت امکان از موج CO₂ استفاده کنید.]]</li>
+<li>[[<b>Give high-flow oxygen to both the face and the neck.</b>||<b>به صورت و گردن، هر دو، اکسیژن با جریان بالا بدهید.</b>]]</li>
+<li>[[<b>Take off</b> any speaking valve or cap, then <b>remove the inner tube</b>. Some tubes need a clean inner tube put back to connect the bag.||<b>دریچه گفتار یا درپوش را بردارید</b> و سپس <b>لوله داخلی را خارج کنید</b>. در بعضی مدل‌ها برای وصل کردن آمبوبگ باید لوله داخلی تمیز گذاشته شود.]]</li>
+<li>[[<b>Pass a suction catheter.</b> If it passes, suction and keep ventilating.||<b>کاتتر ساکشن را وارد کنید.</b> اگر رد شد، ساکشن کنید و تهویه را ادامه دهید.]]</li>
+<li>[[<b>If it does not pass, let the cuff down</b> and check breathing again.||<b>اگر رد نشد، کاف را خالی کنید</b> و تنفس را دوباره بررسی کنید.]]</li>
+<li>[[<b>Still not better:</b> the trach must come out, by the person your policy allows.||<b>هنوز بهتر نشده:</b> لوله تراکئوستومی باید خارج شود؛ توسط فردی که مقررات بخش اجازه می‌دهد.]]</li>
+<li>[[<b>After it is out:</b> cover the neck opening and bag by mouth, or ventilate through the opening with a small mask.||<b>پس از خروج:</b> سوراخ گردن را بپوشانید و از راه دهان تهویه کنید، یا با ماسک کوچک از سوراخ گردن تهویه کنید.]]</li></ol>
+<div class="out l3">[[<b>Laryngectomy patients breathe only through the neck.</b> Oxygen or bagging by mouth will not reach the lungs.||<b>بیمار لارنژکتومی فقط از گردن نفس می‌کشد.</b> اکسیژن یا تهویه از راه دهان به ریه نمی‌رسد.]]</div>
+<div class="out l2">[[<b>New trach, about the first week:</b> do not try to put it back in blind. The path may not have formed.||<b>تراکئوستومی تازه، حدود هفته اول:</b> آن را کورکورانه جا نزنید. ممکن است مسیر هنوز شکل نگرفته باشد.]]</div>
+<p>[[<b>At every trach bedside:</b> spare tube the same size and one smaller, obturator, suction, oxygen, bag and mask, and a sign saying what kind of airway it is.||<b>کنار تخت هر بیمار تراکئوستومی:</b> لوله یدکی هم‌اندازه و یک شماره کوچک‌تر، ابتوراتور، ساکشن، اکسیژن، آمبوبگ و ماسک، و تابلویی که نوع راه هوایی را نشان دهد.]]</p></div>
+</section>
+
+<section id="view-suction" data-tab="[[Suction &amp; cuff||ساکشن و کاف]]" hidden>
+<div class="two"><div class="card"><h2>[[Suction only when needed||ساکشن فقط در صورت نیاز]]</h2><p>[[Not by the clock. Suction when you see or hear secretions, or the flow waveform looks like a saw.<sup>5</sup>||نه بر اساس ساعت. وقتی ترشح دیده یا شنیده می‌شود یا موج جریان شکل دندانه‌ارّه دارد.<sup>5</sup>]]</p><ol>
+<li>[[Give extra oxygen before you start.||پیش از شروع، اکسیژن اضافه بدهید.]]</li>
+<li>[[Keep the pressure as low as works, always under 200 mmHg.||فشار ساکشن را تا حد امکان پایین و همیشه کمتر از 200 mmHg نگه دارید.]]</li>
+<li>[[Go only to the end of the tube. Deeper only if that fails.||فقط تا انتهای لوله بروید. عمیق‌تر فقط اگر کافی نبود.]]</li>
+<li>[[No more than 15 seconds each pass. Let the patient recover.||هر بار حداکثر 15 ثانیه. اجازه دهید بیمار به حالت پایه برگردد.]]</li>
+<li>[[No routine saline into the tube.||نرمال سالین را به‌طور معمول داخل لوله نریزید.]]</li>
+<li>[[Open suction: sterile technique.||ساکشن باز: با روش استریل.]]</li>
+<li>[[Stop for a falling SpO₂, a slow or abnormal rhythm, or a drop in pressure.||با افت SpO₂، کندی یا آریتمی قلب یا افت فشار، متوقف کنید.]]</li></ol></div>
+<div class="card blue"><h2>[[Catheter size||اندازه کاتتر]]</h2><div class="row">{{num s-ett;; [[Tube inner diameter (mm)||قطر داخلی لوله (mm)]]}}</div><div class="out" id="o-cath"></div><p class="hint">[[The catheter should fill less than half the width of the tube.<sup>5</sup>||کاتتر باید کمتر از نصف قطر لوله را پر کند.<sup>5</sup>]]</p>
+<h3>[[Cuff||کاف]]</h3><p>[[Keep it at 20–30 cmH₂O, measured with a gauge. Below that, fluid leaks past. Above that, the airway wall is harmed.<sup>6</sup>||فشار را با مانومتر در 20–30 cmH₂O نگه دارید. کمتر از آن ترشح به پایین نشت می‌کند و بیشتر از آن به دیواره نای آسیب می‌زند.<sup>6</sup>]]</p></div></div>
+</section>
+
+<section id="view-prone" data-tab="[[Proning||وضعیت پرون]]" hidden>
+<p class="intro">[[Only with an order and a trained team. For severe ARDS, the guideline suggests more than 12 hours a day.<sup>7</sup>||فقط با دستور پزشک و تیم آموزش‌دیده. در ARDS شدید، راهنما بیش از 12 ساعت در روز را پیشنهاد می‌کند.<sup>7</sup>]]</p>
+<div class="two"><div class="card redc"><h2><span class="step">1</span>[[Stop and ask first||اول توقف کنید و بپرسید]]</h2><p class="hint">[[Tick anything that is true.||هر مورد درست را علامت بزنید.]]</p><div id="b-px"></div></div>
+<div class="card grn"><h2><span class="step">2</span>[[Before the turn||پیش از چرخاندن]]</h2><div id="b-pc"></div></div></div>
+<div class="out" id="o-prone" aria-live="polite"></div>
+<div class="two"><div class="card"><h2><span class="step">3</span>[[While prone||در وضعیت پرون]]</h2><ul>
+<li>[[Right after the turn: CO₂ waveform, tube depth, breath sounds, pressures, blood pressure, every line.<sup>8</sup>||بلافاصله پس از چرخاندن: موج CO₂، عمق لوله، صداهای تنفسی، فشارهای راه هوایی، فشار خون و همه مسیرها.<sup>8</sup>]]</li>
+<li>[[Change head and arm position every 2–4 hours. Head end up about 30° (tilt the whole bed).<sup>8</sup>||هر 2–4 ساعت وضعیت سر و دست‌ها را عوض کنید. کل تخت را حدود 30° از سمت سر بالا ببرید.<sup>8</sup>]]</li>
+<li>[[No pressure on eyes, ears, lips, nostrils, breasts or penis, or from lines.<sup>8</sup>||روی چشم، گوش، لب، بینی، پستان یا آلت تناسلی فشار نباشد و هیچ لوله‌ای زیر بدن نماند.<sup>8</sup>]]</li>
+<li>[[Check often: facial swelling, eyes, skin, pulses in the arms.||مرتب بررسی کنید: ورم صورت، چشم‌ها، پوست و نبض دست‌ها.]]</li></ul></div>
+<div class="card redc"><h2><span class="step">4</span>[[Turn back or call||برگردانید یا تماس بگیرید]]</h2><ul>
+<li>[[SpO₂ stays low, blood pressure stays low, or a new dangerous rhythm.<sup>9</sup>||SpO₂ پایین می‌ماند، فشار پایین می‌ماند، یا آریتمی خطرناک جدید.<sup>9</sup>]]</li>
+<li>[[Tube out, moved or blocked: call at once and prepare to turn face up.||خروج، جابه‌جایی یا انسداد لوله: فوراً تماس بگیرید و برای برگرداندن به پشت آماده شوید.]]</li>
+<li>[[<b>Cardiac arrest: start CPR in the prone position now.</b> Do not delay compressions to turn.<sup>9</sup>||<b>ایست قلبی: CPR را همان لحظه در وضعیت پرون شروع کنید.</b> ماساژ قلبی را برای چرخاندن به تأخیر نیندازید.<sup>9</sup>]]</li></ul></div></div>
+</section>
+
+<section id="view-refs" data-tab="[[References||منابع]]" hidden>
+<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به نظر شما نیاز دارد]]</h2><ul>
+<li>[[SpO₂ under 88% shows red. Below the ordered limit but 88% or more shows amber.||SpO₂ زیر 88% قرمز است. پایین‌تر از حد دستور ولی 88% یا بیشتر، زرد است.]]</li>
+<li>[[Amber limits: peak over 40, plateau over 30 cmH₂O, breathing rate 35 or more, tidal volume over 8 mL/kg of predicted weight.||حدود زرد: پیک بالای 40، پلاتو بالای 30 cmH₂O، تعداد تنفس 35 یا بیشتر، حجم جاری بالای 8 mL/kg وزن پیش‌بینی‌شده.]]</li>
+<li>[[The one-week caution for a new trach, and who may remove a blocked trach on your unit.||احتیاط یک‌هفته‌ای برای تراکئوستومی تازه، و اینکه در بخش شما چه کسی اجازه خارج کردن لوله مسدود را دارد.]]</li>
+<li>[[The list of reasons to stop and ask before proning.||فهرست مواردی که پیش از پرون باید توقف کرد و پرسید.]]</li>
+<li>[[The Farsi wording.||متن فارسی.]]</li></ul></div>
+<div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr">
+<li>Cassone M. Ventilator alarms. Emergency Medicine Residents' Association (EMRA); 2019.</li>
+<li>WikEM. Deterioration after intubation (DOPES).</li>
+<li>Life in the Fast Lane. Unplanned extubation. Citing Kiekkas P, et al. 2013.</li>
+<li>McGrath BA, et al. Multidisciplinary guidelines for the management of tracheostomy and laryngectomy airway emergencies. Anaesthesia. 2012;67(9):1025–1041.</li>
+<li>Blakeman TC, Scott JB, Yoder MA, et al. AARC clinical practice guidelines: artificial airway suctioning. Respir Care. 2022;67(2):258–271.</li>
+<li>Alzahrani AR, et al. Endotracheal tube cuff pressure. BMC Anesthesiol. 2015;15:147.</li>
+<li>Qadir N, Sahetya S, Munshi L, et al. An update on management of adult patients with ARDS. Am J Respir Crit Care Med. 2024;209(1):24–36.</li>
+<li>Intensive Care Society (UK). Prone positioning guidance and checklist.</li>
+<li>Island Health. Prone positioning guideline 26.66G. Revised December 2025.</li>
+</ol></div>
+</section>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)}, on=RN.on, h=RN.h, P=function(a,b){return "[["+a+"||"+b+"]]"};
+var FL=[
+["out",3,P("Tube or trach out, moved, or no CO₂ waveform","لوله یا تراکئوستومی خارج یا جابه‌جا شده، یا موج CO₂ وجود ندارد"),""],
+["block",3,P("Suction catheter will not pass, or very hard to bag","کاتتر ساکشن رد نمی‌شود یا تهویه با آمبوبگ خیلی سخت است"),""],
+["tens",3,P("One side of the chest silent, or pressure high with falling blood pressure","یک طرف قفسه سینه بی‌صدا، یا فشار راه هوایی بالا همراه افت فشار خون"),"2"],
+["dist",3,P("Blue, gasping, exhausted, or very slow heart rate","کبودی، تنفس بریده، خستگی شدید یا کندی شدید قلب"),""],
+["blood",3,P("Heavy bleeding from the airway or trach","خونریزی شدید از راه هوایی یا تراکئوستومی"),""],
+["alarm",2,P("Alarm steps done and the alarm keeps coming back","گام‌های آلارم انجام شده ولی آلارم تکرار می‌شود"),""],
+["asyn",2,P("Still fighting the ventilator after pain, tube and suction checks","پس از بررسی درد، لوله و ساکشن هنوز با ونتیلاتور می‌جنگد"),""],
+["fio",2,P("Needs clearly more oxygen or PEEP than earlier in the shift","نسبت به ابتدای شیفت به‌طور واضح اکسیژن یا PEEP بیشتری لازم دارد"),""],
+["sec",2,P("New blood-stained, thick or foul secretions, or crackling under the skin","ترشح جدید خونی، غلیظ یا بدبو، یا صدای خش‌خش زیر پوست"),""],
+["leak",2,P("Cuff leak that comes back after the cuff is corrected","نشت کاف که پس از اصلاح فشار دوباره برمی‌گردد"),""]];
+RN.flags("b-flags",FL);
+var CH=[P("CO₂ waveform present and both sides of the chest moving","موج CO₂ وجود دارد و هر دو طرف قفسه سینه حرکت می‌کند"),P("Tube at the charted depth, secured, skin and lips healthy","لوله در عمق ثبت‌شده، ثابت، و پوست و لب‌ها سالم است"),P("Alarms on, limits set for this patient, sound can be heard","آلارم‌ها روشن، حدود برای همین بیمار تنظیم و صدا قابل شنیدن است"),P("Bag, mask, oxygen and working suction at the bedside. For a trach: spare tubes and obturator","آمبوبگ، ماسک، اکسیژن و ساکشن سالم کنار تخت است. برای تراکئوستومی: لوله‌های یدکی و ابتوراتور"),P("Head of bed 30–45° unless ordered otherwise, and mouth care done","سر تخت 30–45° مگر دستور دیگری باشد، و مراقبت دهان انجام شده"),P("Ventilator settings match the order","تنظیمات ونتیلاتور با دستور یکی است")];
+$("b-checks").innerHTML=CH.map(function(c,i){return RN.row("q-"+i,0,c)}).join("");
+var LOOK=P("<b>Look at the patient first:</b> color, chest movement, SpO₂, CO₂ waveform. In trouble: off the ventilator, bag with 100% oxygen, call.","<b>اول بیمار را ببینید:</b> رنگ، حرکت قفسه سینه، SpO₂، موج CO₂. اگر حال او بد است: از ونتیلاتور جدا کنید، با آمبوبگ و اکسیژن 100% تهویه کنید و تماس بگیرید.");
+var AL={
+hp:[P("Biting? Kinked tubing? Straighten it. Use a bite block per policy.","لوله را گاز می‌گیرد؟ مسیر تا خورده است؟ صاف کنید. طبق مقررات از بایت بلاک استفاده کنید."),P("Empty water from the tubing, away from the patient.","آب داخل مسیر را در جهت دور از بیمار خالی کنید."),P("Coarse sounds or visible secretions? Suction.","صدای خشن یا ترشح قابل دیدن؟ ساکشن کنید."),P("Listen: wheeze means tight airways; one silent side means a deep tube or a collapsed lung.","گوش دهید: ویز یعنی تنگی راه هوایی؛ یک طرف بی‌صدا یعنی لوله عمیق یا روی هم خوابیدن ریه."),P("Pain, coughing or fear? Treat within the order.","درد، سرفه یا ترس؟ در محدوده دستور درمان کنید."),P("Ask the respiratory therapist or physician for a plateau pressure. <b>High peak, normal plateau:</b> a blockage or tight airways. <b>Both high:</b> stiff lungs, collapsed lung, deep tube, fluid or trapped air.<sup>1</sup>","از همکار مسئول ونتیلاتور یا پزشک بخواهید فشار پلاتو را اندازه بگیرد. <b>پیک بالا، پلاتو طبیعی:</b> انسداد یا تنگی راه هوایی. <b>هر دو بالا:</b> سفتی ریه، پنوموتوراکس، لوله عمیق، مایع یا هوای محبوس.<sup>1</sup>")],
+lp:[P("Is the patient still connected? Follow the tubing from tube to ventilator and push every joint together.","بیمار هنوز وصل است؟ مسیر را از لوله تا ونتیلاتور دنبال و همه اتصال‌ها را محکم کنید."),P("Check depth and CO₂ waveform: the tube may be coming out.","عمق لوله و موج CO₂ را بررسی کنید: ممکن است لوله در حال خارج شدن باشد."),P("Voice, bubbling or a leak sound? Measure the cuff and correct to 20–30 cmH₂O.","صدای بیمار، حباب یا نشت شنیده می‌شود؟ فشار کاف را اندازه بگیرید و به 20–30 cmH₂O برسانید."),P("Chest drain bubbling more than before? Call.","حباب چست تیوب بیشتر از قبل شده؟ تماس بگیرید."),P("Not found quickly? Bag the patient and change the equipment.","علت سریع پیدا نشد؟ با آمبوبگ تهویه و تجهیزات را عوض کنید.")],
+ap:[P("Is the patient breathing? If not, bag now and call.","بیمار نفس می‌کشد؟ اگر نه، همین حالا با آمبوبگ تهویه کنید و تماس بگیرید."),P("Recent opioid or sedative? Stop or lower it within the order.","اخیراً اوپیوئید یا آرام‌بخش گرفته؟ در محدوده دستور قطع یا کم کنید."),P("Sudden change in alertness or pupils? Call rapid response.","تغییر ناگهانی هوشیاری یا مردمک؟ تیم واکنش سریع را خبر کنید."),P("During a breathing trial: go back to the previous settings.","حین آزمون تنفس: به تنظیمات قبلی برگردید.")],
+rr:[P("Count the breaths yourself. Water in the tubing or a leak can trigger false breaths.","تنفس را خودتان بشمارید. آب یا نشت در مسیر می‌تواند تنفس کاذب ایجاد کند."),P("Look for pain, fear, fever, low oxygen, secretions, or a breathing trial that is failing.","درد، ترس، تب، افت اکسیژن، ترشح یا آزمون تنفس ناموفق را بررسی کنید."),P("Not breathing out fully before the next breath? Call: air is being trapped.","بازدم پیش از تنفس بعدی کامل نمی‌شود؟ تماس بگیرید: هوا در حال محبوس شدن است.")],
+ox:[P("Check the sensor, but treat the patient as truly low until proven otherwise.","سنسور را بررسی کنید، ولی تا خلاف آن ثابت نشده، افت اکسیژن را واقعی بدانید."),P("Give 100% oxygen per protocol.","طبق پروتکل اکسیژن 100% بدهید."),P("Go through DOPES below.","DOPES پایین را مرور کنید."),P("Suction if there are secretions.","اگر ترشح دارد ساکشن کنید."),P("Just turned? Go back to the last position that worked.","تازه جابه‌جا شده؟ به آخرین وضعیت مناسب برگردانید.")]};
+var PX=[["spine",P("Unstable spine, pelvis or long-bone fracture","ناپایداری ستون فقرات، شکستگی لگن یا استخوان بلند")],["open",P("Open chest or abdomen, or recent breastbone surgery","قفسه سینه یا شکم باز، یا جراحی اخیر جناغ")],["icp",P("Raised intracranial pressure","فشار داخل جمجمه بالا")],["bp",P("Severe unstable blood pressure or rhythm","ناپایداری شدید فشار یا ریتم قلب")],["preg",P("Pregnant, or eye or face injury or surgery","بارداری، یا آسیب یا جراحی چشم یا صورت")],["air",P("Airway, line or drain not secure","راه هوایی، رگ یا درن محکم نیست")]];
+$("b-px").innerHTML=PX.map(function(x){return RN.row("p-"+x[0],0,x[1])}).join("");
+var PC=[P("Order confirmed. Enough trained people: at least 5, with an airway clinician at the head who leads the count","دستور تأیید شد. نیروی آموزش‌دیده کافی است: دست‌کم 5 نفر، با متخصص راه هوایی در بالای سر که شمارش را رهبری می‌کند"),P("Tube depth charted, tube secured, suction done, 100% oxygen on","عمق لوله ثبت، لوله محکم، ساکشن انجام و اکسیژن 100% برقرار شد"),P("Feeding stopped and stomach tube aspirated","تغذیه قطع و لوله معده آسپیره شد"),P("Deep sedation and pain relief checked","آرام‌بخشی عمیق و تسکین درد بررسی شد"),P("Eyes lubricated and closed, tongue inside, dressings on pressure points","چشم‌ها چرب و بسته، زبان داخل دهان، پانسمان محافظ روی نقاط فشار"),P("Unneeded lines paused. Vasopressor line long enough and safe","مسیرهای غیرضروری قطع شد. مسیر وازوپرسور به اندازه کافی بلند و ایمن است"),P("Emergency drugs, airway kit and the plan to turn back are ready","داروهای اورژانس، وسایل راه هوایی و برنامه برگرداندن آماده است")];
+$("b-pc").innerHTML=PC.map(function(c,i){return RN.row("k-"+i,0,c)}).join("");
+function evaluate(){
+  var air=$("v-air").value, sp=RN.num("v-spo",30,100), go=RN.num("v-goal",80,100), rr=RN.num("v-rr",0,80), pip=RN.num("v-pip",0,120), pl=RN.num("v-pl",0,100), cf=RN.num("v-cuff",0,120), ht=RN.num("v-ht",130,220), vt=RN.num("v-vt",50,1500), sx=$("v-sex").value;
+  var why=RN.ticked(FL).map(function(x){return{l:x.l,t:x.t+"."}}), todo=[], n=[], bad=!isNaN(pl)&&!isNaN(pip)&&pl>pip;
+  function w(l,a,b){why.push({l:l,t:P(a,b)}); n.push([l,P(a,b)])}
+  if(sp<88) w(3,"SpO₂ "+sp+"% is under 88%.","SpO₂ برابر "+sp+"% و زیر 88% است."); else if(sp<go) w(2,"SpO₂ "+sp+"% is below the ordered "+go+"%.","SpO₂ برابر "+sp+"% و پایین‌تر از حد دستور یعنی "+go+"% است.");
+  if(rr>=35) w(2,"Breathing rate "+rr+".","تعداد تنفس "+rr+" است."); else if(rr===0) w(3,"No breaths are being delivered.","هیچ تنفسی به بیمار نمی‌رسد.");
+  if(!bad){
+    if(pl>30) w(2,"Plateau "+pl+" cmH₂O is over 30: stiff lungs, collapsed lung, deep tube, fluid or trapped air.<sup>1,7</sup>","پلاتو "+pl+" cmH₂O و بالای 30 است: سفتی ریه، پنوموتوراکس، لوله عمیق، مایع یا هوای محبوس.<sup>1,7</sup>");
+    else if(pip>40&&!isNaN(pl)) w(2,"Peak "+pip+" with plateau "+pl+": a blockage or tight airways. Check for biting, kinks, water, mucus and wheeze.<sup>1</sup>","پیک "+pip+" با پلاتو "+pl+": انسداد یا تنگی راه هوایی. گاز گرفتن، تا خوردن، آب، خلط و ویز را بررسی کنید.<sup>1</sup>");
+    else if(pip>40) w(2,"Peak "+pip+" cmH₂O is over 40. A plateau pressure is needed to find the cause.<sup>1</sup>","پیک "+pip+" cmH₂O و بالای 40 است. برای یافتن علت، فشار پلاتو لازم است.<sup>1</sup>");
+  }
+  var pbw=NaN, mk=NaN; if(sx&&!isNaN(ht)){pbw=(sx==="m"?50:45.5)+0.91*(ht-152.4); mk=vt/pbw}
+  if(mk>8.0499) w(2,"Tidal volume is "+RN.fmt(mk)+" mL/kg of predicted weight, over 8. Ask for a review.","حجم جاری "+RN.fmt(mk)+" mL/kg وزن پیش‌بینی‌شده و بالای 8 است. درخواست بازبینی کنید.");
+  RN.out("o-vt",mk>8.0499||mk<3.95?2:isNaN(mk)?"info":1,isNaN(pbw)?P("Enter sex and height.","جنس و قد را وارد کنید."):P("Predicted body weight <b>"+RN.fmt(pbw)+" kg</b>. 4–8 mL/kg is <b>"+Math.round(4*pbw)+"–"+Math.round(8*pbw)+" mL</b>.<sup>7</sup>","وزن پیش‌بینی‌شده <b>"+RN.fmt(pbw)+" kg</b>. محدوده 4–8 mL/kg برابر <b>"+Math.round(4*pbw)+"–"+Math.round(8*pbw)+" mL</b> است.<sup>7</sup>")+(isNaN(mk)?"":P(" Now "+RN.fmt(mk)+" mL/kg."," اکنون "+RN.fmt(mk)+" mL/kg.")));
+  if(bad) todo.push(P("plateau cannot be higher than peak: check both numbers","پلاتو نمی‌تواند از پیک بیشتر باشد: هر دو عدد را بررسی کنید"));
+  if(!air) todo.push(P("choose the airway","راه هوایی را انتخاب کنید"));
+  if([sp,go,rr,pip].some(isNaN)) todo.push(P("enter SpO₂, its lowest limit, breathing rate and peak pressure","SpO₂، کمترین حد آن، تعداد تنفس و فشار پیک را وارد کنید"));
+  if(isNaN(cf)) todo.push(P("measure the cuff pressure","فشار کاف را اندازه بگیرید")); else if(cf<20||cf>30) todo.push(P("correct the cuff to 20–30 cmH₂O and measure again","فشار کاف را به 20–30 cmH₂O برسانید و دوباره اندازه بگیرید"));
+  if(!CH.every(function(x,i){return on("q-"+i)})) todo.push(P("complete the safety check","بررسی ایمنی را کامل کنید"));
+  var top=n.sort(function(a,b){return b[0]-a[0]});
+  RN.out("o-num",top.length?top[0][0]:[sp,go,rr,pip].some(isNaN)||bad?"info":1,(top.length?top.map(function(x){return x[1]}).join("<br>"):[sp,go,rr,pip].some(isNaN)?P("Enter the numbers.","اعداد را وارد کنید."):bad?P("Plateau cannot be higher than peak. Check both.","پلاتو نمی‌تواند از پیک بیشتر باشد. هر دو را بررسی کنید."):P("Within limits.","در محدوده مجاز."))+(cf<20||cf>30?"<br>"+P("Cuff "+cf+" cmH₂O: correct to 20–30.<sup>6</sup>","کاف "+cf+" cmH₂O: به 20–30 برسانید.<sup>6</sup>"):""));
+  var ty=$("a-type").value; $("o-alarm").innerHTML=ty?"<ol>"+[LOOK].concat(AL[ty],[P("Never silence an alarm without finding the cause. If it keeps coming back, call.","هیچ آلارمی را بدون یافتن علت خاموش نکنید. اگر تکرار شد، تماس بگیرید.")]).map(function(x){return "<li>"+h(x)+"</li>"}).join("")+"</ol>":"<p class=\"hint\">"+h(P("Choose an alarm to see the steps in order.","یک آلارم را انتخاب کنید تا گام‌ها به ترتیب نشان داده شود."))+"</p>";
+  var et=RN.num("s-ett",5,11), cs=[6,8,10,12,14,16].filter(function(f){return f<=et*1.5}).pop();
+  RN.out("o-cath","info",cs?P("Largest catheter: <b class=\"big ltr\">"+cs+" Fr</b>","بزرگ‌ترین کاتتر: <b class=\"big ltr\">"+cs+" Fr</b>"):P("Enter the tube size.","اندازه لوله را وارد کنید."));
+  var px=PX.some(function(x){return on("p-"+x[0])}), pk=PC.every(function(x,i){return on("k-"+i)});
+  if(px) why.push({l:2,t:P("Proning is planned but there is a reason to stop and ask first.","پرون برنامه‌ریزی شده ولی موردی هست که باید اول پرسیده شود.")});
+  RN.out("o-prone",px?2:pk?1:"info",px?P("<b>Do not turn yet.</b> Tell the physician what you ticked and get a clear decision.","<b>فعلاً نچرخانید.</b> موارد علامت‌زده را به پزشک بگویید و تصمیم روشن بگیرید."):pk?P("<b>Checklist complete.</b> Pause, name each person's job, then turn on the leader's count.","<b>فهرست کامل است.</b> لحظه‌ای مکث کنید، وظیفه هر نفر را بگویید و با شمارش رهبر تیم بچرخانید."):P("Complete every line before the turn.","پیش از چرخاندن همه موارد را کامل کنید."));
+  var level=why.reduce(function(x,y){return Math.max(x,y.l)},0); if(level<2) level=todo.length?0:1;
+  return {level:level,why:why,todo:todo,air:air,sp:sp,go:go,rr:rr,pip:pip,pl:pl,cf:cf,mk:mk,px:px,note:isNaN(sp)?"":"SpO₂ "+sp+"%"};
+}
+var ST=[
+"@f-out@"+P("Follow <a href=\"#view-tube\" data-v=\"tube\">Tube and trach emergency</a>. Do not push the tube back in.","بخش <a href=\"#view-tube\" data-v=\"tube\">اورژانس لوله و تراکئوستومی</a> را اجرا کنید. لوله را به داخل فشار ندهید."),
+"@f-block@"+P("Bag with 100% oxygen. Check for biting and kinks. For a trach, remove the inner tube, then follow <a href=\"#view-tube\" data-v=\"tube\">the trach steps</a>.","با آمبوبگ و اکسیژن 100% تهویه کنید. گاز گرفتن و تا خوردن را بررسی کنید. در تراکئوستومی لوله داخلی را بردارید و <a href=\"#view-tube\" data-v=\"tube\">گام‌های تراکئوستومی</a> را ادامه دهید."),
+"@f-tens@"+P("Say \"possible tension pneumothorax\" when you call. Bag gently with 100% oxygen and bring the chest decompression set.","هنگام تماس بگویید «احتمال پنوموتوراکس فشاری». به‌آرامی با اکسیژن 100% تهویه کنید و ست تخلیه قفسه سینه را بیاورید."),
+"@f-dist@"+P("Take the patient off the ventilator, bag with 100% oxygen and go through DOPES.","بیمار را از ونتیلاتور جدا کنید، با آمبوبگ و اکسیژن 100% تهویه و DOPES را مرور کنید."),
+"@f-blood@"+P("Keep the tube in and the cuff up. Suction to keep it open, give 100% oxygen, and ask for airway and surgical help.","لوله را نگه دارید و کاف را پر نگه دارید. برای باز ماندن ساکشن کنید، اکسیژن 100% بدهید و کمک راه هوایی و جراحی بخواهید."),
+"@f-alarm@"+P("Tell the physician which alarm it is and which steps you already did.","به پزشک بگویید کدام آلارم است و چه گام‌هایی را انجام داده‌اید."),
+"@f-asyn@"+P("Score pain and sedation, and ask the respiratory therapist to review the settings with the physician.","درد و آرام‌بخشی را امتیازدهی کنید و بخواهید همکار مسئول ونتیلاتور همراه پزشک تنظیمات را بازبینی کند."),
+"@f-fio@"+P("Listen to the chest, suction if needed, check position, and ask about a chest X-ray and blood gas.","ریه را گوش کنید، در صورت نیاز ساکشن کنید، وضعیت بیمار را بررسی کنید و درباره عکس قفسه سینه و گاز خون بپرسید."),
+"@f-sec@"+P("Note the color and amount, check temperature, and ask whether a sample is wanted.","رنگ و مقدار را ثبت کنید، دما را بگیرید و بپرسید نمونه لازم است یا نه."),
+"@f-leak@"+P("Check the tube depth and CO₂ waveform. Do not keep adding air. The cuff may be torn or the tube too high.","عمق لوله و موج CO₂ را بررسی کنید. مدام هوا اضافه نکنید. ممکن است کاف پاره یا لوله بالا آمده باشد.")];
+function render(e){var L=ST.slice();
+  if(e.sp<88||e.sp<e.go) L.push(P("Give 100% oxygen per protocol, check the tube, suction if needed, and listen to both sides.","طبق پروتکل اکسیژن 100% بدهید، لوله را بررسی کنید، در صورت نیاز ساکشن کنید و هر دو طرف را گوش دهید."));
+  if(e.rr===0&&!on("f-dist")) L.push(P("Bag the patient now.","همین حالا بیمار را با آمبوبگ تهویه کنید."));
+  if(e.pip>40||e.pl>30) L.push(P("Work through the high pressure steps in <a href=\"#view-alarm\" data-v=\"alarm\">Alarm help</a>.","گام‌های فشار بالا را در <a href=\"#view-alarm\" data-v=\"alarm\">راهنمای آلارم</a> انجام دهید."));
+  if(e.rr>=35) L.push(P("Look for pain, fear, fever, secretions and trapped air.","درد، ترس، تب، ترشح و هوای محبوس را بررسی کنید."));
+  if(e.px) L.push(P("Do not turn the patient until the physician decides.","تا تصمیم پزشک، بیمار را نچرخانید."));
+  L.push(P("Do not change ventilator settings unless your scope and an order allow it. Work with the respiratory therapist.","تنظیمات ونتیلاتور را فقط در صورت اجازه حرفه‌ای و دستور تغییر دهید. با همکار مسئول ونتیلاتور هماهنگ باشید."),P("Chart the tube depth, settings, pressures, SpO₂, what you did and the response.","عمق لوله، تنظیمات، فشارها، SpO₂، اقدام و پاسخ بیمار را ثبت کنید."));
+  $("b-now").innerHTML=RN.steps(L)}
+function facts(e){var L=[]; if(e.air) L.push(e.air==="ett"?P("Breathing tube, on the ventilator","لوله تراشه، زیر ونتیلاتور"):P("Trach, on the ventilator","تراکئوستومی، زیر ونتیلاتور"));
+  if(!isNaN(e.sp)) L.push(P("SpO₂ "+e.sp+"%"+(isNaN(e.go)?"":", lowest allowed "+e.go+"%"),"SpO₂ برابر "+e.sp+"%"+(isNaN(e.go)?"":"، کمترین حد مجاز "+e.go+"%")));
+  if(!isNaN(e.rr)) L.push(P("Breathing rate "+e.rr,"تعداد تنفس "+e.rr));
+  if(!isNaN(e.pip)) L.push(P("Peak pressure "+e.pip+" cmH₂O"+(isNaN(e.pl)?", plateau not measured":", plateau "+e.pl+" cmH₂O"),"فشار پیک "+e.pip+" cmH₂O"+(isNaN(e.pl)?"، پلاتو اندازه‌گیری نشده":"، پلاتو "+e.pl+" cmH₂O")));
+  if(!isNaN(e.mk)) L.push(P("Tidal volume "+RN.fmt(e.mk)+" mL/kg predicted weight","حجم جاری "+RN.fmt(e.mk)+" mL/kg وزن پیش‌بینی‌شده")); L.push(P("FiO₂ and PEEP: [read from the ventilator]","FiO₂ و PEEP: [از روی دستگاه بخوانید]")); return L}
+function C(o){for(var i=0;i<6;i++) o["q-"+i]=true; return o}
+RN.start({evaluate:evaluate,render:render,facts:facts,cases:[
+[P("Routine check","بررسی معمول"),C({"v-air":"ett","v-spo":96,"v-goal":92,"v-rr":18,"v-pip":24,"v-pl":19,"v-cuff":26})],
+[P("High pressure, normal plateau","فشار پیک بالا، پلاتو طبیعی"),C({"v-air":"ett","v-spo":93,"v-goal":92,"v-rr":24,"v-pip":46,"v-pl":22,"v-cuff":26,"a-type":"hp"})],
+[P("Blocked trach","تراکئوستومی مسدود"),{"v-air":"trach","v-spo":84,"v-goal":92,"v-rr":32,"v-pip":52,"f-block":true}],
+[P("Cuff too low","فشار کاف پایین"),C({"v-air":"ett","v-spo":95,"v-goal":92,"v-rr":18,"v-pip":22,"v-cuff":14,"a-type":"lp"})]
+]});
+})();
+</script>
