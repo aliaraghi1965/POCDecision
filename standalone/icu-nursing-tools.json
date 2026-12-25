@@ -37,5 +37,18 @@
       "en": "RASS, CPOT, CAM-ICU, and awakening and breathing trial checks",
       "fa": "RASS، CPOT، CAM-ICU و بررسی آزمون بیداری و تنفس خودبه‌خودی"
     }
+  },
+  {
+    "id": "ventilator",
+    "order": 4,
+    "file": "icu-nursing-ventilator-airway.html",
+    "title": {
+      "en": "Ventilator & Airway",
+      "fa": "ونتیلاتور و راه هوایی"
+    },
+    "subtitle": {
+      "en": "Alarms, falling oxygen, suctioning, tube and trach emergencies, and proning",
+      "fa": "آلارم‌ها، افت اکسیژن، ساکشن، اورژانس لوله تراشه و تراکئوستومی، و وضعیت پرون"
+    }
   }
 ]
