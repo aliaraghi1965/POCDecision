@@ -11,8 +11,9 @@ pasted into a WordPress Custom HTML block (or served as-is) and works offline.
 | `critical-care-cardiology-console.html` | Critical Care Cardiology Console (16 tabs: shock, heart failure, ACS, arrhythmias, mechanical support, emergencies) |
 | `interstitial-lung-disease.html` | Interstitial Lung Disease Console (approach, 16 diagnoses with CT and histology images, BAL interpretation, 23 calculators, references) |
 | `icu-psychiatry-psychotropics.html` | ICU Psychiatry & Psychotropic Console (8 tabs: med reconciliation with an interaction checker, withdrawal, toxidromes, suicide attempt pathway, agitation and delirium, conditions, 19 scores and calculators, restart at transfer) |
+| `niv-bipap-setup.html` | NIV & BiPAP Setup Console (10 tabs: bedside setup, physiology with a breath simulator, indications, acute hypercapnic failure, obesity and OHS, high-intensity NIV, home NIV, troubleshooting, 15 calculators, references) |
 
-Everything is namespaced under one id per page (`#psu`, `#cms`, `#ccc`, `#ild`, `#psy`) so the site theme is not affected.
+Everything is namespaced under one id per page (`#psu`, `#cms`, `#ccc`, `#ild`, `#psy`, `#niv`) so the site theme is not affected.
 
 The PREVENT risk calculator in `cardiometabolic-syndrome.html` is transcribed from the AHA's own
 `AHAprevent` R package (base model, 10- and 30-year CVD, ASCVD and heart failure) and reproduces

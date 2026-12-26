@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIV &amp; BiPAP Setup Console</title>
+<meta name="description" content="POC Decision: noninvasive ventilation setup, physiology and mechanics, acute and chronic indications, acute hypercapnic respiratory failure, obesity hypoventilation, high-intensity BiPAP, home NIV settings, troubleshooting and calculators.">
+<style>
+body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#niv{--navy:#1d2b42;--navy2:#2b3d5c;--teal:#0d7a84;--teal-l:#e3f3f4;--bg:#f3f5f8;--card:#fff;--line:#dde3ec;--ink:#1c2533;--mute:#5b6779;--blue:#2f6fd1;--blue-l:#eaf1fd;--green:#1d8a4c;--green-l:#e8f6ee;--red:#c53434;--red-l:#fdeded;--amber:#b87d00;--amber-l:#fff5dc;--violet:#5a4fa8;--violet-l:#efedfa;--grey-l:#eef1f5;--r:10px}
+#niv,#niv *{box-sizing:border-box}
+#niv{max-width:1240px;margin:0 auto;padding:16px 0 0;font-family:inherit;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5}
+#niv h1,#niv h2,#niv h3,#niv h4{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:normal;text-transform:none}
+#niv p{margin:0 0 8px}
+#niv a{color:var(--teal)}
+#niv .kicker{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0 16px 10px}
+#niv .safety{background:#FFF8E8;border-left:5px solid #D69A2D;padding:14px 16px;border-radius:8px;margin:0 16px 18px;font-size:14px;line-height:1.6;color:#5B4A20}
+#niv .top{background:var(--navy);color:#fff;padding:18px 20px 14px;border-radius:12px 12px 0 0}
+#niv .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+#niv .top h1{font-size:1.55rem;color:#fff}
+#niv .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+#niv .badge{background:#e8b300;color:#1d2b42;font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+#niv .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#niv .ctabs .wrap{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#niv .ctabs a{color:#cfd8e6;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.93rem}
+#niv .ctabs a:hover{color:#fff}
+#niv .ctabs a.on{color:#fff;border-bottom-color:#e8b300}
+#niv .cmain{padding:18px 16px 40px}
+#niv [hidden]{display:none!important}
+#niv .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+#niv .chips{position:sticky;top:46px;z-index:10;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#niv .chips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:.84rem;color:var(--navy2);text-decoration:none}
+#niv .chips a:hover{border-color:var(--teal);color:var(--teal)}
+#niv .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;margin-bottom:14px;scroll-margin-top:110px}
+#niv .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#niv .card h3{font-size:.98rem;margin:12px 0 6px;font-family:inherit;font-weight:700;color:var(--navy2)}
+#niv .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem/1 sans-serif;flex:none}
+#niv .c-neuro{border-left:5px solid var(--violet)}#niv .c-neuro .step{background:var(--violet)}
+#niv .c-sx{border-left:5px solid var(--blue)}#niv .c-sx .step{background:var(--blue)}
+#niv .c-mx{border-left:5px solid var(--teal)}
+#niv .c-av{border-left:5px solid var(--red)}#niv .c-av .step{background:var(--red)}
+#niv .c-mof{border-left:5px solid var(--amber)}#niv .c-mof .step{background:var(--amber)}
+#niv .c-rp{border-left:5px solid var(--green)}#niv .c-rp .step{background:var(--green)}
+#niv .c-ref{border-left:5px solid var(--navy2)}#niv .c-ref .step{background:var(--navy2)}
+#niv ul,#niv ol{padding-left:20px;margin:4px 0 8px}#niv li{margin:3px 0}
+#niv .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px}
+@media (max-width:820px){#niv .two{grid-template-columns:1fr}}
+#niv .box{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.93rem;border:1px solid var(--line);background:var(--grey-l)}
+#niv .box.warn{background:var(--red-l);border-color:#f2c4c4}
+#niv .box.tip{background:var(--teal-l);border-color:#bfe3e6}
+#niv .box.amb{background:var(--amber-l);border-color:#f0dc9f}
+#niv .box.link{background:var(--blue-l);border-color:#c9daf6}
+#niv .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#niv table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 8px}
+#niv table.mini td,#niv table.mini th{border-bottom:1px solid var(--line);text-align:left;padding:6px 7px;vertical-align:top}
+#niv table.mini th{background:var(--grey-l);font-weight:700}
+#niv table.cmp th:first-child,#niv table.cmp td:first-child{font-weight:700;background:var(--grey-l);min-width:110px}
+#niv table.cmp td{min-width:150px}
+#niv .refs{padding-left:22px;font-size:.88rem}
+#niv .refs li{margin:5px 0}
+#niv .src{font-size:.78rem;color:var(--mute)}
+#niv .hint{font-size:.88rem;color:var(--mute);margin:2px 0 6px}
+#niv .quote{margin:6px 0;padding:6px 11px;border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic;font-size:.94rem}
+#niv details{margin-top:6px}#niv summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:.92rem}
+/* flow steps */
+#niv .flow{display:grid;gap:8px;margin:8px 0}
+#niv .flow .fs{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--grey-l);border-radius:8px;padding:9px 10px}
+#niv .flow .fs b.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-size:.85rem}
+#niv .flow .fs.red{background:var(--red-l)}#niv .flow .fs.red b.n{background:var(--red)}
+#niv .flow .fs.amb{background:var(--amber-l)}#niv .flow .fs.amb b.n{background:var(--amber)}
+#niv .flow .fs.grn{background:var(--green-l)}#niv .flow .fs.grn b.n{background:var(--green)}
+/* calculators */
+#niv .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+@media (max-width:420px){#niv .cgrid{grid-template-columns:1fr}}
+#niv .calc{margin-bottom:0}
+#niv .fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#niv .fld label,#niv .fld>span{font-size:.83rem;color:var(--mute);font-weight:600}
+#niv .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px}
+#niv input[type=number],#niv input[type=search],#niv select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%;color:var(--ink)}
+#niv input:focus,#niv select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+#niv .checks{display:grid;gap:2px;margin:4px 0}
+#niv .checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+#niv .checks label:hover{background:var(--grey-l)}
+#niv .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+#niv .out{border-left:5px solid var(--line);background:var(--grey-l);border-radius:8px;padding:9px 12px;margin:10px 0 4px;font-size:.93rem}
+#niv .out b.big{font-size:1.25rem;font-family:Georgia,serif}
+#niv .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#niv .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#niv .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#niv .lv-info{border-left-color:var(--blue);background:var(--blue-l)}
+#niv .btn{font:inherit;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:5px 11px;border-radius:7px;font-weight:600;font-size:.85rem}
+#niv .btn:hover{background:var(--teal-l)}
+#niv .btn.solid{background:var(--teal);color:#fff}
+#niv .cfoot{padding:0 16px 40px;color:var(--mute);font-size:.82rem}
+#niv .cfoot .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+#niv .tag{font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:4px;background:#e6e9ef;color:#4a5568;margin-left:4px;white-space:nowrap}
+#niv .tot{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+#niv .tot div{border-radius:8px;padding:8px 10px;background:var(--grey-l);border-left:5px solid var(--line);font-size:.84rem}
+#niv .tot div b{display:block;font-size:1.3rem;font-family:Georgia,serif}
+#niv .tot .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#niv .tot .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#niv .tot .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#niv .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap}
+#niv .p-cont{background:var(--green-l);color:var(--green)}
+#niv .p-caut{background:var(--amber-l);color:#8a5d00}
+#niv .p-hold{background:var(--red-l);color:var(--red)}
+#niv .p-nostop{background:var(--violet-l);color:var(--violet)}
+#niv .p-0{background:#eef1f5;color:#5b6779}
+#niv .p-1{background:var(--green-l);color:var(--green)}
+#niv .p-2{background:var(--amber-l);color:#8a5d00}
+#niv .p-3{background:var(--red-l);color:var(--red)}
+#niv sup.ct{font-size:.68rem;line-height:0;white-space:nowrap}
+#niv sup.ct a{text-decoration:none;padding:0 1px}
+#niv .split,#niv .simgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 24px;align-items:start}
+@media (max-width:820px){#niv .split,#niv .simgrid{grid-template-columns:minmax(0,1fr)}}
+#niv .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+#niv p .btn{margin:0 4px 6px 0}
+#niv .flow .fs b.n{font-size:.72rem;width:34px;height:34px;text-align:center;line-height:1.05}
+#niv .flow .fs{grid-template-columns:38px minmax(0,1fr)}
+#niv table.set{width:100%;border-collapse:collapse;margin:8px 0;font-size:.93rem}
+#niv table.set td,#niv table.set th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+#niv table.set th{background:var(--navy2);color:#fff;font-weight:600}
+#niv table.set td:first-child{font-weight:700;width:30%}
+#niv table.set b.v{font-family:Georgia,serif;font-size:1.12rem}
+#niv .sl{margin:8px 0}
+#niv .sl label{display:flex;justify-content:space-between;font-size:.86rem;font-weight:600;color:var(--navy2)}
+#niv .sl output{font-weight:700;color:var(--teal)}
+#niv input[type=range]{width:100%;accent-color:var(--teal);height:26px}
+#niv #m-plot svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px}
+#niv #m-plot text{font:600 11px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#5b6779}
+#niv .steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#niv .steps span{background:var(--teal-l);border:1px solid #bfe3e6;border-radius:8px;padding:6px 10px;font-size:.86rem;text-align:center}
+#niv .steps b{display:block;font-family:Georgia,serif;font-size:1.05rem}
+#niv ul.tight{margin:4px 0 2px}
+#niv .order{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:#fff;border:1px dashed #b9c4d4;border-radius:8px;padding:9px 11px;white-space:pre-wrap;user-select:all;margin:8px 0}
+#niv .ctabs a:focus-visible,#niv a:focus-visible,#niv .btn:focus-visible{outline:2px solid #e8b300;outline-offset:-2px}
+@media print{#niv .ctabs,#niv .chips{display:none}#niv [hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div id="niv">
+<p class="kicker">POC DECISION · NIV &amp; BiPAP SETUP · UPDATED DECEMBER 2026</p>
+<div class="safety"><strong>Safety first:</strong> Educational clinical decision support for qualified health professionals treating adults. It does not replace clinical judgment, your respiratory therapist, local protocols or the ventilator manual. NIV is a trial with a time limit: decide on intubation or a ceiling of care <b>before</b> you start, repeat the blood gas at 1–2 hours, and do not let a failing trial delay intubation. Suggested pressures are starting points to adjust at the bedside. Entries are not stored or sent.</div>
+
+<div class="top"><div class="wrap">
+  <div>
+    <h1>NIV &amp; BiPAP Setup Console</h1>
+    <p>Bedside setup · Physiology &amp; mechanics · Acute &amp; chronic indications · Acute hypercapnic failure · Obesity &amp; OHS · High-intensity BiPAP · Home NIV · Troubleshooting · Calculators</p>
+  </div>
+  <span class="badge">NIV · ADULTS</span>
+</div></div>
+
+<nav class="ctabs" aria-label="Tool sections"><div class="wrap">
+  <a href="#setup" data-v="setup">Bedside setup</a>
+  <a href="#physiology" data-v="physiology">Physiology &amp; mechanics</a>
+  <a href="#indications" data-v="indications">Indications</a>
+  <a href="#acute" data-v="acute">Acute hypercapnic</a>
+  <a href="#obesity" data-v="obesity">Obesity &amp; OHS</a>
+  <a href="#hi" data-v="hi">High-intensity</a>
+  <a href="#home" data-v="home">Home NIV</a>
+  <a href="#trouble" data-v="trouble">Troubleshooting</a>
+  <a href="#calculators" data-v="calculators">Calculators</a>
+  <a href="#references" data-v="references">References</a>
+</div></nav>
+
+<div class="cmain">
+
+<!-- ================= BEDSIDE SETUP ================= -->
+<section class="view" id="view-setup" data-chips="1">
+<p class="intro">Enter the patient and the blood gas. You get a triage statement, starting settings for that phenotype, the pressure to reach within 30 minutes, the tidal volume target in mL, and what to check when.</p>
+<div class="card c-mx" id="setup-tool"><h2><span class="step">1</span>Starting settings</h2>
+<div class="split"><div>
+<div class="fld"><label for="s-type">Main problem</label><select id="s-type">
+<option value="copd">COPD exacerbation</option>
+<option value="ovl">COPD with obesity or sleep apnea (overlap)</option>
+<option value="ohs">Obesity hypoventilation (OHS)</option>
+<option value="nmd">Neuromuscular disease</option>
+<option value="cwd">Chest wall disease (kyphoscoliosis, thoracoplasty)</option>
+<option value="cpe">Cardiogenic pulmonary edema</option></select></div>
+<div class="row">
+<div class="fld"><label for="s-sex">Sex</label><select id="s-sex" data-share="sex"><option value="m">Male</option><option value="f">Female</option></select></div>
+<div class="fld"><label for="s-ht">Height</label><input type="number" inputmode="decimal" step="any" id="s-ht" data-share="ht" placeholder="67"></div>
+<div class="fld"><label for="s-htu">Height unit</label><select id="s-htu" data-share="htu"><option value="in">inches</option><option value="cm">cm</option></select></div>
+<div class="fld"><label for="s-wt">Weight</label><input type="number" inputmode="decimal" step="any" id="s-wt" data-share="wt" placeholder="80"></div>
+<div class="fld"><label for="s-wtu">Weight unit</label><select id="s-wtu" data-share="wtu"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+</div>
+<div class="row">
+<div class="fld"><label for="s-ph">Arterial pH</label><input type="number" inputmode="decimal" step="any" id="s-ph" data-share="ph" placeholder="7.26"></div>
+<div class="fld"><label for="s-co2">PaCO2 (mmHg)</label><input type="number" inputmode="decimal" step="any" id="s-co2" data-share="co2" placeholder="78"></div>
+<div class="fld"><label for="s-rr">Respiratory rate</label><input type="number" inputmode="decimal" step="any" id="s-rr" placeholder="28"></div>
+<div class="fld"><label for="s-gcs">GCS</label><input type="number" inputmode="numeric" step="1" id="s-gcs" placeholder="15"></div>
+<div class="fld"><label for="s-cpap">Known CPAP or EPAP (optional)</label><input type="number" inputmode="decimal" step="any" id="s-cpap" placeholder="cmH2O"></div>
+</div>
+<div class="checks"><label><input type="checkbox" id="s-frail"> Anxious, frail or first time on a mask: start lower, then climb</label></div>
+</div><div id="s-out" aria-live="polite"><div class="out lv-info">Enter height, pH and PaCO2.</div></div></div>
+</div>
+
+<div class="card c-av" id="setup-before"><h2><span class="step">2</span>Before the mask goes on (2 minutes)</h2>
+<div class="two"><div><ul>
+<li><b>Decide the ceiling of care.</b> If NIV fails: intubate, or NIV is the ceiling? Write it down.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></li>
+<li><b>Exclude pneumothorax</b> (ultrasound or chest film), but do not delay NIV for imaging in severe acidosis.</li>
+<li><b>Treat the cause at the same time:</b> bronchodilators, steroids, antibiotics, diuretics, reversal of opioids or sedatives.</li>
+<li><b>Fix the oxygen:</b> titrate to SpO2 <b>88–92%</b> in every hypercapnic patient.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup> Many gases improve once excess oxygen is removed.</li></ul></div><div><ul>
+<li><b>Position:</b> 30–45° or higher. Obese patients upright or reverse Trendelenburg, never flat.</li>
+<li><b>Mask:</b> oronasal (full-face) first. Size from nasal bridge to just below the lower lip; the smallest that fits.</li>
+<li><b>Exhalation:</b> single-limb circuits need a leak port or vented mask. Confirm it is there and open.</li>
+<li><b>Place it by hand first</b> at low pressure, let the patient hold it, then strap (two fingers under the strap) and climb.</li></ul></div></div>
+</div>
+
+<div class="card c-sx" id="setup-clock"><h2><span class="step">3</span>The clock</h2>
+<div class="flow">
+<div class="fs"><b class="n">0</b><div><b>Start.</b> S/T mode, starting pressures, backup rate on, SpO2 88–92%. Stay at the bedside.</div></div>
+<div class="fs"><b class="n">30</b><div><b>By 10–30 minutes: reach a working pressure.</b> Raise IPAP by 2–5 cmH2O every 5–10 minutes until the chest moves, tidal volume is on target and respiratory rate falls. In COPD this usually means IPAP 20–30.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup> The most common setup error is leaving IPAP at 10–12.</div></div>
+<div class="fs amb"><b class="n">1–2 h</b><div><b>Blood gas, HACOR score, decision.</b> Better: continue. Not better: fix leak, pressure and synchrony, then recheck within 1 hour. Worse: intubate or move to the agreed ceiling.</div></div>
+<div class="fs"><b class="n">4–6 h</b><div><b>Repeat the gas.</b> Persistent hypercapnia in COPD at 6 h on ordinary pressures is where <a href="#hi" data-v="hi">high-intensity NIV</a> was tested.<sup class="ct">[<a href="#ref-9" data-go="ref-9">9</a>]</sup></div></div>
+<div class="fs grn"><b class="n">24 h</b><div><b>Maximize time on NIV in the first 24 h</b>, with short breaks for medication, drink and mouth care. Then wean by day first, nights last.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></div></div>
+</div></div>
+</section>
+
+<!-- ================= PHYSIOLOGY ================= -->
+<section class="view" id="view-physiology" data-chips="1" hidden>
+<p class="intro">Two numbers do two different jobs. <b>EPAP</b> holds the airway and lung open. <b>Pressure support (IPAP − EPAP)</b> moves gas and removes CO2.</p>
+
+<div class="card c-neuro" id="physiology-sim"><h2><span class="step">∿</span>Breath simulator: see what each setting does</h2>
+<p class="hint">Choose lungs, move the sliders, and watch pressure, flow and volume. A simplified teaching model, not a prediction for a real patient.</p>
+<div class="simgrid"><div>
+<div class="fld"><label for="m-lung">Lungs</label><select id="m-lung"><option value="copd">COPD: high resistance, flow limitation, air trapping</option><option value="ohs">Obesity: stiff chest wall, collapsible upper airway</option><option value="nmd">Neuromuscular: normal lungs, weak muscles</option><option value="nl">Normal</option></select></div>
+<div class="sl"><label for="m-ip">IPAP <output id="v-ip"></output></label><input type="range" id="m-ip" min="4" max="30" step="1" value="12"></div>
+<div class="sl"><label for="m-ep">EPAP <output id="v-ep"></output></label><input type="range" id="m-ep" min="0" max="15" step="1" value="4"></div>
+<div class="sl"><label for="m-rr">Breaths per minute <output id="v-rr"></output></label><input type="range" id="m-rr" min="8" max="36" step="1" value="24"></div>
+<div class="sl"><label for="m-ti">Inspiratory time <output id="v-ti"></output></label><input type="range" id="m-ti" min="0.5" max="2" step="0.1" value="1"></div>
+<div class="sl"><label for="m-rise">Rise time <output id="v-rise"></output></label><input type="range" id="m-rise" min="50" max="600" step="50" value="100"></div>
+<div class="sl"><label for="m-mus">Patient effort <output id="v-mus"></output></label><input type="range" id="m-mus" min="0" max="15" step="1" value="5"></div>
+</div><div><div id="m-plot"></div><div class="tot" id="m-nums"></div><div id="m-msg"></div></div></div>
+<p><button type="button" class="btn" data-demo="low">COPD, timid settings 12/4</button> <button type="button" class="btn" data-demo="good">COPD, working settings 24/7</button> <button type="button" class="btn" data-demo="fast">COPD, rate too fast</button> <button type="button" class="btn" data-demo="ohsl">Obesity, EPAP too low</button> <button type="button" class="btn" data-demo="ohsg">Obesity, EPAP and IPAP raised</button></p>
+<p class="src">Single-compartment equation of motion with separate inspiratory and expiratory resistance, an expiratory closing pressure (COPD) and an upper airway closing pressure (obesity). PaCO2 is estimated from assumed CO2 production and dead space.</p>
+</div>
+
+<div class="card c-mx" id="physiology-eq"><h2><span class="step">=</span>The four equations behind every setting</h2>
+<div class="tblw"><table class="mini"><tr><th>Idea</th><th>Equation</th><th>At the bedside</th></tr>
+<tr><td><b>CO2 depends on alveolar ventilation</b></td><td>PaCO2 = 0.863 × V̇CO2 ÷ V̇A<br>V̇A = (Vt − VD) × RR</td><td>To lower PaCO2, raise tidal volume (more pressure support) first. Raising the rate of small breaths mostly ventilates dead space.</td></tr>
+<tr><td><b>Pressure moves volume</b></td><td>P<sub>vent</sub> + P<sub>mus</sub> = (Vt ÷ C) + (flow × R) + PEEP<sub>total</sub></td><td>Stiff (obesity, kyphoscoliosis) or obstructed (COPD) systems need more pressure for the same breath. Weak muscles with normal lungs need less.</td></tr>
+<tr><td><b>Lungs need time to empty</b></td><td>τ = R × C; about 3 τ empties 95%</td><td>COPD: τ can exceed 1 s, so allow 3 s or more to exhale. A long inspiratory time or fast rate traps gas.</td></tr>
+<tr><td><b>Alveolar gas</b></td><td>PAO2 = FiO2 × (Pb − 47) − PaCO2 ÷ 0.8</td><td>Hypercapnia alone lowers PaO2. A normal A–a gradient means the lungs are fine and the pump has failed.</td></tr></table></div>
+</div>
+
+<div class="card c-sx" id="physiology-why"><h2><span class="step">2</span>Why the pump fails, and what NIV corrects</h2>
+<div class="tblw"><table class="mini"><tr><th>Disease</th><th>What goes wrong</th><th>What helps most</th></tr>
+<tr><td><b>COPD exacerbation</b></td><td>Airflow obstruction and flow limitation cause hyperinflation. The diaphragm is flat and must first overcome intrinsic PEEP before air moves. Breathing turns rapid and shallow, and dead space rises.</td><td><b>Pressure support</b> to unload muscles and enlarge breaths. <b>Low EPAP (4–6)</b> to offset part of the intrinsic PEEP. <b>Short inspiration</b>.</td></tr>
+<tr><td><b>Obesity, OHS</b></td><td>Heavy chest wall and abdomen, low FRC with basal collapse, upper airway obstruction, and blunted CO2 drive with bicarbonate retention.</td><td><b>Enough EPAP (often 8–12)</b> to open the upper airway and lung bases, <b>then high IPAP</b> to move the load. Longer inspiration. Upright position.</td></tr>
+<tr><td><b>Neuromuscular</b></td><td>Weak inspiratory and expiratory muscles, weak cough, bulbar weakness, nocturnal (REM) hypoventilation first. Lungs often normal.</td><td><b>Modest pressure support, reliable backup rate, sensitive trigger, longer Ti.</b> Cough assistance matters as much as NIV.</td></tr>
+<tr><td><b>Chest wall disease</b></td><td>Very low compliance; small, fast breaths.</td><td><b>High IPAP (20–30)</b>, low EPAP, longer Ti.</td></tr>
+<tr><td><b>Cardiogenic edema</b></td><td>Flooded alveoli, high work of breathing, high LV afterload from large negative pleural swings.</td><td><b>CPAP or EPAP</b> recruits lung and lowers preload and LV afterload. Add pressure support if hypercapnic or tiring.</td></tr></table></div>
+</div>
+
+<div class="card c-ref" id="physiology-set"><h2><span class="step">3</span>What each knob does</h2>
+<div class="tblw"><table class="mini"><tr><th>Setting</th><th>Raise it to</th><th>Price of too much</th></tr>
+<tr><td><b>IPAP</b></td><td>Increase pressure support and tidal volume, lower PaCO2, rest muscles</td><td>Leak, gastric distension, discomfort, hypotension, over-assistance with central apneas or ineffective efforts</td></tr>
+<tr><td><b>EPAP</b></td><td>Open the upper airway, recruit lung, raise PaO2, offset intrinsic PEEP, wash out CO2 from the mask</td><td><b>Lower pressure support if IPAP is not raised too</b>, hyperinflation, lower venous return</td></tr>
+<tr><td><b>Backup rate</b></td><td>Guarantee breaths in apnea, weak triggering or central hypoventilation; control breathing in high-intensity NIV</td><td>Too fast: air trapping and asynchrony</td></tr>
+<tr><td><b>Inspiratory time (Ti)</b></td><td>Larger breaths in stiff or weak systems</td><td>COPD: less time to exhale, more trapping</td></tr>
+<tr><td><b>Rise time</b></td><td>Slow (300–600 ms) for comfort. Fast (50–200 ms) for air hunger and COPD</td><td>Too fast: discomfort and leak. Too slow: air hunger</td></tr>
+<tr><td><b>Trigger</b></td><td>More sensitive for weak patients</td><td>Auto-triggering from leak or heartbeat</td></tr>
+<tr><td><b>Cycle</b></td><td>High threshold (30–50% of peak flow) ends the breath earlier: COPD. Low threshold (10–15%) prolongs it: neuromuscular<sup class="ct">[<a href="#ref-24" data-go="ref-24">24</a>]</sup></td><td>Late cycling: patient pushes against the breath. Early cycling: small breaths, double triggering</td></tr>
+<tr><td><b>FiO2 or bled-in O2</b></td><td>SpO2 88–92% if hypercapnic</td><td>Hyperoxia worsens hypercapnia; more than 4 L/min bled in can disturb triggering<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></td></tr></table></div>
+</div>
+
+<div class="card c-mof" id="physiology-modes"><h2><span class="step">4</span>Modes in plain words</h2>
+<div class="tblw"><table class="mini"><tr><th>Mode</th><th>What it does</th><th>Use</th></tr>
+<tr><td><b>CPAP</b></td><td>One constant pressure. No ventilatory support.</td><td>Pulmonary edema, OSA, stable OHS with severe OSA. <b>Not a treatment for acute hypercapnic COPD.</b></td></tr>
+<tr><td><b>Bilevel S</b> (spontaneous)</td><td>Supports only breaths the patient triggers. US code E0470.</td><td>Reliable triggering and drive</td></tr>
+<tr><td><b>Bilevel S/T</b></td><td>Adds a backup rate with timed breaths. US code E0471.</td><td><b>Default for acute hypercapnic failure</b>, OHS, neuromuscular disease, high-intensity NIV</td></tr>
+<tr><td><b>PC</b> (pressure control or T)</td><td>Every breath has a fixed inspiratory time</td><td>Weak patients who cycle too early; controlled high-intensity NIV</td></tr>
+<tr><td><b>Volume-assured</b> (AVAPS, iVAPS)</td><td>Adjusts pressure support slowly toward a target tidal volume or alveolar ventilation, within limits you set</td><td>OHS, changing needs at night, neuromuscular disease. In very obese OHS patients it was no better than well-titrated fixed pressures.<sup class="ct">[<a href="#ref-14" data-go="ref-14">14</a>]</sup> Large leaks mislead it.</td></tr>
+<tr><td><b>Auto-EPAP</b></td><td>Adjusts EPAP to upper airway obstruction</td><td>Unknown OSA severity when a sleep study is not yet possible<sup class="ct">[<a href="#ref-15" data-go="ref-15">15</a>]</sup></td></tr>
+<tr><td><b>ASV</b></td><td>Servo-ventilation for central apnea</td><td><b>Not for hypercapnia.</b> Avoid in symptomatic heart failure with LVEF ≤45%.</td></tr></table></div>
+<div class="box amb"><b>Read the screen carefully.</b> On most bilevel machines you set IPAP and EPAP: 15/5 means pressure support 10. On ICU ventilators you usually set pressure support <i>above</i> PEEP: PS 15 with PEEP 5 means a peak of 20. Confirm which one your machine uses when a patient changes device.</div>
+</div>
+
+<div class="card c-av" id="physiology-heart"><h2><span class="step">5</span>Heart and circulation</h2>
+<div class="two"><div><h3>Helps</h3><ul><li>Lower LV preload and afterload: better output in pulmonary edema.</li><li>Less work of breathing: lower oxygen demand.</li><li>Correcting hypoxemia and acidosis lowers pulmonary vascular resistance.</li></ul></div>
+<div><h3>Hurts</h3><ul><li>Lower venous return: hypotension if volume-depleted, in RV failure, or in pulmonary embolism.</li><li>Hyperinflation raises RV afterload.</li><li>Very high pressures can reduce cardiac output in patients with heart disease: check blood pressure after each step.</li></ul></div></div>
+</div>
+</section>
+
+<!-- ================= INDICATIONS ================= -->
+<section class="view" id="view-indications" data-chips="1" hidden>
+<p class="intro">Who should get NIV, who should not, and how strong the evidence is. The 2026 American Thoracic Society (ATS) guideline is the newest; the 2017 ERS/ATS guideline still covers situations that the 2026 document does not.</p>
+<div class="card c-mx" id="indications-check"><h2><span class="step">✓</span>Can this patient have NIV now?</h2>
+<p class="hint">Tick everything that applies.</p>
+<div class="two"><div><h3>Do not use NIV</h3><div class="checks" id="ci-abs">
+<label><input type="checkbox"> Cardiac or respiratory arrest, agonal breathing</label>
+<label><input type="checkbox"> Cannot fit a mask: severe facial burns, trauma or deformity</label>
+<label><input type="checkbox"> Fixed upper airway obstruction</label>
+<label><input type="checkbox"> Active vomiting or major upper GI bleeding</label>
+<label><input type="checkbox"> Undrained pneumothorax (drain first)</label></div></div>
+<div><h3>High risk of failure: ICU, experienced team</h3><div class="checks" id="ci-rel">
+<label><input type="checkbox"> GCS ≤12 or cannot protect airway</label>
+<label><input type="checkbox"> Severe agitation, cannot cooperate</label>
+<label><input type="checkbox"> pH below 7.25</label>
+<label><input type="checkbox"> Copious secretions with weak cough, or bulbar weakness</label>
+<label><input type="checkbox"> Shock or unstable arrhythmia</label>
+<label><input type="checkbox"> Pneumonia or ARDS with PaO2/FiO2 below 150</label>
+<label><input type="checkbox"> Recent facial, upper airway, esophageal or gastric surgery</label></div></div></div>
+<div class="checks"><label><input type="checkbox" id="ci-dni"> <b>Not for intubation:</b> NIV is the agreed ceiling of care</label></div>
+<div class="out lv-info" id="ci-out"></div>
+<p class="src">Hypercapnic coma is not an absolute contraindication when an expert team is present and intubation is immediately available, because it can reverse within 1–2 hours. No improvement by then means intubate.</p></div>
+
+<div class="card c-av" id="indications-acute"><h2><span class="step">1</span>Acute indications</h2>
+<div class="tblw"><table class="mini"><tr><th>Situation</th><th>Recommendation</th><th>Practical point</th></tr>
+<tr><td><b>Acute hypercapnic failure</b> (COPD: pH ≤7.35, PaCO2 &gt;45)</td><td><span class="pill p-1">Strong for</span> ATS 2026, ERS/ATS 2017<sup class="ct">[<a href="#ref-1" data-go="ref-1">1</a>,<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>In COPD, NIV roughly halves mortality (treat 12 to save 1 life) and prevents 1 intubation for every 5 treated.<sup class="ct">[<a href="#ref-5" data-go="ref-5">5</a>]</sup></td></tr>
+<tr><td>Hypercapnic COPD <b>without</b> acidosis</td><td><span class="pill p-2">Conditional against</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>Controlled oxygen and medical treatment; repeat the gas.</td></tr>
+<tr><td>Mild hypercapnic acidosis (pH &gt;7.25) and mask not tolerated</td><td><span class="pill p-2">Conditional for HFNC</span> ATS 2026<sup class="ct">[<a href="#ref-1" data-go="ref-1">1</a>]</sup></td><td>High-flow nasal cannula is an alternative only with close monitoring and fast escalation to NIV. The ERS suggests trying NIV first.<sup class="ct">[<a href="#ref-4" data-go="ref-4">4</a>]</sup></td></tr>
+<tr><td><b>Cardiogenic pulmonary edema</b></td><td><span class="pill p-1">Strong for</span> CPAP or bilevel, ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>Lowers mortality and intubation.<sup class="ct">[<a href="#ref-6" data-go="ref-6">6</a>]</sup> CPAP 5–10 is enough for most; bilevel if hypercapnic. Not for cardiogenic shock or when urgent revascularization would be delayed.</td></tr>
+<tr><td><b>Acute-on-chronic failure in OHS</b></td><td><span class="pill p-1">For</span> BTS/ICS 2016<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></td><td>Outcomes at least as good as COPD.<sup class="ct">[<a href="#ref-11" data-go="ref-11">11</a>]</sup> Consider NIV for a hypercapnic inpatient with sleepiness, sleep-disordered breathing or right heart failure <b>even without acidosis</b>.</td></tr>
+<tr><td><b>Neuromuscular or chest wall disease</b></td><td><span class="pill p-1">For</span> BTS/ICS 2016<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></td><td><b>Do not wait for acidosis.</b> Start if hypercapnic, or if vital capacity &lt;1 L with RR &gt;20. Not for Guillain-Barré or myasthenic crisis with bulbar failure: intubate early.</td></tr>
+<tr><td>De novo hypoxemic failure (pneumonia, ARDS)</td><td><span class="pill p-2">Conditional for</span> NIV or CPAP over standard oxygen; <span class="pill p-1">Strong for HFNC</span> ATS 2026<sup class="ct">[<a href="#ref-1" data-go="ref-1">1</a>]</sup></td><td>Most units start with HFNC. High tidal volumes (above about 9 mL/kg PBW) on NIV predict failure. Short trial only.</td></tr>
+<tr><td>Immunocompromised, early failure</td><td><span class="pill p-2">Conditional for</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>HFNC is a reasonable alternative.</td></tr>
+<tr><td><b>Preoxygenation</b> before intubation</td><td><span class="pill p-1">Strong for</span> NIV or HFNC, ATS 2026<sup class="ct">[<a href="#ref-1" data-go="ref-1">1</a>]</sup></td><td>In PREOXI, NIV halved severe hypoxemia during intubation (9.1% vs 18.5%).<sup class="ct">[<a href="#ref-7" data-go="ref-7">7</a>]</sup></td></tr>
+<tr><td><b>After extubation, high risk</b> (age ≥65, heart or lung disease, obesity, hypercapnia)</td><td><span class="pill p-2">Conditional for</span> prophylactic NIV, ATS 2026<sup class="ct">[<a href="#ref-1" data-go="ref-1">1</a>]</sup></td><td>Start <b>immediately</b> after extubation, alternating with HFNC.<sup class="ct">[<a href="#ref-8" data-go="ref-8">8</a>]</sup></td></tr>
+<tr><td>Established respiratory failure after extubation</td><td><span class="pill p-3">Conditional against</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>NIV may delay reintubation. COPD and pulmonary edema are possible exceptions.</td></tr>
+<tr><td>Weaning hypercapnic patients from the ventilator</td><td><span class="pill p-2">Conditional for</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>Extubate to NIV.</td></tr>
+<tr><td>Postoperative failure, chest trauma, palliative dyspnea</td><td><span class="pill p-2">Conditional for</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>For palliation, the goal is comfort. Stop if the mask adds distress.</td></tr>
+<tr><td>Acute asthma</td><td><span class="pill p-0">No recommendation</span> ERS/ATS 2017<sup class="ct">[<a href="#ref-2" data-go="ref-2">2</a>]</sup></td><td>Only a short trial in ICU. A normal or rising PaCO2 in asthma is a warning to prepare for intubation. See <a href="https://aliaraghimd.org/poc-asthma-gina-2026/" target="_top">Tool 05</a>.</td></tr></table></div></div>
+
+<div class="card c-rp" id="indications-chronic"><h2><span class="step">2</span>Chronic indications (home NIV)</h2>
+<div class="tblw"><table class="mini"><tr><th>Disease</th><th>When to start</th><th>Evidence</th></tr>
+<tr><td><b>Stable hypercapnic COPD</b></td><td>PaCO2 &gt;45 when stable: NIV suggested, with pressures aimed at normalizing PaCO2. Trials with benefit enrolled PaCO2 ≥52.</td><td>ATS 2020, conditional.<sup class="ct">[<a href="#ref-16" data-go="ref-16">16</a>]</sup> One-year mortality 12% vs 33% in Köhnlein 2014.<sup class="ct">[<a href="#ref-17" data-go="ref-17">17</a>]</sup></td></tr>
+<tr><td><b>After a hypercapnic COPD admission</b></td><td><b>Recheck PaCO2 at 2–4 weeks.</b> Start if still raised (&gt;53 in HOT-HMV).</td><td>Median time to readmission or death 4.3 vs 1.4 months.<sup class="ct">[<a href="#ref-18" data-go="ref-18">18</a>]</sup> RESCUE, which did not wait for persistent hypercapnia, found no benefit.<sup class="ct">[<a href="#ref-19" data-go="ref-19">19</a>]</sup></td></tr>
+<tr><td><b>OHS, stable</b></td><td>Severe OSA (AHI ≥30): <b>CPAP first</b>. No severe OSA: NIV.</td><td>ATS 2019, conditional.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup> CPAP and NIV gave similar long-term outcomes in OHS with severe OSA.<sup class="ct">[<a href="#ref-13" data-go="ref-13">13</a>]</sup></td></tr>
+<tr><td><b>OHS, after admission</b></td><td><b>Send home on NIV</b>; sleep study and titration within 3 months.</td><td>ATS 2019, conditional.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup></td></tr>
+<tr><td><b>Neuromuscular disease</b> (ALS, Duchenne and others)</td><td>Any one: FVC &lt;80% with symptoms or &lt;50% without; MIP &lt;60 cmH2O; SNIP &lt;70 (men) or &lt;60 (women); awake PaCO2 &gt;45; nocturnal desaturation.</td><td>CHEST 2023.<sup class="ct">[<a href="#ref-21" data-go="ref-21">21</a>]</sup> In ALS without severe bulbar weakness, NIV added a median of about 7 months of life.<sup class="ct">[<a href="#ref-22" data-go="ref-22">22</a>]</sup></td></tr>
+<tr><td><b>Chest wall disease</b></td><td>Daytime PaCO2 ≥45, or nocturnal hypoventilation with symptoms</td><td>Long experience, few trials. Do not give oxygen alone.</td></tr></table></div>
+<div class="box tip">Check US Medicare criteria for each disease with the <a href="#home" data-go="home-cov">home NIV checker</a>.</div></div>
+</section>
+<!-- ================= ACUTE ================= -->
+<section class="view" id="view-acute" data-chips="1" hidden>
+<p class="intro">Step-by-step setup for acute hypercapnic (hypercarbic) respiratory failure, from the first gas to weaning. For obese patients, also read <a href="#obesity" data-v="obesity">Obesity &amp; OHS</a>.</p>
+<div class="card c-av" id="acute-where"><h2><span class="step">1</span>Severity decides the place</h2>
+<div class="tblw"><table class="mini"><tr><th>pH (PaCO2 &gt;45)</th><th>Place</th><th>Plan</th></tr>
+<tr><td><span class="pill p-1">&gt;7.35</span></td><td>Ward</td><td>Controlled oxygen, treat the cause, repeat the gas in 30–60 min. NIV earlier for neuromuscular disease or OHS.</td></tr>
+<tr><td><span class="pill p-2">7.25–7.35</span></td><td>Ward with NIV expertise, step-down or ICU</td><td>NIV now if acidosis persists after up to 1 h of optimal treatment. Best evidence sits here.</td></tr>
+<tr><td><span class="pill p-3">7.15–7.25</span></td><td>ICU or step-down</td><td>NIV with intubation ready. Failure is common, but a trial is reasonable if the patient is not arresting.</td></tr>
+<tr><td><span class="pill p-3">&lt;7.15, or GCS &lt;8</span></td><td>ICU</td><td>Intubate, unless NIV is the ceiling or an expert team runs a very short trial.</td></tr></table></div></div>
+
+<div class="card c-mx" id="acute-steps"><h2><span class="step">2</span>Setup, step by step</h2>
+<div class="flow">
+<div class="fs"><b class="n">1</b><div><b>Mode S/T</b>, oronasal mask, leak port open, humidifier if longer than a few hours.</div></div>
+<div class="fs"><b class="n">2</b><div><b>EPAP 4–5</b> in COPD, neuromuscular and chest wall disease. <b>EPAP 8</b> (or the known CPAP) in OHS and OSA.</div></div>
+<div class="fs"><b class="n">3</b><div><b>IPAP 15</b> (10–12 if anxious or frail). Then <b>+2 to +5 every 5–10 minutes to 20–30 within 10–30 minutes.</b><sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup> Go faster when acidosis is severe. Neuromuscular disease needs less: usually 12–20.</div></div>
+<div class="fs"><b class="n">4</b><div><b>Tidal volume</b>: read the <i>exhaled</i> value. Aim for 6–10 mL/kg <i>predicted</i> body weight and a falling respiratory rate. Below 6 with visible effort means more pressure support or less leak.</div></div>
+<div class="fs"><b class="n">5</b><div><b>Backup rate 12–16</b>, just below the patient's own rate once settled.</div></div>
+<div class="fs"><b class="n">6</b><div><b>Ti and I:E.</b> COPD: Ti 0.8–1.0 s, I:E 1:2 to 1:3. OHS, neuromuscular, chest wall: Ti 1.0–1.5 s, I:E about 1:1 to 1:1.5.</div></div>
+<div class="fs"><b class="n">7</b><div><b>Oxygen</b> to SpO2 88–92%, adjusted <i>after</i> each pressure change.</div></div>
+<div class="fs"><b class="n">8</b><div><b>Alarms:</b> low Vt (about 4 mL/kg), high rate (35), low minute ventilation, large leak or disconnection, apnea 20 s.</div></div>
+</div>
+<div class="btnrow"><button class="btn solid" type="button" data-go="setup-tool">Get numbers for this patient</button> <button class="btn" type="button" data-go="calc-tit">Titrate from the current gas</button></div></div>
+
+<div class="card c-sx" id="acute-table"><h2><span class="step">3</span>Starting settings by disease</h2>
+<div class="tblw"><table class="mini cmp"><tr><th></th><th>COPD</th><th>COPD + obesity or OSA</th><th>OHS</th><th>Neuromuscular</th><th>Chest wall</th></tr>
+<tr><td>Start IPAP/EPAP</td><td>15/5</td><td>16/6–8</td><td>18/8 (or known CPAP + 10)</td><td>10–12/4</td><td>15/5</td></tr>
+<tr><td>Working IPAP</td><td>20–30</td><td>20–30</td><td>20–30, sometimes above 30</td><td>12–20</td><td>20–30</td></tr>
+<tr><td>Working EPAP</td><td>4–6</td><td>6–10</td><td>8–12, sometimes higher</td><td>4–6</td><td>4–6</td></tr>
+<tr><td>Backup rate</td><td>12–16</td><td>12–16</td><td>14–16</td><td>14–18</td><td>14–18</td></tr>
+<tr><td>Ti, I:E</td><td>0.8–1.0 s, 1:2–1:3</td><td>0.9–1.2 s, 1:2</td><td>1.2–1.5 s, 1:1–1:2</td><td>1.0–1.5 s, 1:1–1:1.5</td><td>1.0–1.3 s, 1:1–1:1.5</td></tr>
+<tr><td>Rise time</td><td>Fast, 50–200 ms</td><td>100–300 ms</td><td>200–400 ms</td><td>200–400 ms</td><td>200–300 ms</td></tr>
+<tr><td>Trigger, cycle</td><td>Medium; cycle 30–50%</td><td>Medium; cycle 25–40%</td><td>Medium; cycle 10–25%</td><td>Most sensitive; cycle 10–15%</td><td>Sensitive; cycle 10–25%</td></tr></table></div>
+<p class="src">Combined from the BTS/ICS 2016 guideline, UK NIV protocols that apply it, and the CHEST 2018 review of NIV initiation.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>,<a href="#ref-24" data-go="ref-24">24</a>]</sup> Exact figures vary between centers; IPAP above 30 or EPAP above 8 in the acute setting deserves senior review.</p></div>
+
+<div class="card c-rp" id="acute-target"><h2><span class="step">4</span>What success looks like</h2>
+<div class="two"><div><h3>At 1–2 hours</h3><ul><li>pH rising, even by 0.03 or more; PaCO2 falling</li><li>Respiratory rate down, ideally below 25</li><li>More awake, less accessory muscle use</li><li>HACOR score 5 or less</li></ul></div>
+<div><h3>How far to lower PaCO2</h3><ul><li><b>Treat the pH, not the number.</b> Aim for pH ≥7.35 and the patient's <i>usual</i> PaCO2, not 40.</li><li>Correct over hours. Overshooting a chronic retainer causes alkalosis, bicarbonate loss and apnea.</li><li>Estimate the usual PaCO2 with the <a href="#calculators" data-go="calc-abg">blood gas calculator</a>.</li></ul></div></div></div>
+
+<div class="card c-mof" id="acute-fail"><h2><span class="step">5</span>When to intubate</h2>
+<div class="box warn"><b>Now:</b> arrest or gasping, loss of airway, massive aspiration, uncontrolled agitation, shock not responding, pH &lt;7.15 persisting or worsening on NIV, GCS &lt;8.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></div>
+<div class="box amb"><b>After 1–2 h of optimized NIV:</b> pH still &lt;7.25 or falling, PaCO2 rising, RR &gt;35, HACOR &gt;5 and not improving, PaO2/FiO2 falling, or exhaustion.</div>
+<ul><li><b>Optimize first:</b> most early failures are leak, too little pressure support or poor synchrony. Work through <a href="#trouble" data-v="trouble">Troubleshooting</a> in minutes, not hours.</li>
+<li><b>Late failure</b> (after 48 h) has a poor prognosis. Do not start a second long trial without a new plan.</li>
+<li><b>After intubation in COPD:</b> rate 10–15, I:E 1:3 or longer, small Vt, accept hypercapnia, watch plateau pressure and auto-PEEP.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup> Plan extubation to NIV.</li></ul></div>
+
+<div class="card c-ref" id="acute-adj"><h2><span class="step">6</span>Comfort, drugs and care on NIV</h2>
+<ul><li><b>Bronchodilators:</b> vibrating mesh nebulizer in the circuit between leak port and mask, or a short break if stable.</li>
+<li><b>Sedation:</b> coaching and mask changes first. If needed, low-dose dexmedetomidine without a bolus, in ICU. Low-dose opioid helps dyspnea when comfort is the goal. Avoid benzodiazepines.</li>
+<li><b>Skin:</b> protective dressing on the nasal bridge from the start, check every 2–4 h, alternate mask types.</li>
+<li><b>Nutrition:</b> drink and eat in breaks once stable. Routine gastric tube is not needed; use one for distension.</li>
+<li><b>Secretions:</b> humidify, physiotherapy, cough assistance in weak patients.</li></ul></div>
+
+<div class="card c-rp" id="acute-wean"><h2><span class="step">7</span>Weaning</h2>
+<p>Stop when pH and PaCO2 have normalized (or returned to baseline) and the patient is better.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup> An example schedule:</p>
+<div class="tblw"><table class="mini"><tr><th>Day</th><th>Time on NIV</th></tr><tr><td>1</td><td>As much as possible (aim for 20 h or more), short breaks</td></tr><tr><td>2</td><td>About 16 h, including all night</td></tr><tr><td>3</td><td>About 12 h, including 6–8 h overnight</td></tr><tr><td>4</td><td>Stop, unless night-time support is still needed</td></tr></table></div>
+<ul><li>Faster is fine: many patients are off within 24–48 h. Check a gas after 1–2 h off NIV if in doubt.</li>
+<li>OHS and neuromuscular patients usually continue at night and go home on NIV.</li>
+<li><b>COPD at discharge:</b> book a blood gas at 2–4 weeks and a <a href="#home" data-v="home">home NIV</a> decision.</li></ul></div>
+</section>
+
+<!-- ================= OBESITY ================= -->
+<section class="view" id="view-obesity" data-chips="1" hidden>
+<p class="intro">Obese patients respond well to NIV, but not at 10/5. They need the upper airway held open first (EPAP), then enough pressure support to lift a heavy chest wall (IPAP).</p>
+<div class="card c-mx" id="obesity-acute"><h2><span class="step">1</span>Acute hypercapnic failure in obesity: setup</h2>
+<div class="flow">
+<div class="fs"><b class="n">1</b><div><b>Sit the patient up.</b> 45° or reverse Trendelenburg 30°. Flat positioning can undo everything else.</div></div>
+<div class="fs"><b class="n">2</b><div><b>Start 18/8, S/T, rate 14–16, Ti 1.2–1.5 s.</b> If home CPAP is known, use that as EPAP, or 2 cmH2O above it.<sup class="ct">[<a href="#ref-24" data-go="ref-24">24</a>]</sup></div></div>
+<div class="fs"><b class="n">3</b><div><b>Raise EPAP for obstruction.</b> Watch asleep: snoring, paroxysmal gasps, chest movement without volume, or flow that stops despite effort. Raise EPAP by 1–2 every 5–10 minutes until it clears, usually 8–12.</div></div>
+<div class="fs amb"><b class="n">4</b><div><b>Raise IPAP every time you raise EPAP</b>, or pressure support falls. Going from 18/8 to 18/12 cuts support from 10 to 6.</div></div>
+<div class="fs"><b class="n">5</b><div><b>Raise IPAP for CO2.</b> By 2–5 to a tidal volume near 8 mL/kg <i>predicted</i> weight, usually IPAP 20–30. The BTS notes that IPAP above 30 and EPAP above 8 are commonly needed in OHS.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></div></div>
+<div class="fs"><b class="n">6</b><div><b>Still hypercapnic or obstructing?</b> Consider volume-assured mode with a target of 8 mL/kg PBW, IPAP max 30 or more, and a wide range.</div></div>
+<div class="fs grn"><b class="n">7</b><div><b>Diurese.</b> Fluid overload and right heart failure are common and often missed.<sup class="ct">[<a href="#ref-3" data-go="ref-3">3</a>]</sup></div></div>
+</div>
+<div class="btnrow"><button class="btn solid" type="button" data-setup="ohs">Set up an OHS patient</button> <button class="btn" type="button" data-setup="ovl">Set up COPD with obesity</button></div>
+<div class="box amb"><b>Always dose tidal volume on predicted body weight.</b> A man 170 cm tall and weighing 160 kg has a predicted weight of 66 kg: 8 mL/kg is 530 mL, not 1,280 mL.</div></div>
+
+<div class="card c-sx" id="obesity-dx"><h2><span class="step">2</span>Recognize OHS</h2>
+<p><b>Definition:</b> BMI ≥30, awake PaCO2 ≥45 mmHg at sea level, sleep-disordered breathing, and no other cause of hypoventilation.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup></p>
+<ul><li>About 90% also have OSA, most often severe. Many are first diagnosed during an ICU stay and mislabeled as COPD. <b>Confirm obstruction with spirometry</b> before writing COPD.</li>
+<li><b>Clues:</b> BMI above 40, serum bicarbonate ≥27, awake SpO2 below 94%, polycythemia, leg edema, pulmonary hypertension, sleepiness.</li>
+<li><b>Screening:</b> if suspicion is low to moderate, a serum bicarbonate below 27 makes OHS very unlikely. If it is 27 or higher, or suspicion is high, measure PaCO2.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup></li></ul>
+<div class="btnrow"><button class="btn" type="button" data-go="calc-ohs">OHS screen</button> <button class="btn" type="button" data-go="calc-sb">STOP-Bang</button></div></div>
+
+<div class="card c-av" id="obesity-traps"><h2><span class="step">!</span>Traps</h2>
+<ul><li><b>Oxygen without ventilation</b> raises PaCO2 in OHS. Titrate to 88–92% and start NIV.</li>
+<li><b>Sedatives and opioids</b> for agitation or pain remove the remaining drive. If used, NIV and monitoring go with them.</li>
+<li><b>Difficult airway:</b> plan early. Preoxygenate upright with NIV; add HFNC during laryngoscopy. Call for help before the trial fails.</li>
+<li><b>Hypercapnia persists after 1–2 h:</b> usually EPAP too low or IPAP too low. Look again before calling it failure. PaCO2 may fall more slowly than in COPD.</li>
+<li><b>Hypoxemic obese ARDS</b> is a different problem: see <a href="https://aliaraghimd.org/poc-peep-optimization-obese-ards/" target="_top">Tool 03, PEEP in obese ARDS</a>.</li></ul></div>
+
+<div class="card c-rp" id="obesity-dc"><h2><span class="step">3</span>From ICU to home</h2>
+<ul><li><b>Discharge on NIV</b> when OHS is suspected and the patient was admitted with respiratory failure. Do not wait for a sleep study.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup></li>
+<li>Use the pressures that worked in hospital, S/T or volume-assured. Where auto-EPAP exists, it covers unknown OSA severity.<sup class="ct">[<a href="#ref-15" data-go="ref-15">15</a>]</sup></li>
+<li><b>Sleep study and titration within 3 months.</b> If OSA is severe and PaCO2 has normalized, a switch to CPAP is reasonable.</li>
+<li><b>Weight loss:</b> sustained loss of 25–30% of body weight is usually needed to resolve hypoventilation.<sup class="ct">[<a href="#ref-12" data-go="ref-12">12</a>]</sup> Refer for bariatric surgery or incretin-based therapy. See <a href="https://aliaraghimd.org/poc-cardiometabolic-syndrome/" target="_top">Tool 09</a>.</li></ul></div>
+</section>
+
+<!-- ================= HIGH INTENSITY ================= -->
+<section class="view" id="view-hi" data-chips="1" hidden>
+<p class="intro">High-intensity NIV raises IPAP step by step to the highest tolerated pressure to lower PaCO2 as far as possible. It is established for stable hypercapnic COPD at home. In the acute setting it rests mainly on one trial.</p>
+<div class="card c-sx" id="hi-def"><h2><span class="step">1</span>Low vs high intensity</h2>
+<div class="tblw"><table class="mini cmp"><tr><th></th><th>Low intensity</th><th>High intensity, acute (HAPPEN)</th><th>High intensity, chronic home</th></tr>
+<tr><td>IPAP</td><td>10–18, max 20</td><td><b>20–30</b>, or highest tolerated</td><td><b>20–30</b>, or highest tolerated</td></tr>
+<tr><td>EPAP</td><td>4–5</td><td>5–8 (trial protocol)</td><td>4–6</td></tr>
+<tr><td>Tidal volume</td><td>6–10 mL/kg PBW</td><td><b>10–15 mL/kg PBW</b></td><td>Whatever lowers PaCO2; about 8–10</td></tr>
+<tr><td>Backup rate</td><td>Low, 8–12</td><td>Not high; keep RR below 25</td><td>14–18, near the resting rate</td></tr>
+<tr><td>Goal</td><td>Comfort, unload muscles</td><td>Lower PaCO2, avoid intubation</td><td>PaCO2 below 48, or a fall of 20% or more</td></tr></table></div>
+<p class="src">Acute column: HAPPEN trial and its protocol.<sup class="ct">[<a href="#ref-9" data-go="ref-9">9</a>,<a href="#ref-10" data-go="ref-10">10</a>]</sup> Chronic column: Köhnlein 2014 (mean IPAP about 22) and HOT-HMV 2017 (median 24/4, rate 14).<sup class="ct">[<a href="#ref-17" data-go="ref-17">17</a>,<a href="#ref-18" data-go="ref-18">18</a>]</sup></p></div>
+
+<div class="card c-av" id="hi-happen"><h2><span class="step">2</span>What HAPPEN showed</h2>
+<p>300 patients with COPD exacerbation, pH &lt;7.35, whose PaCO2 was still above 45 after 6 hours of low-intensity NIV.<sup class="ct">[<a href="#ref-9" data-go="ref-9">9</a>]</sup></p>
+<div class="tblw"><table class="mini"><tr><th>Outcome</th><th>High (n=147)</th><th>Low (n=153)</th></tr>
+<tr><td>Met criteria for intubation (primary)</td><td><b>4.8%</b></td><td><b>13.7%</b></td></tr>
+<tr><td>Actually intubated</td><td>3.4%</td><td>3.9% (not different)</td></tr>
+<tr><td>PaCO2 at 72 h</td><td>53 mmHg</td><td>64 mmHg</td></tr>
+<tr><td>In-hospital death</td><td>1.0%</td><td>2.6% (not powered)</td></tr>
+<tr><td>Abdominal distension</td><td>37.4%</td><td>25.5%</td></tr>
+<tr><td>Severe alkalosis (pH &gt;7.55)</td><td>4.1%</td><td>0%</td></tr>
+<tr><td>Severe mask intolerance</td><td>7.5%</td><td>3.9%</td></tr></table></div>
+<div class="box amb"><b>Read it with care.</b> The trial stopped early at half its planned size. Patients in the low-intensity arm could cross over to high intensity, and 13 did, which may explain the equal intubation rates. Everyone had already completed 6 hours of ordinary NIV, so it does not test high intensity as the first setting.</div></div>
+
+<div class="card c-mx" id="hi-elig"><h2><span class="step">✓</span>Is acute high-intensity NIV reasonable here?</h2>
+<div class="two"><div><h3>Fits the trial</h3><div class="checks" id="hx-in">
+<label><input type="checkbox"> COPD exacerbation</label>
+<label><input type="checkbox"> PaCO2 still above 45 after about 6 h of standard NIV</label>
+<label><input type="checkbox"> Tolerating the mask, cooperative</label></div></div>
+<div><h3>Excluded from the trial</h3><div class="checks" id="hx-ex">
+<label><input type="checkbox"> Emphysematous bullae on CT, or pneumothorax</label>
+<label><input type="checkbox"> Restrictive disease</label>
+<label><input type="checkbox"> MAP below 65, ventricular arrhythmia or myocardial ischemia</label>
+<label><input type="checkbox"> PaO2/FiO2 below 100</label>
+<label><input type="checkbox"> Recent facial, esophageal or gastric surgery, or upper GI bleeding</label>
+<label><input type="checkbox"> Excessive secretions, or severe metabolic acidosis</label></div></div></div>
+<div class="out lv-info" id="hx-out"></div></div>
+
+<div class="card c-mof" id="hi-plan"><h2><span class="step">↗</span>Step-up planner</h2>
+<div class="row">
+<div class="fld"><label for="p-set">Setting</label><select id="p-set"><option value="acute">Acute, monitored bed</option><option value="home">Chronic, starting home NIV</option></select></div>
+<div class="fld"><label for="p-ip">Current IPAP</label><input type="number" inputmode="decimal" step="any" id="p-ip" value="14"></div>
+<div class="fld"><label for="p-ep">EPAP</label><input type="number" inputmode="decimal" step="any" id="p-ep" value="5"></div>
+<div class="fld"><label for="p-goal">Goal IPAP</label><input type="number" inputmode="decimal" step="any" id="p-goal" value="24"></div>
+<div class="fld"><label for="p-step">Step (cmH2O)</label><select id="p-step"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></div>
+<div class="fld"><label for="p-rr">Resting rate</label><input type="number" inputmode="decimal" step="any" id="p-rr" value="18"></div></div>
+<div id="p-out"></div></div>
+
+<div class="card c-rp" id="hi-tips"><h2><span class="step">3</span>Doing it safely</h2>
+<ul><li><b>Stop climbing</b> when PaCO2 is on target, Vt reaches 10 mL/kg at home (15 mL/kg is the acute trial ceiling), leak becomes unmanageable, blood pressure falls, or the patient cannot tolerate more. Then step back 2.</li>
+<li><b>pH above 7.45: reduce IPAP.</b> The trial lowered IPAP when PaCO2 fell below 35.<sup class="ct">[<a href="#ref-10" data-go="ref-10">10</a>]</sup> In a chronic retainer, slow down earlier.</li>
+<li><b>Belly:</b> check for distension each shift. Lower IPAP or decompress.</li>
+<li><b>Dyspnea on taking the mask off</b> (deventilation dyspnea) suggests hyperinflation or over-assistance: shorten Ti, lower the rate, try slightly less IPAP.</li>
+<li><b>Higher rate is optional.</b> High pressure with a lower backup rate can control CO2 as well as high pressure with a high rate; choose what the patient tolerates.<sup class="ct">[<a href="#ref-20" data-go="ref-20">20</a>]</sup></li></ul></div>
+</section>
+<!-- ================= HOME ================= -->
+<section class="view" id="view-home" data-chips="1" hidden>
+<p class="intro">Choosing the patient, the device and the settings for long-term nocturnal NIV, then proving that it works.</p>
+<div class="card c-mx" id="home-cov"><h2><span class="step">✓</span>Home NIV checker: clinical indication and US Medicare criteria</h2>
+<div class="fld"><label for="h-dx">Disease</label><select id="h-dx"><option value="copd">COPD with chronic respiratory failure</option><option value="ohs">Obesity hypoventilation or other hypoventilation</option><option value="nmd">Neuromuscular disease</option><option value="cwd">Severe chest wall disease</option></select></div>
+<div data-for="copd ohs nmd cwd"><div class="row">
+<div class="fld"><label for="h-co2">Awake PaCO2, on usual oxygen (mmHg)</label><input type="number" inputmode="decimal" step="any" id="h-co2"></div>
+<div class="fld" data-for="ohs"><label for="h-bmi">BMI (kg/m²)</label><input type="number" inputmode="decimal" step="any" id="h-bmi"></div>
+<div class="fld" data-for="ohs"><label for="h-ahi">AHI (events/h), if known</label><input type="number" inputmode="decimal" step="any" id="h-ahi"></div>
+<div class="fld" data-for="ohs"><label for="h-ratio">FEV1/FVC (%)</label><input type="number" inputmode="decimal" step="any" id="h-ratio"></div>
+<div class="fld" data-for="nmd"><label for="h-fvc">FVC (% predicted)</label><input type="number" inputmode="decimal" step="any" id="h-fvc"></div>
+<div class="fld" data-for="nmd"><label for="h-mip">MIP (cmH2O, as a positive number)</label><input type="number" inputmode="decimal" step="any" id="h-mip"></div>
+</div></div>
+<div class="checks">
+<label data-for="copd"><input type="checkbox" id="h-stable"> Stable COPD, or at least 2 weeks after a hospital stay for an exacerbation</label>
+<label data-for="copd"><input type="checkbox" id="h-osa"> Sleep apnea is <b>not</b> the main cause of the hypercapnia (clinical judgment is enough)</label>
+<label data-for="copd"><input type="checkbox" id="h-dc"> Being discharged now after acute-on-chronic failure, needed NIV or a ventilator within the last 24 h, and at risk of rapid worsening</label>
+<label data-for="copd"><input type="checkbox" id="h-hmv"> Needs more than a bilevel device: FiO2 ≥36% or ≥4 L/min, support &gt;8 h/day, alarms and internal battery, or bilevel not expected to be enough</label>
+<label data-for="ohs"><input type="checkbox" id="h-hosp"> Being discharged after hypercapnic respiratory failure</label>
+<label data-for="ohs"><input type="checkbox" id="h-c7"> PaCO2 during sleep or on waking is ≥7 mmHg above the awake value</label>
+<label data-for="ohs nmd cwd"><input type="checkbox" id="h-sat"> SpO2 ≤88% for ≥5 min overnight (recording ≥2 h)<span data-for="ohs">, not caused by obstructive events</span></label>
+<label data-for="nmd cwd"><input type="checkbox" id="h-sx"> Symptoms: morning headache, orthopnea, poor sleep, daytime sleepiness</label>
+<label data-for="nmd cwd"><input type="checkbox" id="h-nocopd"> COPD does not contribute significantly</label></div>
+<div id="h-out" aria-live="polite"></div>
+<p class="src">Medicare rules: NCD 240.9 for COPD (June 9, 2025) and LCD L33800 for the other groups, read December 2026.<sup class="ct">[<a href="#ref-32" data-go="ref-32">32</a>,<a href="#ref-33" data-go="ref-33">33</a>]</sup> Coverage rules change and other insurers differ. Coverage is not the same as clinical need.</p></div>
+
+<div class="card c-sx" id="home-set"><h2><span class="step">1</span>Home settings by disease</h2>
+<div class="tblw"><table class="mini cmp"><tr><th></th><th>COPD (high intensity)</th><th>OHS</th><th>Neuromuscular</th><th>Chest wall</th></tr>
+<tr><td>Mode</td><td>S/T (or PC)</td><td>S/T or volume-assured; CPAP if severe OSA and stable</td><td>S/T, PC or volume-assured</td><td>S/T or PC</td></tr>
+<tr><td>Start</td><td>12–14/4–5</td><td>14–16/8 (or known CPAP)</td><td>8–10/4</td><td>12–14/4–5</td></tr>
+<tr><td>Target IPAP</td><td><b>20–30</b></td><td>18–30</td><td>10–18</td><td>18–28</td></tr>
+<tr><td>EPAP</td><td>4–6 (more only for OSA or missed triggers)</td><td><b>8–14</b>, to abolish obstruction</td><td>4–5</td><td>4–5</td></tr>
+<tr><td>Backup rate</td><td>14–18</td><td>2–3 below spontaneous, usually 12–16</td><td>12–16, near the sleeping rate</td><td>14–18</td></tr>
+<tr><td>Ti</td><td>0.8–1.2 s</td><td>1.2–1.5 s</td><td>1.2–1.5 s</td><td>1.0–1.4 s</td></tr>
+<tr><td>Vt goal (PBW)</td><td>8–10 mL/kg</td><td>8 mL/kg</td><td>8 mL/kg or more</td><td>6–8 mL/kg</td></tr>
+<tr><td>CO2 goal</td><td>&lt;48 or ≥20% lower<sup class="ct">[<a href="#ref-17" data-go="ref-17">17</a>]</sup></td><td>&lt;45</td><td>&lt;45, symptoms gone</td><td>&lt;45–50</td></tr></table></div>
+<p class="src">Built from the AASM titration guide, CHEST 2018 review and the home NIV trials.<sup class="ct">[<a href="#ref-23" data-go="ref-23">23</a>,<a href="#ref-24" data-go="ref-24">24</a>,<a href="#ref-17" data-go="ref-17">17</a>,<a href="#ref-18" data-go="ref-18">18</a>]</sup> Ranges are typical working values.</p></div>
+
+<div class="card c-mof" id="home-titr"><h2><span class="step">2</span>Titration</h2>
+<div class="two"><div><h3>Outside the sleep laboratory</h3><ol>
+<li>Acclimatize awake for 30–60 minutes at low pressure.</li>
+<li>Raise IPAP by 1–2 every few minutes while awake, and by 2 every night or two as tolerated.</li>
+<li>Set the backup rate last.</li>
+<li>Check overnight oximetry, transcutaneous CO2 if available, and a morning gas.</li>
+<li>Do not start with a full-night laboratory titration in COPD.<sup class="ct">[<a href="#ref-16" data-go="ref-16">16</a>]</sup></li></ol></div>
+<div><h3>In the sleep laboratory (AASM)</h3><ul>
+<li>Start at 8/4, pressure support 4–20, IPAP max 30.</li>
+<li>Low tidal volume (goal 6–8 mL/kg): raise support by 1–2 every 5 minutes.</li>
+<li>PaCO2 10 or more above goal for 10 minutes: raise support by 1–2.</li>
+<li>Obstruction: raise EPAP as for CPAP titration.</li>
+<li>Backup rate: at or slightly below the sleeping rate, minimum 10; Ti 30–40% of the cycle.</li>
+<li>Add oxygen only after pressures are right.<sup class="ct">[<a href="#ref-23" data-go="ref-23">23</a>]</sup></li></ul></div></div>
+<h3>Volume-assured mode (AVAPS type)</h3>
+<ul><li>Target Vt 8 mL/kg PBW; IPAP min = EPAP + 4 at least; IPAP max 25–30; EPAP 4–5, or higher in OSA and OHS.<sup class="ct">[<a href="#ref-23" data-go="ref-23">23</a>]</sup> Do not set IPAP min too low: a false high volume reading then drops support.<sup class="ct">[<a href="#ref-25" data-go="ref-25">25</a>]</sup></li>
+<li>Get your numbers in the <a href="#calculators" data-go="calc-vaps">volume-assured calculator</a>.</li></ul></div>
+
+<div class="card c-rp" id="home-fu"><h2><span class="step">3</span>Follow-up and reading the download</h2>
+<div class="tblw"><table class="mini"><tr><th>When</th><th>Check</th></tr>
+<tr><td>First week</td><td>Call: mask, leak, dryness, hours of use</td></tr>
+<tr><td>4–8 weeks</td><td>Download, awake PaCO2, symptoms, adjust pressures</td></tr>
+<tr><td>3 months</td><td>OHS: sleep study and titration. Medicare hypoventilation and restrictive groups: re-evaluation after day 61</td></tr>
+<tr><td>By 6 months (COPD)</td><td>Medicare: ≥4 h/day on ≥70% of days in 30 days, plus PaCO2 &lt;46, a fall of 20%, a stabilized rise, or better symptoms<sup class="ct">[<a href="#ref-32" data-go="ref-32">32</a>]</sup></td></tr>
+<tr><td>Then every 6–12 months</td><td>PaCO2, download, equipment. Neuromuscular disease: lung function at least every 6 months, ALS every 3–6<sup class="ct">[<a href="#ref-21" data-go="ref-21">21</a>]</sup></td></tr></table></div>
+<div class="tblw"><table class="mini"><tr><th>Download shows</th><th>Think</th><th>Do</th></tr>
+<tr><td>Use &lt;4 h</td><td>Mask, dryness, claustrophobia, pressure too high too soon</td><td>Refit, humidify, step back then climb</td></tr>
+<tr><td>High leak</td><td>Mouth or mask leak</td><td>Oronasal mask or chin strap, refit; check mask profile in the device</td></tr>
+<tr><td>AHI &gt;5–10</td><td>Upper airway obstruction or leak artifact; central events from over-support</td><td>Raise EPAP (and IPAP with it); if central, lower support</td></tr>
+<tr><td>Low Vt or minute ventilation</td><td>Too little support</td><td>Raise IPAP; longer Ti in restrictive disease</td></tr>
+<tr><td>Nearly 0% triggered breaths</td><td>Full control (may be intended), or missed efforts</td><td>Check synchrony; COPD: shorter Ti, EPAP +1–2</td></tr>
+<tr><td>RR rising over months</td><td>Progression or infection</td><td>Review early</td></tr>
+<tr><td>Good use, PaCO2 still high</td><td>Leak, too little pressure, low rate, daytime hypoventilation, oxygen too high</td><td>Overnight transcutaneous CO2; raise IPAP</td></tr></table></div></div>
+
+<div class="card c-neuro" id="home-nmd"><h2><span class="step">4</span>Neuromuscular disease: more than a mask</h2>
+<ul><li><b>Cough:</b> peak cough flow &lt;270 L/min means start assisted cough (breath stacking, manual assist, mechanical insufflation-exsufflation).<sup class="ct">[<a href="#ref-21" data-go="ref-21">21</a>]</sup></li>
+<li><b>Daytime need:</b> mouthpiece ventilation if bulbar function is good. Beyond about 16 h/day, provide a second ventilator and battery, and discuss tracheostomy.</li>
+<li><b>Saliva:</b> try an anticholinergic first; botulinum toxin or other therapy if it fails.</li>
+<li><b>Oxygen is not treatment for hypoventilation.</b> Low SpO2 in these patients means more ventilation or secretion clearance until proven otherwise.</li>
+<li><b>Goals of care early</b>, including how NIV would be stopped comfortably.</li></ul></div>
+
+<div class="card c-ref" id="home-dev"><h2><span class="step">5</span>Device and safety</h2>
+<div class="tblw"><table class="mini"><tr><th>Device (US)</th><th>Suits</th></tr>
+<tr><td>E0470 bilevel without rate</td><td>Cannot tolerate or does not need a backup rate</td></tr>
+<tr><td>E0471 bilevel with rate</td><td>Most home NIV: COPD high intensity, OHS, neuromuscular</td></tr>
+<tr><td>E0466 home ventilator, mask</td><td>Alarms, battery, daytime use, high pressures or oxygen needs, auto-EPAP</td></tr></table></div>
+<ul><li>Medicare defines high-intensity NIV for COPD as <b>IPAP ≥15 with a backup rate ≥14</b>, to be reached by the end of the first 6 months.<sup class="ct">[<a href="#ref-32" data-go="ref-32">32</a>]</sup> That is a floor for payment, not the clinical target.</li>
+<li>Bring the device to the hospital, including for surgery. Give a written settings card.</li>
+<li>Check for recalled devices and clean per the manual.</li></ul></div>
+</section>
+
+<!-- ================= TROUBLE ================= -->
+<section class="view" id="view-trouble" data-chips="1" hidden>
+<p class="intro">Most NIV failure in the first hours can be fixed: leak, not enough pressure, or poor synchrony. Work from the mask to the machine to the patient.</p>
+<div class="card c-mx" id="trouble-tool"><h2><span class="step">?</span>Is it working? Compare two gases</h2>
+<div class="row">
+<div class="fld"><label for="t-ph1">pH before</label><input type="number" inputmode="decimal" step="any" id="t-ph1"></div>
+<div class="fld"><label for="t-ph2">pH now</label><input type="number" inputmode="decimal" step="any" id="t-ph2"></div>
+<div class="fld"><label for="t-c1">PaCO2 before</label><input type="number" inputmode="decimal" step="any" id="t-c1"></div>
+<div class="fld"><label for="t-c2">PaCO2 now</label><input type="number" inputmode="decimal" step="any" id="t-c2"></div>
+<div class="fld"><label for="t-r1">RR before</label><input type="number" inputmode="decimal" step="any" id="t-r1"></div>
+<div class="fld"><label for="t-r2">RR now</label><input type="number" inputmode="decimal" step="any" id="t-r2"></div>
+<div class="fld"><label for="t-h">Hours on NIV</label><input type="number" inputmode="decimal" step="any" id="t-h"></div></div>
+<div class="two"><div class="checks">
+<label><input type="checkbox" id="t-leak"> Large leak (&gt;50–60 L/min unintentional) or alarm</label>
+<label><input type="checkbox" id="t-vt"> Exhaled Vt below 6 mL/kg PBW</label>
+<label><input type="checkbox" id="t-miss"> Efforts without a breath (missed triggers)</label></div><div class="checks">
+<label><input type="checkbox" id="t-snore"> Snoring, obstruction or gasping when asleep</label>
+<label><input type="checkbox" id="t-sec"> Secretions, weak cough</label>
+<label><input type="checkbox" id="t-o2"> SpO2 above 92%</label>
+<label><input type="checkbox" id="t-gcs"> Less awake than before, or exhausted</label></div></div>
+<div id="t-out" aria-live="polite"><div class="out lv-info">Enter both pH values.</div></div></div>
+
+<div class="card c-av" id="trouble-prob"><h2><span class="step">1</span>Problem, cause, fix</h2>
+<div class="tblw"><table class="mini"><tr><th>Problem</th><th>Look for</th><th>Fix</th></tr>
+<tr><td><b>PaCO2 not falling</b></td><td>Leak; IPAP too low; EPAP raised without IPAP; rebreathing (blocked leak port, EPAP &lt;4); too much oxygen; upper airway obstruction</td><td>Refit mask, open port, IPAP +2 to +5, SpO2 88–92%, EPAP up if obstructing, longer hours on NIV</td></tr>
+<tr><td><b>SpO2 &lt;88%</b></td><td>Low EPAP, secretions, collapse, pneumothorax, pneumonia, PE</td><td>EPAP +1–2 <i>with</i> IPAP, FiO2 up, imaging, clear secretions</td></tr>
+<tr><td><b>Leak</b></td><td>Wrong size, mouth open, beard, feeding tube, pressure too high</td><td>Refit without over-tightening, other mask type, tube adaptor, lower IPAP slightly. A small leak with good Vt is acceptable</td></tr>
+<tr><td><b>Missed efforts</b></td><td>Intrinsic PEEP in COPD, weak muscles, over-assistance</td><td>EPAP +1–2, shorter Ti, more sensitive trigger, slightly lower IPAP</td></tr>
+<tr><td><b>Auto-triggering</b></td><td>Leak, water in tubing, trigger too sensitive</td><td>Fix leak, drain, less sensitive</td></tr>
+<tr><td><b>Double triggering</b></td><td>Ti too short, high drive</td><td>Longer Ti, more support, treat pain and fever</td></tr>
+<tr><td><b>Late cycling</b> (patient pushes against breath)</td><td>Leak, long Ti, COPD</td><td>Higher cycle threshold, set Ti max, fix leak</td></tr>
+<tr><td><b>Gastric distension</b></td><td>IPAP above 20–25, air swallowing</td><td>Lower IPAP by 2–4, sit up, gastric tube if vomiting risk</td></tr>
+<tr><td><b>Hypotension</b></td><td>Low volume, high pressures, pneumothorax, RV failure</td><td>Lower pressures, fluid if dry, ultrasound for pneumothorax</td></tr>
+<tr><td><b>Claustrophobia, agitation</b></td><td>Air hunger, slow rise, hypercapnia, fear</td><td>Faster rise, coaching, nasal or total-face mask or helmet, light sedation in ICU</td></tr>
+<tr><td><b>Nasal bridge injury</b></td><td>Over-tight straps</td><td>Dressing, rotate masks, breaks</td></tr>
+<tr><td><b>Dry eyes, dry mouth</b></td><td>Leak to the eyes, no humidity</td><td>Refit, lubricant drops, heated humidifier</td></tr></table></div></div>
+
+<div class="card c-sx" id="trouble-mask"><h2><span class="step">2</span>Interfaces</h2>
+<div class="tblw"><table class="mini"><tr><th>Interface</th><th>Good for</th><th>Watch</th></tr>
+<tr><td><b>Oronasal</b></td><td>First choice in acute failure</td><td>Nasal bridge, vomiting; do not strap on a patient who cannot remove it unsupervised</td></tr>
+<tr><td><b>Total face</b></td><td>Poor seal, skin injury, unusual anatomy</td><td>More dead space, dry eyes</td></tr>
+<tr><td><b>Nasal, pillows</b></td><td>Home use, claustrophobia, secretions</td><td>Mouth leak</td></tr>
+<tr><td><b>Helmet</b></td><td>Hypoxemic failure, long sessions, in trained units</td><td>Large dead space: needs high flow and higher pressures; less effective for CO2</td></tr>
+<tr><td><b>Mouthpiece</b></td><td>Daytime support in neuromuscular disease</td><td>Needs good bulbar function</td></tr></table></div></div>
+
+<div class="card c-mof" id="trouble-mon"><h2><span class="step">3</span>Monitoring</h2>
+<ul><li><b>First hour:</b> RR, heart rate, blood pressure and consciousness every 15 minutes; continuous SpO2; ECG if heart rate is above 120 or there is an arrhythmia.</li>
+<li><b>Gas:</b> 1–2 h, 4–6 h, and about 1 h after each important change. Venous gas is good for trends in pH; confirm surprises with an arterial sample.</li>
+<li><b>Machine:</b> exhaled Vt, leak, minute ventilation, percentage of triggered breaths.</li>
+<li><b>Write the plan in the chart:</b> settings, target SpO2, next gas time, failure criteria, who to call, ceiling of care.</li></ul></div>
+</section>
+
+<!-- ================= CALCULATORS ================= -->
+<section class="view" id="view-calculators" hidden>
+<p class="intro">US units (mmHg). Patient details you type in one place fill in elsewhere on this page. Nothing is stored or sent.</p>
+<div class="chips" id="calc-chips"></div>
+<div class="cgrid" id="calcs"></div>
+</section>
+
+<!-- ================= REFERENCES ================= -->
+<section class="view" id="view-references" hidden>
+<p class="intro">Numbers in brackets across the tool link here.</p>
+<div class="card c-ref" id="references-list"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li id="ref-1">Goel NN, Ferreyro BL, Pitre T, et al. Noninvasive respiratory support for adult patients with acute respiratory failure: an official American Thoracic Society clinical practice guideline. <i>Am J Respir Crit Care Med</i> 2026;212:2135-2158. <a href="https://doi.org/10.1093/ajrccm/aamag302" target="_blank" rel="noopener">doi:10.1093/ajrccm/aamag302</a></li>
+<li id="ref-2">Rochwerg B, et al. Official ERS/ATS clinical practice guidelines: noninvasive ventilation for acute respiratory failure. <i>Eur Respir J</i> 2017;50:1602426. <a href="https://doi.org/10.1183/13993003.02426-2016" target="_blank" rel="noopener">doi:10.1183/13993003.02426-2016</a></li>
+<li id="ref-3">Davidson AC, Banham S, Elliott M, et al. BTS/ICS guideline for the ventilatory management of acute hypercapnic respiratory failure in adults. <i>Thorax</i> 2016;71(Suppl 2):ii1-ii35. <a href="https://doi.org/10.1136/thoraxjnl-2015-208209" target="_blank" rel="noopener">doi:10.1136/thoraxjnl-2015-208209</a></li>
+<li id="ref-4">Oczkowski S, Ergan B, Bos L, et al. ERS clinical practice guidelines: high-flow nasal cannula in acute respiratory failure. <i>Eur Respir J</i> 2022;59:2101574. <a href="https://doi.org/10.1183/13993003.01574-2021" target="_blank" rel="noopener">doi:10.1183/13993003.01574-2021</a></li>
+<li id="ref-5">Osadnik CR, Tee VS, Carson-Chahhoud KV, et al. Non-invasive ventilation for the management of acute hypercapnic respiratory failure due to exacerbation of COPD. <i>Cochrane Database Syst Rev</i> 2017;7:CD004104. <a href="https://doi.org/10.1002/14651858.CD004104.pub4" target="_blank" rel="noopener">doi:10.1002/14651858.CD004104.pub4</a></li>
+<li id="ref-6">Berbenetz N, Wang Y, Brown J, et al. Non-invasive positive pressure ventilation (CPAP or bilevel NPPV) for cardiogenic pulmonary oedema. <i>Cochrane Database Syst Rev</i> 2019;4:CD005351. <a href="https://doi.org/10.1002/14651858.CD005351.pub4" target="_blank" rel="noopener">doi:10.1002/14651858.CD005351.pub4</a></li>
+<li id="ref-7">Gibbs KW, Semler MW, Driver BE, et al. Noninvasive ventilation for preoxygenation during emergency intubation (PREOXI). <i>N Engl J Med</i> 2024;390:2165-2177. <a href="https://doi.org/10.1056/NEJMoa2313680" target="_blank" rel="noopener">doi:10.1056/NEJMoa2313680</a></li>
+<li id="ref-8">Thille AW, Muller G, Gacouin A, et al. Effect of postextubation high-flow nasal oxygen with noninvasive ventilation vs high-flow nasal oxygen alone on reintubation. <i>JAMA</i> 2019;322:1465. <a href="https://doi.org/10.1001/jama.2019.14901" target="_blank" rel="noopener">doi:10.1001/jama.2019.14901</a></li>
+<li id="ref-9">Luo Z, Li Y, Li W, et al. Effect of high-intensity vs low-intensity noninvasive positive pressure ventilation on the need for endotracheal intubation in patients with an acute exacerbation of COPD: the HAPPEN randomized clinical trial. <i>JAMA</i> 2024;332:1709. <a href="https://doi.org/10.1001/jama.2024.15815" target="_blank" rel="noopener">doi:10.1001/jama.2024.15815</a></li>
+<li id="ref-10">Luo Z, Wu C, et al. HAPPEN: study protocol for a multicenter randomized controlled trial. <i>Trials</i> 2018;19:645. <a href="https://doi.org/10.1186/s13063-018-2991-y" target="_blank" rel="noopener">doi:10.1186/s13063-018-2991-y</a></li>
+<li id="ref-11">Carrillo A, et al. Noninvasive ventilation in acute hypercapnic respiratory failure caused by obesity hypoventilation syndrome and chronic obstructive pulmonary disease. <i>Am J Respir Crit Care Med</i> 2012;186:1279-1285. <a href="https://doi.org/10.1164/rccm.201206-1101OC" target="_blank" rel="noopener">doi:10.1164/rccm.201206-1101OC</a></li>
+<li id="ref-12">Mokhlesi B, Masa JF, Brozek JL, et al. Evaluation and management of obesity hypoventilation syndrome: an official ATS clinical practice guideline. <i>Am J Respir Crit Care Med</i> 2019;200:e6-e24. <a href="https://doi.org/10.1164/rccm.201905-1071ST" target="_blank" rel="noopener">doi:10.1164/rccm.201905-1071ST</a></li>
+<li id="ref-13">Masa JF, Mokhlesi B, Benítez I, et al. Long-term clinical effectiveness of CPAP versus non-invasive ventilation in patients with obesity hypoventilation syndrome. <i>Lancet</i> 2019;393:1721-1732. <a href="https://doi.org/10.1016/S0140-6736(18)32978-7" target="_blank" rel="noopener">doi:10.1016/S0140-6736(18)32978-7</a></li>
+<li id="ref-14">Murphy PB, et al. Volume targeted versus pressure support non-invasive ventilation in patients with super obesity and chronic respiratory failure: a randomised controlled trial. <i>Thorax</i> 2012;67:727-734. <a href="https://doi.org/10.1136/thoraxjnl-2011-201081" target="_blank" rel="noopener">doi:10.1136/thoraxjnl-2011-201081</a></li>
+<li id="ref-15">Mokhlesi B, Won CH, Make BJ, et al. Optimal NIV Medicare Access Promotion: patients with hypoventilation syndromes. <i>Chest</i> 2021;160:e377-e387. <a href="https://doi.org/10.1016/j.chest.2021.06.083" target="_blank" rel="noopener">doi:10.1016/j.chest.2021.06.083</a></li>
+<li id="ref-16">Macrea M, Oczkowski S, Rochwerg B, et al. Long-term noninvasive ventilation in chronic stable hypercapnic COPD: an official ATS clinical practice guideline. <i>Am J Respir Crit Care Med</i> 2020;202:e74-e87. <a href="https://doi.org/10.1164/rccm.202006-2382ST" target="_blank" rel="noopener">doi:10.1164/rccm.202006-2382ST</a></li>
+<li id="ref-17">Köhnlein T, Windisch W, Köhler D, et al. Non-invasive positive pressure ventilation for the treatment of severe stable COPD. <i>Lancet Respir Med</i> 2014;2:698-705. <a href="https://doi.org/10.1016/S2213-2600(14)70153-5" target="_blank" rel="noopener">doi:10.1016/S2213-2600(14)70153-5</a></li>
+<li id="ref-18">Murphy PB, Rehal S, Arbane G, et al. Effect of home noninvasive ventilation with oxygen therapy vs oxygen therapy alone on hospital readmission or death after an acute COPD exacerbation (HOT-HMV). <i>JAMA</i> 2017;317:2177-2186. <a href="https://doi.org/10.1001/jama.2017.4451" target="_blank" rel="noopener">doi:10.1001/jama.2017.4451</a></li>
+<li id="ref-19">Struik FM, Sprooten RTM, Kerstjens HAM, et al. Nocturnal non-invasive ventilation in COPD patients with prolonged hypercapnia after ventilatory support for acute respiratory failure (RESCUE). <i>Thorax</i> 2014;69:826-834. <a href="https://doi.org/10.1136/thoraxjnl-2014-205126" target="_blank" rel="noopener">doi:10.1136/thoraxjnl-2014-205126</a></li>
+<li id="ref-20">Jen R, Ellis C, Kaminska M, et al. Noninvasive home mechanical ventilation for stable hypercapnic COPD: a clinical respiratory review from Canadian perspectives. <i>Can Respir J</i> 2023;2023:8691539. <a href="https://doi.org/10.1155/2023/8691539" target="_blank" rel="noopener">doi:10.1155/2023/8691539</a></li>
+<li id="ref-21">Khan A, Frazer-Green L, Amin R, et al. Respiratory management of patients with neuromuscular weakness: a CHEST clinical practice guideline and expert panel report. <i>Chest</i> 2023;164:394-413. <a href="https://doi.org/10.1016/j.chest.2023.03.011" target="_blank" rel="noopener">doi:10.1016/j.chest.2023.03.011</a></li>
+<li id="ref-22">Bourke SC, Tomlinson M, Williams TL, et al. Effects of non-invasive ventilation on survival and quality of life in patients with amyotrophic lateral sclerosis. <i>Lancet Neurol</i> 2006;5:140-147. <a href="https://doi.org/10.1016/S1474-4422(05)70326-4" target="_blank" rel="noopener">doi:10.1016/S1474-4422(05)70326-4</a></li>
+<li id="ref-23">Berry RB, Chediak A, et al. Best clinical practices for the sleep center adjustment of noninvasive positive pressure ventilation (NPPV) in stable chronic alveolar hypoventilation syndromes. <i>J Clin Sleep Med</i> 2010;6:491-509. <a href="https://doi.org/10.5664/jcsm.27941" target="_blank" rel="noopener">doi:10.5664/jcsm.27941</a></li>
+<li id="ref-24">Selim BJ, et al. Initiation of noninvasive ventilation for sleep related hypoventilation disorders: advanced modes and devices. <i>Chest</i> 2018. <a href="https://doi.org/10.1016/j.chest.2017.06.036" target="_blank" rel="noopener">doi:10.1016/j.chest.2017.06.036</a></li>
+<li id="ref-25">Luján M, Lalmolda C. Ventilators, settings, autotitration algorithms. <i>J Clin Med</i> 2023;12:2942. <a href="https://doi.org/10.3390/jcm12082942" target="_blank" rel="noopener">doi:10.3390/jcm12082942</a></li>
+<li id="ref-26">Duan J, et al. Early prediction of noninvasive ventilation failure in COPD patients: derivation, internal validation, and external validation of a simple risk score. <i>Ann Intensive Care</i> 2019;9:108. <a href="https://doi.org/10.1186/s13613-019-0585-9" target="_blank" rel="noopener">doi:10.1186/s13613-019-0585-9</a></li>
+<li id="ref-27">Duan J, Han X, Bai L, et al. Assessment of heart rate, acidosis, consciousness, oxygenation, and respiratory rate to predict noninvasive ventilation failure in hypoxemic patients. <i>Intensive Care Med</i> 2017;43:192-199. <a href="https://doi.org/10.1007/s00134-016-4601-3" target="_blank" rel="noopener">doi:10.1007/s00134-016-4601-3</a></li>
+<li id="ref-28">Duan J, et al. An updated HACOR score for predicting the failure of noninvasive ventilation. <i>Crit Care</i> 2022;26:196. <a href="https://doi.org/10.1186/s13054-022-04060-7" target="_blank" rel="noopener">doi:10.1186/s13054-022-04060-7</a></li>
+<li id="ref-29">Hartley T, Lane ND, Steer J, et al. The Noninvasive Ventilation Outcomes (NIVO) score: prediction of in-hospital mortality in exacerbations of COPD requiring assisted ventilation. <i>Eur Respir J</i> 2021;58:2004042. <a href="https://doi.org/10.1183/13993003.04042-2020" target="_blank" rel="noopener">doi:10.1183/13993003.04042-2020</a></li>
+<li id="ref-30">Roca O, et al. An index combining respiratory rate and oxygenation to predict outcome of nasal high-flow therapy. <i>Am J Respir Crit Care Med</i> 2019;199:1368-1376. <a href="https://doi.org/10.1164/rccm.201803-0589OC" target="_blank" rel="noopener">doi:10.1164/rccm.201803-0589OC</a></li>
+<li id="ref-31">Chung F, Abdullah HR, Liao P. STOP-Bang questionnaire: a practical approach to screen for obstructive sleep apnea. <i>Chest</i> 2016;149:631-638. <a href="https://doi.org/10.1378/chest.15-0903" target="_blank" rel="noopener">doi:10.1378/chest.15-0903</a></li>
+<li id="ref-32">Centers for Medicare &amp; Medicaid Services. National Coverage Determination 240.9: noninvasive positive pressure ventilation in the home for the treatment of chronic respiratory failure consequent to COPD. Effective June 9, 2025. <a href="https://www.cms.gov/files/document/r13611ncd.pdf" target="_blank" rel="noopener">cms.gov</a></li>
+<li id="ref-33">Centers for Medicare &amp; Medicaid Services. Local Coverage Determination L33800: respiratory assist devices. <a href="https://www.cms.gov/medicare-coverage-database/view/lcd.aspx?LCDId=33800" target="_blank" rel="noopener">cms.gov</a></li></ol></div>
+<div class="card c-mof"><h2><span class="step">i</span>How the numbers were chosen</h2>
+<ul><li>Eligibility thresholds, trial results, scores and Medicare criteria come from the sources cited beside them.</li>
+<li>Starting pressures by phenotype combine the BTS/ICS guideline, local NIV protocols that apply it, the AASM guide and the CHEST 2018 review. Guidelines do not give one agreed table, so ranges are practical and not trial-proven.</li>
+<li>Calculators marked "estimate" use standard physiology with stated assumptions. Check them against the next blood gas.</li></ul></div>
+</section>
+</div>
+
+<div class="cfoot"><div class="disc">
+<b>Clinical decision support, not a substitute for judgment.</b> Summarized and paraphrased from the ATS noninvasive respiratory support guideline (2026), the ERS/ATS acute NIV guideline (2017), the BTS/ICS hypercapnic failure guideline (2016), the ATS home NIV in COPD (2020) and OHS (2019) guidelines, the CHEST neuromuscular guideline (2023), the AASM titration guide (2010), Medicare NCD 240.9 and LCD L33800, and the trials listed under References. For adults only. Follow your device manual, respiratory therapy protocols and local policy. Nothing you enter is stored or sent.
+</div></div>
+</div>
+
+<script>
+(function(){"use strict";
+var root=document.getElementById("niv");
+var $=function(s,el){return (el||root).querySelector(s)};
+var $$=function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var VIEWS=["setup","physiology","indications","acute","obesity","hi","home","trouble","calculators","references"];
+var byId=function(i){return document.getElementById(i)};
+
+/* ---------- helpers ---------- */
+function num(id){var el=byId(id); if(!el||el.value==="") return NaN; return parseFloat(el.value)}
+function sv(id){return byId(id).value}
+function chk(id){return byId(id).checked}
+function fmt(x,d){d=d||0;var p=Math.pow(10,d);return (Math.round(x*p+1e-9)/p).toFixed(d)}
+function clamp(x,a,b){return Math.max(a,Math.min(b,x))}
+function box(lv,h){return '<div class="out lv-'+lv+'">'+h+'</div>'}
+function out(id,lv,h){var o=byId(id);o.className="out lv-"+lv;o.innerHTML=h}
+/* returns text naming entries outside a plausible range */
+function bad(list){var b=[];list.forEach(function(x){if(!isNaN(x[1])&&(x[1]<x[2]||x[1]>x[3])) b.push(x[0]+" ("+x[2]+"–"+x[3]+")")});return b.length?"Check the value of: "+b.join(", ")+".":""}
+var LIM={ph:["pH",6.7,7.8],co2:["PaCO2",10,200],hco3:["bicarbonate",3,70],rr:["respiratory rate",4,80],gcs:["GCS",3,15]};
+function lim(k,v){return [LIM[k][0],v,LIM[k][1],LIM[k][2]]}
+function cm(v,u){return u==="in"?v*2.54:v}
+function kg(v,u){return u==="lb"?v*0.45359237:v}
+function pbw(sex,h){return (sex==="m"?50:45.5)+0.91*(h-152.4)}
+function hh(ph,co2){return 0.0307*co2*Math.pow(10,ph-6.1)}
+/* usual PaCO2 implied by the bicarbonate: chronic change 0.4 and acute change 0.1 mEq/L per mmHg */
+function baseline(co2,h){return (h-24+16-0.1*co2)/0.3}
+
+/* ---------- tabs, chips and links ---------- */
+$$("section.view[data-chips]").forEach(function(sec){
+  var cards=$$(".card[id]",sec); if(cards.length<3) return;
+  var bar=document.createElement("div"); bar.className="chips";
+  cards.forEach(function(c){var h=c.querySelector("h2").cloneNode(true),s=h.querySelector(".step"); if(s) s.remove();
+    var a=document.createElement("a"); a.href="#"+c.id; a.textContent=h.textContent.trim(); a.dataset.jump=c.id; bar.appendChild(a)});
+  sec.querySelector(".intro").after(bar);
+});
+function show(v,jump){
+  if(VIEWS.indexOf(v)<0) v="setup";
+  VIEWS.forEach(function(x){byId("view-"+x).hidden=(x!==v)});
+  $$(".ctabs a").forEach(function(a){var on=a.dataset.v===v;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  var on=$(".ctabs a.on"),w=$(".ctabs .wrap"); if(on) w.scrollLeft=on.offsetLeft-(w.clientWidth-on.offsetWidth)/2;
+  if(jump){var el=byId(jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function tabsTop(){return $(".top").getBoundingClientRect().bottom+window.scrollY}
+function toTop(){var t=tabsTop(); if(window.scrollY>t) window.scrollTo(0,t)}
+function go(id){var el=byId(id); if(!el) return; show(el.closest("section.view").id.replace("view-",""),id)}
+function route(){var h=(location.hash||"").slice(1); if(VIEWS.indexOf(h)>=0){show(h);toTop()} else if(h&&byId(h)&&root.contains(byId(h))&&byId(h).closest("section.view")) go(h); else show("setup")}
+root.addEventListener("click",function(e){
+  var a=e.target.closest("a,button"); if(!a) return; var d=a.dataset;
+  if(d.v){e.preventDefault(); try{history.replaceState(null,"","#"+d.v)}catch(x){} show(d.v); toTop()}
+  else if(d.go){e.preventDefault(); go(d.go)}
+  else if(d.jump){e.preventDefault(); byId(d.jump).scrollIntoView({behavior:"smooth",block:"start"})}
+  else if(d.setup){byId("s-type").value=d.setup; setup(); go("setup-tool")}
+  else if(d.demo) demo(d.demo);
+});
+
+/* ---------- calculator cards ---------- */
+var CALCS=[];
+function card(id,title,body,note){CALCS.push([id,title]);return '<div class="card calc" id="calc-'+id+'"><h2><span class="step">∑</span>'+title+'</h2>'+body+'<div class="out lv-info" id="o-'+id+'">Enter values.</div>'+(note?'<p class="src">'+note+'</p>':'')+'</div>'}
+function sel(id,l,opts,share){return '<div class="fld"><label for="'+id+'">'+l+'</label><select id="'+id+'"'+(share?' data-share="'+share+'"':'')+'>'+opts.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")+'</select></div>'}
+function inp(id,l,share,v){return '<div class="fld"><label for="'+id+'">'+l+'</label><input type="number" inputmode="decimal" step="any" id="'+id+'"'+(share?' data-share="'+share+'"':'')+(v!==undefined?' value="'+v+'"':'')+'></div>'}
+function cbx(id,l){return '<label><input type="checkbox" id="'+id+'"> '+l+'</label>'}
+var row=function(s){return '<div class="row">'+s+'</div>'}, checks=function(s){return '<div class="checks">'+s+'</div>'};
+var SEX=[["m","Male"],["f","Female"]],HU=[["in","inches"],["cm","cm"]],WU=[["kg","kg"],["lb","lb"]];
+function body(p){return sel(p+"-sex","Sex",SEX,"sex")+inp(p+"-ht","Height","ht")+sel(p+"-htu","Height unit",HU,"htu")}
+var h="";
+h+=card("pbw","Predicted body weight and tidal volume",row(body("b")+inp("b-vt","Exhaled Vt (mL, optional)","vt")),"PBW (kg) = 50 (men) or 45.5 (women) + 0.91 × (height in cm − 152.4). Always use this, not actual weight, for tidal volume.");
+h+=card("abg","Hypercapnia: acute, chronic or both",row(inp("a-ph","pH","ph")+inp("a-co2","PaCO2 (mmHg)","co2")+inp("a-h","Bicarbonate (optional)","hco3")),"Estimate. Bicarbonate is calculated (Henderson-Hasselbalch) if left blank. Usual PaCO2 assumes bicarbonate rises 0.4 mEq/L per mmHg of chronic and 0.1 per mmHg of acute hypercapnia. Diuretics, vomiting, kidney disease and metabolic acidosis distort it: a previous gas is better.");
+h+=card("tit","IPAP titration from the blood gas",row(body("i")+inp("i-ip","IPAP now","ip")+inp("i-ep","EPAP now","ep")+inp("i-vt","Exhaled Vt (mL)","vt")+inp("i-rr","Total rate now","rrn")+inp("i-co2","PaCO2 now","co2")+inp("i-tg","Target PaCO2","tg"))+sel("i-mode","Tidal volume limit",[["10","10 mL/kg PBW (standard)"],["15","15 mL/kg PBW (high-intensity, monitored)"]]),"Estimate. Alveolar ventilation needed = present × (PaCO2 now ÷ target), assuming constant CO2 production, dead-space fraction, rate and Vt per cmH2O of support. Real patients relax and slow down as support rises: move in steps of 2–5 and recheck.");
+h+=card("hacor","HACOR score: will NIV fail?",sel("c-pop","Patient",[["copd","COPD, hypercapnic"],["hyp","Hypoxemic failure (original HACOR and updated score)"]])+row(inp("c-hr","Heart rate")+inp("c-ph","pH","ph2")+inp("c-gcs","GCS")+inp("c-pf","PaO2/FiO2")+inp("c-rr","Respiratory rate","rrn"))+'<div id="c-ext" hidden>'+row(inp("c-sofa","SOFA score","",0))+checks(cbx("c-pna","Pneumonia <span class='tag'>+2.5</span>")+cbx("c-ards","Pulmonary ARDS <span class='tag'>+3</span>")+cbx("c-imm","Immunosuppression <span class='tag'>+1.5</span>")+cbx("c-shk","Septic shock <span class='tag'>+2.5</span>")+cbx("c-cpe","Cardiogenic pulmonary edema <span class='tag'>−4</span>"))+'</div>',"Score after 1–2 h of NIV. The two versions use different points: COPD version, Duan 2019; hypoxemic version, Duan 2017, with the 2022 update. <sup class='ct'>[<a href='#ref-26' data-go='ref-26'>26</a>,<a href='#ref-27' data-go='ref-27'>27</a>,<a href='#ref-28' data-go='ref-28'>28</a>]</sup>");
+h+=card("nivo","NIVO score: hospital mortality in COPD on NIV",sel("n-mrc","Usual breathlessness (extended MRC)",[["0","1–4: can leave the house"],["2","5a: housebound, washes and dresses alone"],["3","5b: housebound, needs help to wash and dress"]])+checks(cbx("n-t","Acidosis developed more than 12 h after arrival <span class='tag'>2</span>")+cbx("n-ph","pH below 7.25 <span class='tag'>1</span>")+cbx("n-af","Atrial fibrillation, now or known <span class='tag'>1</span>")+cbx("n-gcs","GCS 14 or less <span class='tag'>1</span>")+cbx("n-cxr","Consolidation on chest film <span class='tag'>1</span>")),"0–9 points. Mortality from the validation cohort (n=733). Use it to plan care, not to refuse NIV: clinicians tend to be too pessimistic in COPD. <sup class='ct'>[<a href='#ref-29' data-go='ref-29'>29</a>]</sup>");
+h+=card("rox","ROX index (high-flow nasal cannula)",row(inp("r-s","SpO2 (%)")+inp("r-f","FiO2 (%)")+inp("r-rr","Respiratory rate","rrn")+inp("r-h","Hours on HFNC")),"ROX = (SpO2 ÷ FiO2) ÷ respiratory rate. Validated in pneumonia and hypoxemic failure, not in hypercapnic failure. <sup class='ct'>[<a href='#ref-30' data-go='ref-30'>30</a>]</sup>");
+h+=card("aa","A–a gradient: pump or lung?",row(inp("g-pao2","PaO2 (mmHg)")+inp("g-co2","PaCO2 (mmHg)","co2")+inp("g-f","FiO2 (%)","",21)+inp("g-age","Age")+inp("g-pb","Barometric pressure (mmHg)","",760)),"PAO2 = FiO2 × (Pb − 47) − PaCO2 ÷ 0.8. Expected upper limit = age ÷ 4 + 4. Most reliable on room air.");
+h+=card("time","Ti, I:E and time to exhale",row(inp("e-rr","Respiratory rate","",20)+inp("e-ti","Inspiratory time (s)","",1)+inp("e-tau","Expiratory time constant (s)","",0.8)),"Time constant = resistance × compliance. Typical: normal 0.3–0.5 s, severe COPD 0.8–1.5 s, stiff chest wall 0.2–0.4 s. Three time constants empty about 95% of the breath.");
+h+=card("vaps","Volume-assured settings (AVAPS type)",sel("w-dx","Disease",[["ohs","OHS"],["copd","COPD"],["nmd","Neuromuscular"],["cwd","Chest wall"]])+row(body("w")+inp("w-rr","Resting rate","",16)+inp("w-ep","EPAP (known, optional)")+inp("w-k","Target Vt (mL/kg PBW)","",8)),"AASM starting point: Vt 8 mL/kg, IPAP min at least EPAP + 4, IPAP max 25–30. <sup class='ct'>[<a href='#ref-23' data-go='ref-23'>23</a>]</sup> Alveolar-ventilation modes (iVAPS) need the patient's height and a target from the device's learning period instead.");
+h+=card("o2","FiO2 from oxygen bled into a home device",row(inp("x-o","Oxygen flow (L/min)")+inp("x-ve","Minute ventilation (L/min)","",10)+inp("x-l","Total leak, including the port (L/min)","",30)),"Estimate for complete mixing: FiO2 = (21 × (total flow − O2) + 100 × O2) ÷ total flow. Higher pressures raise port leak, so <b>raising IPAP lowers FiO2</b> at the same oxygen flow.");
+h+=card("ohs","OHS screen (ATS 2019)",row(inp("q-wt","Weight","wt")+sel("q-wtu","Weight unit",WU,"wtu")+inp("q-ht","Height","ht")+sel("q-htu","Height unit",HU,"htu")+inp("q-h","Serum bicarbonate")+inp("q-co2","Awake PaCO2, if measured"))+sel("q-p","Clinical suspicion",[["lo","Low to moderate"],["hi","High (severe obesity, sleepy, SpO2 low, edema)"]]),"In patients with sleep-disordered breathing. Bicarbonate below 27 had a negative predictive value of 99% at low to moderate pretest probability. <sup class='ct'>[<a href='#ref-12' data-go='ref-12'>12</a>]</sup>");
+h+=card("sb","STOP-Bang (sleep apnea risk)",checks(["Snores loudly","Tired or sleepy in the daytime","Observed to stop breathing or gasp","Treated for high blood pressure","BMI above 35","Age above 50","Neck: 17 in (43 cm) or more in men, 16 in (41 cm) or more in women","Male"].map(function(t,i){return cbx("sb"+i,t)}).join("")),"0–2 low, 3–4 intermediate, 5–8 high risk of moderate to severe OSA. <sup class='ct'>[<a href='#ref-31' data-go='ref-31'>31</a>]</sup>");
+h+=card("nmd","Neuromuscular failure: acute check",row(inp("k-vc","Vital capacity (mL)")+inp("k-wt","Weight","wt")+sel("k-wtu","Weight unit",WU,"wtu")+inp("k-mip","MIP (cmH2O, positive)")+inp("k-mep","MEP (cmH2O)")+inp("k-rr","Respiratory rate")+inp("k-co2","PaCO2")+inp("k-pcf","Peak cough flow (L/min)")),"The 20/30/40 rule (VC &lt;20 mL/kg, MIP &lt;30, MEP &lt;40) was described in Guillain-Barré syndrome. Trends matter more than one value, and mouth leak from facial weakness lowers all three.");
+h+=card("adh","Home adherence (US 70% rule)",row(inp("d-d","Days with ≥4 h of use")+inp("d-n","Days in period","",30)),"Medicare COPD standard: at least 4 h per 24 h on at least 70% of days in a 30-day period. <sup class='ct'>[<a href='#ref-32' data-go='ref-32'>32</a>]</sup>");
+h+=card("kpa","PaCO2 units",row(inp("u-mm","mmHg")+inp("u-k","kPa")),"1 kPa = 7.50 mmHg.");
+byId("calcs").innerHTML=h;
+byId("calc-chips").innerHTML=CALCS.map(function(c){return '<a href="#calc-'+c[0]+'" data-jump="calc-'+c[0]+'">'+c[1].replace(/(: | \().*$/,"").trim()+'</a>'}).join("");
+
+/* same patient detail typed once fills every field that shares it */
+root.addEventListener("input",share); root.addEventListener("change",share);
+function share(e){var k=e.target.dataset&&e.target.dataset.share; if(k) $$('[data-share="'+k+'"]').forEach(function(x){if(x!==e.target) x.value=e.target.value}); all()}
+
+/* ---------- bedside setup ---------- */
+var PH={
+ copd:{n:"COPD exacerbation",ip:15,ep:5,lo:20,hi:30,ew:"4–6",r:[12,16],ti:"0.8–1.0 s (I:E 1:2 to 1:3)",rise:"Fast (50–200 ms)",cyc:"Trigger medium, cycle early (30–50% of peak flow)",vt:[6,10]},
+ ovl:{n:"COPD with obesity or OSA",ip:16,ep:7,lo:20,hi:30,ew:"6–10",r:[12,16],ti:"0.9–1.2 s (I:E about 1:2)",rise:"100–300 ms",cyc:"Trigger medium, cycle 25–40%",vt:[6,10]},
+ ohs:{n:"Obesity hypoventilation",ip:18,ep:8,lo:20,hi:30,ew:"8–12, sometimes higher",r:[14,16],ti:"1.2–1.5 s (I:E 1:1 to 1:2)",rise:"200–400 ms",cyc:"Trigger medium, cycle 10–25%",vt:[8,10]},
+ nmd:{n:"Neuromuscular disease",ip:11,ep:4,lo:12,hi:20,ew:"4–6",r:[14,18],ti:"1.0–1.5 s (I:E 1:1 to 1:1.5)",rise:"200–400 ms",cyc:"Trigger most sensitive, cycle late (10–15%)",vt:[8,10]},
+ cwd:{n:"Chest wall disease",ip:15,ep:5,lo:20,hi:30,ew:"4–6",r:[14,18],ti:"1.0–1.3 s (I:E 1:1 to 1:1.5)",rise:"200–300 ms",cyc:"Trigger sensitive, cycle 10–25%",vt:[6,8]},
+ cpe:{n:"Cardiogenic pulmonary edema",ip:12,ep:6,lo:14,hi:20,ew:"6–10",r:[12,14],ti:"0.9–1.2 s",rise:"100–200 ms",cyc:"Trigger medium, cycle 25%",vt:[6,8]}};
+function setup(){
+  var t=sv("s-type"),p=PH[t],ht=cm(num("s-ht"),sv("s-htu")),wt=kg(num("s-wt"),sv("s-wtu")),ph=num("s-ph"),c=num("s-co2"),rr=num("s-rr"),g=num("s-gcs"),cp=num("s-cpap"),o=byId("s-out");
+  var b=bad([["height in cm",ht,120,220],["weight in kg",wt,30,350],lim("ph",ph),lim("co2",c),lim("rr",rr),lim("gcs",g),["CPAP",cp,4,20]]);
+  if(b){o.innerHTML=box("mid",b);return}
+  if(isNaN(ph)||isNaN(c)||isNaN(ht)){o.innerHTML=box("info","Enter height, pH and PaCO2.");return}
+  var H=hh(ph,c),H0="",lv,tx,bmi=isNaN(wt)?NaN:wt/Math.pow(ht/100,2),w=pbw(sv("s-sex"),ht),notes=[];
+  if(c<=45){lv=t==="cpe"?"ok":"mid";tx=t==="cpe"?"<b>Not hypercapnic.</b> CPAP 5–10 cmH2O is usually enough for pulmonary edema; the bilevel settings below are the alternative if the patient tires.":"<b>PaCO2 is not raised</b>"+(ph<7.35?", so the acidosis is metabolic. Treat its cause; NIV will not correct it.":". There is no acute hypercapnic indication on this gas.")+(t==="nmd"?" In neuromuscular disease, still consider NIV if vital capacity is below 1 L with RR above 20.":"")}
+  else if((!isNaN(g)&&g<8)||ph<7.15){lv="hi";tx="<b>"+(!isNaN(g)&&g<8?"GCS below 8":"pH below 7.15")+": intubation is the default.</b> Senior decision now. NIV only as a very short trial with intubation at the bedside, or as the agreed ceiling of care."}
+  else if(ph<7.25){lv="hi";tx="<b>Severe hypercapnic acidosis: start NIV now in ICU or step-down</b>, with intubation immediately available. Gas at 1 h."}
+  else if(ph<=7.35){lv="hi";tx="<b>Acute hypercapnic acidosis: NIV is indicated.</b> Gas at 1–2 h."}
+  else{lv="mid";tx={copd:"<b>Hypercapnia without acidosis.</b> Guidelines suggest against NIV just to prevent acidosis in COPD. Controlled oxygen, treat the exacerbation, repeat the gas in 30–60 min.",ovl:"<b>Hypercapnia without acidosis.</b> Controlled oxygen and treatment first. NIV is reasonable if sleepy or obstructing in sleep.",ohs:"<b>Compensated hypercapnia.</b> NIV may still be indicated with sleepiness, sleep-disordered breathing or right heart failure.",nmd:"<b>Hypercapnia in neuromuscular disease is late.</b> Start NIV even without acidosis.",cwd:"<b>Hypercapnia in chest wall disease:</b> start NIV even without acidosis.",cpe:"<b>Hypercapnia without acidosis.</b> CPAP or bilevel for the pulmonary edema."}[t]}
+  if(c>45&&H<24+.1*(c-40)-3) notes.push("Calculated bicarbonate is "+fmt(H)+" mEq/L, lower than hypercapnia alone explains: suspect a <b>metabolic acidosis as well</b>. Look for lactate, ketones and kidney failure; NIV alone will not fix the pH.");
+  if(c<=45&&t!=="cpe"&&t!=="nmd"){o.innerHTML=box(lv,tx+" Settings are not shown because this gas gives no hypercapnic indication. For the drowsy or tiring patient, repeat the gas.")+(notes.length?'<div class="box amb">'+notes.join(" ")+'</div>':"");return}
+  var ep=p.ep,ip=p.ip,f=chk("s-frail"),stp=t==="nmd"?"1–2":"2–5";
+  if(!isNaN(cp)){ep=clamp(cp,4,t==="ohs"||t==="ovl"?16:8); ip=ep+(p.ip-p.ep); if(cp>ep) notes.push("Known CPAP is high for this disease. EPAP starts at "+ep+"; raise it if the airway obstructs.")}
+  if(f) ip=Math.max(ep+5,ip-4);
+  var lo=Math.max(p.lo,ep+10); if(t==="nmd") lo=Math.max(p.lo,ep+6); if(t==="cpe") lo=Math.max(p.lo,ep+8); lo=Math.max(lo,ip+2); var hi=Math.max(p.hi,lo);
+  if(!isNaN(bmi)){ if(t==="copd"&&bmi>=30) notes.push("BMI "+fmt(bmi,1)+": consider the <b>COPD with obesity</b> setup (higher EPAP), and check for OSA.");
+    if(t==="ohs"&&bmi<30) notes.push("BMI "+fmt(bmi,1)+": OHS requires BMI 30 or more. Reconsider the diagnosis.") }
+  if(t==="nmd") notes.push("Bulbar weakness, myasthenic crisis or Guillain-Barré syndrome: NIV often fails, so intubate early. Start assisted cough.");
+  if(t==="ohs"&&c>45) notes.push("Look for fluid overload and right heart failure. Diuresis is often part of the treatment.");
+  if(!isNaN(rr)&&rr>=35) notes.push("RR "+rr+": use a fast rise time and climb quickly. RR still above 35 at 1 h is a failure sign.");
+  var bk=isNaN(rr)?p.r[0]+"–"+p.r[1]:String(clamp(Math.round(rr-3),p.r[0],p.r[1]));
+  var v1=w*p.vt[0],v2=w*p.vt[1],B=baseline(c,H),tgt="";
+  if(c>45&&ph<=7.35&&H>=24+.1*(c-40)-3){var use=clamp(B,40,c); tgt="Estimated usual PaCO2 about "+fmt(use)+" mmHg. Aim for pH ≥7.35 first, over hours."}
+  var st=[],x=ip,k=0; while(x<lo){st.push([k,x]);x+=Math.min(4,lo-x);k+=5} st.push([k,x]);
+  o.innerHTML=box(lv,tx+(lv==="mid"&&t!=="nmd"&&t!=="cwd"?" <b>If you decide to start, use:</b>":""))+
+   '<table class="set"><tr><th>'+p.n+'</th><th>Start</th><th>Work toward</th></tr>'+
+   '<tr><td>IPAP / EPAP</td><td><b class="v">'+ip+' / '+ep+'</b> cmH2O<br>support '+(ip-ep)+'</td><td><b class="v">'+lo+(hi>lo?"–"+hi:"")+'</b> / '+p.ew+'</td></tr>'+
+   '<tr><td>Mode, backup rate</td><td>S/T, <b class="v">'+bk+'</b>/min</td><td>RR below 25</td></tr>'+
+   '<tr><td>Exhaled Vt</td><td colspan="2"><b class="v">'+fmt(v1/10)*10+'–'+fmt(v2/10)*10+' mL</b> ('+p.vt[0]+'–'+p.vt[1]+' mL/kg, PBW '+fmt(w)+' kg'+(isNaN(bmi)?"":", BMI "+fmt(bmi,1))+')</td></tr>'+
+   '<tr><td>Ti, rise</td><td colspan="2">'+p.ti+'. Rise: '+p.rise+'</td></tr><tr><td>Trigger, cycle</td><td colspan="2">'+p.cyc+'</td></tr>'+
+   '<tr><td>Oxygen</td><td colspan="2">'+(t==="cpe"&&c<=45?"SpO2 92–96%":"SpO2 <b>88–92%</b>")+'</td></tr></table>'+
+   '<h3>IPAP climb, if tolerated</h3><div class="steps">'+st.map(function(q){return '<span><b>'+q[1]+'/'+ep+'</b>'+(q[0]?q[0]+" min":"start")+'</span>'}).join("")+'</div>'+
+   '<p class="hint">Keep going in steps of '+stp+' toward '+hi+' if Vt is below target, RR stays high or PaCO2 is not falling. Raise IPAP whenever you raise EPAP.</p>'+
+   (tgt?'<div class="box tip">'+tgt+'</div>':"")+(notes.length?'<div class="box amb"><ul class="tight"><li>'+notes.join("</li><li>")+'</li></ul></div>':"")+
+   '<div class="order">NIV: S/T, oronasal mask. IPAP '+ip+', EPAP '+ep+', rate '+bk+'. Raise IPAP by '+stp+' every 5–10 min toward '+lo+(hi>lo?"–"+hi:"")+' for exhaled Vt '+fmt(v1/10)*10+'–'+fmt(v2/10)*10+' mL and RR <25. Titrate O2 to SpO2 '+(t==="cpe"&&c<=45?"92–96":"88–92")+'%. Blood gas at 1 h and 4–6 h. If NIV fails: [intubate / NIV is ceiling].</div><p class="src">Draft wording for your order or note. Edit it before use.</p>';
+}
+
+/* ---------- breath simulator ---------- */
+var LUNG={copd:{ri:14,re:16,c:65,pc:7,ua:0,vd:.62,co2:230},ohs:{ri:9,re:9,c:32,pc:0,ua:9,vd:.45,co2:290},nmd:{ri:6,re:6,c:50,pc:0,ua:0,vd:.42,co2:180},nl:{ri:5,re:5,c:70,pc:0,ua:0,vd:.33,co2:210}};
+function sim(L,s){
+  var T=60/s.rr,ti=Math.min(s.ti,T*.7),dt=.004,V=s.ep*L.c,n=Math.round(T/dt),N=Math.max(6,Math.ceil(25/T)),rec=[],k,i,vmin,vmax,tr=s.rise/1000,te=Math.min(ti,1),ri=L.ri*(1+(L.ua>s.ep?(L.ua-s.ep)*.5:0));
+  for(k=0;k<N;k++){vmin=1e9;vmax=-1e9;for(i=0;i<n;i++){var t=i*dt,ins=t<ti,
+    paw=ins?s.ep+(s.ip-s.ep)*(tr>0?Math.min(1,t/tr):1):s.ep+(s.ip-s.ep)*Math.exp(-(t-ti)/.05), mus=t<te?s.mus*Math.sin(Math.PI*t/te):0,pal=V/L.c,f;
+    var drv=paw+mus-pal; if(drv>=0) f=drv/ri*1000; else {f=(Math.max(paw,L.pc)-pal+mus)/L.re*1000; if(f>0) f=0}
+    V+=f*dt; if(V<vmin)vmin=V; if(V>vmax)vmax=V; if(k>=N-1) rec.push([t,paw,f*.06,V])}}
+  var pe=rec[rec.length-1][3]/L.c, vt=vmax-vmin,ve=vt*s.rr/1000,va=ve*(1-L.vd);
+  return {T:T,ti:ti,rec:rec,vt:vt,ve:ve,ipeep:Math.max(0,pe-s.ep),co2:va>0?.863*L.co2/va:200,vmin:vmin}
+}
+function plot(r,s){
+  var W=600,PW=540,x0=48,H=118,cyc=2,o='<svg viewBox="0 0 600 380" role="img" aria-label="Pressure, flow and volume curves for two breaths">';
+  var g=[["Pressure (cmH2O)",1,"#2f6fd1",0,32],["Flow (L/min)",2,"#0d7a84",-90,90],["Volume (mL)",3,"#5a4fa8",0,1000]];
+  var mxF=0,mxV=0;r.rec.forEach(function(q){mxF=Math.max(mxF,Math.abs(q[2]));mxV=Math.max(mxV,q[3]-r.vmin)});
+  g[1][4]=Math.max(60,Math.ceil(mxF/30)*30);g[1][3]=-g[1][4];g[2][4]=Math.max(600,Math.ceil(mxV/200)*200);
+  g.forEach(function(p,j){var y0=22+j*124,h=90,Y=function(v){return y0+h-(v-p[3])/(p[4]-p[3])*h},d="";
+    [p[3],(p[3]+p[4])/2,p[4]].forEach(function(v){o+='<line x1="'+x0+'" x2="'+(x0+PW)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#dde3ec"/><text x="'+(x0-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+Math.round(v)+'</text>'});
+    for(var c=0;c<cyc;c++) r.rec.forEach(function(q,i){if(i%6) return; var v=p[1]===3?q[3]-r.vmin:q[p[1]]; d+=(d?"L":"M")+(x0+(c+q[0]/r.T)/cyc*PW).toFixed(1)+" "+Y(v).toFixed(1)});
+    o+='<text x="'+x0+'" y="'+(y0-8)+'">'+p[0]+'</text><path d="'+d+'" fill="none" stroke="'+p[2]+'" stroke-width="2.4" stroke-linejoin="round"/>'});
+  o+='<text x="'+(x0+PW)+'" y="374" text-anchor="end">Two breaths, '+fmt(2*r.T,1)+' s</text></svg>';return o;
+}
+function simRun(){
+  var s={ip:num("m-ip"),ep:num("m-ep"),rr:num("m-rr"),ti:num("m-ti"),rise:num("m-rise"),mus:num("m-mus")},l=sv("m-lung"),L=LUNG[l];
+  if(s.ip<s.ep){s.ip=s.ep;byId("m-ip").value=s.ep}
+  byId("v-ip").textContent=s.ip+" cmH2O";byId("v-ep").textContent=s.ep+" cmH2O";byId("v-rr").textContent=s.rr;byId("v-ti").textContent=fmt(s.ti,1)+" s";byId("v-rise").textContent=s.rise+" ms";byId("v-mus").textContent=s.mus+" cmH2O";
+  var r=sim(L,s),ie=(r.T-r.ti)/r.ti; byId("m-plot").innerHTML=plot(r,s);
+  function tile(v,t,lv){return '<div class="lv-'+lv+'"><b>'+v+'</b>'+t+'</div>'}
+  byId("m-nums").innerHTML=tile(s.ip-s.ep,"Pressure support",s.ip-s.ep<8&&l!=="nmd"&&l!=="nl"?"mid":"ok")+tile(fmt(r.vt/10)*10+" mL","Tidal volume",r.vt<350?"hi":r.vt>900?"mid":"ok")+tile(fmt(r.ve,1)+" L","Per minute","info")+tile("1:"+fmt(ie,1),"I:E ratio",l==="copd"&&ie<1.9?"mid":"ok")+tile(fmt(r.ipeep,1),"Intrinsic PEEP above EPAP",r.ipeep>4?"hi":r.ipeep>2?"mid":"ok")+tile(r.co2>150?"&gt;150":fmt(r.co2),"Estimated PaCO2",r.co2>60?"hi":r.co2>48?"mid":r.co2<33?"mid":"ok");
+  var m=[];
+  if(r.ipeep>2) m.push("The next breath starts before the lungs are empty (expiratory flow does not return to zero). The patient must first pull "+fmt(r.ipeep,1)+" cmH2O before the machine senses a breath. "+(L.pc>s.ep?"Raising EPAP toward "+L.pc+" lowers that trigger load. ":"")+"A slower rate or shorter Ti gives more time to exhale.");
+  if(L.ua>s.ep) m.push("EPAP "+s.ep+" is below the pressure that keeps this upper airway open: inspiratory flow is limited and part of the support is wasted. Raise EPAP to about "+L.ua+", and IPAP with it.");
+  if(r.vt<350) m.push("Breaths are small, so most of each one is dead space. Raise pressure support.");
+  if(l==="copd"&&s.ti>1.2) m.push("Ti above 1.2 s takes time away from exhalation in COPD.");
+  if(r.co2<33) m.push("Over-ventilation: risk of alkalosis and central apnea.");
+  byId("m-msg").innerHTML=m.length?'<div class="box amb"><ul class="tight"><li>'+m.join("</li><li>")+'</li></ul></div>':'<div class="box tip">Good breath size, time to exhale and an open airway.</div>';
+}
+function demo(d){var D={low:["copd",12,4,26,1,100,5],good:["copd",24,7,15,.9,100,3],fast:["copd",20,4,34,1.2,100,3],ohsl:["ohs",16,4,20,1.2,200,4],ohsg:["ohs",26,10,16,1.4,200,3]}[d];
+  ["m-lung","m-ip","m-ep","m-rr","m-ti","m-rise","m-mus"].forEach(function(i,k){byId(i).value=D[k]});simRun()}
+
+/* ---------- eligibility checks ---------- */
+function cnt(s){return $$(s+" input").filter(function(i){return i.checked}).length}
+function elig(){
+  var a=cnt("#ci-abs"),r=cnt("#ci-rel"),d=chk("ci-dni");
+  if(a) out("ci-out","hi",d?"<b>NIV is not suitable, and the patient is not for intubation.</b> Focus on comfort, HFNC or oxygen for relief, and treat what is reversible.":"<b>Do not use NIV.</b> Secure the airway, or fix the reversible item first (drain the pneumothorax).");
+  else if(r) out("ci-out","mid","<b>"+r+" high-risk feature"+(r>1?"s":"")+".</b> "+(d?"NIV as the ceiling of care is reasonable if it eases breathing. Agree on when to stop.":"NIV only in ICU or step-down, with intubation ready and a decision at 1 h."+(r>2?" With this many, early intubation is often safer.":"")));
+  else out("ci-out","ok","<b>No contraindication ticked.</b> "+(d?"NIV as the ceiling of care: agree on goals and on when to stop.":"Go ahead if the indication is present. Set the ceiling of care and the time of the next gas."));
+  var i=cnt("#hx-in"),x=cnt("#hx-ex");
+  if(x) out("hx-out","hi","<b>Outside the trial evidence:</b> "+x+" exclusion"+(x>1?"s":"")+". Use standard pressures, and fix the cause of persistent hypercapnia another way.");
+  else if(i===3) out("hx-out","ok","<b>Reasonable to try high-intensity NIV</b> in a monitored bed. Raise IPAP by 1–2 toward 20–30, Vt 10–15 mL/kg PBW, RR below 25. Gas at 1–2 h; reduce IPAP if pH passes 7.45.");
+  else out("hx-out","info","Tick all three in the left column to match the trial. "+(i?i+" of 3 so far.":""));
+}
+function plan(){
+  var a=sv("p-set")==="acute",ip=num("p-ip"),ep=num("p-ep"),g=num("p-goal"),st=num("p-step"),rr=num("p-rr"),o=byId("p-out");
+  if([ip,ep,g,rr].some(isNaN)){o.innerHTML=box("info","Fill in all fields.");return}
+  var b=bad([["current IPAP",ip,6,40],["EPAP",ep,3,20],["goal IPAP",g,8,40],["resting rate",rr,6,50]]); if(!b&&ip<=ep) b="IPAP must be above EPAP."; if(!b&&g<=ip) b="Goal IPAP must be above the current IPAP.";
+  if(b){o.innerHTML=box("mid",b);return}
+  var S=[],x=ip; while(x<g){x=Math.min(g,x+st);S.push(x)}
+  var bk=a?clamp(Math.round(rr-4),10,16):clamp(Math.round(rr),14,18);
+  o.innerHTML='<div class="steps"><span><b>'+ip+'/'+ep+'</b>now</span>'+S.map(function(v,i){return '<span><b>'+v+'/'+ep+'</b>'+(a?((i+1)*10)+" min":"step "+(i+1))+'</span>'}).join("")+'</div>'+
+  box(g>30?"hi":"info","<b>"+S.length+" step"+(S.length>1?"s":"")+"</b>, final pressure support "+(g-ep)+", backup rate about "+bk+". "+(a?"About "+S.length*10+" minutes at one step every 10 minutes, if blood pressure, leak and comfort allow. Gas 1 h after reaching the goal.":"One step every 1–2 nights in hospital, or every few days to a week at home. Expect several days to reach the goal.")+(g>30?" <b>Above 30 needs specialist review.</b>":""));
+}
+
+/* ---------- home NIV ---------- */
+function home(){
+  var d=sv("h-dx"); $$("#home-cov [data-for]").forEach(function(e){e.hidden=e.dataset.for.split(" ").indexOf(d)<0});
+  var c=num("h-co2"),C="",M="",lc="info",lm="info",o=byId("h-out"),b=bad([lim("co2",c),["BMI",num("h-bmi"),12,100],["AHI",num("h-ahi"),0,200],["FEV1/FVC in %",num("h-ratio"),15,100],["FVC %",num("h-fvc"),3,150],["MIP",num("h-mip"),0,200]]);
+  if(b){o.innerHTML=box("mid",b);return}
+  if(d!=="nmd"&&d!=="cwd"&&isNaN(c)){o.innerHTML=box("info","Enter the awake PaCO2.");return}
+  if(d==="copd"){
+    var st=chk("h-stable"),ns=chk("h-osa"),dc=chk("h-dc"),hm=chk("h-hmv");
+    if(c<=45){C="<b>No chronic hypercapnia.</b> Home NIV is not indicated for COPD on this gas.";lc="ok"}
+    else if(dc&&!st){C="<b>Too early to judge long-term need.</b> The ATS suggests not starting long-term NIV during the admission and rechecking PaCO2 at 2–4 weeks. Going home on NIV is an individual decision for patients who cannot come off it.";lc="mid"}
+    else if(!st){C="Recheck PaCO2 when stable, 2–4 weeks after the exacerbation.";lc="mid"}
+    else{C="<b>Home NIV suggested</b> (ATS 2020), high-intensity, aiming to normalize PaCO2."+(c>=52?" This PaCO2 is in the range of the positive trials.":" Benefit is less certain below 52.")+(ns?"":" Screen for sleep apnea first.");lc="ok"}
+    if(dc){M="<b>Hospital discharge pathway appears met</b> for a "+(hm?"home ventilator (E0466), if needs exceed a bilevel device":"bilevel device")+", first 6 months. No PaCO2 threshold is listed for this pathway.";lm="ok"}
+    else if(c>=52&&st&&ns){M="<b>Initial criteria appear met</b> for a "+(hm?"home ventilator (E0466) in volume-targeted mode":"bilevel device with backup rate (E0471)")+", first 6 months. By then: IPAP ≥15 with rate ≥14 for E0471, use ≥4 h on ≥70% of days"+(hm?".":", and an improved PaCO2 or symptoms.");lm="ok"}
+    else{var f=[];if(c<52)f.push("PaCO2 must be 52 or higher");if(!st)f.push("stable COPD, or 2 weeks after hospitalization");if(!ns)f.push("sleep apnea not the main cause");M="<b>Not met yet:</b> "+f.join("; ")+".";lm="mid"}
+  } else if(d==="ohs"){
+    var bm=num("h-bmi"),ah=num("h-ahi"),ra=num("h-ratio"),hs=chk("h-hosp"),c7=chk("h-c7"),sa=chk("h-sat");
+    if(c<45){C="<b>No awake hypercapnia.</b> OHS not present; treat OSA with CPAP if found.";lc="ok"}
+    else if(hs){C="<b>Discharge on NIV</b> (ATS 2019), then sleep study and titration within 3 months.";lc="ok"}
+    else if(!isNaN(ah)&&ah>=30){C="<b>Start with CPAP</b> (stable OHS with severe OSA, ATS 2019). Change to NIV if PaCO2 is still 45 or more after about 3 months of good use.";lc="ok"}
+    else if(!isNaN(ah)){C="<b>NIV</b> (OHS without severe OSA).";lc="ok"}
+    else{C="<b>PAP during sleep is indicated.</b> A sleep study decides between CPAP (AHI ≥30) and NIV.";lc="mid"}
+    if(!isNaN(bm)&&bm<30&&c>=45) C+=" BMI is below 30, so this is not OHS: look for another cause of hypoventilation.";
+    var ok=c>=45&&ra>=70&&(c7||sa),q=[]; if(c<45)q.push("PaCO2 45 or higher"); if(!(ra>=70))q.push("FEV1/FVC 70% or higher"); if(!(c7||sa))q.push("a rise of 7 mmHg in sleep, or SpO2 ≤88% for ≥5 min not due to obstruction");
+    M=ok?"<b>Hypoventilation criteria appear met</b> for bilevel without a rate (E0470). A backup rate (E0471) needs further worsening documented on E0470.":"<b>Hypoventilation criteria not met yet:</b> "+q.join("; ")+".";lm=ok?"ok":"mid"; M+=" If OSA is present, coverage is usually through the sleep apnea policy.";
+  } else {
+    var n=d==="nmd",fv=num("h-fvc"),mi=num("h-mip"),s=chk("h-sat"),sx=chk("h-sx"),nc=chk("h-nocopd"),why=[],mw=[];
+    if(c>45||(!n&&c>=45)) why.push("PaCO2 "+fmt(c)); if(s) why.push("nocturnal desaturation"); if(n){if(fv<50)why.push("FVC below 50%");else if(fv<80&&sx)why.push("FVC below 80% with symptoms"); if(mi<60)why.push("MIP below 60")}
+    C=why.length?"<b>Start NIV:</b> "+why.join(", ")+"."+(n?" Check cough and bulbar function too.":""):(isNaN(c)&&isNaN(fv)&&isNaN(mi)?"Enter PaCO2"+(n?", FVC or MIP":"")+".":"<b>No criterion met now.</b> "+(sx?"Symptoms are present: arrange overnight oximetry or capnography. ":"")+(n?"Repeat lung function at least every 6 months (every 3–6 in ALS).":"Review with symptoms and overnight oximetry."));lc=why.length?"ok":"info";
+    if(c>=45)mw.push("PaCO2 ≥45"); if(s)mw.push("SpO2 ≤88% for ≥5 min"); if(n&&mi<60)mw.push("MIP <60"); if(n&&fv<50)mw.push("FVC <50%");
+    if(mw.length&&nc){M="<b>Restrictive criteria appear met</b> ("+mw.join(", ")+") for bilevel with or without a rate, first 3 months. Re-evaluate after day 61: average use of 4 h per 24 h and benefit.";lm="ok"} else {M="<b>Not met yet:</b> "+(mw.length?"":"one of PaCO2 ≥45, SpO2 ≤88% for ≥5 min"+(n?", MIP <60 or FVC <50%":""))+(!mw.length&&!nc?"; and ":"")+(nc?"":"document that COPD does not contribute significantly")+".";lm="mid"}
+  }
+  o.innerHTML="<h3>Clinical</h3>"+box(lc,C)+"<h3>US Medicare</h3>"+box(lm,M);
+}
+
+/* ---------- troubleshooting ---------- */
+function trouble(){
+  var a=num("t-ph1"),b=num("t-ph2"),c1=num("t-c1"),c2=num("t-c2"),r1=num("t-r1"),r2=num("t-r2"),hr=num("t-h"),o=byId("t-out");
+  var e=bad([lim("ph",a),lim("ph",b),lim("co2",c1),lim("co2",c2),lim("rr",r1),lim("rr",r2),["hours",hr,0,500]]); if(e){o.innerHTML=box("mid",e);return}
+  var act=[];
+  if(chk("t-leak")) act.push("<b>Leak first.</b> Refit, change size or type. Vt readings are unreliable until it is fixed.");
+  if(chk("t-vt")) act.push("<b>Raise IPAP by 2–5</b> (EPAP unchanged) until exhaled Vt is 6–10 mL/kg PBW.");
+  if(chk("t-snore")) act.push("<b>Raise EPAP by 1–2, and IPAP by the same amount</b>, until obstruction clears. Head up.");
+  if(chk("t-miss")) act.push("<b>Missed triggers:</b> in COPD, EPAP +1–2 and shorter Ti. In weak patients, most sensitive trigger and backup rate up.");
+  if(chk("t-o2")) act.push("<b>Lower the oxygen</b> to SpO2 88–92%.");
+  if(chk("t-sec")) act.push("<b>Clear secretions:</b> break for suction or physiotherapy, cough assist, humidify.");
+  if(isNaN(a)||isNaN(b)){o.innerHTML=(act.length?'<div class="box tip"><ul class="tight"><li>'+act.join("</li><li>")+'</li></ul></div>':box("info","Enter both pH values."));return}
+  var dp=Math.round((b-a)*1000)/1000,dc=c2-c1,lv,t;
+  if(chk("t-gcs")||(b<7.15)){lv="hi";t="<b>Failing.</b> "+(chk("t-gcs")?"Falling consciousness or exhaustion":"pH below 7.15")+" on NIV: intubate now, or move to the agreed ceiling of care."}
+  else if(b>=7.35&&!(c2>c1+5)){lv=b>7.45?"mid":"ok";t=b>7.45?"<b>Overcorrected:</b> pH "+fmt(b,2)+". Lower IPAP by 2–4 or the backup rate, and recheck.":"<b>Acidosis corrected.</b> Continue, maximize time in the first 24 h, then wean by day."}
+  else if(dp<=-0.02||dc>=5){lv="hi";t="<b>Getting worse.</b> Fix the items below within minutes. If the next gas is no better, "+(b<7.25?"intubate without further delay":"escalate to intubation")+" unless NIV is the ceiling."}
+  else if(dp>=0.03||(dp>0&&(dc<=-5||r2<=r1-4))){lv=b<7.25?"mid":"ok";t="<b>Improving.</b> "+(b<7.25?"pH is still below 7.25: stay in ICU, keep climbing with pressure, recheck in 1–2 h.":"Continue and recheck in 2–4 h.")}
+  else{lv=b<7.25?"hi":"mid";t="<b>No clear improvement.</b> "+(b<7.25&&hr>=1?"pH still below 7.25 after "+hr+" h: optimize now and prepare to intubate.":"Optimize now and repeat the gas within 1 h."+(hr>=4?" With no response after 4–6 h, success is unlikely.":""))}
+  if(!act.length&&lv!=="ok"&&!(b>7.45)) act.push("No cause ticked. Check in this order: leak, exhalation port, tidal volume and IPAP, synchrony, oxygen, secretions, pneumothorax.");
+  o.innerHTML=box(lv,"pH "+(dp>=0?"+":"−")+fmt(Math.abs(dp),2)+(isNaN(dc)?"":", PaCO2 "+(dc>=0?"+":"−")+fmt(Math.abs(dc)))+(isNaN(r1)||isNaN(r2)?"":", RR "+r1+" → "+r2)+". "+t)+(act.length?'<div class="box tip"><ul class="tight"><li>'+act.join("</li><li>")+'</li></ul></div>':"");
+}
+
+/* ---------- calculators ---------- */
+function band(v,t){for(var i=0;i<t.length;i++) if(v>=t[i][0]) return t[i][1];return t[t.length-1][1]}
+function calc(){
+  var e,H,w,v;
+  /* PBW */
+  H=cm(num("b-ht"),sv("b-htu"));v=num("b-vt");e=bad([["height in cm",H,120,220],["Vt",v,50,3000]]);
+  if(e) out("o-pbw","mid",e); else if(isNaN(H)) out("o-pbw","info","Enter height."); else{w=pbw(sv("b-sex"),H);
+    var k=v/w; out("o-pbw",isNaN(v)?"info":k<6?"hi":k<=10?"ok":"mid",'PBW <b class="big">'+fmt(w,1)+'</b> kg<br>6 mL/kg = <b>'+fmt(6*w)+'</b> · 8 = <b>'+fmt(8*w)+'</b> · 10 = <b>'+fmt(10*w)+'</b> · 15 = <b>'+fmt(15*w)+'</b> mL'+(isNaN(v)?"":"<br>Now <b>"+fmt(k,1)+" mL/kg</b>: "+(k<6?"low, raise support or fix leak.":k<=10?"in the usual NIV range.":"high. Accept only in planned high-intensity NIV; in hypoxemic failure it predicts harm and failure.")))}
+  /* ABG */
+  var ph=num("a-ph"),c=num("a-co2"),h=num("a-h"),calcH=hh(ph,c);e=bad([lim("ph",ph),lim("co2",c),lim("hco3",h)]);
+  if(e) out("o-abg","mid",e); else if(isNaN(ph)||isNaN(c)) out("o-abg","info","Enter pH and PaCO2.");
+  else{var hu=isNaN(h)?calcH:h,B=baseline(c,hu),x="",lv="info",warn="";
+    if(!isNaN(h)&&Math.abs(h-calcH)>4) warn=" The entered bicarbonate does not fit this pH and PaCO2 (calculated "+fmt(calcH)+"): recheck the sample.";
+    if(c<=45) x="<b>No hypercapnia.</b>"+(ph<7.35?" Metabolic acidosis.":ph>7.45?" Alkalosis.":"");
+    else if(hu<24+.1*(c-40)-3){lv="hi";x="<b>Respiratory and metabolic acidosis together.</b> Bicarbonate is lower than even acute hypercapnia explains. Check lactate, ketones and kidney function."}
+    else if(ph>7.45){lv="mid";x="<b>Hypercapnia with alkalemia:</b> metabolic alkalosis (diuretics, steroids, vomiting), or over-ventilation of a chronic retainer."}
+    else if(ph>7.35){lv="mid";x="<b>Chronic, compensated hypercapnia.</b> Usual PaCO2 is probably near this value."}
+    else if(B<=46){lv="hi";x="<b>Acute hypercapnia.</b> Little sign of chronic retention: expect to return to a normal PaCO2."}
+    else{lv="hi";x="<b>Acute-on-chronic hypercapnia.</b> Estimated usual PaCO2 about <b>"+fmt(Math.min(B,c))+"</b> mmHg."}
+    var t35=hu/(0.0307*Math.pow(10,1.25));
+    out("o-abg",lv,x+"<br>Bicarbonate "+fmt(hu)+" mEq/L"+(isNaN(h)?" (calculated)":"")+"."+(c>45&&ph<7.35&&hu>=24+.1*(c-40)-3?" With this bicarbonate, pH reaches 7.35 at PaCO2 <b class=\"big\">"+fmt(t35)+"</b> mmHg: a sensible first target.":"")+warn)}
+  /* titration */
+  H=cm(num("i-ht"),sv("i-htu"));var ip=num("i-ip"),ep=num("i-ep"),vt=num("i-vt"),rr=num("i-rr"),co=num("i-co2"),tg=num("i-tg");
+  e=bad([["height in cm",H,120,220],["IPAP",ip,5,45],["EPAP",ep,2,25],["Vt",vt,50,3000],lim("rr",rr),lim("co2",co),["target PaCO2",tg,30,100]]);
+  if(!e&&ip<=ep) e="IPAP must be above EPAP.";
+  if(e) out("o-tit","mid",e); else if([H,ip,ep,vt,rr,co,tg].some(isNaN)) out("o-tit","info","Fill in all fields. Target: the usual PaCO2, not 40.");
+  else if(tg>=co) out("o-tit","ok","PaCO2 is already at or below the target. If pH is above 7.45, lower IPAP by 2.");
+  else{w=pbw(sv("i-sex"),H);var q=co/tg,ps=ip-ep,nv=vt*q,cap=+sv("i-mode")*w,np=ps*q,ni=ep+np,lim2=nv>cap,lv2="info",m="";
+    if(lim2){nv=cap;np=ps*cap/vt;ni=ep+np}
+    var over=ni>30,nr=rr;
+    if(over){ni=30;np=30-ep;nv=vt*np/ps}
+    var reach=co*(vt/nv);
+    if(cap<=vt){lv2="mid";m="Tidal volume is already "+fmt(vt/w,1)+" mL/kg, at the limit you chose. More pressure is not the answer: check leak readings, dead space and rebreathing, CO2 production (fever, agitation), and consider a slightly higher rate if there is time to exhale."}
+    else{lv2=over||lim2?"mid":"ok";m='Estimated IPAP <b class="big">'+fmt(ni)+'</b> / '+ep+' (support '+fmt(np)+') for Vt about <b>'+fmt(nv/10)*10+'</b> mL ('+fmt(nv/w,1)+' mL/kg).<br>Minute ventilation '+fmt(vt*rr/1000,1)+' → '+fmt(nv*rr/1000,1)+' L/min. ';
+      if(over||lim2) m+="<b>"+(over?"IPAP is capped at 30":"Vt is capped at your limit")+"</b>: expected PaCO2 about "+fmt(reach)+", not "+fmt(tg)+". Add time on NIV, treat airflow obstruction, and adjust the rate if there is time to exhale. ";
+      m+="Next step now: <b>"+fmt(Math.min(ni,ip+4))+"/"+ep+"</b>, then reassess."+(vt/w<4?" Vt is very low: rule out leak first.":"")}
+    out("o-tit",lv2,m)}
+  /* HACOR */
+  var pop=sv("c-pop"),hr=num("c-hr"),p=num("c-ph"),g=num("c-gcs"),pf=num("c-pf"),r=num("c-rr"); byId("c-ext").hidden=pop!=="hyp";
+  e=bad([["heart rate",hr,20,250],lim("ph",p),lim("gcs",g),["PaO2/FiO2",pf,30,700],lim("rr",r),["SOFA",num("c-sofa"),0,24]]);
+  if(e) out("o-hacor","mid",e); else if([hr,p,g,pf,r].some(isNaN)) out("o-hacor","info","Enter all five values.");
+  else{p=Math.round(p*100)/100;var s;
+    if(pop==="copd"){s=band(hr,[[140,3],[120,2],[100,1],[0,0]])+band(p,[[7.35,0],[7.30,2],[7.25,3],[7.20,5],[0,8]])+band(g,[[15,0],[14,2],[13,4],[12,6],[0,11]])+(pf<=100?2:pf<150?1:0)+band(r,[[40,3],[35,2],[30,1],[0,0]]);
+      out("o-hacor",s>5?"hi":"ok",'<b class="big">'+s+'</b> / 27 · '+(s>5?"<b>High risk:</b> about 50% failed NIV. Optimize now; early intubation if not clearly improving.":"<b>Low risk:</b> about 6% failed NIV. Continue and re-score."))}
+    else{s=(hr>120?1:0)+band(p,[[7.35,0],[7.30,2],[7.25,3],[0,4]])+band(g,[[15,0],[13,2],[11,5],[0,10]])+(pf<=100?6:pf<=125?5:pf<=150?4:pf<=175?3:pf<=200?2:0)+(r<=30?0:r<=35?1:r<=40?2:r<=45?3:4);
+      var so=num("c-sofa")||0,u=s+.5*so+(chk("c-pna")?2.5:0)+(chk("c-ards")?3:0)+(chk("c-imm")?1.5:0)+(chk("c-shk")?2.5:0)-(chk("c-cpe")?4:0),z=u>14?["Very high","83.7","hi"]:u>10.5?["High","67.1","hi"]:u>7?["Moderate","38.2","mid"]:["Low","12.4","ok"];
+      out("o-hacor",z[2],'Updated score <b class="big">'+fmt(u,1)+'</b> · <b>'+z[0]+' risk:</b> NIV failure '+z[1]+'%.<br>Original HACOR '+s+' / 25 ('+(s>5?"above 5, high risk":"5 or less, lower risk")+').')}}
+  /* NIVO */
+  s=+sv("n-mrc")+(chk("n-t")?2:0)+(chk("n-ph")?1:0)+(chk("n-af")?1:0)+(chk("n-gcs")?1:0)+(chk("n-cxr")?1:0);
+  var nz=s<=2?["Low","5.0","15.8","ok"]:s<=4?["Medium","16.8","32.5","mid"]:s<=6?["High","41.2","50.1","hi"]:["Very high","71.4","80.0","hi"];
+  out("o-nivo",nz[3],'<b class="big">'+s+'</b> / 9 · <b>'+nz[0]+' risk.</b> In-hospital mortality '+nz[1]+'%, 90-day '+nz[2]+'%.');
+  /* ROX */
+  var a1=num("r-s"),f1=num("r-f"),r3=num("r-rr"),h3=num("r-h");e=bad([["SpO2",a1,40,100],["FiO2 in %",f1,21,100],lim("rr",r3),["hours",h3,0,500]]);
+  if(e) out("o-rox","mid",e); else if([a1,f1,r3].some(isNaN)) out("o-rox","info","Enter SpO2, FiO2 and rate.");
+  else{var ro=a1/(f1/100)/r3,cut=h3>=12?3.85:h3>=6?3.47:h3>=2?2.85:NaN;
+    out("o-rox",ro>=4.88?"ok":ro<cut?"hi":"mid",'ROX <b class="big">'+fmt(ro,2)+'</b> · '+(ro>=4.88?"<b>4.88 or higher:</b> lower risk of intubation. Continue and repeat.":ro<cut?"<b>Below "+cut+"</b> at this time point: high risk of failure. Consider intubation.":isNaN(cut)?"Below 4.88. Cutoffs for failure apply from 2 h on: 2.85 (2 h), 3.47 (6 h), 3.85 (12 h).":"<b>Grey zone.</b> Reassess every 1–2 h."))}
+  /* A-a */
+  var po=num("g-pao2"),gc=num("g-co2"),gf=num("g-f"),ag=num("g-age"),pb=num("g-pb");e=bad([["PaO2",po,15,650],lim("co2",gc),["FiO2 in %",gf,21,100],["age",ag,16,110],["barometric pressure",pb,400,800]]);
+  if(e) out("o-aa","mid",e); else if([po,gc,gf,pb].some(isNaN)) out("o-aa","info","Enter PaO2, PaCO2 and FiO2.");
+  else{var pA=gf/100*(pb-47)-gc/.8,aa=pA-po,ul=isNaN(ag)?NaN:ag/4+4;
+    if(aa<-5) out("o-aa","mid","The gradient is negative ("+fmt(aa)+"): the FiO2 or a value is wrong.");
+    else out("o-aa",gf>21?"info":aa<=ul?"ok":"mid",'A–a gradient <b class="big">'+fmt(aa)+'</b> mmHg (PAO2 '+fmt(pA)+')'+(isNaN(ul)?"":", expected up to "+fmt(ul))+". "+(gf>21?"On extra oxygen the normal range widens, so interpret with care. PaO2/FiO2 = "+fmt(po/(gf/100))+".":isNaN(ul)?"":aa<=ul?(gc>45?"<b>Pump failure:</b> hypoventilation alone explains the hypoxemia (drugs, neuromuscular, OHS, central).":"Normal gradient."):"<b>Lung problem"+(gc>45?" as well as hypoventilation":"")+":</b> look for pneumonia, edema, PE, COPD, atelectasis."))}
+  /* timing */
+  r=num("e-rr");var ti=num("e-ti"),tau=num("e-tau");e=bad([lim("rr",r),["Ti",ti,.2,4],["time constant",tau,.1,4]]);
+  if(e) out("o-time","mid",e); else if([r,ti,tau].some(isNaN)) out("o-time","info","Enter values.");
+  else{var T=60/r,te=T-ti; if(te<=0) out("o-time","hi","Ti is longer than the whole breath ("+fmt(T,1)+" s). Lower the rate or Ti.");
+    else{var em=1-Math.exp(-te/tau),mr=Math.floor(60/(ti+3*tau)); out("o-time",te>=3*tau?"ok":te>=2*tau?"mid":"hi",'I:E <b class="big">'+(te>=ti?"1:"+fmt(te/ti,1):fmt(ti/te,1)+":1")+'</b> · Ti '+fmt(ti/T*100)+'% of the breath · '+fmt(te,1)+' s to exhale, which empties '+fmt(em*100)+'%.<br>'+(te>=3*tau?"Enough time to exhale.":"<b>Risk of air trapping.</b> Shorten Ti or lower the rate: at this Ti, stay at or below <b>"+mr+"</b>/min."))}}
+  /* VAPS */
+  H=cm(num("w-ht"),sv("w-htu"));var dx=sv("w-dx"),wr=num("w-rr"),we=num("w-ep"),wk=num("w-k");e=bad([["height in cm",H,120,220],lim("rr",wr),["EPAP",we,3,20],["mL/kg",wk,5,12]]);
+  if(e) out("o-vaps","mid",e); else if([H,wr,wk].some(isNaN)) out("o-vaps","info","Enter height, resting rate and target.");
+  else{w=pbw(sv("w-sex"),H);var E=isNaN(we)?{ohs:8,copd:5,nmd:4,cwd:4}[dx]:we,mn=E+{ohs:8,copd:8,nmd:4,cwd:8}[dx],mx=Math.max({ohs:30,copd:30,nmd:25,cwd:30}[dx],mn+6),br=clamp(Math.round(wr-2),10,18);
+    out("o-vaps","info",'Target Vt <b class="big">'+fmt(w*wk/10)*10+'</b> mL (PBW '+fmt(w)+' kg)<br>EPAP <b>'+E+'</b> · IPAP min <b>'+mn+'</b> · IPAP max <b>'+mx+'</b> · backup rate <b>'+br+'</b> · Ti '+{ohs:"1.2–1.5",copd:"0.8–1.2",nmd:"1.2–1.5",cwd:"1.0–1.4"}[dx]+' s<br>If the device sits at IPAP max, the target is not being reached: check leak, then raise the maximum or the EPAP.')}
+  /* bleed-in O2 */
+  var ox=num("x-o"),ve=num("x-ve"),lk=num("x-l");e=bad([["oxygen flow",ox,0,30],["minute ventilation",ve,2,40],["leak",lk,0,120]]);
+  if(e) out("o-o2","mid",e); else if([ox,ve,lk].some(isNaN)) out("o-o2","info","Enter the oxygen flow.");
+  else{var tf=ve+lk; if(ox>=tf) out("o-o2","mid","Oxygen flow exceeds total flow. Check the values."); else{var fi=(21*(tf-ox)+100*ox)/tf; out("o-o2",ox>4?"mid":"info",'FiO2 about <b class="big">'+fmt(fi)+'%</b>.'+(ox>4?" Above 4 L/min, leak and triggering problems increase: use a device with a blender if more is needed.":"")+(fi>=36?" At or above 36%, which meets one Medicare condition for a home ventilator in COPD.":""))}}
+  /* OHS */
+  w=kg(num("q-wt"),sv("q-wtu"));H=cm(num("q-ht"),sv("q-htu"));h=num("q-h");c=num("q-co2");e=bad([["weight in kg",w,30,350],["height in cm",H,120,220],lim("hco3",h),lim("co2",c)]);
+  if(e) out("o-ohs","mid",e); else if(isNaN(w)||isNaN(H)) out("o-ohs","info","Enter weight and height.");
+  else{var bm=w/Math.pow(H/100,2),B1='BMI <b class="big">'+fmt(bm,1)+'</b>. ';
+    if(Math.round(bm*10)/10<30) out("o-ohs","ok",B1+"Below 30: not OHS. If hypercapnic, look for another cause.");
+    else if(!isNaN(c)) out("o-ohs",c>=45?"hi":"ok",B1+(c>=45?"<b>PaCO2 "+fmt(c)+": meets the CO2 criterion for OHS</b> once other causes are excluded (spirometry, drugs, thyroid, neuromuscular). Sleep study and PAP.":"<b>PaCO2 below 45: no OHS now.</b>"));
+    else if(sv("q-p")==="hi") out("o-ohs","mid",B1+"<b>High suspicion: measure PaCO2</b> whatever the bicarbonate.");
+    else if(isNaN(h)) out("o-ohs","info",B1+"Enter the serum bicarbonate.");
+    else out("o-ohs",h>=27?"mid":"ok",B1+(h>=27?"<b>Bicarbonate 27 or higher: measure PaCO2.</b>":"<b>Bicarbonate below 27: OHS is very unlikely.</b> PaCO2 can be skipped."))}
+  /* STOP-Bang */
+  s=0;for(var i=0;i<8;i++) if(chk("sb"+i)) s++;
+  out("o-sb",s>=5?"hi":s>=3?"mid":"ok",'<b class="big">'+s+'</b> / 8 · <b>'+(s>=5?"High":s>=3?"Intermediate":"Low")+' risk</b>.'+(s>=3?" Start EPAP higher (6–8), watch the airway asleep, and arrange a sleep study.":""));
+  /* NMD */
+  var vc=num("k-vc"),kw=kg(num("k-wt"),sv("k-wtu")),mi=num("k-mip"),me=num("k-mep"),kr=num("k-rr"),kc=num("k-co2"),kp=num("k-pcf"),R=[],Y=[];
+  e=bad([["vital capacity",vc,50,8000],["weight in kg",kw,20,350],["MIP",mi,0,200],["MEP",me,0,300],lim("rr",kr),lim("co2",kc),["peak cough flow",kp,0,1000]]);
+  if(e) out("o-nmd","mid",e); else if([vc,mi,me,kc,kp].every(isNaN)) out("o-nmd","info","Enter what you have.");
+  else{if(vc/kw<20)R.push("VC "+fmt(vc/kw)+" mL/kg (below 20)"); if(mi<30)R.push("MIP below 30"); if(me<40)R.push("MEP below 40"); if(kc>45)R.push("PaCO2 above 45"); if(vc<1000&&kr>20)Y.push("VC below 1 L with RR above 20: NIV criterion even with a normal PaCO2"); if(kp<160)Y.push("Peak cough flow below 160: secretions cannot be cleared unaided");else if(kp<270)Y.push("Peak cough flow below 270: start assisted cough");
+    out("o-nmd",R.length?"hi":Y.length?"mid":"ok",(R.length?"<b>Impending failure:</b> "+R.join("; ")+". ICU now. Acute reversible disease or bulbar weakness: elective intubation. Known chronic disease with good bulbar function: NIV and cough assist.":Y.length?"":"No threshold crossed. Repeat every 4–6 h if weakness is progressing.")+(Y.length?(R.length?"<br>":"")+Y.join(". ")+".":""))}
+  /* adherence */
+  var dd=num("d-d"),dn=num("d-n");
+  if(isNaN(dd)||isNaN(dn)) out("o-adh","info","Enter days."); else if(dn<1||dn>400||dd<0||dd>dn) out("o-adh","mid","Days of use must be between 0 and the period length.");
+  else{var nd=Math.ceil(dn*.7-1e-9);out("o-adh",dd>=nd?"ok":"mid",'<b class="big">'+fmt(dd/dn*100)+'%</b> of days. '+(dd>=nd?"<b>Meets 70%.</b>":"<b>Below 70%:</b> needs "+nd+" days in "+dn+". Fix mask, humidity and pressures early."))}
+  /* units */
+  var mm=num("u-mm"),kp2=num("u-k"),L=[];if(!isNaN(mm))L.push(mm+' mmHg = <b class="big">'+fmt(mm*.133322,1)+'</b> kPa');if(!isNaN(kp2))L.push(kp2+' kPa = <b class="big">'+fmt(kp2/.133322)+'</b> mmHg');
+  out("o-kpa","info",L.join("<br>")||"Enter either unit.");
+}
+function all(){setup();simRun();elig();plan();home();trouble();calc()}
+all();
+window.addEventListener("hashchange",route); route();
+})();
+</script>
+</body>
+</html>
