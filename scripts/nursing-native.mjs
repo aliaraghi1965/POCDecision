@@ -24,16 +24,16 @@ await writeFile('nursing/package.json', JSON.stringify({ name: 'icu-rn-poc-decis
 await rm('nursing/node_modules', { force: true });
 await symlink('../node_modules', 'nursing/node_modules');
 
+const literal = s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+const all = s => new RegExp(literal(s).source, 'g');
 async function edit(file, changes) {
   let s = await readFile(path.join(dest, file), 'utf8');
   for (const [from, to] of changes) {
-    const next = s.replace(from, to);
-    if (next === s) throw new Error(`${file}: ${from} was not found`);
-    s = next;
+    if (s.search(from instanceof RegExp ? from : literal(from)) < 0) throw new Error(`${file}: ${from} was not found`);
+    s = s.replace(from, to);
   }
   await writeFile(path.join(dest, file), s);
 }
-const all = s => new RegExp(s.replace(/[.]/g, '\\.'), 'g');
 
 if (platform === 'android') {
   // The Java package (namespace) stays the shared one; only applicationId decides which app this is.
