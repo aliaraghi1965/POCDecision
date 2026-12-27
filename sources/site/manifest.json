@@ -1,31 +1,31 @@
 {
   "site": "https://aliaraghimd.org",
-  "syncedAt": "2026-11-28T20:09:24.164Z",
+  "syncedAt": "2026-12-25T19:27:52.447Z",
   "pages": {
     "home": {
       "url": "https://aliaraghimd.org/poc-decision/",
-      "bytes": 82391,
-      "sha256": "594a7226bb41a09e7d51e948360f1cc39cb0353bb311c48558e90eef535a0619"
+      "bytes": 96990,
+      "sha256": "4834993be297ebc4651f71249a5d3978fdbb719e216dd6a567f395ec9d76ab9d"
     },
     "03-peep": {
       "url": "https://aliaraghimd.org/poc-peep-optimization-obese-ards/",
-      "bytes": 62235,
-      "sha256": "9acc7ce44f4d40903d7856f069f09983b227b1c7e3bae124eccbe9f171a4da93"
+      "bytes": 62250,
+      "sha256": "de28e80e296e7bfbe5195124efb868a6b377a9b59d83f190635417520a96ddc9"
     },
     "04-copd": {
       "url": "https://aliaraghimd.org/poc-copd-gold-2026/",
-      "bytes": 185908,
-      "sha256": "2ca114c99d0f9ac74fed19953f78c3e6f1df738d6b5a16a917fabb2d129c85a9"
+      "bytes": 185922,
+      "sha256": "ec6e9e13bde519bd051369cdb8bdae2da63a9ef9f36a85d316ad6225eea6d3c6"
     },
     "05-asthma": {
       "url": "https://aliaraghimd.org/poc-asthma-gina-2026/",
-      "bytes": 191431,
-      "sha256": "722212852d9ada6c9939e80ba0037df64b54cd3b9e7bccd0411d33a5d36385f1"
+      "bytes": 191445,
+      "sha256": "0822ddf65f5a22dbc25e3dbc4d64868845d02349f395503526b1a27d1076d4e6"
     },
     "06-end-of-life": {
       "url": "https://aliaraghimd.org/poc-end-of-life-capacity/",
-      "bytes": 149348,
-      "sha256": "ed9abdd374bd15b16c966a503436acaaccda5bafe3872b9a691ec8f2ebab62b2"
+      "bytes": 149363,
+      "sha256": "8c590a0e350485946c231aa6cc0ba1999538f4b2c6a99d0aaa65b42ff3e4bc8b"
     }
   },
   "assets": {
@@ -38,6 +38,28 @@
       "bytes": 103935,
       "images": 22,
       "sha256": "c2f8da93fcfacb2021adb236f0762a5c1f8d64ea95fcff5a635adba7f3709555"
+    }
+  },
+  "standalone": {
+    "08-polysubstance": {
+      "url": "https://aliaraghimd.org/poc-polysubstance-icu/",
+      "status": "same as website"
+    },
+    "09-cardiometabolic": {
+      "url": "https://aliaraghimd.org/poc-cardiometabolic-syndrome/",
+      "status": "same as website"
+    },
+    "10-critical-care-cardiology": {
+      "url": "https://aliaraghimd.org/poc-critical-care-cardiology/",
+      "status": "same as website"
+    },
+    "11-interstitial-lung-disease": {
+      "url": "https://aliaraghimd.org/poc-interstitial-lung-disease/",
+      "status": "same as website"
+    },
+    "12-icu-psychiatry": {
+      "url": "https://aliaraghimd.org/poc-icu-psychiatry-psychotropics/",
+      "status": "same as website"
     }
   }
 }

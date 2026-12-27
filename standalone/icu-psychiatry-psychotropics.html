@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ICU Psychiatry &amp; Psychotropic Console</title>
+<meta name="description" content="POC Decision: psychotropic medication reconciliation, withdrawal and discontinuation syndromes, psychotropic toxidromes, the suicide attempt pathway, agitation and delirium, psychiatric conditions in the ICU, scores and calculators, and safe restarting at transfer.">
+<style>
+body{margin:0;background:#f3f5f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif}
+#psy{--navy:#1d2b42;--navy2:#2b3d5c;--teal:#0d7a84;--teal-l:#e3f3f4;--bg:#f3f5f8;--card:#fff;--line:#dde3ec;--ink:#1c2533;--mute:#5b6779;--blue:#2f6fd1;--blue-l:#eaf1fd;--green:#1d8a4c;--green-l:#e8f6ee;--red:#c53434;--red-l:#fdeded;--amber:#b87d00;--amber-l:#fff5dc;--violet:#5a4fa8;--violet-l:#efedfa;--grey-l:#eef1f5;--r:10px}
+#psy,#psy *{box-sizing:border-box}
+#psy{max-width:1240px;margin:0 auto;padding:16px 0 0;font-family:inherit;background:var(--bg);color:var(--ink);font-size:15.5px;line-height:1.5}
+#psy h1,#psy h2,#psy h3,#psy h4{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:normal;text-transform:none}
+#psy p{margin:0 0 8px}
+#psy a{color:var(--teal)}
+#psy .kicker{color:#176B87;font-weight:700;letter-spacing:.08em;font-size:13px;margin:0 16px 10px}
+#psy .safety{background:#FFF8E8;border-left:5px solid #D69A2D;padding:14px 16px;border-radius:8px;margin:0 16px 18px;font-size:14px;line-height:1.6;color:#5B4A20}
+#psy .top{background:var(--navy);color:#fff;padding:18px 20px 14px;border-radius:12px 12px 0 0}
+#psy .top .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:flex-end;justify-content:space-between}
+#psy .top h1{font-size:1.55rem;color:#fff}
+#psy .top p{margin:4px 0 0;color:#c7d2e3;font-size:.92rem}
+#psy .badge{background:#e8b300;color:#1d2b42;font-weight:700;font-size:.78rem;padding:3px 9px;border-radius:20px;letter-spacing:.4px}
+#psy .ctabs{position:sticky;top:0;z-index:20;background:var(--navy2);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+#psy .ctabs .wrap{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#psy .ctabs a{color:#cfd8e6;text-decoration:none;padding:12px 14px;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent;font-size:.93rem}
+#psy .ctabs a:hover{color:#fff}
+#psy .ctabs a.on{color:#fff;border-bottom-color:#e8b300}
+#psy .cmain{padding:18px 16px 40px}
+#psy [hidden]{display:none!important}
+#psy .intro{color:var(--mute);margin:0 0 14px;font-size:.95rem}
+#psy .chips{position:sticky;top:46px;z-index:10;background:var(--bg);padding:8px 0;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+#psy .chips a{border:1px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:.84rem;color:var(--navy2);text-decoration:none}
+#psy .chips a:hover{border-color:var(--teal);color:var(--teal)}
+#psy .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px 12px;margin-bottom:14px;scroll-margin-top:110px}
+#psy .card h2{font-size:1.12rem;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#psy .card h3{font-size:.98rem;margin:12px 0 6px;font-family:inherit;font-weight:700;color:var(--navy2)}
+#psy .step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:700 .8rem/1 sans-serif;flex:none}
+#psy .c-neuro{border-left:5px solid var(--violet)}#psy .c-neuro .step{background:var(--violet)}
+#psy .c-sx{border-left:5px solid var(--blue)}#psy .c-sx .step{background:var(--blue)}
+#psy .c-mx{border-left:5px solid var(--teal)}
+#psy .c-av{border-left:5px solid var(--red)}#psy .c-av .step{background:var(--red)}
+#psy .c-mof{border-left:5px solid var(--amber)}#psy .c-mof .step{background:var(--amber)}
+#psy .c-rp{border-left:5px solid var(--green)}#psy .c-rp .step{background:var(--green)}
+#psy .c-ref{border-left:5px solid var(--navy2)}#psy .c-ref .step{background:var(--navy2)}
+#psy ul,#psy ol{padding-left:20px;margin:4px 0 8px}#psy li{margin:3px 0}
+#psy .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px}
+@media (max-width:820px){#psy .two{grid-template-columns:1fr}}
+#psy .box{border-radius:8px;padding:9px 12px;margin:8px 0;font-size:.93rem;border:1px solid var(--line);background:var(--grey-l)}
+#psy .box.warn{background:var(--red-l);border-color:#f2c4c4}
+#psy .box.tip{background:var(--teal-l);border-color:#bfe3e6}
+#psy .box.amb{background:var(--amber-l);border-color:#f0dc9f}
+#psy .box.link{background:var(--blue-l);border-color:#c9daf6}
+#psy .tblw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#psy table.mini{border-collapse:collapse;width:100%;font-size:.88rem;margin:6px 0 8px}
+#psy table.mini td,#psy table.mini th{border-bottom:1px solid var(--line);text-align:left;padding:6px 7px;vertical-align:top}
+#psy table.mini th{background:var(--grey-l);font-weight:700}
+#psy table.cmp th:first-child,#psy table.cmp td:first-child{font-weight:700;background:var(--grey-l);min-width:110px}
+#psy table.cmp td{min-width:150px}
+#psy .refs{padding-left:22px;font-size:.88rem}
+#psy .refs li{margin:5px 0}
+#psy .src{font-size:.78rem;color:var(--mute)}
+#psy .hint{font-size:.88rem;color:var(--mute);margin:2px 0 6px}
+#psy .script{margin:6px 0;padding:6px 11px;border-left:3px solid var(--teal);background:var(--teal-l);border-radius:0 8px 8px 0;font-family:Georgia,serif;font-style:italic;font-size:.94rem}
+#psy details{margin-top:6px}#psy summary{cursor:pointer;font-weight:600;color:var(--teal);font-size:.92rem}
+/* flow steps */
+#psy .flow{display:grid;gap:8px;margin:8px 0}
+#psy .flow .fs{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;background:var(--grey-l);border-radius:8px;padding:9px 10px}
+#psy .flow .fs b.n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy2);color:#fff;font-size:.85rem}
+#psy .flow .fs.red{background:var(--red-l)}#psy .flow .fs.red b.n{background:var(--red)}
+#psy .flow .fs.amb{background:var(--amber-l)}#psy .flow .fs.amb b.n{background:var(--amber)}
+#psy .flow .fs.grn{background:var(--green-l)}#psy .flow .fs.grn b.n{background:var(--green)}
+/* calculators */
+#psy .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+@media (max-width:420px){#psy .cgrid{grid-template-columns:1fr}}
+#psy .calc{margin-bottom:0}
+#psy .fld{display:flex;flex-direction:column;gap:3px;margin:6px 0}
+#psy .fld label,#psy .fld>span{font-size:.83rem;color:var(--mute);font-weight:600}
+#psy .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:4px 10px}
+#psy input[type=number],#psy input[type=search],#psy select{font:inherit;font-size:16px;padding:6px 8px;border:1px solid #c6cfdc;border-radius:7px;background:#fff;width:100%;color:var(--ink)}
+#psy input:focus,#psy select:focus{outline:2px solid var(--teal);outline-offset:0;border-color:var(--teal)}
+#psy .checks{display:grid;gap:2px;margin:4px 0}
+#psy .checks label{display:flex;gap:8px;align-items:flex-start;padding:4px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+#psy .checks label:hover{background:var(--grey-l)}
+#psy .checks input{margin-top:3px;accent-color:var(--teal);width:16px;height:16px;flex:none}
+#psy .out{border-left:5px solid var(--line);background:var(--grey-l);border-radius:8px;padding:9px 12px;margin:10px 0 4px;font-size:.93rem}
+#psy .out b.big{font-size:1.25rem;font-family:Georgia,serif}
+#psy .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#psy .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#psy .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#psy .lv-info{border-left-color:var(--blue);background:var(--blue-l)}
+#psy .btn{font:inherit;cursor:pointer;border:1px solid var(--teal);background:#fff;color:var(--teal);padding:5px 11px;border-radius:7px;font-weight:600;font-size:.85rem}
+#psy .btn:hover{background:var(--teal-l)}
+#psy .btn.solid{background:var(--teal);color:#fff}
+#psy .cfoot{padding:0 16px 40px;color:var(--mute);font-size:.82rem}
+#psy .cfoot .disc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+#psy .tag{font-size:.72rem;font-weight:700;padding:1px 6px;border-radius:4px;background:#e6e9ef;color:#4a5568;margin-left:4px;white-space:nowrap}
+/* medication reconciliation */
+#psy .mr-pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:820px){#psy .mr-pick{grid-template-columns:1fr}}
+#psy .mr-list{max-height:330px;overflow-y:auto;border:1px solid var(--line);border-radius:8px;padding:4px;margin-top:6px;background:#fff}
+#psy .mr-list .grp{font-size:.74rem;font-weight:700;letter-spacing:.05em;color:var(--mute);text-transform:uppercase;padding:8px 6px 2px}
+#psy .mr-list label{display:flex;gap:8px;align-items:center;padding:3px 6px;border-radius:6px;cursor:pointer;font-size:.92rem}
+#psy .mr-list label:hover{background:var(--grey-l)}
+#psy .mr-list input{accent-color:var(--teal);width:16px;height:16px;flex:none}
+#psy .mr-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px;min-height:10px}
+#psy .mr-sel span{background:var(--teal-l);border:1px solid #bfe3e6;border-radius:20px;padding:2px 4px 2px 10px;font-size:.84rem;display:inline-flex;align-items:center;gap:4px}
+#psy .mr-sel button{border:0;background:none;cursor:pointer;color:var(--teal);font-size:1rem;line-height:1;padding:0 4px}
+#psy .tot{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
+#psy .tot div{border-radius:8px;padding:8px 10px;background:var(--grey-l);border-left:5px solid var(--line);font-size:.84rem}
+#psy .tot div b{display:block;font-size:1.3rem;font-family:Georgia,serif}
+#psy .tot .lv-ok{border-left-color:var(--green);background:var(--green-l)}
+#psy .tot .lv-mid{border-left-color:var(--amber);background:var(--amber-l)}
+#psy .tot .lv-hi{border-left-color:var(--red);background:var(--red-l)}
+#psy .alert{border-radius:8px;padding:8px 12px;margin:6px 0;font-size:.92rem;border-left:5px solid var(--amber);background:var(--amber-l)}
+#psy .alert.hi{border-left-color:var(--red);background:var(--red-l)}
+#psy .alert.info{border-left-color:var(--blue);background:var(--blue-l)}
+#psy .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:1px 7px;border-radius:10px;white-space:nowrap}
+#psy .p-cont{background:var(--green-l);color:var(--green)}
+#psy .p-caut{background:var(--amber-l);color:#8a5d00}
+#psy .p-hold{background:var(--red-l);color:var(--red)}
+#psy .p-nostop{background:var(--violet-l);color:var(--violet)}
+#psy .p-0{background:#eef1f5;color:#5b6779}
+#psy .p-1{background:var(--green-l);color:var(--green)}
+#psy .p-2{background:var(--amber-l);color:#8a5d00}
+#psy .p-3{background:var(--red-l);color:var(--red)}
+#psy table.mr td{font-size:.86rem}
+#psy table.mr td:first-child{font-weight:700;min-width:120px}
+#psy table.mr td.nt{min-width:280px}
+@media print{#psy .ctabs,#psy .chips{display:none}#psy [hidden]{display:block!important}}
+</style>
+</head>
+<body>
+<div id="psy">
+<p class="kicker">POC DECISION · ICU PSYCHIATRY &amp; PSYCHOTROPICS · UPDATED DECEMBER 2026</p>
+<div class="safety"><strong>Safety first:</strong> Educational clinical decision support for qualified health professionals caring for critically ill adults with psychiatric illness or on psychotropic medications. It does not replace clinical judgment, psychiatry or toxicology consultation, your poison center (US: 1-800-222-1222), your pharmacist, or local policy and law on observation, restraint and involuntary treatment. Doses are typical adult doses: confirm against your formulary and adjust for age, weight, kidney and liver function, pregnancy and interacting drugs. A patient who has attempted suicide stays on continuous observation until a qualified clinician says otherwise. In the US, the 988 Suicide &amp; Crisis Lifeline is available by call or text.</div>
+
+<div class="top"><div class="wrap">
+  <div>
+    <h1>ICU Psychiatry &amp; Psychotropic Console</h1>
+    <p>Med reconciliation · Withdrawal &amp; discontinuation · Psychotropic toxidromes · Suicide attempt pathway · Agitation &amp; delirium · Psychiatric conditions · Scores &amp; calculators · Restart at transfer</p>
+  </div>
+  <span class="badge">PSYCHIATRY · ICU</span>
+</div></div>
+
+<nav class="ctabs" aria-label="Tool sections"><div class="wrap">
+  <a href="#medrec" data-v="medrec">Med reconciliation</a>
+  <a href="#withdrawal" data-v="withdrawal">Withdrawal &amp; discontinuation</a>
+  <a href="#tox" data-v="tox">Toxidromes</a>
+  <a href="#suicide" data-v="suicide">Suicide attempt</a>
+  <a href="#agitation" data-v="agitation">Agitation &amp; delirium</a>
+  <a href="#conditions" data-v="conditions">Conditions</a>
+  <a href="#scores" data-v="scores">Scores &amp; calculators</a>
+  <a href="#restart" data-v="restart">Restart at transfer</a>
+</div></nav>
+
+<div class="cmain">
+
+<!-- ======================= MED RECONCILIATION ======================= -->
+<section class="view" id="view-medrec" data-chips="1">
+<p class="intro">Psychotropics are among the most often omitted or wrongly continued home medications in the ICU. Some must not be stopped abruptly (clozapine, benzodiazepines, gabapentinoids, clonidine, opioid agonist therapy), some must be held when the patient is sick (lithium, stimulants, bupropion with seizure risk), and many interact with common ICU drugs (linezolid, methylene blue, fentanyl, carbapenems, fluoroquinolones, azoles, ondansetron). Build the list below, then use the rules that follow.</p>
+
+<div class="card c-mx" id="medrec-tool"><h2><span class="step">1</span>Reconcile: pick home and ICU medications</h2>
+<p class="hint">Tick every home psychotropic (left) and the ICU drugs the patient is on or about to receive (right). The table gives an ICU action for each home drug, and the alerts check the combinations. Nothing you select is stored or sent.</p>
+<div class="mr-pick">
+  <div><div class="fld"><label for="mr-q">Home psychotropics</label><input type="search" id="mr-q" placeholder="Filter, e.g. lithium, quetiapine" autocomplete="off"></div><div class="mr-list" id="mr-home"></div></div>
+  <div><div class="fld"><label for="mr-q2">ICU drugs and situations</label><input type="search" id="mr-q2" placeholder="Filter, e.g. linezolid, meropenem" autocomplete="off"></div><div class="mr-list" id="mr-icu"></div></div>
+</div>
+<div class="mr-sel" id="mr-sel"></div>
+<p><button class="btn" type="button" id="mr-clear">Clear all</button></p>
+<div id="mr-out"><div class="out lv-info">Select at least one home medication.</div></div>
+<p class="src">Ratings are simplified for bedside use. QT liability follows the direction of the CredibleMeds QTdrugs categories (check crediblemeds.org for the current list); anticholinergic scores follow the Anticholinergic Cognitive Burden (ACB) scale, with unlisted drugs estimated; serotonergic and seizure ratings are pragmatic (0 none, 1 some, 2 strong). They do not replace a pharmacist's interaction check.</p>
+</div>
+
+<div class="card c-sx" id="medrec-rules"><h2><span class="step">2</span>General rules for psychotropics in the ICU</h2>
+<div class="two"><div>
+<h3>On admission</h3>
+<ul>
+<li><b>Get the true list.</b> Pharmacy fill history, the prescription drug monitoring program (PDMP), the patient's psychiatrist or clinic, family and pill bottles. Record dose, timing, last dose taken and adherence. Ask specifically about long-acting injectables (date and product of the last injection), opioid treatment program dosing, and over-the-counter or herbal products (St John's wort, diphenhydramine, dextromethorphan).</li>
+<li><b>Assume a suicide attempt or overdose may involve home medications.</b> Do not restart a drug the patient overdosed on until toxicity has resolved and psychiatry has reviewed it.</li>
+<li><b>Baseline tests:</b> ECG with QTc, sodium, potassium, magnesium, calcium, creatinine, liver tests, CBC with ANC (clozapine, carbamazepine), and drug levels where they exist (lithium, valproate, carbamazepine, clozapine and norclozapine, TCA).</li>
+</ul></div><div>
+<h3>Decide for each drug</h3>
+<ul>
+<li><b>Continue</b> when the patient can take enteral medication, is hemodynamically stable, and nothing on the drug's own hold list applies. Continuing avoids discontinuation syndromes, relapse and later delirium.</li>
+<li><b>Hold</b> (and write down why and when to reassess) in shock, new arrhythmia or QTc ≥500 ms, AKI (lithium), seizures (bupropion, clozapine, TCAs), ileus (clozapine, anticholinergics), suspected NMS or serotonin syndrome, and after an overdose of that drug.</li>
+<li><b>Do not stop abruptly</b>: clozapine, benzodiazepines, Z-drugs, gabapentinoids, baclofen, clonidine and guanfacine, opioid agonist therapy, paroxetine and venlafaxine. If the patient cannot take them, use an alternative route or a cross-taper.</li>
+<li><b>Count the totals</b>: QT-prolonging drugs, serotonergic load, anticholinergic burden (ACB ≥3 is linked to delirium and cognitive decline), and seizure threshold.</li>
+</ul></div></div>
+<div class="box tip"><b>Every hold is a plan, not an endpoint.</b> Write the reason, the restart criteria and the restart dose in the chart, and repeat the reconciliation at every transfer (see <a href="#restart" data-v="restart">Restart at transfer</a>).</div>
+</div>
+
+<div class="card c-av" id="medrec-high"><h2><span class="step">!</span>High-alert psychotropics</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Drug</th><th>ICU rule</th></tr>
+<tr><td><b>Lithium</b></td><td>Narrow therapeutic index, renally cleared. <b>Hold</b> in AKI, sepsis, shock, volume depletion, NPO without IV fluids, hyponatremia, or when starting NSAIDs, ACE inhibitors, ARBs or thiazides. Check a 12-hour trough level, creatinine, sodium, calcium and TSH. Watch for nephrogenic diabetes insipidus (hypernatremia once the patient cannot drink to thirst). Lithium prolongs neuromuscular blockade. A short hold is safe; restart once kidney function and volume status are stable, with a level 5 days later.</td></tr>
+<tr><td><b>Clozapine</b></td><td><b>Do not stop abruptly</b> unless there is severe neutropenia, suspected myocarditis or cardiomyopathy, severe ileus, or NMS. Abrupt stopping causes cholinergic rebound (sweating, vomiting, diarrhea), rapid psychotic relapse and catatonia. If doses are missed for <b>48 hours or more, restart at 12.5 mg once or twice daily and re-titrate</b>. Check ANC (the FDA REMS ended in 2025, but labeling still requires ANC monitoring), troponin and CRP in the first weeks of treatment, and bowel function (clozapine-induced gastrointestinal hypomotility can be fatal; give a bowel regimen). Clozapine is a CYP1A2 substrate: <b>smoking stops on ICU admission, so levels can rise by about 50%</b>; ciprofloxacin and fluvoxamine raise levels; infection and inflammation raise levels. Consider a dose reduction and a level. Sialorrhea raises aspiration risk.</td></tr>
+<tr><td><b>MAOIs</b> (phenelzine, tranylcypromine, isocarboxazid, selegiline patch)</td><td>Inhibition lasts about 2 weeks after the last dose, so stopping does not remove the risk. <b>Avoid</b>: meperidine, tramadol, methadone, tapentadol, dextromethorphan, linezolid, methylene blue, other antidepressants, and indirect sympathomimetics (ephedrine, pseudoephedrine, amphetamines). Fentanyl and hydromorphone or morphine are safer opioids but still need monitoring. For hypotension, use a direct agent (phenylephrine or norepinephrine) at a low starting dose and titrate. Tell anesthesia. The selegiline patch can continue while NPO.</td></tr>
+<tr><td><b>Long-acting injectable antipsychotics</b></td><td>The drug cannot be removed. Record the product, dose and date of the last injection and the next due date. If NMS, severe QTc prolongation or neutropenia occurs, expect a long tail. Do not add a second antipsychotic routinely. Coordinate the next injection with the outpatient team at discharge.</td></tr>
+<tr><td><b>Valproate</b></td><td>Continue (IV available at the same total daily dose). <b>Carbapenems lower valproate levels by 60–100% within a day, and this is not overcome by raising the dose</b>: avoid the combination or bridge with another antiseizure or mood-stabilizing drug. Check total (and free, if albumin is low) levels, platelets, ammonia (hyperammonemic encephalopathy can occur with normal liver tests; treat with levocarnitine) and lipase.</td></tr>
+<tr><td><b>Lamotrigine</b></td><td>Continue. If stopped for more than 5 half-lives (about 5 days on monotherapy), it <b>must be re-titrated from the starting dose</b> because of the risk of Stevens-Johnson syndrome. Valproate doubles lamotrigine levels; enzyme inducers halve them.</td></tr>
+<tr><td><b>Carbamazepine</b></td><td>Strong inducer of CYP3A4, 1A2 and 2C9: lowers apixaban, rivaroxaban, tacrolimus, many antipsychotics, benzodiazepines, steroids and azoles. Inhibitors (clarithromycin, fluconazole, voriconazole) cause carbamazepine toxicity. Watch for hyponatremia and neutropenia. Suspension binds to PVC feeding tubes: dilute and flush. IV carbamazepine is given at 70% of the oral daily dose.</td></tr>
+<tr><td><b>Benzodiazepines, Z-drugs, gabapentinoids, baclofen</b></td><td>Continue the home dose or an equivalent (lorazepam IV, diazepam IV) to prevent withdrawal seizures and delirium, unless the patient is deeply sedated on an equivalent infusion. Short-acting agents (alprazolam, lorazepam) cause the earliest withdrawal. Gabapentin and pregabalin need renal dosing and add to respiratory depression with opioids. See <a href="#withdrawal" data-v="withdrawal">Withdrawal</a>.</td></tr>
+<tr><td><b>Opioid agonist therapy</b></td><td>Continue buprenorphine or methadone through critical illness and surgery. Confirm the dose and last dose with the opioid treatment program or prescriber (methadone take-home doses are not in most pharmacy records). Add full agonists for acute pain. Naltrexone (oral: 72 h; extended-release injection: about 4 weeks) blocks opioid analgesia: plan regional and non-opioid analgesia.</td></tr>
+<tr><td><b>Stimulants</b> (methylphenidate, amphetamines)</td><td>Hold in shock, arrhythmia, ACS, high vasopressor requirements, or with MAOIs. Stopping is not dangerous (fatigue, hypersomnia, low mood). Resume when stable.</td></tr>
+<tr><td><b>Bupropion</b></td><td>Lowers seizure threshold in a dose-related way. Hold during alcohol or benzodiazepine withdrawal, with electrolyte disorders, CNS lesions, or after seizures. No discontinuation syndrome, so holding is safe. In overdose it causes delayed seizures (extended-release) and QRS widening.</td></tr>
+</table></div>
+</div>
+
+<div class="card c-mof" id="medrec-npo"><h2><span class="step">⇄</span>NPO and feeding-tube alternatives</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Class</th><th>Non-oral or tube-friendly options</th><th>Do not crush</th></tr>
+<tr><td>Antipsychotics</td><td>Haloperidol IV/IM, olanzapine IM or orally disintegrating, ziprasidone IM, chlorpromazine IV/IM, asenapine sublingual. Liquids: risperidone, aripiprazole, haloperidol, clozapine suspension. Orally disintegrating: risperidone, aripiprazole, clozapine, olanzapine. Quetiapine immediate-release can be crushed.</td><td>Quetiapine XR, paliperidone (extended-release osmotic tablet)</td></tr>
+<tr><td>Antidepressants</td><td>No IV option in the US. Liquids: sertraline concentrate, citalopram, escitalopram, fluoxetine, paroxetine suspension, nortriptyline. Mirtazapine orally disintegrating. Venlafaxine immediate-release tablets can be crushed (give the same total daily dose in 2–3 doses). Selegiline patch.</td><td>Venlafaxine XR, desvenlafaxine, duloxetine (enteric-coated pellets clog tubes), bupropion SR/XL, paroxetine CR</td></tr>
+<tr><td>Mood stabilizers</td><td>Valproate IV (same daily dose, divided every 6–8 h), lithium citrate solution (8 mEq per 5 mL ≈ lithium carbonate 300 mg), lamotrigine dispersible tablets, carbamazepine suspension or IV, oxcarbazepine suspension.</td><td>Lithium ER, divalproex ER/DR, carbamazepine ER</td></tr>
+<tr><td>Benzodiazepines and related</td><td>Lorazepam IV/SL, diazepam IV, midazolam IV, clonazepam orally disintegrating, alprazolam concentrate. Gabapentin solution. Clonidine patch (takes 2–3 days to reach effect, so overlap with enteral or IV doses).</td><td>Alprazolam XR, pregabalin CR</td></tr>
+<tr><td>Opioid agonist therapy</td><td>Buprenorphine sublingual film or tablet (works when NPO), buprenorphine IV or patch. Methadone IV (usually half the oral dose, with ECG monitoring; confirm the ratio with pharmacy).</td><td>—</td></tr>
+<tr><td>ADHD</td><td>Methylphenidate solution or chewable, amphetamine solution, lisdexamfetamine capsule contents dissolved in water.</td><td>Most extended-release stimulants</td></tr>
+</table></div>
+<p class="src">Check your pharmacy's crushing and tube-administration list. Hold enteral feeds around drugs whose absorption they reduce, and do not mix crushed drugs together in one syringe.</p>
+</div>
+
+<div class="card c-ref" id="medrec-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Huyse FJ, et al. Psychotropic drugs and the perioperative period: a proposal for a guideline in elective surgery. <i>Psychosomatics</i> 2006;47:8-22. <a href="https://doi.org/10.1176/appi.psy.47.1.8" target="_blank" rel="noopener">doi:10.1176/appi.psy.47.1.8</a></li>
+<li>US Food and Drug Administration. FDA removes Risk Evaluation and Mitigation Strategy (REMS) program for the antipsychotic drug clozapine. Drug Safety Communication, 2025. <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-removes-risk-evaluation-and-mitigation-strategy-rems-program-antipsychotic-drug-clozapine" target="_blank" rel="noopener">fda.gov</a></li>
+<li>de Leon J, et al. An international adult guideline for making clozapine titration safer by using six ancestry-based personalized dosing titrations, CRP, and clozapine levels. <i>Pharmacopsychiatry</i> 2022;55:73-86. <a href="https://doi.org/10.1055/a-1625-6388" target="_blank" rel="noopener">doi:10.1055/a-1625-6388</a></li>
+<li>Ronaldson KJ, et al. A new monitoring protocol for clozapine-induced myocarditis based on an analysis of 75 cases and 94 controls. <i>Aust N Z J Psychiatry</i> 2011;45:458-465. <a href="https://doi.org/10.3109/00048674.2011.572852" target="_blank" rel="noopener">doi:10.3109/00048674.2011.572852</a></li>
+<li>Boustani M, et al. Impact of anticholinergics on the aging brain: a review and practical application. <i>Aging Health</i> 2008;4:311-320. <a href="https://doi.org/10.2217/1745509X.4.3.311" target="_blank" rel="noopener">doi:10.2217/1745509X.4.3.311</a></li>
+<li>Woosley RL, Heise CW, Romero KA. QTdrugs list. AZCERT, Inc. <a href="https://crediblemeds.org" target="_blank" rel="noopener">crediblemeds.org</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= WITHDRAWAL & DISCONTINUATION ======================= -->
+<section class="view" id="view-withdrawal" data-chips="1" hidden>
+<p class="intro">ICU admission interrupts home medications without warning. Withdrawal and discontinuation syndromes look like sepsis, delirium, serotonin syndrome or NMS, and some are lethal. The fastest treatment is usually to restart the drug, or a cross-tolerant one, and then taper later on the ward.</p>
+
+<div class="card c-sx" id="withdrawal-time"><h2><span class="step">1</span>Timeline after the last dose</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Drug or class</th><th>Onset</th><th>Main features</th><th>Danger</th><th>First move</th></tr>
+<tr><td>Alcohol</td><td>6–24 h; seizures 12–48 h; DT 48–96 h</td><td>Tremor, sweating, tachycardia, hallucinosis, seizures, delirium tremens</td><td><span class="pill p-3">Lethal</span></td><td>Benzodiazepines or phenobarbital, thiamine. Full pathway in Tool 08.</td></tr>
+<tr><td>Short-acting benzodiazepines, Z-drugs (alprazolam, lorazepam, zolpidem)</td><td>1–2 days</td><td>Anxiety, insomnia, tremor, perceptual disturbances, seizures, delirium</td><td><span class="pill p-3">Lethal</span></td><td>Restart home dose or an equivalent</td></tr>
+<tr><td>Long-acting benzodiazepines (diazepam, clonazepam, chlordiazepoxide)</td><td>2–7 days or later</td><td>As above, later and often milder</td><td><span class="pill p-3">Seizures</span></td><td>Restart or equivalent</td></tr>
+<tr><td>Gabapentin, pregabalin</td><td>1–2 days</td><td>Agitation, confusion, sweating, pain, seizures</td><td><span class="pill p-2">Seizures</span></td><td>Restart, dose for kidney function</td></tr>
+<tr><td>Baclofen (oral or intrathecal)</td><td>1–3 days (intrathecal: hours)</td><td>Itching, rebound spasticity, fever, delirium, seizures, rhabdomyolysis, autonomic instability</td><td><span class="pill p-3">Lethal</span></td><td>Restore pump; oral baclofen plus benzodiazepines</td></tr>
+<tr><td>Opioids (heroin, fentanyl, oxycodone)</td><td>6–24 h; methadone 24–48 h</td><td>Yawning, rhinorrhea, mydriasis, piloerection, diarrhea, pain, agitation</td><td><span class="pill p-2">Rarely lethal</span></td><td>Buprenorphine or methadone. Tool 08.</td></tr>
+<tr><td>SSRIs and SNRIs (paroxetine, venlafaxine, desvenlafaxine, duloxetine worst)</td><td>2–4 days</td><td>Flu-like, insomnia, nausea, imbalance, "brain zaps", irritability, anxiety</td><td><span class="pill p-1">Distressing</span></td><td>Restart (resolves in 1–3 days) or switch to fluoxetine</td></tr>
+<tr><td>Tricyclics</td><td>2–4 days</td><td>Cholinergic rebound: nausea, cramps, diarrhea, sweating, malaise; insomnia</td><td><span class="pill p-1">Distressing</span></td><td>Restart and taper</td></tr>
+<tr><td>MAOIs</td><td>1–3 days</td><td>Agitation, nightmares, psychosis, delirium</td><td><span class="pill p-2">Severe</span></td><td>Restart if safe; psychiatry</td></tr>
+<tr><td>Clozapine, olanzapine, quetiapine, chlorpromazine</td><td>1–4 days (clozapine: hours)</td><td>Cholinergic rebound, rebound psychosis, catatonia, withdrawal dyskinesia</td><td><span class="pill p-2">Severe</span></td><td>Restart (clozapine: re-titrate if ≥48 h off)</td></tr>
+<tr><td>Clonidine, guanfacine</td><td>18–36 h</td><td>Rebound hypertension, tachycardia, agitation, headache</td><td><span class="pill p-2">Hypertensive crisis</span></td><td>Restart; patch overlap</td></tr>
+<tr><td>Amantadine, dopamine agonists, levodopa</td><td>1–3 days</td><td>Parkinsonism-hyperpyrexia syndrome: rigidity, fever, high CK (NMS-like)</td><td><span class="pill p-3">Lethal</span></td><td>Restart dopaminergic drug</td></tr>
+<tr><td>Lithium</td><td>Weeks</td><td>Rebound mania and higher suicide risk after abrupt stopping</td><td><span class="pill p-2">Relapse</span></td><td>Restart when kidneys and volume allow</td></tr>
+<tr><td>Stimulants</td><td>1–3 days</td><td>Dysphoria, hypersomnia, hyperphagia, suicidal thoughts</td><td><span class="pill p-1">Low</span></td><td>Supportive; screen mood</td></tr>
+<tr><td>Nicotine</td><td>Hours</td><td>Irritability, anxiety, agitation</td><td><span class="pill p-1">Low</span></td><td>Nicotine replacement; check clozapine and olanzapine levels</td></tr>
+</table></div>
+<div class="box link"><b>Alcohol, opioid, stimulant, sedative, GHB and cannabis withdrawal</b> are covered in full, with CIWA-Ar, PAWSS, COWS and phenobarbital and buprenorphine protocols, in <a href="https://aliaraghimd.org/poc-polysubstance-icu/#alcohol" target="_top">Tool 08 · Polysubstance Intoxication &amp; Withdrawal</a>. This tab covers prescribed psychiatric medications.</div>
+</div>
+
+<div class="card c-mx" id="withdrawal-bzd"><h2><span class="step">2</span>Benzodiazepines, Z-drugs, gabapentinoids and baclofen</h2>
+<div class="two"><div>
+<h3>Prevent</h3>
+<ul>
+<li>Continue the home dose, or convert to an equivalent IV or enteral agent (see the benzodiazepine equivalents calculator in <a href="#scores" data-v="scores">Scores</a>). A patient on a sedative infusion still needs the home dose once the infusion stops.</li>
+<li>The 2025 joint benzodiazepine tapering guideline: <b>do not stop benzodiazepines abruptly in a patient who is likely physically dependent</b>; it can cause life-threatening withdrawal. Critical illness is not the time to taper.</li>
+<li>Gabapentin and pregabalin: give the home dose adjusted for creatinine clearance; intermittent dialysis removes them, so dose after dialysis.</li>
+</ul>
+<h3>Recognize</h3>
+<ul>
+<li>Tachycardia, hypertension, tremor, sweating, anxiety, insomnia, perceptual distortion, myoclonus, seizures and delirium. In intubated patients: ventilator dyssynchrony and rising sedative needs.</li>
+<li>Use CIWA-Ar as a guide in communicating patients and RASS in the rest.</li>
+</ul>
+</div><div>
+<h3>Treat</h3>
+<ul>
+<li>Restart the home benzodiazepine, or give lorazepam 1–2 mg IV or diazepam 5–10 mg IV and titrate to calm (RASS 0 to −1).</li>
+<li>Refractory or high-dose dependence: phenobarbital is an option in monitored settings (low-certainty evidence in the 2025 guideline). Avoid flumazenil (seizures).</li>
+<li><b>Iatrogenic withdrawal</b> after more than 5–7 days of benzodiazepine or opioid infusions: wean by about 10–20% a day, or transition to enteral lorazepam, clonazepam or methadone, and monitor for withdrawal.</li>
+<li><b>Intrathecal baclofen withdrawal</b> is an emergency that looks like sepsis, NMS or serotonin syndrome: itching, return of spasticity, fever, altered mental status, then rhabdomyolysis, DIC and multi-organ failure. Interrogate the pump and catheter with neurosurgery, give high-dose enteral baclofen and benzodiazepines, and support organs. Oral baclofen alone may not be enough.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-neuro" id="withdrawal-ad"><h2><span class="step">3</span>Antidepressant discontinuation syndrome</h2>
+<div class="two"><div>
+<ul>
+<li><b>FINISH</b>: Flu-like symptoms, Insomnia and vivid dreams, Nausea, Imbalance and dizziness, Sensory disturbances (electric "brain zaps", paresthesia), Hyperarousal (anxiety, irritability, agitation).</li>
+<li>Starts 2–4 days after stopping and usually lasts 1–2 weeks, sometimes much longer. Most likely with short half-life drugs (paroxetine, venlafaxine, desvenlafaxine, duloxetine, fluvoxamine), high doses and long treatment. Fluoxetine and vortioxetine rarely cause it.</li>
+<li>Paroxetine and TCAs add cholinergic rebound (sweating, cramps, diarrhea). MAOI discontinuation can cause psychosis and delirium.</li>
+</ul></div><div>
+<ul>
+<li><b>How it differs from serotonin syndrome:</b> no clonus, no hyperthermia, no rigidity, and the patient is off serotonergic drugs. <b>How it differs from relapse:</b> it starts within days, includes physical symptoms, and resolves within 1–3 days of restarting.</li>
+<li><b>Treatment:</b> restart the antidepressant at the previous dose once the patient can take enteral medication and nothing argues against it (QTc, bleeding, serotonergic interactions, overdose). If the patient will be NPO for long, use a liquid or switch to fluoxetine.</li>
+<li>Later tapers should be slow and hyperbolic (smaller reductions as the dose gets lower) and planned by the outpatient prescriber.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-neuro" id="withdrawal-ap"><h2><span class="step">4</span>Antipsychotic, clozapine, lithium and dopaminergic withdrawal</h2>
+<ul>
+<li><b>Cholinergic rebound</b> after stopping strongly anticholinergic drugs (clozapine, olanzapine, quetiapine, chlorpromazine, TCAs, benztropine, trihexyphenidyl): nausea, vomiting, diarrhea, sweating, rhinorrhea, insomnia, restlessness and confusion within 1–4 days. Treat by restarting the drug; if it cannot be restarted, a short course of an anticholinergic agent can help.</li>
+<li><b>Clozapine withdrawal</b> is the most severe: cholinergic rebound within hours to days, rapid psychotic relapse, delirium, catatonia (sometimes malignant), and NMS-like states. Restart clozapine by re-titration from 12.5 mg; treat catatonia with lorazepam (see <a href="#conditions" data-v="conditions">Conditions</a>).</li>
+<li><b>Withdrawal-emergent dyskinesia</b> and rebound psychosis can follow abrupt stopping of any antipsychotic.</li>
+<li><b>Parkinsonism-hyperpyrexia syndrome</b> follows abrupt stopping of levodopa, dopamine agonists or amantadine in Parkinson disease: rigidity, fever, high CK, altered consciousness. Restart the dopaminergic drug by tube (or apomorphine or a rotigotine patch), cool, hydrate, and consider dantrolene. Do not give antipsychotics or metoclopramide.</li>
+<li><b>Lithium</b> stopped abruptly raises the risk of manic relapse and suicide in the following weeks. Holding in the ICU is often necessary; document a restart plan.</li>
+</ul>
+</div>
+
+<div class="card c-av" id="withdrawal-av"><h2><span class="step">!</span>What to avoid</h2>
+<ul>
+<li>Labeling withdrawal as "ICU delirium" and treating it with antipsychotics alone.</li>
+<li>Stopping clozapine, benzodiazepines, gabapentinoids, baclofen, clonidine or opioid agonist therapy because the patient is NPO, when an alternative route exists.</li>
+<li>Flumazenil in benzodiazepine-dependent patients or after mixed overdoses.</li>
+<li>Restarting clozapine at the full home dose after 48 hours or more off it, or lamotrigine at the full dose after about 5 days off it.</li>
+<li>Restarting lithium at the full dose while creatinine is still rising.</li>
+<li>Starting a taper of a long-term benzodiazepine or antidepressant during critical illness.</li>
+</ul>
+</div>
+
+<div class="card c-ref" id="withdrawal-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Brunner E, et al. Joint clinical practice guideline on benzodiazepine tapering: considerations when risks outweigh benefits. <i>J Gen Intern Med</i> 2025;40:2814-2859. <a href="https://doi.org/10.1007/s11606-025-09499-2" target="_blank" rel="noopener">doi:10.1007/s11606-025-09499-2</a></li>
+<li>The ASAM clinical practice guideline on alcohol withdrawal management. <i>J Addict Med</i> 2020;14(3S Suppl 1):1-72. <a href="https://doi.org/10.1097/ADM.0000000000000668" target="_blank" rel="noopener">doi:10.1097/ADM.0000000000000668</a></li>
+<li>Horowitz MA, Taylor D. Tapering of SSRI treatment to mitigate withdrawal symptoms. <i>Lancet Psychiatry</i> 2019;6:538-546. <a href="https://doi.org/10.1016/S2215-0366(19)30032-X" target="_blank" rel="noopener">doi:10.1016/S2215-0366(19)30032-X</a></li>
+<li>Fava GA, et al. Withdrawal symptoms after selective serotonin reuptake inhibitor discontinuation: a systematic review. <i>Psychother Psychosom</i> 2015;84:72-81. <a href="https://doi.org/10.1159/000370338" target="_blank" rel="noopener">doi:10.1159/000370338</a></li>
+<li>Coffey RJ, et al. Abrupt withdrawal from intrathecal baclofen: recognition and management of a potentially life-threatening syndrome. <i>Arch Phys Med Rehabil</i> 2002;83:735-741. <a href="https://doi.org/10.1053/apmr.2002.32820" target="_blank" rel="noopener">doi:10.1053/apmr.2002.32820</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= TOXIDROMES ======================= -->
+<section class="view" id="view-tox" data-chips="1" hidden>
+<p class="intro">Hyperthermia, rigidity and altered mental status in a patient on psychotropics has a short differential: serotonin syndrome, neuroleptic malignant syndrome (NMS), anticholinergic toxicity, malignant catatonia, malignant hyperthermia, sympathomimetic toxicity and withdrawal states, plus sepsis, meningoencephalitis, thyroid storm and heat stroke. The exam (clonus versus lead-pipe rigidity, dry versus wet skin, bowel sounds, pupils) separates them faster than labs. For overdoses of alcohol, opioids, stimulants, sedatives, cannabinoids and hallucinogens, see <a href="https://aliaraghimd.org/poc-polysubstance-icu/#poly" target="_top">Tool 08 · Polysubstance</a>.</p>
+
+<div class="card c-sx" id="tox-cmp"><h2><span class="step">1</span>Side-by-side comparison</h2>
+<div class="tblw"><table class="mini cmp">
+<tr><th></th><th>Serotonin syndrome</th><th>NMS</th><th>Anticholinergic</th><th>Malignant catatonia</th><th>Malignant hyperthermia</th><th>Sympathomimetic</th></tr>
+<tr><td>Trigger</td><td>Serotonergic drugs, often a new drug or dose increase, or a combination (MAOI, linezolid, methylene blue, tramadol, fentanyl)</td><td>Dopamine antagonists (any antipsychotic, metoclopramide, promethazine) or stopping dopaminergic drugs</td><td>Antihistamines, TCAs, phenothiazines, clozapine, olanzapine, quetiapine, benztropine, scopolamine</td><td>Mood disorder, schizophrenia, medical illness (encephalitis, lupus), benzodiazepine or clozapine withdrawal</td><td>Volatile anesthetics, succinylcholine</td><td>Cocaine, amphetamines, MDMA, cathinones, MAOI crisis</td></tr>
+<tr><td>Onset</td><td>Minutes to 24 h</td><td>Days to weeks (usually within 2 weeks of a start or increase); evolves over 1–3 days</td><td>Hours</td><td>Days, often after a catatonic prodrome</td><td>Minutes to hours after anesthesia</td><td>Minutes to hours</td></tr>
+<tr><td>Neuromuscular</td><td><b>Clonus</b> (inducible, ocular, spontaneous), hyperreflexia, tremor, lower limbs more than upper</td><td><b>Lead-pipe rigidity</b>, bradykinesia, reduced reflexes</td><td>Normal tone, myoclonus possible</td><td>Catatonic signs: mutism, posturing, waxy flexibility, negativism; rigidity</td><td>Masseter and generalized rigidity</td><td>Tremor, agitation, normal or brisk reflexes</td></tr>
+<tr><td>Mental status</td><td>Agitation, anxiety, delirium</td><td>Stupor, mutism, fluctuating consciousness</td><td>Agitated delirium, picking, mumbling</td><td>Stupor or excitement, mutism</td><td>Under anesthesia</td><td>Agitation, paranoia, psychosis</td></tr>
+<tr><td>Skin</td><td>Diaphoretic</td><td>Diaphoretic, pale</td><td><b>Hot, dry, flushed</b></td><td>Diaphoretic</td><td>Mottled, diaphoretic</td><td>Diaphoretic</td></tr>
+<tr><td>Pupils</td><td>Dilated</td><td>Normal</td><td>Dilated, sluggish</td><td>Normal</td><td>Normal</td><td>Dilated</td></tr>
+<tr><td>Bowel sounds</td><td><b>Hyperactive</b>, diarrhea</td><td>Normal or reduced</td><td><b>Absent</b>; urinary retention</td><td>Variable</td><td>Normal</td><td>Normal or increased</td></tr>
+<tr><td>Labs</td><td>Nonspecific; CK may rise late</td><td><b>CK very high</b>, leukocytosis, low serum iron</td><td>Usually normal</td><td>CK high, leukocytosis, low serum iron (like NMS)</td><td>Rising end-tidal CO₂, hyperkalemia, acidosis, CK</td><td>CK, lactate, troponin</td></tr>
+<tr><td>Key treatment</td><td>Stop serotonergic drugs, benzodiazepines, cyproheptadine, cooling; intubate and paralyze if temperature &gt;41 °C</td><td>Stop the antipsychotic, cooling, benzodiazepines, bromocriptine or amantadine, dantrolene; ECT if refractory</td><td>Physostigmine (if QRS is narrow), benzodiazepines, cooling, bladder catheter</td><td>High-dose lorazepam, urgent ECT; avoid antipsychotics</td><td>Dantrolene, stop the trigger</td><td>Benzodiazepines, cooling</td></tr>
+<tr><td>Usual course</td><td>Resolves within 24–72 h</td><td>About 1–2 weeks (longer with long-acting injectables)</td><td>1–3 days</td><td>Days to weeks; high mortality untreated</td><td>Hours to days with dantrolene</td><td>Hours to days</td></tr>
+</table></div>
+<div class="box amb"><b>NMS and malignant catatonia may be the same spectrum.</b> Both respond to benzodiazepines and ECT, and both are made worse by antipsychotics. When in doubt in a patient with catatonic signs, stop antipsychotics and start lorazepam.</div>
+</div>
+
+<div class="card c-mx" id="tox-ss"><h2><span class="step">2</span>Serotonin syndrome</h2>
+<div class="two"><div>
+<h3>Diagnose</h3>
+<ul>
+<li><b>Hunter criteria</b> (serotonergic drug plus one of): spontaneous clonus; inducible clonus with agitation or diaphoresis; ocular clonus with agitation or diaphoresis; tremor with hyperreflexia; or hypertonia with temperature &gt;38 °C and ocular or inducible clonus. Calculator in <a href="#scores" data-v="scores">Scores</a>.</li>
+<li>Common ICU triggers in patients on SSRIs or SNRIs: <b>linezolid, methylene blue</b> (FDA warnings), fentanyl, tramadol, meperidine, methadone, ondansetron, metoclopramide, dextromethorphan, and restarting an MAOI too soon.</li>
+</ul></div><div>
+<h3>Treat</h3>
+<ul>
+<li>Stop all serotonergic drugs. Supportive care, IV fluids, benzodiazepines for agitation and tremor. Avoid physical restraints (they increase muscle heat and lactic acidosis).</li>
+<li><b>Cyproheptadine</b> 12 mg orally or by tube, then 2 mg every 2 h while symptoms continue; maintenance 8 mg every 6 h.</li>
+<li><b>Temperature &gt;41 °C or severe rigidity:</b> sedate, intubate and paralyze with a non-depolarizing agent; active cooling. Antipyretics do not help (the heat comes from muscle). Avoid succinylcholine (hyperkalemia with rhabdomyolysis).</li>
+<li>Avoid bromocriptine and dantrolene, which are for NMS.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-mx" id="tox-nms"><h2><span class="step">3</span>Neuroleptic malignant syndrome</h2>
+<div class="two"><div>
+<h3>Diagnose</h3>
+<ul>
+<li>International consensus criteria (Gurrera 2011): exposure to a dopamine antagonist or withdrawal of a dopamine agonist within 72 h, hyperthermia, rigidity, altered mental status, CK at least 4 times the upper limit, autonomic lability, tachycardia with tachypnea, and a negative workup for other causes. A weighted score of 74 or more (out of 100) agrees best with expert diagnosis. Calculator in <a href="#scores" data-v="scores">Scores</a>.</li>
+<li>Risk factors: high-potency or parenteral antipsychotics, rapid dose increases, long-acting injectables, dehydration, agitation, restraints, catatonia, low serum iron, and prior NMS. Atypical antipsychotics and clozapine can cause atypical NMS with less rigidity or fever.</li>
+</ul></div><div>
+<h3>Treat</h3>
+<ul>
+<li>Stop all dopamine antagonists (including metoclopramide and promethazine). Restart any stopped dopaminergic drug. ICU care, cooling, fluids, DVT prophylaxis; watch for rhabdomyolysis, AKI, aspiration and arrhythmia.</li>
+<li><b>Lorazepam</b> 1–2 mg IV every 4–6 h (first line in mild cases, and if catatonia overlaps).</li>
+<li><b>Bromocriptine</b> 2.5 mg by tube every 8–12 h, increased as needed (up to about 40–45 mg/day), or <b>amantadine</b> 100 mg every 8–12 h.</li>
+<li><b>Dantrolene</b> 1–2.5 mg/kg IV for severe hyperthermia and rigidity, then 1 mg/kg every 6 h (maximum about 10 mg/kg/day). Watch liver tests; avoid with calcium channel blockers (cardiovascular collapse).</li>
+<li><b>ECT</b> for cases that do not respond in 1–2 days or with catatonic features.</li>
+<li>Rechallenge only after at least 2 weeks without symptoms, with a low-potency or atypical antipsychotic at a low dose, titrated slowly, with hydration and CK and temperature monitoring.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-mx" id="tox-ach"><h2><span class="step">4</span>Anticholinergic toxicity</h2>
+<ul>
+<li>"Hot as a hare, dry as a bone, red as a beet, blind as a bat, mad as a hatter, full as a flask": hyperthermia, dry skin and mucosa, flushing, mydriasis, agitated delirium with picking and mumbling, urinary retention and absent bowel sounds, tachycardia.</li>
+<li><b>Physostigmine</b> 0.5–1 mg IV over 5 minutes, repeated every 10–15 minutes to effect (often 1–2 mg in total), with atropine at the bedside. It reverses delirium better than benzodiazepines and helps confirm the diagnosis. <b>Get an ECG first: do not give it if the QRS is &gt;100 ms or a TCA, or another sodium-channel blocker, may be involved</b> (asystole has been reported), or with bradycardia, AV block or bronchospasm. Effect lasts 30–90 minutes; recurrent delirium may need repeat doses.</li>
+<li>Benzodiazepines for agitation, external cooling, a bladder catheter, and stopping all anticholinergic drugs (count them with the ACB total in <a href="#medrec" data-v="medrec">Med reconciliation</a>). Avoid antipsychotics with anticholinergic effects (quetiapine, olanzapine, chlorpromazine).</li>
+</ul>
+</div>
+
+<div class="card c-av" id="tox-li"><h2><span class="step">5</span>Lithium toxicity</h2>
+<div class="two"><div>
+<h3>Patterns</h3>
+<ul>
+<li><b>Acute</b> (overdose in a lithium-naive patient): GI symptoms first, neurological signs later; high levels are tolerated better because the brain has not yet loaded.</li>
+<li><b>Acute-on-chronic</b> (overdose in a patient taking lithium): the most dangerous.</li>
+<li><b>Chronic</b> (AKI, dehydration, NSAIDs, ACE inhibitors, ARBs, thiazides, sodium restriction): neurological toxicity at modestly raised levels: coarse tremor, hyperreflexia, myoclonus, ataxia, dysarthria, confusion, seizures, coma. Also bradycardia, QTc prolongation, nephrogenic diabetes insipidus and hypercalcemia. Neurological damage can persist (SILENT, the syndrome of irreversible lithium-effectuated neurotoxicity).</li>
+</ul>
+</div><div>
+<h3>Treat</h3>
+<ul>
+<li>Stop lithium and interacting drugs. Isotonic fluids to restore volume, unless the patient has hypernatremia from nephrogenic diabetes insipidus (then hypotonic fluids, guided by sodium).</li>
+<li>Activated charcoal does not bind lithium. <b>Whole bowel irrigation</b> for large sustained-release ingestions. Levels every 2–4 h until clearly falling (sustained-release absorption continues).</li>
+<li><b>Extracorporeal removal (EXTRIP)</b>: recommended if kidney function is impaired and lithium is &gt;4.0 mEq/L, or with decreased consciousness, seizures or life-threatening dysrhythmia at any level. Suggested if lithium is &gt;5.0 mEq/L, there is significant confusion, or the expected time to reach &lt;1.0 mEq/L with optimal care is more than 36 h. Intermittent hemodialysis is preferred (CRRT is an acceptable alternative). Continue until lithium is &lt;1.0 mEq/L or there is clear clinical improvement, and recheck for rebound over the next 12 h. Calculator in <a href="#scores" data-v="scores">Scores</a>.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-av" id="tox-tca"><h2><span class="step">6</span>Tricyclic and other sodium-channel blocker overdose</h2>
+<div class="two"><div>
+<ul>
+<li>TCAs block fast sodium channels, potassium channels, α1, muscarinic and histamine receptors. Deterioration is fast: coma, seizures, hypotension and wide-complex arrhythmia within hours.</li>
+<li><b>ECG:</b> QRS &gt;100 ms predicts seizures and &gt;160 ms ventricular arrhythmia; a terminal R wave in aVR &gt;3 mm and right-axis deviation of the terminal 40 ms are other signs.</li>
+<li>Bupropion, lamotrigine, carbamazepine, venlafaxine, diphenhydramine and high-dose citalopram can also widen the QRS.</li>
+</ul></div><div>
+<ul>
+<li><b>Sodium bicarbonate</b> 1–2 mEq/kg IV bolus, repeated until the QRS narrows, then an infusion to keep arterial pH 7.45–7.55. Hyperventilate if intubated, but avoid acidosis during intubation. Keep potassium normal.</li>
+<li>Seizures: benzodiazepines (then phenobarbital or propofol); avoid phenytoin. Hypotension: fluids then norepinephrine. Refractory dysrhythmia: lidocaine; avoid class IA, IC and III antiarrhythmics. Consider lipid emulsion or VA-ECMO in arrest or refractory shock.</li>
+<li>Avoid physostigmine and flumazenil. Hemodialysis does not remove TCAs.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-mof" id="tox-other"><h2><span class="step">7</span>Other psychotropic overdoses</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Drug</th><th>Main toxicity</th><th>ICU points</th></tr>
+<tr><td>SSRIs</td><td>Usually benign alone; serotonin toxicity with co-ingestants</td><td><b>Citalopram and escitalopram</b>: QTc prolongation that can be delayed up to 24 h, and seizures. Telemetry for 24 h after large citalopram ingestions.</td></tr>
+<tr><td>Venlafaxine</td><td>Seizures, serotonin toxicity, tachycardia, QRS and QTc prolongation, cardiomyopathy</td><td>More toxic than SSRIs; monitor 24 h for extended-release.</td></tr>
+<tr><td>Bupropion</td><td>Seizures (can be delayed 8–24 h with extended-release), tachycardia, QRS widening, cardiogenic shock</td><td>Benzodiazepines, bicarbonate for QRS widening; VA-ECMO case reports in refractory shock.</td></tr>
+<tr><td>Quetiapine</td><td>Sedation, hypotension (α1 blockade), tachycardia, anticholinergic delirium, QTc prolongation</td><td>Fluids then norepinephrine or phenylephrine for hypotension.</td></tr>
+<tr><td>Olanzapine</td><td>Fluctuating sedation and agitation, miosis, anticholinergic features</td><td>Usually supportive.</td></tr>
+<tr><td>Clozapine</td><td>Sedation, sialorrhea and aspiration, seizures, tachycardia, myocarditis</td><td>Airway protection; check troponin.</td></tr>
+<tr><td>Haloperidol, ziprasidone, chlorpromazine</td><td>QTc prolongation and torsades, dystonia, hypotension</td><td>Magnesium; overdrive pacing or isoproterenol for recurrent torsades; diphenhydramine or benztropine for dystonia.</td></tr>
+<tr><td>Valproate</td><td>CNS depression, hyperammonemia, cerebral edema, lactic acidosis, pancytopenia, pancreatitis</td><td><b>Levocarnitine</b> for hyperammonemia or hepatotoxicity (100 mg/kg IV load, maximum 6 g, then 15 mg/kg every 4 h). EXTRIP: dialysis recommended if level &gt;1300 mg/L, cerebral edema or shock; suggested if &gt;900 mg/L, coma or respiratory depression needing ventilation, acute hyperammonemia, or pH ≤7.10.</td></tr>
+<tr><td>Carbamazepine</td><td>Cyclic coma, nystagmus, ataxia, seizures, QRS widening, anticholinergic features</td><td>Multiple-dose activated charcoal if the airway is protected. EXTRIP: dialysis for refractory seizures or life-threatening dysrhythmia; suggested for prolonged coma or ventilation, or persistent toxicity despite charcoal.</td></tr>
+<tr><td>Lamotrigine</td><td>Seizures, QRS widening, hypersensitivity</td><td>Bicarbonate for QRS widening.</td></tr>
+<tr><td>MAOIs</td><td>Delayed (up to 24 h) hyperadrenergic crisis, hyperthermia, then cardiovascular collapse</td><td>Observe at least 24 h in a monitored bed. Benzodiazepines, cooling, short-acting antihypertensives (phentolamine, nicardipine); direct-acting vasopressors for hypotension.</td></tr>
+<tr><td>Benzodiazepines, Z-drugs</td><td>Sedation; dangerous mainly with opioids, alcohol or other sedatives</td><td>Supportive; avoid flumazenil in dependent patients or mixed overdoses.</td></tr>
+</table></div>
+<div class="box warn"><b>In every intentional overdose:</b> acetaminophen and salicylate levels, ECG (QRS, QTc), glucose, ethanol, osmolal and anion gaps, pregnancy test, and a call to the poison center. Assume more than one drug, and check the home medication list for what was available.</div>
+</div>
+
+<div class="card c-ref" id="tox-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Boyer EW, Shannon M. The serotonin syndrome. <i>N Engl J Med</i> 2005;352:1112-1120. <a href="https://doi.org/10.1056/NEJMra041867" target="_blank" rel="noopener">doi:10.1056/NEJMra041867</a></li>
+<li>Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria: simple and accurate diagnostic decision rules for serotonin toxicity. <i>QJM</i> 2003;96:635-642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener">doi:10.1093/qjmed/hcg109</a></li>
+<li>Gurrera RJ, et al. An international consensus study of neuroleptic malignant syndrome diagnostic criteria using the Delphi method. <i>J Clin Psychiatry</i> 2011;72:1222-1228. <a href="https://doi.org/10.4088/JCP.10m06438" target="_blank" rel="noopener">doi:10.4088/JCP.10m06438</a></li>
+<li>Gurrera RJ, et al. A validation study of the international consensus diagnostic criteria for neuroleptic malignant syndrome. <i>J Clin Psychopharmacol</i> 2017;37:67-71. <a href="https://doi.org/10.1097/JCP.0000000000000640" target="_blank" rel="noopener">doi:10.1097/JCP.0000000000000640</a></li>
+<li>Strawn JR, Keck PE, Caroff SN. Neuroleptic malignant syndrome. <i>Am J Psychiatry</i> 2007;164:870-876. <a href="https://doi.org/10.1176/ajp.2007.164.6.870" target="_blank" rel="noopener">doi:10.1176/ajp.2007.164.6.870</a></li>
+<li>Arens AM, et al. Safety and effectiveness of physostigmine: a 10-year retrospective review. <i>Clin Toxicol</i> 2018;56:101-107. <a href="https://doi.org/10.1080/15563650.2017.1342828" target="_blank" rel="noopener">doi:10.1080/15563650.2017.1342828</a></li>
+<li>Decker BS, et al. Extracorporeal treatment for lithium poisoning: systematic review and recommendations from the EXTRIP workgroup. <i>Clin J Am Soc Nephrol</i> 2015;10:875-887. <a href="https://doi.org/10.2215/CJN.10021014" target="_blank" rel="noopener">doi:10.2215/CJN.10021014</a></li>
+<li>Ghannoum M, et al. Extracorporeal treatment for valproic acid poisoning: systematic review and recommendations from the EXTRIP workgroup. <i>Clin Toxicol</i> 2015;53:454-465. <a href="https://doi.org/10.3109/15563650.2015.1035441" target="_blank" rel="noopener">doi:10.3109/15563650.2015.1035441</a></li>
+<li>Ghannoum M, et al. Extracorporeal treatment for carbamazepine poisoning: systematic review and recommendations from the EXTRIP workgroup. <i>Clin Toxicol</i> 2014;52:993-1004. <a href="https://doi.org/10.3109/15563650.2014.973572" target="_blank" rel="noopener">doi:10.3109/15563650.2014.973572</a></li>
+<li>Lavonas EJ, et al. 2023 American Heart Association focused update on the management of patients with cardiac arrest or life-threatening toxicity due to poisoning. <i>Circulation</i> 2023;148:e149-e184. <a href="https://doi.org/10.1161/CIR.0000000000001161" target="_blank" rel="noopener">doi:10.1161/CIR.0000000000001161</a></li>
+<li>Boehnert MT, Lovejoy FH. Value of the QRS duration versus the serum drug level in predicting seizures and ventricular arrhythmias after an acute overdose of tricyclic antidepressants. <i>N Engl J Med</i> 1985;313:474-479. <a href="https://doi.org/10.1056/NEJM198508223130804" target="_blank" rel="noopener">doi:10.1056/NEJM198508223130804</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= SUICIDE ATTEMPT PATHWAY ======================= -->
+<section class="view" id="view-suicide" data-chips="1" hidden>
+<p class="intro">Self-poisoning is the most common reason a suicide attempt reaches the ICU, followed by hanging, firearms, jumping, cutting and carbon monoxide. The ICU's job is to keep the patient alive and safe, to start the psychiatric assessment as soon as the patient can take part, and to make sure nobody is discharged or transferred without a plan. The year after a suicide attempt carries the highest risk of death by suicide.</p>
+
+<div class="card c-mx" id="suicide-flow"><h2><span class="step">1</span>Pathway at a glance</h2>
+<div class="flow">
+<div class="fs red"><b class="n">1</b><div><b>Resuscitate and stabilize by mechanism</b> (step 2). Treat every intentional overdose as a mixed overdose until proven otherwise.</div></div>
+<div class="fs red"><b class="n">2</b><div><b>Safety from arrival:</b> continuous 1:1 observation, environmental check, belongings search. Do not wait for the patient to wake up.</div></div>
+<div class="fs amb"><b class="n">3</b><div><b>Psychiatry consultation</b> for every suicide attempt, requested on admission, not on the day of transfer.</div></div>
+<div class="fs amb"><b class="n">4</b><div><b>Screen and assess</b> once extubated, RASS 0 to −1 and CAM-ICU negative: ASQ or C-SSRS, then a full suicide risk assessment by a qualified clinician.</div></div>
+<div class="fs"><b class="n">5</b><div><b>Capacity, holds and leaving against advice:</b> follow local law; never allow a patient who has just attempted suicide to leave without assessment.</div></div>
+<div class="fs grn"><b class="n">6</b><div><b>Before transfer or discharge:</b> psychiatric disposition, safety plan, lethal means counseling, limited medication supply, follow-up within 7 days, caring contacts.</div></div>
+</div>
+</div>
+
+<div class="card c-av" id="suicide-mech"><h2><span class="step">2</span>Medical stabilization by mechanism</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Mechanism</th><th>ICU priorities</th></tr>
+<tr><td>Self-poisoning</td><td>Airway, ECG (QRS, QTc), glucose, acetaminophen and salicylate levels in everyone, ethanol, osmolal and anion gaps, pregnancy test, CK. Poison center. Antidotes and decontamination as indicated (see <a href="#tox" data-v="tox">Toxidromes</a> and <a href="https://aliaraghimd.org/poc-polysubstance-icu/#poly" target="_top">Tool 08</a>). Ask what was at home: pill counts, family, pharmacy records.</td></tr>
+<tr><td>Hanging and strangulation</td><td>Cervical spine precautions and imaging; CT angiography of the neck for blunt cerebrovascular injury; laryngeal injury; post-obstructive (negative-pressure) pulmonary edema and ARDS; hypoxic-ischemic brain injury after cardiac arrest (temperature control and neuroprognostication per post-arrest guidelines, not before 72 h).</td></tr>
+<tr><td>Firearm</td><td>Trauma protocols. Self-inflicted firearm injuries have the highest case fatality of any method. Lethal means counseling for the household is essential at discharge.</td></tr>
+<tr><td>Jumping or vehicle</td><td>Trauma protocols, spine and pelvic injuries, compartment syndrome, rhabdomyolysis.</td></tr>
+<tr><td>Cutting and stabbing</td><td>Vascular, tendon and nerve injuries; hemorrhagic shock; hidden injuries elsewhere.</td></tr>
+<tr><td>Carbon monoxide</td><td>100% oxygen; carboxyhemoglobin, ECG, troponin, lactate; consider hyperbaric oxygen (loss of consciousness, neurological signs, cardiac ischemia, pregnancy, very high COHb). Look for cyanide if there was a fire.</td></tr>
+<tr><td>Caustic ingestion</td><td>Airway, early endoscopy (within 12–24 h) to grade injury, CT for perforation; no induced vomiting or charcoal.</td></tr>
+</table></div>
+</div>
+
+<div class="card c-sx" id="suicide-safety"><h2><span class="step">3</span>Safety in the ICU</h2>
+<div class="two"><div>
+<h3>Observation and environment</h3>
+<ul>
+<li><b>Continuous 1:1 observation</b> by a trained sitter, within arm's reach when the patient is awake and mobile, including in the bathroom, until a qualified clinician lowers the level. Video monitoring does not replace 1:1 for high-risk patients unless local policy allows it.</li>
+<li><b>Environmental risk assessment</b> (Joint Commission NPSG 15.01.01): remove or secure ligature risks (cords, call-bell cables, tubing not in use, bags, belts, shoelaces), sharps, glass, medications and cleaning products; search belongings with a witness; check windows and bathroom fixtures. ICUs cannot be made ligature-resistant, which is why 1:1 observation matters.</li>
+<li>Lines and tubes are both a hazard and a target: secure them, and expect self-extubation and line removal.</li>
+<li>Patient medications only from the nurse; check the mouth after oral doses if there is concern about hoarding.</li>
+</ul></div><div>
+<h3>Restraint and seclusion (US CMS rules, 42 CFR 482.13)</h3>
+<ul>
+<li>Use only when less restrictive measures have failed, to protect the patient or others, and stop at the earliest safe time.</li>
+<li>A physician or licensed practitioner orders each episode. <b>Never as a standing or PRN order.</b></li>
+<li>For violent or self-destructive behavior: <b>face-to-face evaluation within 1 hour</b> of starting; orders last at most <b>4 hours for adults</b> (2 h for ages 9–17, 1 h under 9) and must be renewed, with a new face-to-face evaluation at least every 24 h; continuous monitoring and documentation.</li>
+<li>Restraints for medical devices (non-violent) follow hospital policy and are renewed at least each calendar day.</li>
+<li>Chemical restraint is a drug used to control behavior that is not standard treatment for the patient's condition; treat agitation as a medical problem (see <a href="#agitation" data-v="agitation">Agitation</a>).</li>
+</ul></div></div>
+<div class="box amb"><b>Rules on holds, restraint and involuntary treatment differ by country and state.</b> Know your local emergency hold law, who can start it (often any physician), how long it lasts, and how to involve the hospital's legal or risk team.</div>
+</div>
+
+<div class="card c-neuro" id="suicide-assess"><h2><span class="step">4</span>Screening and assessment</h2>
+<div class="two"><div>
+<h3>When</h3>
+<ul>
+<li>Once the patient is extubated, at RASS 0 to −1 and CAM-ICU negative. Delirium makes answers unreliable: keep 1:1 observation until a valid assessment is done.</li>
+<li>Psychiatry (consultation-liaison) should see every patient after a suicide attempt. Request it on admission so the team can follow from the start.</li>
+<li>Use an interpreter for patients who do not speak the team's language. Ask privately, without family in the room, and then involve family for collateral history.</li>
+</ul>
+<h3>Screening tools (in <a href="#scores" data-v="scores">Scores</a>)</h3>
+<ul>
+<li><b>ASQ</b> (Ask Suicide-Screening Questions, NIMH): 4 questions, plus an acuity question if any is positive. Validated in adult and pediatric medical inpatients.</li>
+<li><b>C-SSRS screener</b> (Columbia): 6 questions that sort ideation and behavior into low, moderate and high risk.</li>
+<li><b>PHQ-9</b>: depression severity; item 9 asks about thoughts of death or self-harm.</li>
+</ul>
+</div><div>
+<h3>What the full assessment covers</h3>
+<ul>
+<li><b>The attempt:</b> intent, planning, lethality expected by the patient, precautions against discovery, a note, how they were found, and how they feel about having survived.</li>
+<li><b>Now:</b> current ideation, intent and plan; hopelessness; agitation; psychosis (command hallucinations); intoxication or withdrawal.</li>
+<li><b>Risk factors:</b> prior attempts (the strongest predictor), depression, bipolar disorder, schizophrenia, substance use, chronic pain or illness, recent loss or crisis, social isolation, access to firearms, recent discharge from psychiatric care, older male, and some groups such as veterans and LGBTQ+ youth.</li>
+<li><b>Protective factors:</b> reasons for living, children, connectedness, engagement with care, religious or cultural beliefs.</li>
+</ul>
+<div class="box tip">Screening tools find who needs assessment; they do not predict who will die. Disposition decisions are made by a qualified clinician after a full assessment.</div>
+</div></div>
+<h3>Words that help</h3>
+<div class="script">"Many people who end up in the ICU after an overdose were going through something very painful. Can you tell me what was happening before this?"</div>
+<div class="script">"Are you having thoughts of killing yourself right now?"</div>
+<p class="hint">Asking about suicide does not increase risk. Use "suicide attempt" and "died by suicide"; avoid "failed", "successful" and "committed".</p>
+</div>
+
+<div class="card c-mx" id="suicide-capacity"><h2><span class="step">5</span>Capacity, refusal and leaving against advice</h2>
+<ul>
+<li>A patient who refuses treatment after a suicide attempt needs an urgent capacity assessment for that decision: can they understand, appreciate, reason and express a choice? Depression, intoxication, delirium and psychosis can all remove capacity. Structured approach in <a href="https://aliaraghimd.org/poc-end-of-life-capacity/" target="_top">Tool 06 · End-of-Life Decisions &amp; Capacity</a>.</li>
+<li>In an emergency, life-saving treatment can be given under the emergency doctrine while capacity is assessed. Document the threat to life, the assessment and the reasons.</li>
+<li>Do not let a patient leave against medical advice after a suicide attempt before an assessment. Use security and the local emergency hold process if needed.</li>
+<li>Advance directives and "do not resuscitate" requests made during or just after a suicide attempt need careful, usually ethics-supported, review; local law and ethics guidance apply.</li>
+<li>Pregnancy, adolescents, and patients under guardianship have extra legal steps; involve the hospital's legal team.</li>
+</ul>
+</div>
+
+<div class="card c-rp" id="suicide-dc"><h2><span class="step">6</span>Before transfer or discharge</h2>
+<div class="two"><div>
+<ul>
+<li><b>Psychiatric disposition</b> documented: inpatient psychiatry, a medical ward with 1:1, or discharge with outpatient care. Transfer between units keeps the observation level until psychiatry changes it.</li>
+<li><b>Safety plan</b> (Stanley-Brown), written with the patient: warning signs; internal coping strategies; people and places that distract; people to ask for help; professionals and crisis lines (988 in the US); making the environment safe.</li>
+<li><b>Lethal means counseling</b> with the patient and family: firearms stored outside the home during the crisis, or locked and unloaded with the ammunition stored apart; medications locked, with only small quantities at home.</li>
+</ul></div><div>
+<ul>
+<li><b>Medications:</b> prescribe limited quantities; prefer agents with low lethality in overdose (avoid TCAs and large supplies of anything); lithium (mood disorders) and clozapine (schizophrenia) reduce suicide; a naloxone kit if opioids are involved.</li>
+<li><b>Follow-up</b> booked within 7 days of discharge, with a named clinician; risk is highest in the first weeks.</li>
+<li><b>Caring contacts</b> (brief messages after discharge) and follow-up calls reduce repeat attempts.</li>
+<li><b>Staff:</b> offer a debrief after a death by suicide or a traumatic admission; staff distress is common.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-ref" id="suicide-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>The Joint Commission. National Patient Safety Goal 15.01.01: reduce the risk for suicide. <a href="https://www.jointcommission.org/" target="_blank" rel="noopener">jointcommission.org</a></li>
+<li>Centers for Medicare &amp; Medicaid Services. Condition of participation: patient's rights, restraint or seclusion. 42 CFR 482.13(e)-(g). <a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-B/section-482.13" target="_blank" rel="noopener">ecfr.gov</a></li>
+<li>Posner K, et al. The Columbia-Suicide Severity Rating Scale: initial validity and internal consistency findings from three multisite studies with adolescents and adults. <i>Am J Psychiatry</i> 2011;168:1266-1277. <a href="https://doi.org/10.1176/appi.ajp.2011.10111704" target="_blank" rel="noopener">doi:10.1176/appi.ajp.2011.10111704</a></li>
+<li>Horowitz LM, et al. Validation of the Ask Suicide-Screening Questions for adult medical inpatients: a brief tool for all ages. <i>Psychosomatics</i> 2020;61:713-722. <a href="https://doi.org/10.1016/j.psym.2020.04.008" target="_blank" rel="noopener">doi:10.1016/j.psym.2020.04.008</a></li>
+<li>Stanley B, et al. Comparison of the safety planning intervention with follow-up vs usual care of suicidal patients treated in the emergency department. <i>JAMA Psychiatry</i> 2018;75:894-900. <a href="https://doi.org/10.1001/jamapsychiatry.2018.1776" target="_blank" rel="noopener">doi:10.1001/jamapsychiatry.2018.1776</a></li>
+<li>US Department of Veterans Affairs and Department of Defense. Clinical practice guideline for the assessment and management of patients at risk for suicide, 2024. <a href="https://www.healthquality.va.gov/guidelines/MH/srb/" target="_blank" rel="noopener">healthquality.va.gov</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= AGITATION & DELIRIUM ======================= -->
+<section class="view" id="view-agitation" data-chips="1" hidden>
+<p class="intro">Agitation in a patient with a psychiatric history is delirium until proven otherwise. Find the cause first (hypoxia, hypoglycemia, pain, withdrawal, urinary retention, sepsis, drugs, seizures), then decide whether the picture is delirium, the patient's primary illness (psychosis, mania, catatonia), or both. Drug treatment is for distress and danger, not for the delirium itself.</p>
+
+<div class="card c-sx" id="agitation-assess"><h2><span class="step">1</span>Assess: RASS and CAM-ICU</h2>
+<div class="two"><div>
+<h3>RASS (Richmond Agitation-Sedation Scale)</h3>
+<div class="tblw"><table class="mini">
+<tr><th>Score</th><th>Description</th></tr>
+<tr><td>+4</td><td>Combative, immediate danger to staff</td></tr>
+<tr><td>+3</td><td>Very agitated: pulls or removes tubes or catheters, aggressive</td></tr>
+<tr><td>+2</td><td>Agitated: frequent non-purposeful movement, fights the ventilator</td></tr>
+<tr><td>+1</td><td>Restless: anxious, movements not aggressive</td></tr>
+<tr><td>0</td><td>Alert and calm</td></tr>
+<tr><td>−1</td><td>Drowsy: sustained eye opening to voice (&gt;10 s)</td></tr>
+<tr><td>−2</td><td>Light sedation: brief eye contact to voice (&lt;10 s)</td></tr>
+<tr><td>−3</td><td>Moderate sedation: movement or eye opening to voice, no eye contact</td></tr>
+<tr><td>−4</td><td>Deep sedation: no response to voice, movement to physical stimulation</td></tr>
+<tr><td>−5</td><td>Unarousable</td></tr>
+</table></div>
+</div><div>
+<h3>CAM-ICU (at RASS −3 or above)</h3>
+<ol>
+<li><b>Acute change or fluctuating course</b> of mental status.</li>
+<li><b>Inattention:</b> squeeze my hand on the letter A in "SAVEAHAART"; more than 2 errors is positive.</li>
+<li><b>Altered level of consciousness:</b> current RASS other than 0.</li>
+<li><b>Disorganized thinking:</b> 4 yes or no questions (Will a stone float on water? Are there fish in the sea? Does one pound weigh more than two? Can you use a hammer to pound a nail?) plus a 2-step command; more than 1 error is positive.</li>
+</ol>
+<div class="box tip"><b>Delirium present</b> = feature 1 + feature 2 + (feature 3 or 4). Interactive CAM-ICU and ICDSC in <a href="#scores" data-v="scores">Scores</a>.</div>
+</div></div>
+</div>
+
+<div class="card c-neuro" id="agitation-ddx"><h2><span class="step">2</span>Delirium, psychosis, mania or catatonia?</h2>
+<div class="tblw"><table class="mini cmp">
+<tr><th></th><th>Delirium</th><th>Primary psychosis (schizophrenia)</th><th>Mania</th><th>Catatonia</th><th>Depression (vs hypoactive delirium)</th></tr>
+<tr><td>Onset</td><td>Hours to days</td><td>Known history; relapse over days to weeks</td><td>Days; may follow antidepressants, steroids, sleep loss</td><td>Hours to days</td><td>Weeks</td></tr>
+<tr><td>Attention and consciousness</td><td><b>Impaired, fluctuating</b></td><td>Usually intact</td><td>Distractible but alert</td><td>Variable; may be mute or stuporous</td><td>Intact</td></tr>
+<tr><td>Orientation</td><td>Often disoriented</td><td>Usually oriented</td><td>Usually oriented</td><td>Hard to assess</td><td>Oriented</td></tr>
+<tr><td>Hallucinations</td><td>Visual, fragmented</td><td>Auditory, organized delusions</td><td>Grandiose delusions</td><td>Uncommon</td><td>Mood-congruent if any</td></tr>
+<tr><td>Clues</td><td>New medical cause, sleep-wake reversal, EEG slowing</td><td>Prior episodes, missed antipsychotic doses</td><td>Pressured speech, little sleep, grandiosity, prior bipolar diagnosis</td><td>Mutism, posturing, staring, negativism, waxy flexibility; Bush-Francis</td><td>Low mood, hopelessness, PHQ-9; CAM-ICU negative</td></tr>
+<tr><td>Usual treatment</td><td>Treat cause, ABCDEF bundle, dexmedetomidine or short-term antipsychotic only for distress</td><td>Resume home antipsychotic</td><td>Resume mood stabilizer, antipsychotic ± benzodiazepine</td><td>Lorazepam, ECT; <b>avoid antipsychotics</b></td><td>Resume antidepressant, psychiatry</td></tr>
+</table></div>
+<div class="box amb"><b>Do not miss:</b> nonconvulsive status epilepticus (EEG), Wernicke encephalopathy (thiamine), anti-NMDA receptor encephalitis (new psychosis, catatonia, dyskinesia, autonomic instability, seizures in a young patient: MRI, EEG, CSF antibodies, pelvic imaging for teratoma), hepatic or uremic encephalopathy, hypercalcemia (lithium), hyponatremia (SSRIs, carbamazepine, oxcarbazepine, polydipsia), steroid-induced psychosis or mania, and the toxidromes in <a href="#tox" data-v="tox">Toxidromes</a>.</div>
+</div>
+
+<div class="card c-mx" id="agitation-mx"><h2><span class="step">3</span>Guideline-based management</h2>
+<div class="two"><div>
+<h3>Non-drug first (ABCDEF bundle)</h3>
+<ul>
+<li><b>A</b>ssess and treat pain first (analgesia-first sedation); <b>B</b>oth spontaneous awakening and breathing trials; <b>C</b>hoice of sedation (light, non-benzodiazepine); <b>D</b>elirium assessment and management; <b>E</b>arly mobility; <b>F</b>amily engagement.</li>
+<li>Reorientation, glasses and hearing aids, day-night light, sleep protection, removal of unnecessary lines and restraints.</li>
+<li>Verbal de-escalation: one calm speaker, simple choices, acknowledge fear, offer something (water, blanket, call to family).</li>
+</ul>
+<h3>SCCM PADIS 2018 and the 2025 focused update</h3>
+<ul>
+<li>Do not use haloperidol, atypical antipsychotics, dexmedetomidine, statins or ketamine <b>to prevent</b> delirium (2018).</li>
+<li>Do not routinely use antipsychotics to treat delirium; short-term use is reasonable for distress (anxiety, fear, hallucinations, delusions) or agitation that puts the patient or others at risk. The 2025 update makes no recommendation for or against antipsychotics for delirium; large trials (MIND-USA, AID-ICU) showed no effect on survival or delirium duration.</li>
+<li>Dexmedetomidine for agitated delirium that is preventing extubation (2018, conditional). Dexmedetomidine over propofol for light sedation when reducing delirium is a priority (2025, conditional; watch bradycardia).</li>
+<li>Melatonin is suggested to improve sleep (2025, conditional, low certainty).</li>
+<li>Prefer propofol or dexmedetomidine over benzodiazepines for sedation of ventilated adults (2018), except in alcohol or benzodiazepine withdrawal, seizures and catatonia.</li>
+</ul>
+</div><div>
+<h3>QTc guardrails</h3>
+<ul>
+<li>Baseline ECG before any antipsychotic, then daily while on one (more often with IV haloperidol).</li>
+<li>Keep potassium ≥4 mEq/L and magnesium ≥2 mg/dL.</li>
+<li><b>QTc ≥500 ms, or a rise of &gt;60 ms:</b> stop QT-prolonging antipsychotics and review the other QT drugs (ondansetron, methadone, fluoroquinolones, macrolides, azoles, amiodarone). Use dexmedetomidine, or a lower-QT agent such as olanzapine or aripiprazole, with telemetry.</li>
+<li>Use the Tisdale QT risk score in <a href="#scores" data-v="scores">Scores</a> to judge risk before starting.</li>
+</ul>
+<h3>Patients with known psychiatric illness</h3>
+<ul>
+<li><b>Schizophrenia:</b> restart the home antipsychotic early; chronic stable delusions are not delirium. A known effective drug is better than a new one.</li>
+<li><b>Bipolar mania:</b> restart lithium or valproate if safe; olanzapine, quetiapine or haloperidol with a benzodiazepine for acute mania.</li>
+<li><b>Parkinson disease and Lewy body dementia:</b> avoid haloperidol, other typicals and risperidone (severe sensitivity, NMS); use low-dose quetiapine or clozapine.</li>
+<li><b>Older adults and dementia:</b> start at a quarter to half the usual dose.</li>
+</ul>
+</div></div>
+</div>
+
+<div class="card c-mof" id="agitation-agents"><h2><span class="step">4</span>Agents for agitation and distressing delirium</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Agent</th><th>Typical adult dose</th><th>Strengths</th><th>Cautions</th></tr>
+<tr><td>Dexmedetomidine</td><td>0.2–1.4 mcg/kg/h IV, no loading dose</td><td>Arousable sedation, no respiratory depression, less delirium than benzodiazepines; helps extubation</td><td>Bradycardia, hypotension; does not prevent alcohol withdrawal seizures; rebound agitation on stopping (taper or bridge with enteral clonidine or guanfacine)</td></tr>
+<tr><td>Haloperidol</td><td>0.5–5 mg IV or IM every 20–30 min as needed (older adults 0.25–1 mg); scheduled 0.5–2.5 mg every 6–8 h</td><td>Little hypotension or respiratory depression; IV, IM, oral</td><td>QTc (IV use is off-label in the US), EPS, NMS; avoid in Parkinson disease and Lewy body dementia</td></tr>
+<tr><td>Olanzapine</td><td>2.5–10 mg orally, orally disintegrating or IM; maximum about 20–30 mg/day</td><td>Low QTc effect; useful in mania</td><td>Anticholinergic, sedation, hypotension; <b>do not give IM olanzapine within 1 h of a parenteral benzodiazepine</b></td></tr>
+<tr><td>Quetiapine</td><td>12.5–50 mg orally every 12 h, titrated (up to about 200 mg every 12 h)</td><td>Sedating at night; preferred in Parkinson disease and Lewy body dementia</td><td>Orthostatic hypotension, anticholinergic, QTc; no parenteral form</td></tr>
+<tr><td>Ziprasidone</td><td>10–20 mg IM (maximum 40 mg/day)</td><td>Parenteral atypical</td><td>QTc prolongation more than other atypicals</td></tr>
+<tr><td>Droperidol</td><td>2.5–5 mg IM or IV</td><td>Fast, effective for severe acute agitation</td><td>FDA boxed warning for QTc; ECG first</td></tr>
+<tr><td>Lorazepam, midazolam</td><td>Lorazepam 1–2 mg IV; midazolam 2–5 mg IV or IM</td><td>First line for alcohol or benzodiazepine withdrawal, catatonia, stimulant toxicity, seizures</td><td>Cause delirium and respiratory depression in other settings</td></tr>
+<tr><td>Ketamine</td><td>Severe agitation: 1–2 mg/kg IV or 4–5 mg/kg IM, in a monitored setting ready to manage the airway</td><td>Fast, preserves airway reflexes</td><td>Emergence reactions, hypersalivation, hypertension, laryngospasm; may worsen psychosis in schizophrenia</td></tr>
+<tr><td>Clonidine, guanfacine (enteral)</td><td>Clonidine 0.1–0.3 mg every 6–8 h</td><td>Bridge off dexmedetomidine; adrenergic symptoms</td><td>Bradycardia, hypotension; rebound if stopped abruptly</td></tr>
+<tr><td>Valproate</td><td>500 mg IV or enterally every 8–12 h (off-label)</td><td>Option for hyperactive delirium or mania when QTc limits antipsychotics</td><td>Hyperammonemia, thrombocytopenia, carbapenem interaction; low-quality evidence</td></tr>
+</table></div>
+</div>
+
+<div class="card c-mx" id="agitation-chooser"><h2><span class="step">⚙</span>Agent chooser</h2>
+<p class="hint">A bedside prompt, not an order. It applies the cautions above to the situation you describe.</p>
+<div class="row">
+<div class="fld"><label for="ac-sit">Main situation</label><select id="ac-sit">
+<option value="del">Delirium with distress or danger</option>
+<option value="vent">Agitation preventing extubation or ventilator synchrony</option>
+<option value="wd">Alcohol or benzodiazepine withdrawal</option>
+<option value="scz">Known schizophrenia or psychosis relapse</option>
+<option value="mania">Acute mania</option>
+<option value="cat">Possible catatonia</option>
+<option value="stim">Stimulant or sympathomimetic toxicity</option>
+<option value="severe">Severe violent agitation, immediate danger</option>
+</select></div>
+<div class="fld"><label for="ac-route">Route available</label><select id="ac-route"><option value="all">IV and enteral</option><option value="iv">IV only (NPO)</option><option value="im">No IV access (IM)</option><option value="po">Enteral only</option></select></div>
+<div class="fld"><label for="ac-qt">QTc</label><select id="ac-qt"><option value="0">&lt;470 ms</option><option value="1">470–499 ms</option><option value="2">≥500 ms or rising &gt;60 ms</option><option value="3">Unknown (no ECG yet)</option></select></div>
+</div>
+<div class="checks">
+<label><input type="checkbox" id="ac-pd"> Parkinson disease or Lewy body dementia</label>
+<label><input type="checkbox" id="ac-old"> Age ≥65 or dementia</label>
+<label><input type="checkbox" id="ac-brady"> Bradycardia or hypotension</label>
+<label><input type="checkbox" id="ac-ach"> Anticholinergic toxicity suspected or ACB ≥3</label>
+<label><input type="checkbox" id="ac-intub"> Intubated</label>
+</div>
+<div class="out lv-info" id="o-chooser">Choose a situation.</div>
+</div>
+
+<div class="card c-ref" id="agitation-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Devlin JW, et al. Clinical practice guidelines for the prevention and management of pain, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. <i>Crit Care Med</i> 2018;46:e825-e873. <a href="https://doi.org/10.1097/CCM.0000000000003299" target="_blank" rel="noopener">doi:10.1097/CCM.0000000000003299</a></li>
+<li>Lewis K, et al. A focused update to the clinical practice guidelines for the prevention and management of pain, anxiety, agitation/sedation, delirium, immobility, and sleep disruption in adult patients in the ICU. <i>Crit Care Med</i> 2025;53:e711-e727. <a href="https://doi.org/10.1097/CCM.0000000000006574" target="_blank" rel="noopener">doi:10.1097/CCM.0000000000006574</a></li>
+<li>Girard TD, et al. Haloperidol and ziprasidone for treatment of delirium in critical illness (MIND-USA). <i>N Engl J Med</i> 2018;379:2506-2516. <a href="https://doi.org/10.1056/NEJMoa1808217" target="_blank" rel="noopener">doi:10.1056/NEJMoa1808217</a></li>
+<li>Andersen-Ranberg NC, et al. Haloperidol for the treatment of delirium in ICU patients (AID-ICU). <i>N Engl J Med</i> 2022;387:2425-2435. <a href="https://doi.org/10.1056/NEJMoa2211868" target="_blank" rel="noopener">doi:10.1056/NEJMoa2211868</a></li>
+<li>Reade MC, et al. Effect of dexmedetomidine added to standard care on ventilator-free time in patients with agitated delirium (DahLIA). <i>JAMA</i> 2016;315:1460-1468. <a href="https://doi.org/10.1001/jama.2016.2707" target="_blank" rel="noopener">doi:10.1001/jama.2016.2707</a></li>
+<li>Ely EW, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. <i>JAMA</i> 2001;286:2703-2710. <a href="https://doi.org/10.1001/jama.286.21.2703" target="_blank" rel="noopener">doi:10.1001/jama.286.21.2703</a></li>
+<li>Sessler CN, et al. The Richmond Agitation-Sedation Scale. <i>Am J Respir Crit Care Med</i> 2002;166:1338-1344. <a href="https://doi.org/10.1164/rccm.2107138" target="_blank" rel="noopener">doi:10.1164/rccm.2107138</a></li>
+<li>Wilson MP, et al. The psychopharmacology of agitation: consensus statement of the American Association for Emergency Psychiatry Project BETA Psychopharmacology Workgroup. <i>West J Emerg Med</i> 2012;13:26-34. <a href="https://doi.org/10.5811/westjem.2011.9.6866" target="_blank" rel="noopener">doi:10.5811/westjem.2011.9.6866</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= CONDITIONS ======================= -->
+<section class="view" id="view-conditions" data-chips="1" hidden>
+<p class="intro">Short, guideline-based summaries of the psychiatric conditions ICU teams meet most often: what matters while the patient is critically ill, what to do with their treatment, and the traps. Psychiatry should guide long-term treatment.</p>
+
+<div class="card c-neuro" id="conditions-mdd"><h2><span class="step">1</span>Major depressive disorder</h2>
+<div class="two"><div>
+<ul>
+<li><b>In the ICU:</b> common in patients admitted after overdose, with chronic illness, and after prolonged critical illness. Hypoactive delirium is often mistaken for depression: check CAM-ICU first.</li>
+<li><b>Home antidepressant:</b> continue once enteral, unless there is serotonergic interaction (linezolid, methylene blue), QTc ≥500 ms (citalopram, escitalopram), active bleeding (SSRIs impair platelet serotonin; hold or weigh in major GI or intracranial bleeding), hyponatremia (SIADH, especially in older adults), or the drug was taken in overdose.</li>
+<li><b>Choosing an agent</b> (CANMAT 2023): SSRIs, SNRIs, bupropion, mirtazapine, vortioxetine are first line. In cardiac disease, sertraline has the most safety data; mirtazapine helps appetite and sleep; avoid TCAs after MI and in overdose risk.</li>
+</ul></div><div>
+<ul>
+<li><b>Severe or psychotic depression, catatonia, or refusal to eat or drink:</b> ECT is the most effective treatment and is safe in many medically ill patients.</li>
+<li>Ketamine and intranasal esketamine have rapid antisuicidal effects in specialist settings; they are not ICU sedation decisions.</li>
+<li>Screen with PHQ-9 once the patient can communicate; item 9 positive means a suicide safety assessment.</li>
+<li>After the ICU, depression, anxiety and PTSD affect a large minority of survivors (post-intensive care syndrome): arrange follow-up.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-neuro" id="conditions-bipolar"><h2><span class="step">2</span>Bipolar disorder</h2>
+<div class="two"><div>
+<ul>
+<li><b>Mood stabilizers:</b> lithium, valproate, lamotrigine, carbamazepine and atypical antipsychotics (quetiapine, olanzapine, aripiprazole, lurasidone, cariprazine). Specific ICU rules for each are in <a href="#medrec" data-v="medrec">Med reconciliation</a>.</li>
+<li><b>Lithium:</b> trough target usually 0.6–0.8 mmol/L for maintenance (up to 1.0–1.2 in acute mania). Hold in AKI, sepsis or hypovolemia; nephrogenic diabetes insipidus means sodium rises fast in intubated patients who cannot drink.</li>
+<li><b>Mania in the ICU</b> (triggers: steroids, antidepressants, sleep deprivation, stopping lithium, stimulants): restart the mood stabilizer, and add olanzapine, quetiapine or haloperidol, with a benzodiazepine for agitation (CANMAT/ISBD 2018).</li>
+</ul></div><div>
+<ul>
+<li>Antidepressants alone can trigger mania or mixed states; continue them only with a mood stabilizer, as at home.</li>
+<li>Valproate and carbamazepine are teratogens; check pregnancy status. Lamotrigine must be re-titrated after about 5 days off.</li>
+<li>High-dose steroids (more than about 40 mg prednisone daily) cause mood symptoms in many patients; lower the dose when possible, and treat mania with an antipsychotic.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-neuro" id="conditions-scz"><h2><span class="step">3</span>Schizophrenia and other chronic psychoses</h2>
+<div class="two"><div>
+<ul>
+<li><b>Continue the home antipsychotic</b> (APA 2020). Missed doses cause relapse, agitation and self-extubation. For long-acting injectables, record the last dose and do not double up.</li>
+<li><b>Clozapine</b> is for treatment-resistant schizophrenia and reduces suicide: protect it (see <a href="#medrec" data-v="medrec">Med reconciliation</a>). Fever, tachycardia or chest pain in the first 8 weeks: check troponin and CRP for myocarditis. Constipation and ileus can be fatal.</li>
+<li>Patients with schizophrenia have higher rates of smoking, diabetes, obesity, cardiac disease, water intoxication (psychogenic polydipsia with hyponatremia) and late presentation; they may report pain less.</li>
+</ul></div><div>
+<ul>
+<li><b>Side effects to recognize in the ICU:</b> acute dystonia (benztropine 1–2 mg IV or IM, or diphenhydramine 25–50 mg IV), akathisia (lower the dose, propranolol, a benzodiazepine), parkinsonism, NMS (see <a href="#tox" data-v="tox">Toxidromes</a>), QTc prolongation, orthostatic hypotension, hyperglycemia and diabetic ketoacidosis, ileus.</li>
+<li><b>Capacity is decision-specific:</b> a diagnosis of schizophrenia does not mean a patient lacks capacity for a medical decision.</li>
+<li>Communicate simply and consistently; involve the patient's outpatient team and family or case manager early.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-neuro" id="conditions-anx"><h2><span class="step">4</span>Anxiety disorders and PTSD</h2>
+<div class="two"><div>
+<ul>
+<li><b>Generalized anxiety and panic disorder:</b> continue SSRIs or SNRIs; continue home benzodiazepines to avoid withdrawal (do not start a taper in the ICU). Buspirone can be held safely.</li>
+<li>Screen with GAD-7 when the patient can communicate. Panic attacks in ventilated patients look like ventilator dyssynchrony and tachycardia: explain, coach breathing, and treat pain and air hunger.</li>
+<li>The 2025 PADIS update found insufficient evidence to recommend benzodiazepines for anxiety in ICU patients; it favors validated assessment and non-drug measures (music, communication aids, family presence).</li>
+</ul></div><div>
+<ul>
+<li><b>PTSD:</b> restraints, procedures, and being unable to speak can re-traumatize. Explain each step, ask about triggers, use trauma-informed language, and minimize restraint. Continue prazosin for nightmares unless hypotensive (restart at 1 mg if held more than a few days).</li>
+<li>Patients with high ICU anxiety and frightening memories are at higher risk of post-ICU PTSD: ICU diaries and follow-up clinics can help.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-av" id="conditions-cat"><h2><span class="step">5</span>Catatonia</h2>
+<div class="two"><div>
+<h3>Recognize</h3>
+<ul>
+<li>A psychomotor syndrome seen with mood disorders (most common), schizophrenia, autism, and many medical and neurological illnesses (anti-NMDA receptor encephalitis, lupus, hepatic encephalopathy, nonconvulsive status, benzodiazepine or clozapine withdrawal).</li>
+<li>Signs: immobility or stupor, mutism, staring, posturing, rigidity, negativism, waxy flexibility, echolalia and echopraxia, withdrawal (refusing food and drink), excitement, automatic obedience, grasp reflex.</li>
+<li><b>Bush-Francis Catatonia Rating Scale</b>: 2 or more of the first 14 items for 24 hours or more is a positive screen; the full 23-item total tracks severity. Calculator in <a href="#scores" data-v="scores">Scores</a>.</li>
+<li><b>Malignant catatonia:</b> catatonia with fever and autonomic instability; overlaps with NMS; life-threatening.</li>
+</ul></div><div>
+<h3>Treat (BAP 2023 consensus)</h3>
+<ul>
+<li><b>Lorazepam challenge:</b> 1–2 mg IV, then re-examine at 10–30 minutes with Bush-Francis. A 50% or greater fall in score, or clear improvement, supports the diagnosis. A negative challenge does not rule it out; repeat or increase the dose.</li>
+<li><b>Lorazepam</b> 1–2 mg every 4–8 h, titrated up (many patients need 6–16 mg/day, some more) as long as sedation allows; the catatonic patient often tolerates high doses.</li>
+<li><b>ECT</b> urgently for malignant catatonia, and when lorazepam fails within a few days. Bilateral ECT, often daily at first.</li>
+<li><b>Avoid antipsychotics</b> in acute catatonia, especially malignant catatonia; NMS risk is high. Stop any antipsychotic that may have contributed.</li>
+<li>Supportive care: nutrition (nasogastric if needed), fluids, DVT prophylaxis, pressure injury prevention, aspiration precautions, and look for the medical cause.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-mof" id="conditions-ed"><h2><span class="step">6</span>Eating disorders (anorexia nervosa)</h2>
+<div class="two"><div>
+<ul>
+<li>Reasons for hospital or ICU care in adults include heart rate below 40/min, blood pressure below 90/60 mmHg, glucose below 60 mg/dL, potassium below 3.0 mEq/L, temperature below 35.6 °C, BMI below 15 kg/m², syncope, QTc prolongation and severe electrolyte disorders (APA 2023 gives the full list).</li>
+<li><b>Refeeding syndrome</b> (ASPEN 2020): check phosphate, potassium and magnesium before feeding and every 12 h for the first 3 days; give thiamine 100 mg before feeding and for 5–7 days; start at about 10–20 kcal/kg/day in high-risk patients (some programs start higher with close monitoring), and increase over 3–7 days while correcting electrolytes.</li>
+</ul></div><div>
+<ul>
+<li>Watch for hypoglycemia, edema and heart failure, QTc prolongation, and liver enzyme rises.</li>
+<li>Patients may hide food, exercise, vomit, or manipulate tubes; involve the eating disorder or psychiatry team and dietitian early, and use supervised feeding.</li>
+<li>Suicide risk is high in anorexia nervosa; screen.</li>
+</ul></div></div>
+</div>
+
+<div class="card c-rp" id="conditions-preg"><h2><span class="step">✚</span>Pregnancy and postpartum</h2>
+<ul>
+<li>Continuing a needed psychotropic is usually safer than an untreated relapse; decide with psychiatry and obstetrics.</li>
+<li><b>Lithium:</b> small cardiac malformation risk; clearance rises in pregnancy and falls sharply after delivery, so check levels often around delivery and hold or reduce during labor.</li>
+<li><b>Valproate</b> (and to a lesser extent carbamazepine) causes neural tube defects and neurodevelopmental harm: avoid in people who can become pregnant unless there is no alternative.</li>
+<li><b>Postpartum psychosis</b> (usually within 2 weeks of delivery, often in bipolar disorder) is a psychiatric emergency with risk to mother and infant.</li>
+</ul>
+</div>
+
+<div class="card c-ref" id="conditions-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Lam RW, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) 2023 update on clinical guidelines for management of major depressive disorder in adults. <i>Can J Psychiatry</i> 2024;69:641-687. <a href="https://doi.org/10.1177/07067437241245384" target="_blank" rel="noopener">doi:10.1177/07067437241245384</a></li>
+<li>Yatham LN, et al. Canadian Network for Mood and Anxiety Treatments (CANMAT) and International Society for Bipolar Disorders (ISBD) 2018 guidelines for the management of patients with bipolar disorder. <i>Bipolar Disord</i> 2018;20:97-170. <a href="https://doi.org/10.1111/bdi.12609" target="_blank" rel="noopener">doi:10.1111/bdi.12609</a></li>
+<li>Keepers GA, et al. The American Psychiatric Association practice guideline for the treatment of patients with schizophrenia. <i>Am J Psychiatry</i> 2020;177:868-872. <a href="https://doi.org/10.1176/appi.ajp.2020.177901" target="_blank" rel="noopener">doi:10.1176/appi.ajp.2020.177901</a></li>
+<li>Katzman MA, et al. Canadian clinical practice guidelines for the management of anxiety, posttraumatic stress and obsessive-compulsive disorders. <i>BMC Psychiatry</i> 2014;14(Suppl 1):S1. <a href="https://doi.org/10.1186/1471-244X-14-S1-S1" target="_blank" rel="noopener">doi:10.1186/1471-244X-14-S1-S1</a></li>
+<li>Rogers JP, et al. Evidence-based consensus guidelines for the management of catatonia: recommendations from the British Association for Psychopharmacology. <i>J Psychopharmacol</i> 2023;37:327-369. <a href="https://doi.org/10.1177/02698811231158232" target="_blank" rel="noopener">doi:10.1177/02698811231158232</a></li>
+<li>Bush G, et al. Catatonia. I. Rating scale and standardized examination. <i>Acta Psychiatr Scand</i> 1996;93:129-136. <a href="https://doi.org/10.1111/j.1600-0447.1996.tb09814.x" target="_blank" rel="noopener">doi:10.1111/j.1600-0447.1996.tb09814.x</a></li>
+<li>Crone C, et al. The American Psychiatric Association practice guideline for the treatment of patients with eating disorders. <i>Am J Psychiatry</i> 2023;180:167-171. <a href="https://doi.org/10.1176/appi.ajp.23180001" target="_blank" rel="noopener">doi:10.1176/appi.ajp.23180001</a></li>
+<li>da Silva JSV, et al. ASPEN consensus recommendations for refeeding syndrome. <i>Nutr Clin Pract</i> 2020;35:178-195. <a href="https://doi.org/10.1002/ncp.10474" target="_blank" rel="noopener">doi:10.1002/ncp.10474</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= SCORES & CALCULATORS ======================= -->
+<section class="view" id="view-scores" hidden>
+<p class="intro">Live bedside scores and calculators. US units. Results support, and never replace, clinical assessment. Nothing you enter is stored or sent.</p>
+<div class="chips" id="calc-chips"></div>
+<div class="cgrid" id="calcs"></div>
+
+<div class="card c-ref" id="scores-ref" style="margin-top:14px"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Sullivan JT, et al. Assessment of alcohol withdrawal: the revised Clinical Institute Withdrawal Assessment for Alcohol scale (CIWA-Ar). <i>Br J Addict</i> 1989;84:1353-1357. <a href="https://doi.org/10.1111/j.1360-0443.1989.tb00737.x" target="_blank" rel="noopener">doi:10.1111/j.1360-0443.1989.tb00737.x</a></li>
+<li>Wesson DR, Ling W. The Clinical Opiate Withdrawal Scale (COWS). <i>J Psychoactive Drugs</i> 2003;35:253-259. <a href="https://doi.org/10.1080/02791072.2003.10400007" target="_blank" rel="noopener">doi:10.1080/02791072.2003.10400007</a></li>
+<li>Dunkley EJ, et al. The Hunter Serotonin Toxicity Criteria. <i>QJM</i> 2003;96:635-642. <a href="https://doi.org/10.1093/qjmed/hcg109" target="_blank" rel="noopener">doi:10.1093/qjmed/hcg109</a></li>
+<li>Gurrera RJ, et al. A validation study of the international consensus diagnostic criteria for neuroleptic malignant syndrome. <i>J Clin Psychopharmacol</i> 2017;37:67-71. <a href="https://doi.org/10.1097/JCP.0000000000000640" target="_blank" rel="noopener">doi:10.1097/JCP.0000000000000640</a></li>
+<li>Bush G, et al. Catatonia. I. Rating scale and standardized examination. <i>Acta Psychiatr Scand</i> 1996;93:129-136. <a href="https://doi.org/10.1111/j.1600-0447.1996.tb09814.x" target="_blank" rel="noopener">doi:10.1111/j.1600-0447.1996.tb09814.x</a></li>
+<li>Posner K, et al. The Columbia-Suicide Severity Rating Scale. <i>Am J Psychiatry</i> 2011;168:1266-1277. <a href="https://doi.org/10.1176/appi.ajp.2011.10111704" target="_blank" rel="noopener">doi:10.1176/appi.ajp.2011.10111704</a></li>
+<li>Horowitz LM, et al. Validation of the Ask Suicide-Screening Questions for adult medical inpatients. <i>Psychosomatics</i> 2020;61:713-722. <a href="https://doi.org/10.1016/j.psym.2020.04.008" target="_blank" rel="noopener">doi:10.1016/j.psym.2020.04.008</a></li>
+<li>Kroenke K, Spitzer RL, Williams JB. The PHQ-9: validity of a brief depression severity measure. <i>J Gen Intern Med</i> 2001;16:606-613. <a href="https://doi.org/10.1046/j.1525-1497.2001.016009606.x" target="_blank" rel="noopener">doi:10.1046/j.1525-1497.2001.016009606.x</a></li>
+<li>Spitzer RL, et al. A brief measure for assessing generalized anxiety disorder: the GAD-7. <i>Arch Intern Med</i> 2006;166:1092-1097. <a href="https://doi.org/10.1001/archinte.166.10.1092" target="_blank" rel="noopener">doi:10.1001/archinte.166.10.1092</a></li>
+<li>Ely EW, et al. Delirium in mechanically ventilated patients: validity and reliability of the CAM-ICU. <i>JAMA</i> 2001;286:2703-2710. <a href="https://doi.org/10.1001/jama.286.21.2703" target="_blank" rel="noopener">doi:10.1001/jama.286.21.2703</a></li>
+<li>Bergeron N, et al. Intensive Care Delirium Screening Checklist: evaluation of a new screening tool. <i>Intensive Care Med</i> 2001;27:859-864. <a href="https://doi.org/10.1007/s001340100909" target="_blank" rel="noopener">doi:10.1007/s001340100909</a></li>
+<li>Tisdale JE, et al. Development and validation of a risk score to predict QT interval prolongation in hospitalized patients. <i>Circ Cardiovasc Qual Outcomes</i> 2013;6:479-487. <a href="https://doi.org/10.1161/CIRCOUTCOMES.113.000152" target="_blank" rel="noopener">doi:10.1161/CIRCOUTCOMES.113.000152</a></li>
+<li>Vandenberk B, et al. Which QT correction formulae to use for QT monitoring? <i>J Am Heart Assoc</i> 2016;5:e003264. <a href="https://doi.org/10.1161/JAHA.116.003264" target="_blank" rel="noopener">doi:10.1161/JAHA.116.003264</a></li>
+<li>Boustani M, et al. Impact of anticholinergics on the aging brain: a review and practical application. <i>Aging Health</i> 2008;4:311-320. <a href="https://doi.org/10.2217/1745509X.4.3.311" target="_blank" rel="noopener">doi:10.2217/1745509X.4.3.311</a></li>
+<li>Leucht S, et al. Dose equivalents for antipsychotic drugs: the DDD method. <i>Schizophr Bull</i> 2016;42(Suppl 1):S90-S94. <a href="https://doi.org/10.1093/schbul/sbv167" target="_blank" rel="noopener">doi:10.1093/schbul/sbv167</a></li>
+<li>Decker BS, et al. Extracorporeal treatment for lithium poisoning: EXTRIP recommendations. <i>Clin J Am Soc Nephrol</i> 2015;10:875-887. <a href="https://doi.org/10.2215/CJN.10021014" target="_blank" rel="noopener">doi:10.2215/CJN.10021014</a></li>
+<li>Maldonado JR, et al. Prospective validation study of the Prediction of Alcohol Withdrawal Severity Scale (PAWSS). <i>Alcohol Alcohol</i> 2015;50:509-518. <a href="https://doi.org/10.1093/alcalc/agv043" target="_blank" rel="noopener">doi:10.1093/alcalc/agv043</a></li>
+</ol></div>
+</section>
+
+<!-- ======================= RESTART AT TRANSFER ======================= -->
+<section class="view" id="view-restart" data-chips="1" hidden>
+<p class="intro">Psychotropics held in the ICU are often never restarted, and drugs started in the ICU (antipsychotics for delirium, benzodiazepines, quetiapine for sleep) are often continued for months without a reason. Reconcile again at every transfer and at discharge.</p>
+
+<div class="card c-mx" id="restart-check"><h2><span class="step">1</span>Transfer checklist <span class="tag" id="clistCount"></span></h2>
+<div class="checks clist">
+<label><input type="checkbox"> Every home psychotropic is listed with a status: continued, held (reason and restart criteria), or stopped (reason)</label>
+<label><input type="checkbox"> Held drugs with re-titration rules flagged (clozapine, lamotrigine, carbamazepine, lithium, prazosin)</label>
+<label><input type="checkbox"> ICU-started antipsychotic for delirium: stopped, or a stop date written (most should stop before ward transfer or at least before discharge)</label>
+<label><input type="checkbox"> ICU-started benzodiazepines, opioids and dexmedetomidine: weaning plan written if given for more than 5–7 days (iatrogenic withdrawal)</label>
+<label><input type="checkbox"> QTc rechecked after restarting QT-prolonging drugs; potassium and magnesium replaced</label>
+<label><input type="checkbox"> Drug levels planned: lithium 5 days after restart, valproate and carbamazepine after dose changes, clozapine after smoking status or dose changes</label>
+<label><input type="checkbox"> Long-acting injectable: last dose date and next due date handed over</label>
+<label><input type="checkbox"> Opioid treatment program or buprenorphine prescriber told the last dose given in hospital (prevents a double dose)</label>
+<label><input type="checkbox"> Suicide attempt: observation level and psychiatry plan handed over in person</label>
+<label><input type="checkbox"> Outpatient psychiatrist or primary care clinician informed of changes</label>
+<label><input type="checkbox"> Discharge: limited supply, naloxone kit if opioids are involved, safety plan, follow-up within 7 days</label>
+</div>
+</div>
+
+<div class="card c-sx" id="restart-table"><h2><span class="step">2</span>How to restart each drug</h2>
+<div class="tblw"><table class="mini">
+<tr><th>Drug</th><th>Restart rule</th></tr>
+<tr><td>Clozapine</td><td>Off 48 h or more: restart at 12.5 mg once or twice daily and re-titrate (for example by 25–50 mg/day as tolerated) toward the previous dose, watching for hypotension, sedation and seizures. Off 30 days or more: ANC monitoring restarts as for a new patient. Adjust for smoking status (a patient who resumes smoking may need more).</td></tr>
+<tr><td>Lamotrigine</td><td>Off more than 5 half-lives (about 5 days on monotherapy, longer with valproate, shorter with inducers): re-titrate from the starting dose per the label. Otherwise resume the previous dose.</td></tr>
+<tr><td>Lithium</td><td>Restart when creatinine is back to baseline and stable, the patient is euvolemic and eating and drinking, and interacting drugs (NSAIDs, ACE inhibitors, ARBs, thiazides) are stopped. Consider a lower dose if kidney function has changed. Trough level (12 h after the dose) about 5 days after restarting.</td></tr>
+<tr><td>Valproate</td><td>Resume the previous dose; check a level. After a carbapenem, levels take days to recover; check a level and seizure or mood control.</td></tr>
+<tr><td>Carbamazepine</td><td>Autoinduction wears off within about a week off the drug: if held longer, restart at a lower dose and re-titrate; check a level and sodium.</td></tr>
+<tr><td>Oral antipsychotics</td><td>Off less than about a week: usually resume the previous dose if blood pressure allows. Longer: restart lower and titrate (especially quetiapine, risperidone, iloperidone, clozapine). Check QTc.</td></tr>
+<tr><td>Long-acting injectables</td><td>Follow the product's missed-dose table (paliperidone, aripiprazole and risperidone products differ); some need oral overlap or reloading. Coordinate with the outpatient clinic.</td></tr>
+<tr><td>SSRIs, SNRIs, mirtazapine</td><td>Usually resume the previous dose once enteral, if held for less than 1–2 weeks; if longer, restart lower and titrate. Reassess interactions (linezolid: wait 24 h after the last dose).</td></tr>
+<tr><td>MAOIs</td><td>Restart only after the washout from serotonergic drugs given in the ICU (2 weeks for most, 5 weeks after fluoxetine), and only with psychiatry. Tyramine diet teaching.</td></tr>
+<tr><td>Bupropion</td><td>Resume when seizure risk has resolved (withdrawal over, electrolytes normal, no new CNS lesion).</td></tr>
+<tr><td>Benzodiazepines, Z-drugs</td><td>Convert ICU agents back to the home drug at an equivalent dose. If the patient was dependent, do not stop at discharge; a later slow taper (5–10% every 2–4 weeks) can be offered by the outpatient prescriber.</td></tr>
+<tr><td>Stimulants, atomoxetine</td><td>Resume once off vasopressors, without arrhythmia or ischemia; consider a lower dose first.</td></tr>
+<tr><td>Prazosin</td><td>Held more than a few days: restart at 1 mg at bedtime and titrate (first-dose syncope).</td></tr>
+<tr><td>Buprenorphine, methadone</td><td>Continue; confirm the dose with the program before discharge; prescribe a bridge if needed; naloxone kit.</td></tr>
+<tr><td>Naltrexone</td><td>Restart only when the patient is opioid-free (7–10 days after short-acting opioids) and no further opioid analgesia is expected.</td></tr>
+</table></div>
+</div>
+
+<div class="card c-av" id="restart-av"><h2><span class="step">!</span>Common errors at transfer</h2>
+<ul>
+<li>Discharging a patient on an antipsychotic that was started only for ICU delirium.</li>
+<li>Restarting clozapine or lamotrigine at the full dose after a long gap.</li>
+<li>Leaving lithium "held" indefinitely with no restart plan, or restarting it while still on an NSAID or ACE inhibitor.</li>
+<li>Dropping a home benzodiazepine because the ICU sedation was weaned.</li>
+<li>Giving a large supply of a toxic drug (TCA, lithium, opioids) to a patient after a suicide attempt.</li>
+<li>Not telling the opioid treatment program, so the patient receives a double dose on the day of discharge.</li>
+</ul>
+</div>
+
+<div class="card c-ref" id="restart-ref"><h2><span class="step">§</span>References</h2>
+<ol class="refs">
+<li>Brunner E, et al. Joint clinical practice guideline on benzodiazepine tapering. <i>J Gen Intern Med</i> 2025;40:2814-2859. <a href="https://doi.org/10.1007/s11606-025-09499-2" target="_blank" rel="noopener">doi:10.1007/s11606-025-09499-2</a></li>
+<li>Devlin JW, et al. PADIS guidelines. <i>Crit Care Med</i> 2018;46:e825-e873. <a href="https://doi.org/10.1097/CCM.0000000000003299" target="_blank" rel="noopener">doi:10.1097/CCM.0000000000003299</a></li>
+<li>US Food and Drug Administration. Clozapine prescribing information and REMS removal, 2025. <a href="https://www.fda.gov/drugs/drug-safety-and-availability/fda-removes-risk-evaluation-and-mitigation-strategy-rems-program-antipsychotic-drug-clozapine" target="_blank" rel="noopener">fda.gov</a></li>
+<li>Huyse FJ, et al. Psychotropic drugs and the perioperative period. <i>Psychosomatics</i> 2006;47:8-22. <a href="https://doi.org/10.1176/appi.psy.47.1.8" target="_blank" rel="noopener">doi:10.1176/appi.psy.47.1.8</a></li>
+</ol></div>
+</section>
+</div>
+
+<div class="cfoot"><div class="disc">
+<b>Clinical decision support, not a substitute for judgment.</b> Summarized and paraphrased from the SCCM PADIS guideline (2018) and its 2025 focused update, the 2025 joint benzodiazepine tapering guideline, the ASAM alcohol withdrawal guideline (2020), CANMAT depression (2023) and CANMAT/ISBD bipolar (2018) guidelines, the APA schizophrenia (2020) and eating disorder (2023) guidelines, the BAP catatonia guideline (2023), EXTRIP, the 2023 AHA focused update on poisoning, Joint Commission NPSG 15.01.01, CMS restraint rules, FDA labeling, and the papers cited in each tab. Doses are typical adult doses: verify against your formulary and adjust for organ function, age, pregnancy and interacting drugs. Laws on holds, restraint and capacity vary by jurisdiction. Nothing you enter is stored or sent.
+</div></div>
+</div>
+
+<script>
+(function(){"use strict";
+var root=document.getElementById("psy");
+var $=function(s,el){return (el||root).querySelector(s)};
+var $$=function(s,el){return Array.prototype.slice.call((el||root).querySelectorAll(s))};
+var VIEWS=["medrec","withdrawal","tox","suicide","agitation","conditions","scores","restart"];
+var CHIPNAMES={ref:"References"};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+
+/* chips (section jump links) for each tab */
+$$("section.view[data-chips]").forEach(function(sec){
+  var cards=$$(".card[id]",sec); if(cards.length<3) return;
+  var bar=document.createElement("div"); bar.className="chips";
+  cards.forEach(function(c){
+    var k=c.id.split("-").pop(); var h=c.querySelector("h2").cloneNode(true); var st=h.querySelector(".step"); if(st) st.remove(); var tg=h.querySelector(".tag"); if(tg) tg.remove(); var t=CHIPNAMES[k]||h.textContent.trim();
+    var a=document.createElement("a"); a.href="#"+c.id; a.textContent=t; a.dataset.jump=c.id; bar.appendChild(a);
+  });
+  var intro=sec.querySelector(".intro"); if(intro) intro.after(bar); else sec.insertBefore(bar,sec.firstChild);
+});
+
+function show(v,jump){
+  if(VIEWS.indexOf(v)<0) v="medrec";
+  VIEWS.forEach(function(x){var s=$("#view-"+x); if(s) s.hidden=(x!==v)});
+  $$(".ctabs a").forEach(function(a){a.classList.toggle("on",a.dataset.v===v)});
+  var on=$(".ctabs a.on"), w=$(".ctabs .wrap"); if(on&&w) w.scrollLeft=on.offsetLeft-(w.clientWidth-on.offsetWidth)/2;
+  if(jump){var el=document.getElementById(jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+}
+function tabsTop(){var h=root.querySelector(".top"); return h.getBoundingClientRect().bottom+window.scrollY}
+function route(){
+  var h=(location.hash||"").slice(1);
+  if(!h){show("medrec");return}
+  if(VIEWS.indexOf(h)>=0){show(h);var t=tabsTop(); if(window.scrollY>t) window.scrollTo(0,t);return}
+  var el=document.getElementById(h);
+  if(el&&root.contains(el)){var sec=el.closest("section.view"); if(sec) show(sec.id.replace("view-",""),h)} else show("medrec");
+}
+root.addEventListener("click",function(e){
+  var a=e.target.closest("a"); if(!a||!root.contains(a)) return;
+  if(a.dataset.v){e.preventDefault(); try{history.replaceState(null,"","#"+a.dataset.v)}catch(err){} show(a.dataset.v); var t=tabsTop(); if(window.scrollY>t) window.scrollTo({top:t,behavior:"smooth"}); return}
+  if(a.dataset.jump){e.preventDefault(); var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+window.addEventListener("hashchange",route);
+route();
+
+/* transfer checklist counter */
+var cl=$$(".clist input");
+function clc(){var n=cl.filter(function(i){return i.checked}).length; $("#clistCount").textContent=n+" of "+cl.length+" done"}
+cl.forEach(function(i){i.addEventListener("change",clc)}); clc();
+
+/* ===================== medication reconciliation ===================== */
+/* a: c continue, k continue with cautions, h hold, n do not stop abruptly
+   q: QT liability 0-3, s: serotonergic 0-2, b: ACB 0-3, z: seizure threshold 0-2 */
+var HOME=[
+ {g:"SSRIs",n:"Sertraline",a:"c",q:1,s:2,b:0,z:0,t:["ssri","bleed"],x:"Most cardiac safety data. Mild CYP2D6 inhibition at high doses. Tube: oral concentrate."},
+ {g:"SSRIs",n:"Citalopram",a:"k",q:3,s:2,b:0,z:1,t:["ssri","bleed"],x:"Dose-dependent QTc prolongation: FDA maximum 40 mg/day, 20 mg/day if age >60, liver disease or CYP2C19 poor metabolizer. Hold if QTc ≥500 ms. Tube: oral solution."},
+ {g:"SSRIs",n:"Escitalopram",a:"k",q:2,s:2,b:0,z:0,t:["ssri","bleed"],x:"QTc prolongation (less than citalopram). Tube: oral solution."},
+ {g:"SSRIs",n:"Fluoxetine",a:"c",q:1,s:2,b:0,z:0,t:["ssri","bleed","2d6inh"],x:"Strong CYP2D6 inhibitor. Norfluoxetine half-life 1–2 weeks: self-tapers, but interactions last about 5 weeks after stopping. Tube: oral solution."},
+ {g:"SSRIs",n:"Paroxetine",a:"n",q:1,s:2,b:3,z:0,t:["ssri","bleed","2d6inh"],x:"Strong CYP2D6 inhibitor and anticholinergic. Worst SSRI discontinuation syndrome: avoid abrupt stopping. Tube: oral suspension."},
+ {g:"SSRIs",n:"Fluvoxamine",a:"k",q:1,s:2,b:1,z:0,t:["ssri","bleed","1a2inh"],x:"Strong CYP1A2 and 2C19 inhibitor: raises clozapine, olanzapine, theophylline, tizanidine, warfarin levels."},
+ {g:"SNRIs and others",n:"Venlafaxine",a:"n",q:2,s:2,b:0,z:1,t:["snri","bleed"],x:"Severe discontinuation syndrome; dose-related hypertension. XR cannot be crushed: switch to IR at the same total daily dose in 2–3 doses."},
+ {g:"SNRIs and others",n:"Desvenlafaxine",a:"n",q:1,s:2,b:0,z:0,t:["snri","bleed"],x:"Extended-release only: for tube feeding switch to venlafaxine IR (desvenlafaxine 50 mg ≈ venlafaxine 75 mg). Renal dosing."},
+ {g:"SNRIs and others",n:"Duloxetine",a:"n",q:0,s:2,b:0,z:0,t:["snri","bleed","2d6inh"],x:"Moderate CYP2D6 inhibitor. Avoid with CrCl <30 or liver disease. Enteric pellets clog tubes; discontinuation syndrome if stopped."},
+ {g:"SNRIs and others",n:"Bupropion",a:"k",q:1,s:0,b:0,z:2,t:["2d6inh"],x:"Lowers seizure threshold: hold in alcohol or benzodiazepine withdrawal, electrolyte disorders, CNS lesions, eating disorders, or after a seizure. No discontinuation syndrome. SR/XL cannot be crushed."},
+ {g:"SNRIs and others",n:"Mirtazapine",a:"c",q:1,s:1,b:0,z:0,t:[],x:"Sedating, appetite-stimulating; rare neutropenia. Tube or NPO: orally disintegrating tablet."},
+ {g:"SNRIs and others",n:"Trazodone",a:"k",q:2,s:1,b:1,z:0,t:[],x:"Orthostatic hypotension and falls, priapism. If used only for sleep, consider holding in the ICU."},
+ {g:"SNRIs and others",n:"Vortioxetine",a:"c",q:0,s:2,b:0,z:0,t:["bleed","2d6sub"],x:"Long half-life (about 66 h): little discontinuation syndrome. Halve the dose with strong CYP2D6 inhibitors."},
+ {g:"SNRIs and others",n:"Vilazodone",a:"c",q:0,s:2,b:0,z:0,t:["bleed","3a4sub"],x:"Take with food. Reduce the dose with strong CYP3A4 inhibitors."},
+ {g:"Tricyclics",n:"Amitriptyline",a:"k",q:2,s:1,b:3,z:1,t:["tca","2d6sub"],x:"Sodium-channel blockade (QRS widening), orthostasis, anticholinergic delirium and ileus. Lethal in overdose. Low doses (10–25 mg) for pain or sleep: consider holding."},
+ {g:"Tricyclics",n:"Nortriptyline",a:"k",q:2,s:1,b:3,z:1,t:["tca","2d6sub"],x:"Therapeutic level 50–150 ng/mL. Less orthostasis than amitriptyline. Tube: oral solution."},
+ {g:"Tricyclics",n:"Clomipramine",a:"k",q:2,s:2,b:3,z:2,t:["tca","2d6sub"],x:"The most serotonergic TCA: same interaction rules as SSRIs (linezolid, methylene blue). Highest seizure risk of TCAs."},
+ {g:"Tricyclics",n:"Imipramine",a:"k",q:2,s:1,b:3,z:1,t:["tca","2d6sub"],x:"QRS widening, orthostasis, anticholinergic effects."},
+ {g:"Tricyclics",n:"Doxepin",a:"k",q:2,s:1,b:3,z:1,t:["tca"],x:"Low-dose (3–6 mg) hypnotic has little effect; antidepressant doses act like other TCAs."},
+ {g:"MAOIs",n:"Phenelzine",a:"k",q:0,s:2,b:0,z:0,t:["maoi"],x:"Irreversible; inhibition lasts about 2 weeks after the last dose. Avoid meperidine, tramadol, methadone, dextromethorphan, linezolid, methylene blue, all antidepressants and indirect sympathomimetics. Direct vasopressors at low starting doses. Tyramine-free feeds."},
+ {g:"MAOIs",n:"Tranylcypromine",a:"k",q:0,s:2,b:0,z:0,t:["maoi"],x:"As phenelzine; amphetamine-like structure, more hypertensive crises and stimulant withdrawal on stopping."},
+ {g:"MAOIs",n:"Isocarboxazid",a:"k",q:0,s:2,b:0,z:0,t:["maoi"],x:"As phenelzine."},
+ {g:"MAOIs",n:"Selegiline patch (Emsam)",a:"k",q:0,s:2,b:0,z:0,t:["maoi"],x:"MAOI precautions at all doses in the ICU. The patch can continue while NPO."},
+ {g:"Antipsychotics",n:"Haloperidol (oral or decanoate)",a:"k",q:2,s:0,b:1,z:0,t:["ap"],x:"EPS and NMS risk; QTc (higher with IV use). Decanoate: record the last injection date; the drug persists for weeks."},
+ {g:"Antipsychotics",n:"Chlorpromazine",a:"k",q:3,s:0,b:3,z:2,t:["ap"],x:"Hypotension, QTc, anticholinergic, lowers seizure threshold. IV and IM forms exist."},
+ {g:"Antipsychotics",n:"Fluphenazine (oral or decanoate)",a:"k",q:1,s:0,b:1,z:0,t:["ap"],x:"High-potency typical: EPS and NMS. Decanoate persists for weeks."},
+ {g:"Antipsychotics",n:"Perphenazine",a:"k",q:1,s:0,b:3,z:1,t:["ap","2d6sub"],x:"Mid-potency typical; EPS."},
+ {g:"Antipsychotics",n:"Pimozide",a:"k",q:3,s:0,b:1,z:0,t:["ap","3a4sub"],x:"High QTc risk; contraindicated with strong CYP3A4 inhibitors (azoles, macrolides) and with citalopram or escitalopram."},
+ {g:"Antipsychotics",n:"Risperidone (oral or long-acting)",a:"c",q:2,s:0,b:1,z:0,t:["ap"],x:"Orthostasis, EPS at higher doses. Tube: oral solution or orally disintegrating. Long-acting forms persist for weeks."},
+ {g:"Antipsychotics",n:"Paliperidone (oral or palmitate)",a:"c",q:2,s:0,b:1,z:0,t:["ap"],x:"Renally cleared: reduce with CrCl <50, avoid oral with CrCl <10. Monthly, 3-monthly and 6-monthly injectables persist for months."},
+ {g:"Antipsychotics",n:"Olanzapine (oral or pamoate)",a:"c",q:1,s:0,b:3,z:1,t:["ap","1a2sub","olz"],x:"CYP1A2 substrate: levels rise after smoking cessation and with ciprofloxacin or fluvoxamine. Anticholinergic, sedation, hyperglycemia. IM olanzapine not within 1 h of a parenteral benzodiazepine. Pamoate injection: post-injection delirium sedation syndrome."},
+ {g:"Antipsychotics",n:"Quetiapine",a:"c",q:2,s:0,b:3,z:0,t:["ap","3a4sub"],x:"Orthostasis, anticholinergic. Strong CYP3A4 inhibitors: give one-sixth of the dose; inducers: up to 5 times. If used only for sleep, consider stopping. XR cannot be crushed: use IR at the same total daily dose."},
+ {g:"Antipsychotics",n:"Ziprasidone",a:"k",q:3,s:0,b:1,z:0,t:["ap"],x:"Greater QTc effect than other atypicals. Absorption halves without food (take with ≥500 kcal). IM form available."},
+ {g:"Antipsychotics",n:"Aripiprazole (oral or long-acting)",a:"c",q:1,s:0,b:1,z:0,t:["ap","2d6sub","3a4sub"],x:"Low QTc and metabolic risk; akathisia. Halve the dose with strong CYP2D6 or 3A4 inhibitors. Long-acting forms persist for weeks to months."},
+ {g:"Antipsychotics",n:"Brexpiprazole",a:"c",q:1,s:0,b:0,z:0,t:["ap","2d6sub","3a4sub"],x:"Similar to aripiprazole; adjust for CYP2D6 and 3A4 inhibitors."},
+ {g:"Antipsychotics",n:"Cariprazine",a:"c",q:1,s:0,b:0,z:0,t:["ap","3a4sub"],x:"Active metabolite half-life 1–3 weeks: effects and interactions persist after holding."},
+ {g:"Antipsychotics",n:"Lurasidone",a:"c",q:1,s:0,b:0,z:0,t:["ap","3a4sub"],x:"Take with ≥350 kcal. Contraindicated with strong CYP3A4 inhibitors or inducers."},
+ {g:"Antipsychotics",n:"Asenapine",a:"c",q:2,s:0,b:0,z:0,t:["ap"],x:"Sublingual: usable when NPO (no food or water for 10 min after)."},
+ {g:"Antipsychotics",n:"Clozapine",a:"n",q:2,s:0,b:3,z:2,t:["ap","clz","1a2sub"],x:"Do not stop abruptly; if off ≥48 h re-titrate from 12.5 mg. ANC, troponin and CRP (myocarditis), bowel regimen (fatal hypomotility), sialorrhea. CYP1A2: smoking cessation, ciprofloxacin, fluvoxamine, infection and inflammation raise levels. Tube: orally disintegrating or suspension."},
+ {g:"Mood stabilizers",n:"Lithium",a:"h",q:1,s:1,b:0,z:1,t:["li"],x:"Hold in AKI, sepsis, shock, hypovolemia, NPO without fluids, hyponatremia, or with new NSAIDs, ACE inhibitors, ARBs or thiazides. 12-h trough level, creatinine, sodium, calcium, TSH. Nephrogenic DI. Prolongs neuromuscular blockade. Tube: lithium citrate solution."},
+ {g:"Mood stabilizers",n:"Valproate (divalproex)",a:"k",q:0,s:0,b:0,z:0,t:["vpa"],x:"IV at the same daily dose. Carbapenems drop levels 60–100% within a day. Level (free level if albumin is low), platelets, ammonia (levocarnitine for hyperammonemia), lipase. Doubles lamotrigine levels. Teratogen."},
+ {g:"Mood stabilizers",n:"Lamotrigine",a:"k",q:1,s:0,b:0,z:0,t:["ltg"],x:"If off more than 5 half-lives (about 5 days), re-titrate from 25 mg (Stevens-Johnson syndrome risk). Sodium-channel effect: caution in structural heart disease. Tube: dispersible tablets."},
+ {g:"Mood stabilizers",n:"Carbamazepine",a:"k",q:1,s:0,b:2,z:0,t:["cbz","inducer"],x:"Strong CYP3A4/1A2/2C9 inducer. Hyponatremia, neutropenia, HLA-B*15:02 SJS. Level 4–12 mcg/mL. Suspension binds to PVC tubing; IV form at 70% of the oral dose."},
+ {g:"Mood stabilizers",n:"Oxcarbazepine",a:"c",q:0,s:0,b:0,z:0,t:[],x:"Hyponatremia (more than carbamazepine); weaker enzyme inducer. Tube: suspension."},
+ {g:"Anxiolytics and hypnotics",n:"Alprazolam",a:"n",q:0,s:0,b:1,z:0,t:["sed","bzd","3a4sub"],x:"Short half-life: withdrawal and seizures within 1–2 days. Continue or convert (alprazolam 0.5 mg ≈ lorazepam 1 mg)."},
+ {g:"Anxiolytics and hypnotics",n:"Clonazepam",a:"n",q:0,s:0,b:0,z:0,t:["sed","bzd"],x:"Long half-life; withdrawal can appear after several days. Orally disintegrating form."},
+ {g:"Anxiolytics and hypnotics",n:"Lorazepam",a:"n",q:0,s:0,b:0,z:0,t:["sed","bzd"],x:"No active metabolites; IV and sublingual available. Propylene glycol toxicity with high IV doses."},
+ {g:"Anxiolytics and hypnotics",n:"Diazepam",a:"n",q:0,s:0,b:1,z:0,t:["sed","bzd"],x:"Long-acting metabolites accumulate in liver disease and the elderly."},
+ {g:"Anxiolytics and hypnotics",n:"Chlordiazepoxide",a:"n",q:0,s:0,b:1,z:0,t:["sed","bzd"],x:"Long-acting; accumulates in liver disease."},
+ {g:"Anxiolytics and hypnotics",n:"Temazepam",a:"n",q:0,s:0,b:0,z:0,t:["sed","bzd"],x:"Intermediate half-life hypnotic; withdrawal if used nightly long-term."},
+ {g:"Anxiolytics and hypnotics",n:"Zolpidem or eszopiclone",a:"k",q:0,s:0,b:0,z:0,t:["sed"],x:"Complex sleep behaviors and delirium in older adults; withdrawal seizures reported with high-dose use. Consider holding in the ICU if used only occasionally."},
+ {g:"Anxiolytics and hypnotics",n:"Gabapentin or pregabalin",a:"n",q:0,s:0,b:0,z:0,t:["sed","gaba"],x:"Renal dosing (dose after dialysis). Withdrawal with agitation and seizures. Respiratory depression with opioids. Tube: gabapentin solution."},
+ {g:"Anxiolytics and hypnotics",n:"Buspirone",a:"c",q:0,s:1,b:0,z:0,t:["3a4sub"],x:"No withdrawal: safe to hold. Interacts with strong CYP3A4 inhibitors."},
+ {g:"Anxiolytics and hypnotics",n:"Hydroxyzine",a:"h",q:2,s:0,b:3,z:0,t:[],x:"Strongly anticholinergic and QT-prolonging: usually stop in the ICU (delirium)."},
+ {g:"Anxiolytics and hypnotics",n:"Prazosin",a:"k",q:0,s:0,b:0,z:0,t:[],x:"For PTSD nightmares. Hold in hypotension; if held more than a few days, restart at 1 mg (first-dose syncope)."},
+ {g:"Anxiolytics and hypnotics",n:"Clonidine or guanfacine",a:"n",q:0,s:0,b:0,z:0,t:["clon"],x:"Rebound hypertension and tachycardia 18–36 h after abrupt stopping. Patch overlap when NPO."},
+ {g:"Anxiolytics and hypnotics",n:"Propranolol",a:"k",q:0,s:0,b:0,z:0,t:[],x:"For anxiety or akathisia. Hold in shock or bradycardia; taper if used regularly (rebound tachycardia)."},
+ {g:"ADHD",n:"Methylphenidate",a:"h",q:0,s:0,b:0,z:1,t:["stim"],x:"Hold in shock, arrhythmia, ACS, or high vasopressor needs. Stopping is safe. Contraindicated with MAOIs."},
+ {g:"ADHD",n:"Amphetamine or lisdexamfetamine",a:"h",q:0,s:1,b:0,z:1,t:["stim"],x:"Hold in shock, arrhythmia, ACS or high vasopressor needs. Mildly serotonergic. Contraindicated with MAOIs."},
+ {g:"ADHD",n:"Atomoxetine",a:"k",q:1,s:0,b:0,z:0,t:["2d6sub"],x:"Tachycardia, hypertension. Raised levels with CYP2D6 inhibitors (fluoxetine, paroxetine, bupropion)."},
+ {g:"Other psychiatric and neurological",n:"Benztropine or trihexyphenidyl",a:"k",q:0,s:0,b:3,z:0,t:[],x:"Continue only if needed for antipsychotic EPS. Stop if delirium, ileus or urinary retention; abrupt stop can cause cholinergic rebound."},
+ {g:"Other psychiatric and neurological",n:"Amantadine",a:"n",q:1,s:0,b:2,z:1,t:["dop"],x:"Renal dosing. Abrupt stop can trigger an NMS-like syndrome. Livedo, hallucinations at high levels."},
+ {g:"Other psychiatric and neurological",n:"Donepezil or rivastigmine",a:"k",q:2,s:0,b:0,z:0,t:[],x:"Bradycardia, QTc (donepezil), prolong succinylcholine. Hold if bradycardic; stopping may worsen cognition."},
+ {g:"Other psychiatric and neurological",n:"St John's wort",a:"h",q:0,s:1,b:0,z:0,t:["inducer"],x:"Strong CYP3A4 and P-gp inducer and serotonergic: stop in the ICU; interactions fade over about 2 weeks."},
+ {g:"Other psychiatric and neurological",n:"Esketamine or ketamine (outpatient)",a:"h",q:0,s:0,b:0,z:0,t:[],x:"Hold during critical illness; resume through the treating clinic."},
+ {g:"Addiction medicine",n:"Buprenorphine (sublingual or injectable)",a:"n",q:1,s:0,b:0,z:0,t:["bup","opioidhome"],x:"Continue through critical illness and surgery; add full agonists for pain (split buprenorphine every 6–8 h for analgesia). Confirm the dose with the prescriber or PDMP."},
+ {g:"Addiction medicine",n:"Methadone (opioid treatment program)",a:"n",q:3,s:1,b:0,z:0,t:["mtd","opioidhome"],x:"Confirm the dose and last dose with the program (take-home doses are not in pharmacy records). QTc. IV dose is usually about half the oral dose; confirm with pharmacy."},
+ {g:"Addiction medicine",n:"Naltrexone (oral or extended-release)",a:"h",q:0,s:0,b:0,z:0,t:["ntx"],x:"Blocks opioid analgesia: oral for about 72 h, extended-release injection for about 4 weeks. Plan regional and non-opioid analgesia; overdose risk as the blockade wears off."},
+ {g:"Addiction medicine",n:"Disulfiram",a:"h",q:0,s:0,b:0,z:0,t:["dis"],x:"Hold in the ICU. Reaction with ethanol-containing IV products; hepatotoxicity; psychosis at high doses."},
+ {g:"Addiction medicine",n:"Acamprosate",a:"k",q:0,s:0,b:0,z:0,t:[],x:"Renal: 333 mg three times daily if CrCl 30–50; avoid if CrCl ≤30. Safe to hold."},
+ {g:"Addiction medicine",n:"Varenicline",a:"c",q:0,s:0,b:0,z:0,t:[],x:"Safe to hold; nicotine replacement as an alternative. Renal dosing."}
+];
+var ICU=[
+ {n:"Linezolid",q:0,s:1,b:0,z:0,t:["maoiw"]},
+ {n:"Methylene blue",q:0,s:1,b:0,z:0,t:["maoiw"]},
+ {n:"Fentanyl",q:0,s:1,b:0,z:0,t:["opioid"]},
+ {n:"Tramadol",q:1,s:2,b:0,z:2,t:["opioid","sertop"]},
+ {n:"Meperidine",q:0,s:2,b:2,z:2,t:["opioid","sertop"]},
+ {n:"Methadone (for pain or withdrawal)",q:3,s:1,b:0,z:0,t:["opioid"]},
+ {n:"Morphine, hydromorphone or oxycodone",q:0,s:0,b:0,z:0,t:["opioid"]},
+ {n:"Dextromethorphan",q:0,s:1,b:0,z:0,t:["sertop"]},
+ {n:"Ondansetron",q:2,s:1,b:0,z:0,t:[]},
+ {n:"Metoclopramide",q:1,s:0,b:0,z:0,t:["d2"]},
+ {n:"Haloperidol IV",q:3,s:0,b:1,z:0,t:["d2"]},
+ {n:"Droperidol",q:3,s:0,b:0,z:0,t:["d2"]},
+ {n:"Promethazine",q:1,s:0,b:3,z:0,t:["d2"]},
+ {n:"Diphenhydramine",q:1,s:0,b:3,z:0,t:[]},
+ {n:"Scopolamine",q:0,s:0,b:3,z:0,t:[]},
+ {n:"Amiodarone",q:3,s:0,b:0,z:0,t:[]},
+ {n:"Ciprofloxacin",q:2,s:0,b:0,z:1,t:["1a2inh"]},
+ {n:"Levofloxacin or moxifloxacin",q:2,s:0,b:0,z:1,t:[]},
+ {n:"Azithromycin",q:2,s:0,b:0,z:0,t:[]},
+ {n:"Clarithromycin or erythromycin",q:2,s:0,b:0,z:0,t:["3a4inh"]},
+ {n:"Fluconazole, voriconazole or posaconazole",q:2,s:0,b:0,z:0,t:["3a4inh"]},
+ {n:"Carbapenem (meropenem, ertapenem, imipenem)",q:0,s:0,b:0,z:1,t:["carb"]},
+ {n:"Cefepime with kidney injury",q:0,s:0,b:0,z:1,t:[]},
+ {n:"Rifampin",q:0,s:0,b:0,z:0,t:["inducer"]},
+ {n:"NSAID or ketorolac",q:0,s:0,b:0,z:0,t:["linsaid","bleedx"]},
+ {n:"ACE inhibitor or ARB",q:0,s:0,b:0,z:0,t:["liacei"]},
+ {n:"Thiazide diuretic",q:0,s:0,b:0,z:0,t:["lithz"]},
+ {n:"Loop diuretic",q:0,s:0,b:1,z:0,t:["liloop","loop"]},
+ {n:"Anticoagulant or antiplatelet",q:0,s:0,b:0,z:0,t:["bleedx"]},
+ {n:"Apixaban, rivaroxaban, tacrolimus or cyclosporine",q:0,s:0,b:0,z:0,t:["3a4victim"]},
+ {n:"Metoprolol or carvedilol",q:0,s:0,b:1,z:0,t:["bb"]},
+ {n:"Dexmedetomidine",q:0,s:0,b:0,z:0,t:["dex"]},
+ {n:"Midazolam or lorazepam (IV)",q:0,s:0,b:0,z:0,t:["bzdiv"]},
+ {n:"Propofol",q:0,s:0,b:0,z:0,t:[]},
+ {n:"Corticosteroids (high dose)",q:0,s:0,b:1,z:0,t:["steroid"]},
+ {n:"Levetiracetam",q:0,s:0,b:0,z:0,t:["lev"]},
+ {n:"Flumazenil",q:0,s:0,b:0,z:2,t:["flz"]},
+ {n:"Ephedrine or pseudoephedrine",q:0,s:0,b:0,z:0,t:["indsym"]},
+ {n:"Norepinephrine, phenylephrine or vasopressin",q:0,s:0,b:0,z:0,t:["vaso"]},
+ {n:"Succinylcholine or other neuromuscular blocker",q:0,s:0,b:0,z:0,t:["nmb"]},
+ {n:"Metronidazole or ethanol-containing IV product",q:0,s:0,b:0,z:0,t:["etoh"]},
+ {n:"Smoking stopped on admission",q:0,s:0,b:0,z:0,t:["smk"]}
+];
+var ACT={c:["Continue","p-cont"],k:["Continue with cautions","p-caut"],h:["Usually hold","p-hold"],n:["Do not stop abruptly","p-nostop"]};
+var LV=["none","low","moderate","high"];
+function listHTML(arr,pref){var g="",h="";arr.forEach(function(d,i){if(d.g&&d.g!==g){g=d.g;h+='<div class="grp">'+esc(g)+'</div>'}h+='<label data-q="'+esc(d.n.toLowerCase()+" "+(d.g||"").toLowerCase())+'"><input type="checkbox" id="'+pref+i+'"> '+esc(d.n)+'</label>'});return h}
+$("#mr-home").innerHTML=listHTML(HOME,"mh");
+$("#mr-icu").innerHTML=listHTML(ICU,"mi");
+function filt(inp,box){inp.addEventListener("input",function(){var q=inp.value.trim().toLowerCase();$$("label",box).forEach(function(l){l.hidden=q&&l.dataset.q.indexOf(q)<0});$$(".grp",box).forEach(function(gp){gp.hidden=!!q})})}
+filt($("#mr-q"),$("#mr-home")); filt($("#mr-q2"),$("#mr-icu"));
+function picked(){
+  var h=[],c=[];
+  HOME.forEach(function(d,i){if(document.getElementById("mh"+i).checked)h.push(d)});
+  ICU.forEach(function(d,i){if(document.getElementById("mi"+i).checked)c.push(d)});
+  return {h:h,c:c};
+}
+function has(arr,tag){return arr.filter(function(d){return d.t.indexOf(tag)>=0})}
+function names(arr){return arr.map(function(d){return d.n}).join(", ")}
+function mrRender(){
+  var p=picked(), H=p.h, C=p.c, all=H.concat(C);
+  $("#mr-sel").innerHTML=H.map(function(d){return '<span>'+esc(d.n)+'<button type="button" aria-label="Remove '+esc(d.n)+'" data-rm="mh'+HOME.indexOf(d)+'">×</button></span>'}).join("")+C.map(function(d){return '<span style="background:var(--blue-l);border-color:#c9daf6">'+esc(d.n)+'<button type="button" aria-label="Remove '+esc(d.n)+'" data-rm="mi'+ICU.indexOf(d)+'">×</button></span>'}).join("");
+  if(!H.length&&!C.length){$("#mr-out").innerHTML='<div class="out lv-info">Select at least one home medication.</div>';return}
+  var acb=all.reduce(function(s,d){return s+d.b},0);
+  var qtD=all.filter(function(d){return d.q>=2});
+  var serD=all.filter(function(d){return d.s>=1});
+  var szD=all.filter(function(d){return d.z>=1});
+  var tot='<div class="tot">'+
+   '<div class="'+(acb>=6?"lv-hi":acb>=3?"lv-mid":"lv-ok")+'"><b>'+acb+'</b>Anticholinergic burden (ACB)</div>'+
+   '<div class="'+(qtD.length>=2||qtD.some(function(d){return d.q===3})?"lv-hi":qtD.length?"lv-mid":"lv-ok")+'"><b>'+qtD.length+'</b>QT-prolonging drugs (moderate or high)</div>'+
+   '<div class="'+(serD.filter(function(d){return d.s===2}).length>=2?"lv-hi":serD.length>=2?"lv-mid":"lv-ok")+'"><b>'+serD.length+'</b>Serotonergic drugs</div>'+
+   '<div class="'+(szD.some(function(d){return d.z===2})&&szD.length>=2?"lv-hi":szD.length?"lv-mid":"lv-ok")+'"><b>'+szD.length+'</b>Seizure threshold-lowering drugs</div></div>';
+  var A=[]; function al(lv,t){A.push('<div class="alert '+(lv==="hi"?"hi":lv==="info"?"info":"")+'">'+t+'</div>')}
+  var maoi=has(H,"maoi");
+  if(maoi.length){
+    var bad=all.filter(function(d){return d.t.indexOf("maoi")<0&&d.t.indexOf("li")<0&&(d.s>=1||d.t.indexOf("maoiw")>=0||d.t.indexOf("indsym")>=0||d.t.indexOf("stim")>=0)});
+    if(bad.length) al("hi","<b>MAOI with "+esc(names(bad))+":</b> risk of serotonin syndrome or hypertensive crisis. Avoid the combination; if unavoidable, involve psychiatry and toxicology and monitor closely.");
+    if(has(C,"vaso").length) al("info","<b>MAOI and vasopressors:</b> direct agents (norepinephrine, phenylephrine) are preferred; start at low doses, as the response can be exaggerated.");
+    if(has(C,"opioid").length&&!has(C,"sertop").length) al("info","<b>MAOI and opioids:</b> morphine, hydromorphone and (with monitoring) fentanyl are the safer choices. Never meperidine, tramadol, methadone or tapentadol.");
+  }
+  var maoiw=has(C,"maoiw"), strongSer=H.filter(function(d){return d.s===2&&d.t.indexOf("maoi")<0});
+  if(maoiw.length&&strongSer.length) al("hi","<b>"+esc(names(maoiw))+" with "+esc(names(strongSer))+":</b> FDA warning for serotonin syndrome. If the ICU drug is essential, stop the serotonergic drug and monitor for 2 weeks (5 weeks after fluoxetine) or until 24 h after the last linezolid or methylene blue dose, whichever comes first. If it can wait or be replaced, choose another antibiotic or vasopressor strategy.");
+  var serTop=has(C,"sertop");
+  if(serTop.length&&H.some(function(d){return d.s>=1})) al("hi","<b>"+esc(names(serTop))+" with a serotonergic home drug:</b> avoid; choose another analgesic or antitussive (for pain: morphine, hydromorphone, or fentanyl with monitoring).");
+  else if(serD.filter(function(d){return d.s===2}).length>=2||serD.length>=3) al("mid","<b>Serotonergic load ("+esc(names(serD))+"):</b> watch for clonus, hyperreflexia, agitation, diaphoresis and hyperthermia (Hunter criteria in Scores).");
+  if(qtD.length>=2) al(qtD.some(function(d){return d.q===3})?"hi":"mid","<b>"+qtD.length+" QT-prolonging drugs ("+esc(names(qtD))+"):</b> baseline and daily ECG, keep K ≥4 and Mg ≥2, stop non-essential QT drugs; hold if QTc ≥500 ms or rises &gt;60 ms. Use the Tisdale score in Scores.");
+  else if(qtD.length===1&&qtD[0].q===3) al("mid","<b>"+esc(qtD[0].n)+"</b> has a known risk of torsades: ECG before and during use; avoid adding other QT-prolonging drugs.");
+  if(acb>=3) al(acb>=6?"hi":"mid","<b>Anticholinergic burden "+acb+":</b> raises the risk of delirium, ileus and urinary retention. Stop what is not needed (hydroxyzine, diphenhydramine, promethazine, benztropine, low-dose TCAs for sleep) and avoid adding more.");
+  var szHome=H.filter(function(d){return d.z===2}), szIcu=C.filter(function(d){return d.z>=1});
+  if(szHome.length&&szIcu.length) al("hi","<b>Seizure risk:</b> "+esc(names(szHome))+" with "+esc(names(szIcu))+". Avoid the combination if possible, correct sodium, glucose and magnesium, and review withdrawal states.");
+  else if(szHome.length) al("info","<b>"+esc(names(szHome))+" lower"+(szHome.length>1?"":"s")+" the seizure threshold.</b> Hold or reduce during alcohol or benzodiazepine withdrawal, electrolyte disorders or CNS injury.");
+  if(has(H,"vpa").length&&has(C,"carb").length) al("hi","<b>Valproate with a carbapenem:</b> valproate levels fall by 60–100% within 24 h and do not recover with higher doses. Use another antibiotic, or bridge with another antiseizure or mood-stabilizing drug (for example levetiracetam for seizures, an antipsychotic for mania). Levels recover over days to a week after the carbapenem stops.");
+  var li=has(H,"li");
+  if(li.length){
+    var lix=has(C,"linsaid").concat(has(C,"liacei"),has(C,"lithz"));
+    if(lix.length) al("hi","<b>Lithium with "+esc(names(lix))+":</b> raises lithium levels and the risk of toxicity and AKI. Hold lithium or the interacting drug; check a level and creatinine.");
+    if(has(C,"liloop").length) al("mid","<b>Lithium with a loop diuretic:</b> volume depletion raises lithium levels; check a level.");
+    if(has(C,"nmb").length) al("info","<b>Lithium and neuromuscular blockers:</b> prolonged blockade; use train-of-four monitoring.");
+  }
+  var s1a2=has(H,"1a2sub"), inh1a2=has(C,"1a2inh").concat(has(H,"1a2inh")), smk=has(C,"smk");
+  if(s1a2.length&&(inh1a2.length||smk.length)){
+    var isClz=has(H,"clz").length;
+    al(isClz?"hi":"mid","<b>"+esc(names(s1a2))+" with "+esc(names(inh1a2.concat(smk)))+":</b> CYP1A2 is inhibited or no longer induced by smoke, so levels rise (after smoking stops, by about 50% or more over 1–2 weeks). "+(isClz?"For clozapine: consider reducing the dose by a third to a half, check a level, and watch for sedation, hypotension, seizures and ileus.":"Watch for sedation and hypotension; consider a lower dose."));
+  }
+  var ind=has(H,"inducer").concat(has(C,"inducer"));
+  if(ind.length){
+    var vic=has(C,"3a4victim").concat(H.filter(function(d){return d.t.indexOf("3a4sub")>=0}),has(H,"ap").filter(function(d){return d.t.indexOf("3a4sub")<0&&d.t.indexOf("clz")<0&&d.t.indexOf("olz")<0}));
+    vic=vic.filter(function(d,i,a){return a.indexOf(d)===i&&ind.indexOf(d)<0});
+    if(vic.length) al(has(C,"3a4victim").length?"hi":"mid","<b>"+esc(names(ind))+" (enzyme inducer) lowers "+esc(names(vic))+".</b> Expect loss of effect; anticoagulants and transplant drugs may become subtherapeutic. Choose alternatives or monitor levels.");
+  }
+  var inh3a4=has(C,"3a4inh");
+  if(inh3a4.length){
+    if(has(H,"cbz").length) al("hi","<b>Carbamazepine with "+esc(names(inh3a4))+":</b> carbamazepine toxicity (ataxia, nystagmus, sedation, hyponatremia). Check a level or choose another anti-infective.");
+    var v3=H.filter(function(d){return d.t.indexOf("3a4sub")>=0});
+    if(v3.length) al(v3.some(function(d){return d.n==="Pimozide"||d.n==="Lurasidone"})?"hi":"mid","<b>"+esc(names(inh3a4))+" (CYP3A4 inhibitor) raises "+esc(names(v3))+".</b> Pimozide and lurasidone are contraindicated; quetiapine needs about one-sixth of the dose; reduce others.");
+  }
+  var i2d6=has(H,"2d6inh");
+  if(i2d6.length){
+    if(has(C,"bb").length) al("mid","<b>"+esc(names(i2d6))+" (CYP2D6 inhibitor) raises metoprolol and carvedilol levels:</b> bradycardia and hypotension.");
+    if(C.some(function(d){return d.n==="Tramadol"})) al("mid","<b>CYP2D6 inhibitor with tramadol:</b> less analgesia and more serotonergic effect.");
+    var v2=H.filter(function(d){return d.t.indexOf("2d6sub")>=0});
+    if(v2.length) al("info","<b>"+esc(names(i2d6))+" raises "+esc(names(v2))+"</b> (CYP2D6). The home doses were probably set with this combination; watch if one of them is stopped or started.");
+  }
+  var bl=H.filter(function(d){return d.t.indexOf("bleed")>=0});
+  if(bl.length&&has(C,"bleedx").length) al("mid","<b>"+esc(names(bl))+" with "+esc(names(has(C,"bleedx")))+":</b> serotonergic antidepressants impair platelet function; higher bleeding risk, especially GI. Add a proton pump inhibitor; weigh holding in major bleeding.");
+  var apH=has(H,"ap"), d2=has(C,"d2");
+  if(apH.length&&d2.length) al("mid","<b>"+esc(names(apH))+" with "+esc(names(d2))+":</b> additive dopamine blockade (EPS, NMS) and QTc. Prefer non-dopaminergic antiemetics and avoid stacking antipsychotics.");
+  if(has(H,"dop").length&&d2.length) al("hi","<b>Amantadine with "+esc(names(d2))+":</b> dopamine blockade in a patient on dopaminergic therapy can trigger an NMS-like syndrome.");
+  var sed=has(H,"sed");
+  if(sed.length&&has(C,"opioid").length) al("mid","<b>"+esc(names(sed))+" with opioids:</b> additive respiratory depression (FDA boxed warning). Acceptable in intubated patients; plan monitoring after extubation and at transfer.");
+  if(has(H,"olz").length&&has(C,"bzdiv").length) al("info","<b>Olanzapine and IV benzodiazepines:</b> do not give IM olanzapine within 1 h of a parenteral benzodiazepine (cardiorespiratory depression).");
+  if(has(H,"ntx").length&&has(C,"opioid").length) al("hi","<b>Naltrexone with opioids:</b> naltrexone blocks analgesia (oral for about 72 h, extended-release injection for about 4 weeks). Use regional and non-opioid analgesia; very high opioid doses to overcome the blockade are dangerous as it wears off. Involve anesthesia or pain service.");
+  if(has(H,"bup").length&&has(C,"opioid").length) al("info","<b>Buprenorphine with full agonists:</b> continue buprenorphine (consider splitting every 6–8 h) and add short-acting full agonists at higher-than-usual doses; monitor.");
+  if(has(H,"dis").length&&has(C,"etoh").length) al("mid","<b>Disulfiram with metronidazole or ethanol-containing products:</b> disulfiram-ethanol reaction (flushing, hypotension, vomiting) and, with metronidazole, reports of psychosis. Hold disulfiram.");
+  if(has(C,"flz").length&&(has(H,"bzd").length||has(H,"tca").length)) al("hi","<b>Flumazenil in a patient on "+esc(names(has(H,"bzd").concat(has(H,"tca"))))+":</b> can precipitate seizures. Avoid.");
+  if(has(C,"dex").length&&has(H,"clon").length) al("info","<b>Dexmedetomidine with home clonidine or guanfacine:</b> additive bradycardia and hypotension; continue the home drug (or use dexmedetomidine to cover it) to avoid rebound hypertension.");
+  if(has(C,"steroid").length&&(li.length||has(H,"vpa").length||has(H,"ltg").length||apH.length)) al("info","<b>High-dose corticosteroids in a patient with a mood or psychotic disorder:</b> risk of steroid-induced mania, psychosis or depression; continue the mood stabilizer or antipsychotic and use the lowest steroid dose.");
+  if(has(C,"lev").length) al("info","<b>Levetiracetam</b> can cause irritability, depression, psychosis and suicidal thoughts, especially with a psychiatric history; consider an alternative if a long course is planned.");
+  if(has(H,"clz").length&&has(H,"cbz").length) al("hi","<b>Clozapine with carbamazepine:</b> additive risk of agranulocytosis, and carbamazepine lowers clozapine levels. Avoid.");
+  if(has(H,"ltg").length&&has(H,"vpa").length) al("info","<b>Lamotrigine with valproate:</b> valproate doubles lamotrigine levels. If valproate is stopped or levels fall (carbapenem), lamotrigine falls too; if valproate is newly started, lamotrigine must be halved.");
+  if(!A.length) al("info","No combination alerts for this selection. Still check each drug's row and a pharmacist's interaction check.");
+  var rows=H.map(function(d){var a=ACT[d.a];return '<tr><td>'+esc(d.n)+'</td><td><span class="pill '+a[1]+'">'+a[0]+'</span></td><td><span class="pill p-'+d.q+'">'+LV[d.q]+'</span></td><td><span class="pill p-'+(d.s===2?3:d.s)+'">'+(["none","some","strong"][d.s])+'</span></td><td><span class="pill p-'+d.b+'">'+d.b+'</span></td><td><span class="pill p-'+(d.z===2?3:d.z)+'">'+(["low","raised","high"][d.z])+'</span></td><td class="nt">'+esc(d.x)+'</td></tr>'}).join("");
+  var tbl=H.length?'<div class="tblw"><table class="mini mr"><tr><th>Home drug</th><th>ICU action</th><th>QT</th><th>Serotonergic</th><th>ACB</th><th>Seizure risk</th><th>ICU notes</th></tr>'+rows+'</table></div>':'<p class="hint">Add home medications to see an action for each.</p>';
+  $("#mr-out").innerHTML=tot+A.join("")+tbl;
+}
+root.addEventListener("change",function(e){if(e.target.closest("#mr-home,#mr-icu")) mrRender()});
+root.addEventListener("click",function(e){var b=e.target.closest("[data-rm]");if(b){document.getElementById(b.dataset.rm).checked=false;mrRender()}});
+$("#mr-clear").addEventListener("click",function(){$$("#mr-home input,#mr-icu input").forEach(function(i){i.checked=false});mrRender()});
+mrRender();
+
+/* ===================== agitation agent chooser ===================== */
+function chooser(){
+  var sit=$("#ac-sit").value, route=$("#ac-route").value, qt=+$("#ac-qt").value;
+  var pd=$("#ac-pd").checked, old=$("#ac-old").checked, brady=$("#ac-brady").checked, ach=$("#ac-ach").checked, intub=$("#ac-intub").checked;
+  var iv=route==="all"||route==="iv", po=route==="all"||route==="po", im=route==="im"||route==="all"||route==="iv";
+  var R=[], W=[];
+  function add(t){R.push("<li>"+t+"</li>")} function warn(t){W.push("<li>"+t+"</li>")}
+  var qtOK=qt===0, qtBad=qt===2;
+  if(qt===3) warn("Get an ECG before any antipsychotic or droperidol unless the danger is immediate.");
+  if(qtBad) warn("QTc ≥500 ms: avoid haloperidol, droperidol, ziprasidone, chlorpromazine and quetiapine; replace potassium and magnesium; review other QT drugs.");
+  if(pd) warn("Parkinson disease or Lewy body dementia: avoid haloperidol, droperidol, other typicals and risperidone; low-dose quetiapine (or clozapine with psychiatry) only.");
+  if(old) warn("Older adult or dementia: use a quarter to half of the usual dose, and stop as soon as distress settles.");
+  if(ach) warn("Anticholinergic load: avoid quetiapine, olanzapine, chlorpromazine and diphenhydramine; if anticholinergic toxicity is likely, physostigmine (narrow QRS only) treats the cause.");
+  var dexOK=iv&&!brady;
+  var halOK=!pd&&qt!==2&&(iv||im||po);
+  var olzOK=!pd&&!ach&&(po||im);
+  var queOK=po&&!ach&&!brady&&!qtBad;
+  switch(sit){
+  case "del":
+    add("Treat the cause first: pain, hypoxia, glucose, urinary retention, withdrawal, sepsis, drugs. Non-drug measures for every patient.");
+    if(intub&&dexOK) add("<b>Dexmedetomidine</b> 0.2–1.4 mcg/kg/h if sedation is needed (preferred over propofol for light sedation, PADIS 2025).");
+    if(halOK&&qt!==3) add("<b>Haloperidol</b> "+(old?"0.25–1":"0.5–2.5")+" mg "+(iv?"IV":im?"IM":"orally")+" as needed, short term, for distress or danger only (no effect on delirium duration).");
+    if(queOK&&!halOK) add("<b>Quetiapine</b> "+(old||pd?"12.5–25":"25–50")+" mg orally at night and every 12 h as needed.");
+    else if(queOK) add("Or <b>quetiapine</b> 25–50 mg orally every 12 h, especially for night-time agitation.");
+    if(olzOK&&qt>=1) add("<b>Olanzapine</b> 2.5–5 mg "+(po?"orally or orally disintegrating":"IM")+" (lower QTc effect).");
+    if(!intub&&dexOK) add("If antipsychotics are unsuitable or agitation persists: <b>dexmedetomidine</b> infusion in a monitored setting.");
+    add("Melatonin at night to support sleep.");
+    break;
+  case "vent":
+    add("Analgesia first (fentanyl or hydromorphone), check ventilator settings and dyssynchrony.");
+    if(dexOK) add("<b>Dexmedetomidine</b> 0.2–1.4 mcg/kg/h, no loading dose; bridge with enteral clonidine when stopping.");
+    else add("Bradycardia or hypotension limits dexmedetomidine: <b>propofol</b> for light sedation, with blood pressure support if needed.");
+    if(halOK&&qtOK) add("Short-term <b>haloperidol</b> for distressing hallucinations or delusions.");
+    break;
+  case "wd":
+    add("<b>GABAergic treatment first:</b> lorazepam 1–2 mg IV or diazepam 5–10 mg IV, titrated to RASS 0 to −1, or phenobarbital in experienced units. Thiamine. Full protocol in Tool 08.");
+    if(dexOK) add("<b>Dexmedetomidine</b> as an adjunct for autonomic signs only; it does not prevent seizures or DT.");
+    if(halOK&&qt!==3) add("<b>Haloperidol</b> only for hallucinations persisting after adequate GABAergic treatment.");
+    warn("Never use an antipsychotic, dexmedetomidine or clonidine alone for alcohol or benzodiazepine withdrawal.");
+    break;
+  case "scz":
+    add("<b>Restart the home antipsychotic</b> at the previous dose (clozapine: re-titrate if off ≥48 h). A known effective drug beats a new one.");
+    if(olzOK) add("For breakthrough agitation: <b>olanzapine</b> 5–10 mg "+(po?"orally or orally disintegrating":"IM")+".");
+    if(halOK&&qt!==3) add("Or <b>haloperidol</b> 2–5 mg "+(iv?"IV or IM":"IM")+", ± lorazepam 1–2 mg (not with IM olanzapine).");
+    add("Check for catatonia (Bush-Francis) and NMS before escalating antipsychotics.");
+    break;
+  case "mania":
+    add("<b>Restart the mood stabilizer</b> if safe (lithium only with stable kidneys; valproate unless on a carbapenem).");
+    if(olzOK) add("<b>Olanzapine</b> 5–10 mg "+(po?"orally":"IM")+", up to about 20 mg/day.");
+    if(queOK) add("Or <b>quetiapine</b> 50–100 mg orally every 12 h, titrated.");
+    if(halOK&&qt!==3) add("Or <b>haloperidol</b> 2–5 mg with lorazepam 1–2 mg for acute agitation.");
+    if(qtBad) add("<b>Valproate</b> (IV or enteral) when QTc limits antipsychotics.");
+    add("Stop triggers if possible: antidepressants, high-dose steroids, stimulants; protect sleep.");
+    break;
+  case "cat":
+    add("<b>Lorazepam challenge:</b> 1–2 mg IV (or IM or sublingual), reassess Bush-Francis at 10–30 min; then lorazepam 1–2 mg every 4–8 h, titrated up.");
+    add("<b>ECT</b> urgently if malignant (fever, autonomic instability) or not responding within a few days.");
+    warn("<b>Avoid antipsychotics</b> in suspected catatonia: high NMS risk. Stop any that may have contributed.");
+    break;
+  case "stim":
+    add("<b>Benzodiazepines</b>: lorazepam 2 mg IV or diazepam 10 mg IV every 5–10 min, titrated; cooling for hyperthermia.");
+    if(halOK&&qtOK) add("Antipsychotic (droperidol or haloperidol, or olanzapine) as an adjunct for psychosis once benzodiazepines have been given.");
+    add("Hypertension: benzodiazepines first, then phentolamine or nicardipine. Full protocol in Tool 08.");
+    break;
+  case "severe":
+    add("Safety first: team approach, verbal de-escalation, restraint only as a last resort and per policy.");
+    if(iv||im) add("<b>Ketamine</b> "+(iv?"1–2 mg/kg IV":"4–5 mg/kg IM")+" for immediate control, ready to manage the airway (avoid in known schizophrenia if another option works).");
+    if(!pd&&!qtBad&&qt!==3) add("<b>Droperidol</b> 5 mg IM/IV or <b>haloperidol</b> 5 mg + <b>lorazepam</b> 2 mg IM/IV.");
+    if(olzOK&&!pd) add("Or <b>olanzapine</b> 10 mg IM (not within 1 h of a parenteral benzodiazepine).");
+    add("<b>Midazolam</b> 5 mg IM or 2–5 mg IV if alcohol or sedative withdrawal or stimulant toxicity is likely.");
+    add("Afterward: ECG, glucose, temperature, CK, a search for the medical cause, and restraint documentation.");
+    break;
+  }
+  $("#o-chooser").className="out lv-"+(W.length?"mid":"info");
+  $("#o-chooser").innerHTML="<b>Suggested approach</b><ul>"+R.join("")+"</ul>"+(W.length?"<b>Cautions</b><ul>"+W.join("")+"</ul>":"");
+}
+$$("#agitation-chooser select,#agitation-chooser input").forEach(function(el){el.addEventListener("change",chooser)});
+chooser();
+
+/* ===================== calculators ===================== */
+function num(id){var el=document.getElementById(id); if(!el||el.value==="") return NaN; return parseFloat(el.value)}
+function val(id){return +document.getElementById(id).value}
+function chk(id){return document.getElementById(id).checked}
+function out(id,lv,html){var o=document.getElementById(id); o.className="out lv-"+lv; o.innerHTML=html}
+function fmt(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d)}
+var CALCS=[];
+function card(id,title,body,note){CALCS.push([id,title]);return '<div class="card calc" id="calc-'+id+'"><h2><span class="step">∑</span>'+title+'</h2>'+body+'<div class="out lv-info" id="o-'+id+'">Enter values.</div>'+(note?'<p class="src">'+note+'</p>':'')+'</div>'}
+function sel(id,label,opts){return '<div class="fld"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join("")+'</select></div>'}
+function inp(id,label,ph){return '<div class="fld"><label for="'+id+'">'+label+'</label><input type="number" inputmode="decimal" step="any" id="'+id+'" placeholder="'+(ph||"")+'"></div>'}
+function cbx(id,label){return '<label><input type="checkbox" id="'+id+'"> '+label+'</label>'}
+function range(n){var a=[];for(var i=0;i<=n;i++)a.push([i,String(i)]);return a}
+var YN=[[0,"No"],[1,"Yes"]];
+
+var CIWA=[["Nausea and vomiting",7],["Tremor",7],["Paroxysmal sweats",7],["Anxiety",7],["Agitation",7],["Tactile disturbances",7],["Auditory disturbances",7],["Visual disturbances",7],["Headache, fullness in head",7],["Orientation and clouding of sensorium",4]];
+var COWS=[
+ ["Resting pulse rate",[[0,"≤80"],[1,"81–100"],[2,"101–120"],[4,">120"]]],
+ ["Sweating (past 30 min)",[[0,"None"],[1,"Barely perceptible, palms moist"],[2,"Beads on brow or face"],[3,"Beads"],[4,"Sweat streaming off face"]]],
+ ["Restlessness",[[0,"Able to sit still"],[1,"Reports difficulty sitting still"],[3,"Frequent shifting or extraneous movements"],[5,"Unable to sit still for more than a few seconds"]]],
+ ["Pupil size",[[0,"Normal for room light"],[1,"Possibly larger than normal"],[2,"Moderately dilated"],[5,"Only rim of iris visible"]]],
+ ["Bone or joint aches",[[0,"None"],[1,"Mild diffuse discomfort"],[2,"Severe diffuse aching"],[4,"Rubbing joints, unable to sit still"]]],
+ ["Runny nose or tearing",[[0,"None"],[1,"Nasal stuffiness or moist eyes"],[2,"Nose running or tearing"],[4,"Constant running or tears streaming"]]],
+ ["GI upset (past 30 min)",[[0,"None"],[1,"Stomach cramps"],[2,"Nausea or loose stool"],[3,"Vomiting or diarrhea"],[5,"Multiple episodes"]]],
+ ["Tremor (outstretched hands)",[[0,"None"],[1,"Felt, not observed"],[2,"Slight tremor observable"],[4,"Gross tremor or twitching"]]],
+ ["Yawning",[[0,"None"],[1,"1–2 times during assessment"],[2,"3 or more times"],[4,"Several times per minute"]]],
+ ["Anxiety or irritability",[[0,"None"],[1,"Reports increasing irritability or anxiety"],[2,"Obviously irritable or anxious"],[4,"So irritable or anxious that participation is difficult"]]],
+ ["Gooseflesh skin",[[0,"Smooth skin"],[3,"Piloerection can be felt, hairs standing up"],[5,"Prominent piloerection"]]]];
+var PAWSS=["Previous episodes of alcohol withdrawal","Previous alcohol withdrawal seizures","Previous delirium tremens","Previous alcohol rehabilitation treatment","Previous blackouts","Alcohol combined with benzodiazepines or barbiturates in the last 90 days","Alcohol combined with any other substance in the last 90 days","Blood alcohol level >200 mg/dL on presentation","Signs of autonomic hyperactivity (HR >120, tremor, sweating, agitation, nausea)"];
+var HUNTER=["Spontaneous clonus","Inducible clonus + agitation or diaphoresis","Ocular clonus + agitation or diaphoresis","Tremor + hyperreflexia","Hypertonia + temperature >38 °C + ocular or inducible clonus"];
+var NMS=[["Exposure to a dopamine antagonist, or withdrawal of a dopamine agonist, within the past 72 h",20],["Hyperthermia >38.0 °C (100.4 °F) on at least 2 oral measurements",18],["Rigidity",17],["Altered mental status (reduced or fluctuating consciousness)",13],["CK elevation (at least 4 times the upper limit of normal)",10],["Sympathetic lability: at least 2 of BP ≥25% above baseline, BP fluctuation (≥20 mmHg diastolic or ≥25 mmHg systolic in 24 h), diaphoresis, urinary incontinence",10],["Hypermetabolism: heart rate ≥25% and respiratory rate ≥50% above baseline",5],["Negative workup for infectious, toxic, metabolic and neurological causes",7]];
+var BF=[
+ ["Excitement",[[0,"Absent"],[1,"Excessive motion, intermittent"],[2,"Constant motion, no rest periods"],[3,"Full catatonic excitement, endless frenzied activity"]]],
+ ["Immobility or stupor",[[0,"Absent"],[1,"Sits abnormally still, may interact briefly"],[2,"Virtually no interaction"],[3,"Stuporous, no reaction to pain"]]],
+ ["Mutism",[[0,"Absent"],[1,"Unresponsive to most questions, or whisper"],[2,"Fewer than 20 words in 5 min"],[3,"No speech"]]],
+ ["Staring",[[0,"Absent"],[1,"Poor eye contact, gazes <20 s, reduced blinking"],[2,"Gaze held >20 s, occasionally shifts"],[3,"Fixed gaze, non-reactive"]]],
+ ["Posturing or catalepsy",[[0,"Absent"],[1,"<1 min"],[2,">1 min, <15 min"],[3,"Bizarre posture, or mundane one held >15 min"]]],
+ ["Grimacing",[[0,"Absent"],[1,"<10 s"],[2,"<1 min"],[3,"Bizarre, or held >1 min"]]],
+ ["Echopraxia or echolalia",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant"]]],
+ ["Stereotypy",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant"]]],
+ ["Mannerisms",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant"]]],
+ ["Verbigeration",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant"]]],
+ ["Rigidity",[[0,"Absent"],[1,"Mild resistance"],[2,"Moderate"],[3,"Severe, cannot be repostured"]]],
+ ["Negativism",[[0,"Absent"],[1,"Mild resistance or occasionally contrary"],[2,"Moderate or frequently contrary"],[3,"Severe or continually contrary"]]],
+ ["Waxy flexibility",[[0,"Absent"],[3,"Present"]]],
+ ["Withdrawal (refuses to eat, drink or make eye contact)",[[0,"Absent"],[1,"Minimal intake or interaction <1 day"],[2,"Minimal intake or interaction >1 day"],[3,"No intake or interaction for ≥1 day"]]],
+ ["Impulsivity",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant or not redirectable"]]],
+ ["Automatic obedience",[[0,"Absent"],[1,"Occasional"],[2,"Frequent"],[3,"Constant"]]],
+ ["Mitgehen",[[0,"Absent"],[3,"Present"]]],
+ ["Gegenhalten",[[0,"Absent"],[3,"Present"]]],
+ ["Ambitendency",[[0,"Absent"],[3,"Present"]]],
+ ["Grasp reflex",[[0,"Absent"],[3,"Present"]]],
+ ["Perseveration",[[0,"Absent"],[3,"Present"]]],
+ ["Combativeness",[[0,"Absent"],[1,"Occasionally strikes out, low injury potential"],[2,"Frequently, moderate injury potential"],[3,"Serious danger to others"]]],
+ ["Autonomic abnormality (temperature, BP, pulse, respiration, sweating)",[[0,"Absent"],[1,"One parameter abnormal"],[2,"Two parameters"],[3,"Three or more"]]]];
+var CSSRS=["Have you wished you were dead or wished you could go to sleep and not wake up? (past month)","Have you actually had any thoughts of killing yourself? (past month)","Have you been thinking about how you might do this? (method)","Have you had these thoughts and had some intention of acting on them?","Have you started to work out or worked out the details of how to kill yourself? Do you intend to carry out this plan?","Have you ever done anything, started to do anything, or prepared to do anything to end your life?"];
+var ASQ=["In the past few weeks, have you wished you were dead?","In the past few weeks, have you felt that you or your family would be better off if you were dead?","In the past week, have you been having thoughts about killing yourself?","Have you ever tried to kill yourself?"];
+var PHQ=["Little interest or pleasure in doing things","Feeling down, depressed or hopeless","Trouble falling or staying asleep, or sleeping too much","Feeling tired or having little energy","Poor appetite or overeating","Feeling bad about yourself, or that you are a failure or have let yourself or your family down","Trouble concentrating on things","Moving or speaking slowly, or being fidgety or restless","Thoughts that you would be better off dead, or of hurting yourself"];
+var GAD=["Feeling nervous, anxious or on edge","Not being able to stop or control worrying","Worrying too much about different things","Trouble relaxing","Being so restless that it is hard to sit still","Becoming easily annoyed or irritable","Feeling afraid as if something awful might happen"];
+var FREQ=[[0,"Not at all"],[1,"Several days"],[2,"More than half the days"],[3,"Nearly every day"]];
+var ICDSC=["Altered level of consciousness (exaggerated response or drowsiness; not deep sedation or coma)","Inattention","Disorientation","Hallucination, delusion or psychosis","Psychomotor agitation or retardation","Inappropriate speech or mood","Sleep-wake cycle disturbance","Symptom fluctuation over 24 h"];
+var ACBX=[["Amitriptyline, imipramine, clomipramine, doxepin or nortriptyline",3],["Paroxetine",3],["Olanzapine",3],["Quetiapine",3],["Clozapine",3],["Chlorpromazine, perphenazine or thioridazine",3],["Benztropine or trihexyphenidyl",3],["Hydroxyzine",3],["Diphenhydramine",3],["Promethazine",3],["Meclizine",3],["Scopolamine",3],["Oxybutynin or tolterodine",3],["Carbamazepine",2],["Amantadine",2],["Cyclobenzaprine",2],["Meperidine",2],["Haloperidol",1],["Risperidone, paliperidone or aripiprazole",1],["Trazodone",1],["Fluvoxamine",1],["Alprazolam, diazepam or chlordiazepoxide",1],["Furosemide",1],["Metoprolol",1],["Warfarin",1],["Digoxin",1],["Prednisone or hydrocortisone",1],["Codeine",1]];
+var BZD=[["10","Diazepam"],["1","Lorazepam"],["0.5","Alprazolam"],["0.5","Clonazepam"],["25","Chlordiazepoxide"],["30","Oxazepam"],["15","Temazepam"],["10","Zolpidem"]];
+var AP=[["300","Chlorpromazine"],["8","Haloperidol"],["10","Fluphenazine"],["30","Perphenazine"],["10","Olanzapine"],["400","Quetiapine"],["5","Risperidone"],["6","Paliperidone"],["15","Aripiprazole"],["80","Ziprasidone"],["60","Lurasidone"],["20","Asenapine"],["300","Clozapine"]];
+
+var html="";
+html+=card("ciwa","CIWA-Ar (alcohol withdrawal)",CIWA.map(function(it,i){return sel("ciwa"+i,it[0]+" (0–"+it[1]+")",range(it[1]))}).join(""),"Use only in patients who can communicate. &lt;10 mild, 10–18 moderate, ≥19 severe. In delirium or intubation, titrate to RASS instead. Full alcohol pathway in Tool 08.");
+html+=card("pawss","PAWSS (risk of complicated alcohol withdrawal)",'<div class="checks">'+cbx("pw-t","<b>Threshold:</b> any alcohol in the past 30 days, or positive blood alcohol on admission")+PAWSS.map(function(t,i){return cbx("pw"+i,esc(t))}).join("")+'</div>',"Score 0–10. ≥4 = high risk of seizures or delirium tremens.");
+html+=card("cows","COWS (opioid withdrawal)",COWS.map(function(it,i){return sel("cows"+i,it[0],it[1])}).join(""),"5–12 mild, 13–24 moderate, 25–36 moderately severe, &gt;36 severe.");
+html+=card("hunter","Hunter serotonin toxicity criteria",'<p class="hint">Serotonergic agent taken, plus any one of:</p><div class="checks">'+HUNTER.map(function(t,i){return cbx("hu"+i,esc(t))}).join("")+'</div>',"Sensitivity 84%, specificity 97% against toxicologist diagnosis (Dunkley 2003).");
+html+=card("nms","NMS international consensus criteria (weighted)",'<div class="checks">'+NMS.map(function(it,i){return cbx("nm"+i,esc(it[0])+' <span class="tag">'+it[1]+'</span>')}).join("")+'</div>',"Priority points from the Delphi consensus (Gurrera 2011). A total of 74 or more gave the best agreement with expert diagnosis in the validation study (Gurrera 2017). Use it to structure the diagnosis, not to exclude NMS.");
+html+=card("bfcrs","Bush-Francis Catatonia Rating Scale",'<p class="hint">Items 1–14 form the screening instrument. Rate what you observe during the standardized exam.</p>'+BF.map(function(it,i){return sel("bf"+i,(i+1)+". "+it[0],it[1])}).join(""),"Screen positive: 2 or more of items 1–14 present (for at least 24 h). Total 0–69 tracks severity and response to lorazepam (a fall of 50% or more after a challenge supports catatonia).");
+html+=card("cssrs","C-SSRS screener (Columbia)",'<p class="hint">Ask questions 3–5 only if question 2 is yes.</p>'+CSSRS.map(function(t,i){return sel("cs"+i,(i+1)+". "+t,YN)}).join("")+sel("cs6","If 6 is yes: was it within the past 3 months?",YN),"Triage per the screener: yes to 4 or 5, or to 6 within 3 months = high risk; yes to 3, or to 6 more than 3 months ago = moderate; yes to 1 or 2 only = low. After an ICU admission for a suicide attempt, question 6 is yes by definition.");
+html+=card("asq","ASQ (Ask Suicide-Screening Questions)",ASQ.map(function(t,i){return sel("aq"+i,(i+1)+". "+t,[[0,"No"],[1,"Yes"],[2,"Declined to answer"]])}).join("")+sel("aq4","5. Ask only if any answer above is yes: Are you having thoughts of killing yourself right now?",[[0,"No"],[1,"Yes"]]),"NIMH tool validated in adult and pediatric medical inpatients. Any yes (or a refusal to answer) to 1–4 is a positive screen. Question 5 sorts acute from non-acute positives.");
+html+=card("phq9","PHQ-9 (depression)",PHQ.map(function(t,i){return sel("ph"+i,(i+1)+". "+t,FREQ)}).join(""),"Over the past 2 weeks. 5–9 mild, 10–14 moderate, 15–19 moderately severe, ≥20 severe. Sleep, energy, appetite and psychomotor items are confounded by critical illness; interpret with care.");
+html+=card("gad7","GAD-7 (anxiety)",GAD.map(function(t,i){return sel("ga"+i,(i+1)+". "+t,FREQ)}).join(""),"Over the past 2 weeks. 5–9 mild, 10–14 moderate, ≥15 severe; ≥10 warrants further assessment.");
+html+=card("cam","CAM-ICU",sel("cam-r","Current RASS",[[0,"0 Alert and calm"],[1,"+1 Restless"],[2,"+2 Agitated"],[3,"+3 Very agitated"],[4,"+4 Combative"],[-1,"−1 Drowsy"],[-2,"−2 Light sedation"],[-3,"−3 Moderate sedation"],[-4,"−4 Deep sedation"],[-5,"−5 Unarousable"]])+sel("cam-1","Feature 1: acute change or fluctuating course",YN)+'<div class="row">'+inp("cam-2","Feature 2: errors on SAVEAHAART (0–10)","")+inp("cam-4","Feature 4: errors on questions and command (0–5)","")+'</div>',"Delirium = feature 1 + feature 2 + (feature 3: RASS not 0, or feature 4: more than 1 error).");
+html+=card("icdsc","ICDSC (Intensive Care Delirium Screening Checklist)",'<div class="checks">'+ICDSC.map(function(t,i){return cbx("ic"+i,esc(t))}).join("")+'</div>',"One point each over the shift. ≥4 = delirium; 1–3 = subsyndromal delirium.");
+html+=card("qtc","QTc",'<div class="row">'+inp("q-qt","QT (ms)","400")+inp("q-hr","Heart rate (/min)","80")+inp("q-base","Baseline QTc (ms, optional)","")+'</div>',"Fridericia and Framingham are more accurate than Bazett at fast or slow heart rates. QTc ≥500 ms or a rise of &gt;60 ms means a high risk of torsades.");
+html+=card("tisdale","Tisdale QT prolongation risk score",'<div class="checks">'+cbx("ti0","Age ≥68 years <span class='tag'>1</span>")+cbx("ti1","Female <span class='tag'>1</span>")+cbx("ti2","Loop diuretic <span class='tag'>1</span>")+cbx("ti3","Serum potassium ≤3.5 mEq/L <span class='tag'>2</span>")+cbx("ti4","Admission QTc ≥450 ms <span class='tag'>2</span>")+cbx("ti5","Acute myocardial infarction <span class='tag'>2</span>")+cbx("ti6","Sepsis <span class='tag'>3</span>")+cbx("ti7","Heart failure <span class='tag'>3</span>")+'</div>'+sel("ti8","QTc-prolonging drugs",[[0,"None"],[3,"One"],[6,"Two or more"]]),"Derived in cardiac care unit patients. ≤6 low, 7–10 moderate, ≥11 high risk of QTc prolongation.");
+html+=card("acb","Anticholinergic burden (ACB)",'<div class="checks">'+ACBX.map(function(it,i){return cbx("ab"+i,esc(it[0])+' <span class="tag">'+it[1]+'</span>')}).join("")+'</div>',"ACB scale: 1 = possible, 2–3 = definite anticholinergic effect. A total of 3 or more is linked to cognitive impairment, delirium and death. The Med reconciliation tab adds ACB automatically.");
+html+=card("bzd","Benzodiazepine oral equivalents",'<div class="row">'+sel("b-from","From",BZD)+inp("b-dose","Daily dose (mg)","")+'</div>',"Approximate equivalents to diazepam 10 mg: lorazepam 1, alprazolam 0.5, clonazepam 0.5, chlordiazepoxide 25, oxazepam 30, temazepam 15, zolpidem 10 mg. Tables vary up to 2-fold; when converting, start lower and titrate.");
+html+=card("ape","Antipsychotic dose equivalents (DDD method)",'<div class="row">'+sel("ap-from","Antipsychotic",AP)+inp("ap-dose","Daily oral dose (mg)","")+'</div>',"Based on WHO defined daily doses (Leucht 2016). Useful to compare total antipsychotic exposure; not a switching rule (cross-titrate with psychiatry).");
+html+=card("li","Lithium toxicity: extracorporeal removal (EXTRIP)",'<div class="row">'+inp("li-l","Lithium level (mEq/L)","")+'</div><div class="checks">'+cbx("li-k","Impaired kidney function (eGFR &lt;45 mL/min/1.73 m² or AKI)")+cbx("li-c","Decreased level of consciousness, seizures, or life-threatening dysrhythmia")+cbx("li-x","Significant confusion")+cbx("li-t","Expected time to reach &lt;1.0 mEq/L with optimal care &gt;36 h")+'</div>',"Decker 2015. Intermittent hemodialysis is preferred; CRRT is an acceptable alternative. Continue until lithium &lt;1.0 mEq/L or clinical improvement; recheck for rebound over 12 h.");
+html+=card("anc","Clozapine ANC check",sel("an-pop","Population",[["g","General population"],["b","Benign (Duffy-null associated) neutropenia"]])+'<div class="row">'+inp("an-v","ANC (/µL)","")+'</div>',"Thresholds from the US clozapine prescribing information (ANC monitoring still applies after the 2025 REMS removal). Check the current label and involve hematology for moderate or severe neutropenia.");
+$("#calcs").innerHTML=html;
+$("#calc-chips").innerHTML=CALCS.map(function(c){return '<a href="#calc-'+c[0]+'" data-jump="calc-'+c[0]+'">'+c[1].replace(/ \(.*\)$/,"")+'</a>'}).join("");
+
+function sumSel(pref,n){var s=0;for(var i=0;i<n;i++) s+=val(pref+i);return s}
+function calcAll(){
+  var s,i,v,tx;
+  s=sumSel("ciwa",CIWA.length);
+  out("o-ciwa",s>=19?"hi":s>=10?"mid":"ok",'<b class="big">'+s+'</b> / 67 · '+(s>=19?"<b>Severe</b>: front-load benzodiazepines or phenobarbital, ICU-level monitoring.":s>=10?"<b>Moderate</b>: symptom-triggered benzodiazepine dosing; reassess hourly.":"<b>Mild</b>: supportive care; reassess every 4–8 h."));
+  var t=chk("pw-t"), p=t?1:0; for(i=0;i<PAWSS.length;i++) if(chk("pw"+i)) p++;
+  if(!t) out("o-pawss","info","Threshold not met: PAWSS does not apply.");
+  else out("o-pawss",p>=4?"hi":"ok",'<b class="big">'+p+'</b> / 10 · '+(p>=4?"<b>High risk</b> of complicated withdrawal (seizures or DT).":"<b>Low risk</b>; continue monitoring."));
+  var c=sumSel("cows",COWS.length);
+  out("o-cows",c>=25?"hi":c>=13?"mid":c>=5?"ok":"info",'<b class="big">'+c+'</b> / 48 · <b>'+(c>36?"Severe":c>=25?"Moderately severe":c>=13?"Moderate":c>=5?"Mild":"No significant withdrawal")+'</b>.');
+  var h=false; for(i=0;i<HUNTER.length;i++) if(chk("hu"+i)) h=true;
+  out("o-hunter",h?"hi":"info",h?"<b>Hunter criteria met:</b> serotonin toxicity likely. Stop serotonergic drugs; benzodiazepines; cyproheptadine 12 mg then 2 mg every 2 h; cooling; intubate and paralyze if temperature &gt;41 °C.":"Criteria not met. Consider NMS, anticholinergic or sympathomimetic toxicity, withdrawal, infection.");
+  var n=0; for(i=0;i<NMS.length;i++) if(chk("nm"+i)) n+=NMS[i][1];
+  out("o-nms",n>=74?"hi":n>=50?"mid":"info",'<b class="big">'+n+'</b> / 100 · '+(n>=74?"<b>Consistent with NMS</b> (≥74). Stop dopamine antagonists, cool, lorazepam, consider bromocriptine or dantrolene, ICU care.":n>=50?"<b>Partial picture.</b> Keep NMS in the differential, stop antipsychotics while you look for other causes, and re-score.":"NMS less likely on these findings; reassess if the picture evolves."));
+  var bf=0, scr=0; for(i=0;i<BF.length;i++){v=val("bf"+i); bf+=v; if(i<14&&v>0) scr++}
+  out("o-bfcrs",scr>=2?"hi":"info",'Total <b class="big">'+bf+'</b> / 69 · screening items present: <b>'+scr+'</b> of 14 · '+(scr>=2?"<b>Screen positive for catatonia.</b> Lorazepam challenge 1–2 mg IV and re-score at 10–30 min; avoid antipsychotics; consider ECT if malignant or refractory.":"Screen negative (fewer than 2 of items 1–14)."));
+  var q=[];for(i=0;i<6;i++) q.push(val("cs"+i)===1); var q6r=val("cs6")===1;
+  var lvl="none";
+  if((q[1]&&(q[3]||q[4]))||(q[5]&&q6r)) lvl="high"; else if((q[1]&&q[2])||(q[5]&&!q6r)) lvl="moderate"; else if(q[0]||q[1]) lvl="low";
+  out("o-cssrs",lvl==="high"?"hi":lvl==="moderate"?"mid":lvl==="low"?"ok":"info",lvl==="none"?"No ideation or behavior reported.":"<b>"+lvl.charAt(0).toUpperCase()+lvl.slice(1)+" risk</b> · "+(lvl==="high"?"Continuous 1:1 observation, environmental safety, urgent psychiatric evaluation before any transfer or discharge.":lvl==="moderate"?"Psychiatric evaluation; consider observation; safety planning and lethal means counseling.":"Further assessment by the treating team; offer resources; safety planning if appropriate."));
+  var a=[];for(i=0;i<4;i++) a.push(val("aq"+i)); var pos=a.some(function(x){return x>0}), acute=val("aq4")===1;
+  out("o-asq",!pos?"ok":acute?"hi":"mid",!pos?"<b>Negative screen.</b> No further intervention needed unless clinically indicated.":acute?"<b>Acute positive (imminent risk).</b> Keep the patient safe with continuous observation; the patient needs a STAT full mental health evaluation and cannot leave until evaluated.":"<b>Non-acute positive.</b> The patient needs a brief suicide safety assessment (or full evaluation) before discharge or transfer; inform the team.");
+  var ph=sumSel("ph",PHQ.length), it9=val("ph8")>0;
+  out("o-phq9",it9||ph>=20?"hi":ph>=10?"mid":"ok",'<b class="big">'+ph+'</b> / 27 · <b>'+(ph>=20?"Severe":ph>=15?"Moderately severe":ph>=10?"Moderate":ph>=5?"Mild":"Minimal")+'</b> depressive symptoms.'+(it9?" <b>Item 9 positive:</b> do a suicide safety assessment now (ASQ or C-SSRS), and keep the patient safe while it is done.":""));
+  var ga=sumSel("ga",GAD.length);
+  out("o-gad7",ga>=15?"hi":ga>=10?"mid":"ok",'<b class="big">'+ga+'</b> / 21 · <b>'+(ga>=15?"Severe":ga>=10?"Moderate":ga>=5?"Mild":"Minimal")+'</b> anxiety.'+(ga>=10?" Further assessment; treat pain, dyspnea and fear; non-drug measures; continue home anxiolytics.":""));
+  var r=val("cam-r"), f1=val("cam-1")===1, f2=num("cam-2"), f4=num("cam-4");
+  if(r<=-4) out("o-cam","info","<b>Unable to assess:</b> RASS −4 or −5 (coma). Reassess when lighter.");
+  else if(isNaN(f2)) out("o-cam","info","Enter attention errors (feature 2).");
+  else{ var F2=f2>2, F3=r!==0, F4=!isNaN(f4)&&f4>1;
+    if(!f1||!F2) out("o-cam","ok","<b>CAM-ICU negative</b>"+(!f1?" (no acute change or fluctuation).":" (attention intact)."));
+    else if(F3||F4) out("o-cam","hi","<b>CAM-ICU positive: delirium.</b> "+(r>0?"Hyperactive":r<0?"Hypoactive":"Mixed or calm")+" type by RASS. Look for the cause; non-drug bundle; drugs only for distress.");
+    else if(isNaN(f4)) out("o-cam","mid","RASS is 0: enter feature 4 (disorganized thinking) errors.");
+    else out("o-cam","ok","<b>CAM-ICU negative</b> (features 3 and 4 absent).");}
+  var ic=0; for(i=0;i<ICDSC.length;i++) if(chk("ic"+i)) ic++;
+  out("o-icdsc",ic>=4?"hi":ic>=1?"mid":"ok",'<b class="big">'+ic+'</b> / 8 · '+(ic>=4?"<b>Delirium.</b>":ic>=1?"<b>Subsyndromal delirium.</b>":"No delirium."));
+  var qt=num("q-qt"),hr=num("q-hr"),bq=num("q-base");
+  if(isNaN(qt)||isNaN(hr)||hr<=0) out("o-qtc","info","Enter QT and heart rate.");
+  else{var rr=60/hr, b=qt/Math.sqrt(rr), f=qt/Math.cbrt(rr), fr=qt+154*(1-rr), ho=qt+1.75*(hr-60), d=isNaN(bq)?NaN:f-bq;
+    out("o-qtc",f>=500||d>60?"hi":f>=470?"mid":"ok",'Fridericia <b class="big">'+fmt(f,0)+'</b> ms · Bazett '+fmt(b,0)+' · Framingham '+fmt(fr,0)+' · Hodges '+fmt(ho,0)+(isNaN(d)?"":" · change from baseline "+(d>=0?"+":"")+fmt(d,0)+" ms")+' · '+(f>=500||d>60?"<b>High risk</b>: stop or avoid QT-prolonging drugs, keep K ≥4 and Mg ≥2, telemetry.":f>=470?"<b>Prolonged</b>: review antipsychotics, citalopram, methadone, ondansetron, antibiotics; replace electrolytes.":"Within normal range."))}
+  var ti=0,TP=[1,1,1,2,2,2,3,3]; for(i=0;i<8;i++) if(chk("ti"+i)) ti+=TP[i]; ti+=val("ti8");
+  out("o-tisdale",ti>=11?"hi":ti>=7?"mid":"ok",'<b class="big">'+ti+'</b> / 21 · <b>'+(ti>=11?"High":ti>=7?"Moderate":"Low")+' risk</b> of QTc prolongation.'+(ti>=7?" Avoid adding QT-prolonging drugs where an alternative exists; daily ECG.":""));
+  var ab=0; for(i=0;i<ACBX.length;i++) if(chk("ab"+i)) ab+=ACBX[i][1];
+  out("o-acb",ab>=6?"hi":ab>=3?"mid":"ok",'<b class="big">'+ab+'</b> · '+(ab>=3?"<b>Clinically relevant</b> anticholinergic burden: stop what is not needed; watch for delirium, ileus and urinary retention.":"Low anticholinergic burden."));
+  var bf2=val("b-from"), bd=num("b-dose"), nm=document.getElementById("b-from").selectedOptions[0].textContent;
+  if(isNaN(bd)||bd<=0) out("o-bzd","info","Enter the total daily dose.");
+  else{var dz=bd/bf2*10; out("o-bzd","info",esc(nm)+" "+bd+" mg/day ≈ diazepam <b class=\"big\">"+fmt(dz,0)+"</b> mg/day · lorazepam "+fmt(dz/10,1)+" mg · clonazepam "+fmt(dz/20,1)+" mg · alprazolam "+fmt(dz/20,1)+" mg. Reduce by 25–50% when switching agents, then titrate to symptoms.")}
+  var ad=val("ap-from"), apd=num("ap-dose"), apn=document.getElementById("ap-from").selectedOptions[0].textContent;
+  if(isNaN(apd)||apd<=0) out("o-ape","info","Enter the daily dose.");
+  else{var m=apd/ad; out("o-ape","info",esc(apn)+" "+apd+" mg/day = <b>"+fmt(m,2)+"</b> defined daily doses ≈ olanzapine <b class=\"big\">"+fmt(m*10,1)+"</b> mg/day ≈ chlorpromazine "+fmt(m*300,0)+" mg/day."+(m>1.5?" <b>High total exposure</b>: more EPS, QTc and NMS risk.":""))}
+  var ll=num("li-l"), lk=chk("li-k"), lc=chk("li-c"), lx=chk("li-x"), lt=chk("li-t");
+  if(isNaN(ll)&&!lc&&!lx&&!lt) out("o-li","info","Enter the lithium level and findings.");
+  else if((lk&&ll>4.0)||lc) out("o-li","hi","<b>Extracorporeal removal recommended</b> (EXTRIP). Intermittent hemodialysis; continue until lithium &lt;1.0 mEq/L or clear improvement; recheck 12 h later for rebound.");
+  else if(ll>5.0||lx||lt) out("o-li","mid","<b>Extracorporeal removal suggested</b> (EXTRIP). Discuss with nephrology and toxicology; meanwhile stop lithium, restore volume, and repeat levels every 2–4 h.");
+  else out("o-li","ok","No EXTRIP criterion met. Stop lithium and interacting drugs, restore volume, whole bowel irrigation for large sustained-release ingestions, repeat levels every 2–4 h, and re-run this check.");
+  var pop=document.getElementById("an-pop").value, an=num("an-v");
+  if(isNaN(an)) out("o-anc","info","Enter the ANC.");
+  else if(pop==="g") out("o-anc",an>=1500?"ok":an>=1000?"mid":"hi",an>=1500?"<b>Normal range.</b> Continue clozapine and routine ANC monitoring.":an>=1000?"<b>Mild neutropenia.</b> Continue clozapine; ANC three times weekly until ≥1500.":an>=500?"<b>Moderate neutropenia.</b> Interrupt clozapine if clozapine-induced neutropenia is suspected; hematology; ANC daily until ≥1000, then three times weekly until ≥1500. Clozapine can resume once ≥1500.":"<b>Severe neutropenia.</b> Interrupt clozapine; hematology; ANC daily until ≥1000, then three times weekly until ≥1500; watch for infection. Rechallenge only if the benefit clearly outweighs the risk.");
+  else out("o-anc",an>=1000?"ok":an>=500?"mid":"hi",an>=1000?"<b>Normal range for benign neutropenia.</b> Continue clozapine and routine monitoring.":an>=500?"<b>Neutropenia for this population.</b> Continue clozapine; hematology consultation; ANC three times weekly until ≥1000 or back to baseline.":"<b>Severe neutropenia.</b> Interrupt clozapine; hematology; ANC daily until ≥500, then three times weekly until back to baseline.");
+}
+$("#calcs").addEventListener("input",calcAll);
+$("#calcs").addEventListener("change",calcAll);
+calcAll();
+})();
+</script>
+</body>
+</html>
