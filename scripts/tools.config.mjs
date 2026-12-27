@@ -26,6 +26,7 @@ export const ARTIFACTS = [
 export const STANDALONE = [
   { id: '08-polysubstance', file: 'standalone/polysubstance-intoxication-icu.html' },
   { id: '09-cardiometabolic', file: 'standalone/cardiometabolic-syndrome.html' },
+  { id: '10-critical-care-cardiology', file: 'standalone/critical-care-cardiology-console.html' },
 ];
 
 // Website pages that embed a whole self-contained tool as one base64 string inside a Custom HTML
@@ -47,6 +48,8 @@ export const TOOLS = [
   { id: '08-polysubstance', n: '08', title: 'Polysubstance Intoxication & Withdrawal in the ICU', links: ['aliaraghimd.org/poc-polysubstance-icu'] },
   { id: '09-cardiometabolic', n: '09', title: 'Cardiometabolic Syndrome', links: ['aliaraghimd.org/poc-cardiometabolic-syndrome'],
     blurb: 'Hypertension and resistant hypertension, dyslipidemia, diabetes and obesity: definitions, pathophysiology, diagnosis and guideline-based management, with 26 calculators including PREVENT and the Body Roundness Index.' },
+  { id: '10-critical-care-cardiology', n: '10', title: 'Critical Care Cardiology Console', links: ['aliaraghimd.org/poc-critical-care-cardiology'],
+    blurb: 'Cardiogenic shock, HFrEF, HFpEF, STEMI, NSTE-ACS, malignant arrhythmias, AF, IABP, LVAD/RVAD, Impella, VA-ECMO, tamponade, aortic dissection, hypertensive emergency, myocarditis and post-arrest care: clickable diagnostic flowcharts, ECG and IABP waveform illustrations, and 47 calculators.' },
 ];
 
 // Home-page sentences that only make sense on the website. Each is replaced (or removed
