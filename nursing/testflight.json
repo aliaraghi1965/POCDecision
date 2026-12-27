@@ -1,0 +1,6 @@
+{
+  "feedbackEmail": "aliaraghi.md@auriaclinics.com",
+  "description": "Beta test of ICU RN POC Decision: ten bedside decision support tools for ICU nurses, in English and Farsi, working fully offline.\n\nFor qualified health professionals. It is still being tested and may contain errors. Do not base patient care on it alone. It does not replace nursing assessment, physician orders, hospital policy or professional judgment.\n\nنسخه آزمایشی ویژه متخصصان سلامت. هنوز در حال آزمایش است و ممکن است خطا داشته باشد. مراقبت از بیمار را فقط بر پایه این برنامه انجام ندهید.",
+  "reviewNotes": "No sign-in is needed and nothing is collected or sent. On first launch, tap \"I understand and agree\", then \"Choose a tool\". The language switch (English / Farsi) is on the opening screen and in the menu.",
+  "copyReviewContactFrom": "org.aliaraghimd.pocdecision"
+}

@@ -60,7 +60,7 @@ ${css}</style>
 ` + expand(`<p class="kicker">[[POC DECISION · ICU RN · UPDATED ${meta.updated[0]}||POC DECISION · ICU RN · به‌روزرسانی ${meta.updated[1]}]]</p>
 <div class="safety">[[<strong>Safety first:</strong> Educational decision support for registered nurses caring for critically ill adults. It does not replace your assessment, your unit's policies, your scope of practice or a physician's orders. <strong>If you are worried, call, whatever this tool shows.</strong> No pulse or not breathing normally: start CPR and call a code. Nothing you enter is stored or sent.||<strong>اول ایمنی:</strong> این ابزار آموزشی برای کمک به تصمیم‌گیری پرستاران بزرگسالان بدحال است و جای ارزیابی شما، مقررات بخش، حدود اختیارات حرفه‌ای یا دستور پزشک را نمی‌گیرد. <strong>اگر نگران بیمار هستید، تماس بگیرید؛ هر چه این ابزار نشان دهد.</strong> اگر بیمار نبض ندارد یا طبیعی نفس نمی‌کشد، CPR را شروع کنید و کد احیا اعلام کنید. اطلاعات واردشده ذخیره یا ارسال نمی‌شود.]]</div>
 <div class="top"><div><h1>${pair(meta.title)}</h1><p>${pair(meta.sub)}</p></div>
-<div class="hd"><span class="badge">[[Draft · pending clinical review||پیش‌نویس · در انتظار بازبینی بالینی]]</span>
+<div class="hd"><span class="badge">[[Beta||نسخه آزمایشی]]</span>
 <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">English</button><button type="button" data-lang="fa" lang="fa" aria-pressed="false">فارسی</button></div></div></div>
 <div class="stick"><nav class="tabs" aria-label="Tool sections">
 ${tabs.map(t => `<a href="#view-${t[1]}" data-v="${t[1]}">${t[2]}</a>`).join('\n')}

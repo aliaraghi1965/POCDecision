@@ -18,7 +18,7 @@ const server = http.createServer(async (req, res) => {
   catch { res.writeHead(404).end(); }
 }).listen(0);
 const base = `http://127.0.0.1:${server.address().port}/`;
-const { tools, copyright } = JSON.parse((await readFile(path.join(WWW, 'app/tools.js'), 'utf8')).match(/window\.POCAPP = ([\s\S]*);/)[1]);
+const { tools, copyright, feedback } = JSON.parse((await readFile(path.join(WWW, 'app/tools.js'), 'utf8')).match(/window\.POCAPP = ([\s\S]*);/)[1]);
 
 const at = process.argv.indexOf('--shots');
 const shots = at > 0 ? process.argv[at + 1] : null;
@@ -49,7 +49,19 @@ await Promise.all(['en', 'fa'].map(async lang => {
 
   // Choose the language once, on the opening screen; every other page must follow.
   await page.goto(base + 'index.html');
-  await page.locator(`.home-langs [lang=${lang}]`).click();
+  const terms = page.locator('dialog.accept');
+  try {
+    await terms.locator(`.home-langs [lang=${lang}]`).click({ timeout: 3000 });
+    if (shots) await page.screenshot({ path: path.join(shots, `${lang}-disclaimer.png`) });
+    await page.keyboard.press('Escape'); await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
+    if (!await terms.isVisible()) problems.push('the disclaimer can be skipped');
+    await terms.locator('.accept-ok').click();
+    if (await terms.isVisible()) problems.push('the disclaimer stays open');
+    await page.reload();
+    if (await terms.isVisible()) problems.push('the disclaimer comes back after it was accepted');
+  } catch (e) { problems.push(e.message.split('\n')[0]); }
+  report(`${lang}  disclaimer on first opening`, problems.splice(0));
 
   for (const [id, rel, tool] of [['home', 'index.html'], ['about', 'about.html'], ...tools.map(t => [t.id, `tools/${t.id}/index.html`, t])]) {
     try {
@@ -65,7 +77,7 @@ await Promise.all(['en', 'fa'].map(async lang => {
         const seen = document.body.innerText;
         return { lang: r.lang, dir: getComputedStyle(r).direction, persian: (seen.match(/[\u0600-\u06FF]/g) || []).length, latin: (seen.match(/[A-Za-z]/g) || []).length,
           wide: document.documentElement.scrollWidth - innerWidth, fonts: [...document.fonts].filter(f => f.status === 'error').map(f => f.family),
-          pics: [...document.images].filter(i => !i.naturalWidth).map(i => i.src), left: /\[\[|\]\]|\{\{|\}\}/.test(seen), provider: /\bprovider/i.test(seen) };
+          pics: [...document.images].filter(i => !i.naturalWidth).map(i => i.src), left: /\[\[|\]\]|\{\{|\}\}/.test(seen), provider: /\bprovider/i.test(seen), draft: /\bdraft\b|pending clinical review|پیش‌نویس|در انتظار بازبینی بالینی/i.test(document.body.textContent) };
       });
       if (info.lang !== lang || info.dir !== (lang === 'fa' ? 'rtl' : 'ltr')) problems.push(`page is ${info.lang}/${info.dir}, not ${lang}`);
       if (lang === 'fa' ? info.persian < info.latin : info.persian > 60) problems.push(`language looks mixed (${info.persian} Persian and ${info.latin} Latin letters)`);
@@ -73,6 +85,7 @@ await Promise.all(['en', 'fa'].map(async lang => {
       if (info.fonts.length) problems.push(`fonts failed: ${info.fonts}`);
       if (info.pics.length) problems.push(`pictures failed: ${info.pics}`);
       if (info.left) problems.push('unfinished template text on the page');
+      if (info.draft) problems.push('still says it is a draft');
       if (info.provider) problems.push('says "provider"; Ali asked for "physician"');
       if (shots) await page.screenshot({ path: path.join(shots, `${lang}-${id}.png`) });
 
@@ -81,6 +94,7 @@ await Promise.all(['en', 'fa'].map(async lang => {
       for (const t of tools) if (await menu.getByRole('link', { name: t.title[lang] }).count() !== 1) problems.push(`menu: "${t.title[lang]}" missing`);
       if (await menu.locator('a[aria-current]').count() !== 1) problems.push('menu: current page not marked');
       if (!(await menu.innerText()).includes(copyright[lang])) problems.push('menu: copyright line missing');
+      if (await menu.locator(`a[href="${feedback}"]`).count() !== 1) problems.push('menu: feedback link missing');
       if (shots && ['home', tools[0].id].includes(id)) { await page.waitForTimeout(300); await page.screenshot({ path: path.join(shots, `${lang}-${id}-menu.png`) }); }
       await page.touchscreen.tap(lang === 'fa' ? 10 : 380, 500); // the dimmed page beside the menu
       await menu.waitFor({ state: 'hidden', timeout: 2000 });

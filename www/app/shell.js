@@ -16,10 +16,10 @@
   var langs = app.langs || [];
   var TEXT = {
     en: { app: 'App', open: 'Open the tool menu', close: 'Close the menu', tools: 'Tools', home: 'Home', tool: 'TOOL',
-      about: 'About, disclaimer and guidance', language: 'Language',
+      about: 'About, disclaimer and guidance', feedback: 'Send feedback', language: 'Language',
       offline: 'You are offline. This link needs an internet connection: ' },
     fa: { app: 'برنامه', open: 'باز کردن فهرست ابزارها', close: 'بستن فهرست', tools: 'ابزارها', home: 'صفحه اصلی', tool: 'ابزار',
-      about: 'درباره برنامه، سلب مسئولیت و راهنما', language: 'زبان',
+      about: 'درباره برنامه، سلب مسئولیت و راهنما', feedback: 'ارسال نظر', language: 'زبان',
       offline: 'به اینترنت وصل نیستید. این پیوند به اینترنت نیاز دارد: ' }
   };
   var lang = 'en';
@@ -96,7 +96,8 @@
       }).join('') + '</div>' : '') +
       '<nav aria-label="' + T.tools + '"><ul>' + item('index.html', T.home, '', isHome) + '</ul><ul>' +
       app.tools.map(function (t) { return item('tools/' + t.id + '/index.html', t.title, t.n, t.n === tool); }).join('') +
-      '</ul><ul>' + item('about.html', T.about, '', root.hasAttribute('data-poc-about')) + '</ul></nav>' +
+      '</ul><ul>' + item('about.html', T.about, '', root.hasAttribute('data-poc-about')) +
+      (app.feedback ? '<li><a href="' + esc(app.feedback) + '"><span>' + T.feedback + '</span></a></li>' : '') + '</ul></nav>' +
       '<footer>' + esc(pick(app.copyright)) + '</footer>';
   }
   drawMenu();

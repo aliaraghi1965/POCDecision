@@ -55,8 +55,8 @@ ${(t.tabs || []).map(b => `<section id="view-${b.k}" data-tab="${b.t}" hidden>${
 <li>[[<b>Yellow, call the physician:</b> at least one finding marked "Call physician" and none in red.||<b>زرد، تماس با پزشک:</b> دست‌کم یک یافته با برچسب «تماس با پزشک» و بدون مورد قرمز.]]</li>
 <li>[[<b>Green, continue and reassess:</b> everything needed is entered, the last box is ticked and nothing was found.||<b>سبز، ادامه و ارزیابی مجدد:</b> همه موارد لازم وارد شده، کادر آخر علامت خورده و یافته‌ای وجود ندارد.]]</li></ul>
 <p>[[A small number beside an item is its source below. Items without one follow common ICU practice.||عدد کوچک کنار هر مورد، شماره منبع آن در فهرست زیر است. موارد بدون شماره بر پایه روش رایج ICU هستند.]]</p></div>
-<div class="card amb"><h2>[[For the reviewer: choices that need your judgment||برای بازبین: مواردی که به قضاوت شما نیاز دارد]]</h2>
-<p>[[These are not taken word for word from a guideline. This box comes out once the tool is approved.||این موارد عیناً از راهنماها گرفته نشده‌اند. پس از تأیید ابزار، این کادر حذف می‌شود.]]</p>
+<div class="card amb"><h2>[[Limits chosen by judgment||حدودی که بر پایه قضاوت بالینی انتخاب شده‌اند]]</h2>
+<p>[[These are not taken word for word from a guideline. Your orders and unit protocol come first.||این موارد عیناً از راهنماها گرفته نشده‌اند. دستور پزشک و پروتکل بخش شما اولویت دارد.]]</p>
 <ul>${t.review.map(r => `<li>${r}</li>`).join('\n')}</ul></div>
 <div class="card nav"><h2>[[References||منابع]]</h2><ol class="refs" dir="ltr" lang="en">${t.refs.map(r => `<li>${r}</li>`).join('\n')}</ol></div>
 </section>

@@ -1,7 +1,7 @@
 // After an upload: wait for Apple to finish processing the build, then share it with the
 // TestFlight group that has the public link, and send it to Beta App Review when needed.
 // Usage: node scripts/ios/testflight.mjs <ascAppId> <buildNumber>
-import { appendFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync } from 'node:fs';
 import { get, patch, post, sleep } from './asc.mjs';
 
 const [appId, buildNumber] = process.argv.slice(2);
@@ -35,6 +35,26 @@ if (process.env.NOTES) {
   } catch (e) {
     console.log(`::warning::Could not set "What to test": ${e.message}`);
   }
+}
+
+// Test information Apple needs before outside testers can join. An app that keeps it in testflight.json
+// gets it filled in here; the reviewer's contact person is copied from the account's other app.
+if (existsSync('testflight.json')) {
+  const info = JSON.parse(readFileSync('testflight.json', 'utf8'));
+  const attributes = { feedbackEmail: info.feedbackEmail, description: info.description };
+  const loc = (await get(`/apps/${appId}/betaAppLocalizations`)).data.find((l) => l.attributes.locale === 'en-US');
+  if (loc) await patch(`/betaAppLocalizations/${loc.id}`, { data: { type: 'betaAppLocalizations', id: loc.id, attributes } });
+  else await post('/betaAppLocalizations', { data: { type: 'betaAppLocalizations', attributes: { locale: 'en-US', ...attributes }, relationships: { app: { data: { type: 'apps', id: appId } } } } });
+
+  const review = (await get(`/apps/${appId}/betaAppReviewDetail`)).data;
+  const change = { notes: info.reviewNotes, demoAccountRequired: false };
+  if (!review.attributes.contactPhone) {
+    const other = (await get(`/apps?filter[bundleId]=${info.copyReviewContactFrom}`)).data[0];
+    const from = other && (await get(`/apps/${other.id}/betaAppReviewDetail`)).data.attributes;
+    for (const k of ['contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail']) if (from?.[k]) change[k] = from[k];
+  }
+  await patch(`/betaAppReviewDetails/${review.id}`, { data: { type: 'betaAppReviewDetails', id: review.id, attributes: change } });
+  console.log('Test information is filled in.');
 }
 
 const groups = await get(`/apps/${appId}/betaGroups?limit=50`);

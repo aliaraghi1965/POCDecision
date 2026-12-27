@@ -163,7 +163,8 @@ jobs:
       - name: Share with TestFlight testers
         env:
           NOTES: ${{ inputs.notes }}
-        run: node scripts/ios/testflight.mjs "${{ steps.asc.outputs.app_id }}" "$BUILD_NUMBER"
+        working-directory: ${{ env.APP_DIR }}
+        run: node "$GITHUB_WORKSPACE/scripts/ios/testflight.mjs" "${{ steps.asc.outputs.app_id }}" "$BUILD_NUMBER"
 
       - name: Remove the temporary signing certificate
         if: always()

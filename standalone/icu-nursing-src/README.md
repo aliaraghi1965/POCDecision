@@ -22,7 +22,7 @@ Helpers: `RN.h` (pair to HTML), `RN.t` (pair to plain text), `RN.num(id,lo,hi)`,
   Farsi drug names carry the English generic name beside them. Write "under" or ≤, not a raw `<`.
 - Say "physician" / "پزشک", never "provider". Anything needing an order says "per order or protocol".
 - Number fields: `type="text" inputmode="decimal|numeric" dir="ltr"`. Every field needs an id.
-- Green only when everything needed is entered and checked. List non-guideline choices in the reviewer box.
+- Green only when everything needed is entered and checked. List non-guideline choices in the "Limits chosen by judgment" box.
 
 ## Language
 - Starts from `<html data-start-lang="fa">`, else `?lang=fa`, else localStorage `icurn-lang`, else English.
