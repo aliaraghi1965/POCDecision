@@ -1,0 +1,90 @@
+<!-- wp:html -->
+<style>
+#rnhub{--navy:#17324d;--deep:#112d47;--teal:#176b87;--ink:#28405a;--mute:#546b82;--line:#d5e1ea;color:var(--ink);font-size:17px;line-height:1.6;max-width:1428px;margin:0 auto}
+#rnhub *{box-sizing:border-box}
+#rnhub .v{display:none}#rnhub[data-lang=en] .v.en,#rnhub[data-lang=fa] .v.fa{display:block}
+#rnhub .v.fa{direction:rtl;text-align:right;font-family:Vazirmatn,"Segoe UI",Tahoma,"Geeza Pro","Noto Naskh Arabic","Noto Sans Arabic",sans-serif;line-height:1.95}
+#rnhub h1,#rnhub h2,#rnhub h3{color:var(--navy);margin:0;line-height:1.25}
+#rnhub .fa h1,#rnhub .fa h2,#rnhub .fa h3{font-family:inherit;letter-spacing:0;line-height:1.6}
+#rnhub h1{font-size:clamp(2rem,4.4vw,3.2rem)}#rnhub h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:44px 0 16px}#rnhub h3{font-size:1.2rem}
+#rnhub p{margin:0}
+#rnhub .kick{color:var(--teal);font-weight:700;margin-bottom:6px}
+#rnhub .langs{display:inline-flex;border:1px solid var(--teal);border-radius:8px;overflow:hidden;margin-bottom:28px;direction:ltr}
+#rnhub .langs button{font-family:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 22px;border:0;background:#fff;color:var(--teal);cursor:pointer}
+#rnhub .langs button[aria-pressed=true]{background:var(--teal);color:#fff}
+#rnhub button:focus-visible,#rnhub a:focus-visible{outline:3px solid #d69a2d;outline-offset:2px}
+#rnhub .up{display:inline-block;color:var(--teal);font-weight:600;margin-bottom:10px;font-size:.95rem}
+#rnhub .lead{font-size:1.2rem;color:var(--mute);max-width:62ch;margin-top:16px}
+#rnhub .safe{background:#fff8e8;color:#5b4a20;border-radius:8px;padding:16px 20px;margin-top:26px;font-size:.95rem}
+#rnhub .ans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#rnhub .ans div{border-radius:10px;padding:18px 20px;color:#fff}
+#rnhub .ans b{display:block;font-size:1.1rem}
+#rnhub .g{background:#1d7a45}#rnhub .ans .y{background:#ffd257;color:#3d2b00}#rnhub .r{background:#b92b2b}
+#rnhub .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:14px}
+#rnhub .tool{display:flex;flex-direction:column;gap:8px;background:var(--deep);color:#dbe7f1;border-radius:12px;padding:22px;text-decoration:none;font-size:1rem}
+#rnhub .tool h3{color:#fff}#rnhub .tool .n{color:#8fd0e3;font-weight:700;font-size:.95rem}
+#rnhub .tool .go{margin-top:auto;padding-top:8px;font-weight:700;color:#fff}
+#rnhub a.tool:hover{background:#1a4263}
+#rnhub .soon{background:#f1f7fa;color:var(--mute);border:1px solid var(--line)}
+#rnhub .soon h3{color:var(--navy)}#rnhub .soon .n{color:var(--teal)}#rnhub .soon .go{color:var(--mute);font-weight:600}
+#rnhub .disc{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:.92rem;color:var(--mute)}
+@media(max-width:700px){#rnhub .ans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="rnhub" class="alignwide" data-lang="en">
+<div class="langs" role="group" aria-label="Language / زبان"><button type="button" data-l="en" lang="en" aria-pressed="true">English</button><button type="button" data-l="fa" lang="fa" aria-pressed="false">فارسی</button></div>
+<div class="v en" lang="en">
+<a class="up" href="/poc-decision/">← All POC Decision tools</a>
+<h1>ICU RN POC Decision</h1>
+<p class="lead">Bedside decision support for critical care nurses. Each tool asks three things: what am I seeing, what can I do now, and when do I call?</p>
+<div class="safe"><strong>Safety first:</strong> These tools are educational. They do not replace your assessment, your unit's policies, your scope of practice or a physician's orders. If you are worried, call, whatever a tool shows. If there is no pulse or no normal breathing, start CPR and call a code.</div>
+<h2>Every pathway ends in one of three answers</h2>
+<div class="ans"><div class="g"><b>Continue and reassess</b>Keep to the plan and set the next check.</div><div class="y"><b>Call the physician</b>Call now, stay close and reassess.</div><div class="r"><b>Call rapid response</b>Get help to the bedside now.</div></div>
+<h2>Nursing tools</h2>
+<div class="grid">
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/deterioration-escalation/"><span class="n">01</span><h3>Deterioration &amp; Escalation</h3><p>Early warning score, red flags by body system, when to call, and an SBAR script to read on the phone.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/drips-titration/"><span class="n">02</span><h3>Drips &amp; Titration</h3><p>Dose and pump-rate calculators, titration within the ordered range, compatibility and extravasation steps.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/sedation-pain-delirium/"><span class="n">03</span><h3>Sedation, Pain &amp; Delirium</h3><p>RASS, CPOT and CAM-ICU, with safety screens for awakening and breathing trials.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/ventilator-airway/"><span class="n">04</span><h3>Ventilator &amp; Airway</h3><p>Alarm troubleshooting, desaturation steps, suctioning, proning checks, and tube or trach emergencies.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/hemodynamics-lines/"><span class="n">05</span><h3>Hemodynamics &amp; Lines</h3><p>Arterial line leveling, waveform problems and central line care.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/sepsis-shock/"><span class="n">06</span><h3>Sepsis &amp; Shock</h3><p>Timed bundle checklist and perfusion checks.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/neuro-checks/"><span class="n">07</span><h3>Neuro Checks</h3><p>GCS, pupils, stroke scale and signs of rising intracranial pressure.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/labs-electrolytes-glucose/"><span class="n">08</span><h3>Labs, Electrolytes &amp; Glucose</h3><p>Critical values, replacement checks and insulin safety.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/prevention/"><span class="n">09</span><h3>Preventing ICU Harm</h3><p>Pressure injury, falls, CLABSI, CAUTI, VAP and early mobility.</p><span class="go">Open tool →</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/devices/"><span class="n">10</span><h3>Bedside Devices</h3><p>CRRT, chest tubes and temporary pacing.</p><span class="go">Open tool →</span></a>
+</div>
+<p class="disc">For registered nurses caring for critically ill adults. Where a step needs an order, follow the order or your unit's protocol. Scope of practice differs by state, country and employer. Nothing you enter is stored or sent. Do not enter patient names or record numbers.</p>
+</div>
+<div class="v fa" lang="fa">
+<a class="up" href="/poc-decision/">→ همهٔ ابزارهای POC Decision</a>
+<p class="kick" lang="en">ICU RN POC Decision</p>
+<h1>ابزارهای تصمیم‌گیری بالینی پرستاران ICU</h1>
+<p class="lead">پشتیبان تصمیم‌گیری بر بالین بیمار برای پرستاران مراقبت‌های ویژه. هر ابزار سه پرسش دارد: چه می‌بینم، اکنون چه کاری از من برمی‌آید، و چه زمانی باید تماس بگیرم؟</p>
+<div class="safe"><strong>ایمنی در اولویت است:</strong> این ابزارها آموزشی هستند و جایگزین ارزیابی شما، مقررات بخش، محدودهٔ وظایف حرفه‌ای شما یا دستور پزشک نیستند. اگر نگران بیمار هستید، هر نتیجه‌ای که ابزار نشان دهد، تماس بگیرید. اگر بیمار نبض ندارد یا تنفس طبیعی ندارد، احیای قلبی‌ریوی (CPR) را شروع کنید و کد احیا را اعلام کنید.</div>
+<h2>هر مسیر به یکی از این سه پاسخ می‌رسد</h2>
+<div class="ans"><div class="g"><b>ادامه و ارزیابی مجدد</b>برنامهٔ درمان را ادامه دهید و زمان ارزیابی بعدی را مشخص کنید.</div><div class="y"><b>تماس با پزشک</b>همین حالا تماس بگیرید، کنار بیمار بمانید و دوباره ارزیابی کنید.</div><div class="r"><b>فراخوان تیم واکنش سریع</b>همین حالا کمک را به بالین بیمار بخواهید.</div></div>
+<h2>ابزارهای پرستاری</h2>
+<div class="grid">
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/deterioration-escalation/?lang=fa"><span class="n">۰۱</span><h3>بدحال شدن بیمار و درخواست کمک</h3><p>امتیاز هشدار زودهنگام، علائم خطر در هر دستگاه بدن، زمان تماس، و متن آمادهٔ SBAR برای تماس تلفنی.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/drips-titration/?lang=fa"><span class="n">۰۲</span><h3>انفوزیون‌ها و تنظیم دوز</h3><p>محاسبهٔ دوز و سرعت پمپ، تیتراسیون در محدودهٔ دستور پزشک، سازگاری داروها و اقدامات هنگام نشت دارو به بافت.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/sedation-pain-delirium/?lang=fa"><span class="n">۰۳</span><h3>آرام‌بخشی، درد و دلیریوم</h3><p>RASS، ‏CPOT و CAM-ICU، همراه با غربالگری ایمنی پیش از آزمون بیداری و آزمون تنفس خودبه‌خودی.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/ventilator-airway/?lang=fa"><span class="n">۰۴</span><h3>ونتیلاتور و راه هوایی</h3><p>بررسی آلارم‌ها، اقدامات هنگام افت اکسیژن، ساکشن، کنترل‌های وضعیت دمر، و اورژانس‌های لولهٔ تراشه و تراکئوستومی.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/hemodynamics-lines/?lang=fa"><span class="n">۰۵</span><h3>همودینامیک و مسیرهای عروقی</h3><p>هم‌سطح کردن ترانسدیوسر شریانی، مشکلات شکل موج و مراقبت از کاتتر ورید مرکزی.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/sepsis-shock/?lang=fa"><span class="n">۰۶</span><h3>سپسیس و شوک</h3><p>چک‌لیست زمان‌دار اقدامات سپسیس و بررسی خون‌رسانی بافتی.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/neuro-checks/?lang=fa"><span class="n">۰۷</span><h3>بررسی عصبی</h3><p>GCS، مردمک‌ها، مقیاس سکتهٔ مغزی و علائم افزایش فشار داخل جمجمه.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/labs-electrolytes-glucose/?lang=fa"><span class="n">۰۸</span><h3>آزمایش‌ها، الکترولیت‌ها و قند خون</h3><p>مقادیر بحرانی، کنترل‌های جایگزینی الکترولیت و ایمنی انسولین.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/prevention/?lang=fa"><span class="n">۰۹</span><h3>پیشگیری از آسیب در ICU</h3><p>زخم فشاری، سقوط، CLABSI، ‏CAUTI، ‏VAP و تحرک زودهنگام.</p><span class="go">باز کردن ابزار ←</span></a>
+<a class="tool" href="/poc-decision/icu-rn-poc-decision/devices/?lang=fa"><span class="n">۱۰</span><h3>دستگاه‌های بالین</h3><p>CRRT، چست‌تیوب و پیس‌میکر موقت.</p><span class="go">باز کردن ابزار ←</span></a>
+</div>
+<p class="disc">ویژهٔ پرستارانی که از بیماران بزرگسال بدحال مراقبت می‌کنند. هر جا اقدامی به دستور نیاز دارد، طبق دستور پزشک یا پروتکل بخش عمل کنید. محدودهٔ وظایف پرستاری در هر کشور، ایالت و مرکز درمانی متفاوت است. هیچ‌یک از اطلاعاتی که وارد می‌کنید ذخیره یا ارسال نمی‌شود. نام بیمار یا شمارهٔ پرونده را وارد نکنید.</p>
+</div>
+</div>
+<script>
+(function(){
+var h=document.getElementById("rnhub"),b=h.querySelectorAll(".langs button");
+function set(l,push){h.setAttribute("data-lang",l);b.forEach(function(x){x.setAttribute("aria-pressed",String(x.getAttribute("data-l")===l))});
+if(push){var u=new URL(location.href);if(l==="fa")u.searchParams.set("lang","fa");else u.searchParams.delete("lang");history.replaceState(null,"",u)}}
+b.forEach(function(x){x.addEventListener("click",function(){set(x.getAttribute("data-l"),true)})});
+if(new URLSearchParams(location.search).get("lang")==="fa")set("fa");
+})();
+</script>
+<!-- /wp:html -->
