@@ -1,0 +1,160 @@
+name: Publish AI VentSync for iPhone to TestFlight
+
+# AI VentSync is a separate app by the same owner. Its code is in the private repository
+# aliaraghi1965/ai-ventsync-app; this workflow is here only because this repository already holds
+# the App Store Connect key. It takes the finished, unsigned app from aliaraghi1965/ai-ventsync
+# (branch iphone-unsigned), checks that it is exactly the expected file, signs it, uploads it to
+# App Store Connect and shares it with that app's own "Colleagues" TestFlight group.
+# It does not build or change ICU POC Decision.
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of AI-VentSync-unsigned.zip
+        type: string
+        required: true
+      notes:
+        description: What changed in this build (shown to testers)
+        type: string
+        default: First test build of AI VentSync.
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-ios
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    name: Sign and upload AI VentSync
+    runs-on: macos-26
+    timeout-minutes: 60
+    env:
+      ASC_KEY_PATH: ${{ github.workspace }}/../private_keys/AuthKey.p8
+      SIGN_DIR: ${{ github.workspace }}/../signing
+      APP_DIR: ${{ github.workspace }}/../ai-ventsync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+
+      - name: Get the unsigned app and check it
+        env:
+          SHA256: ${{ inputs.sha256 }}
+        run: |
+          mkdir -p "$APP_DIR" && cd "$APP_DIR"
+          curl -fsSL -o app.zip https://raw.githubusercontent.com/aliaraghi1965/ai-ventsync/iphone-unsigned/AI-VentSync-unsigned.zip
+          echo "$SHA256  app.zip" | shasum -a 256 -c -
+          mkdir Payload && ditto -x -k app.zip Payload
+          # The scripts in scripts/ios read the app's ID and name from this file in the current folder.
+          echo '{"appId":"app.aiventsync.mobile","appName":"AI VentSync"}' > capacitor.config.json
+          test "$(plutil -extract CFBundleIdentifier raw Payload/App.app/Info.plist)" = app.aiventsync.mobile
+          echo "BUILD_NUMBER=$(plutil -extract CFBundleVersion raw Payload/App.app/Info.plist)" >> "$GITHUB_ENV"
+
+      - name: Install the App Store Connect key
+        env:
+          S1: ${{ secrets.APPSTORE_KEY_ID }}
+          S2: ${{ secrets.APPSTORE_ISSUER_ID }}
+          S3: ${{ secrets.APPSTORE_API_KEY }}
+        run: |
+          mkdir -p "$(dirname "$ASC_KEY_PATH")" "$SIGN_DIR" ~/.appstoreconnect/private_keys
+          # Sort the three secrets by what they look like, so a value pasted into the wrong
+          # secret still works, and rebuild a clean PEM file from the key text.
+          node -e '
+            const fs = require("fs");
+            const vals = [["APPSTORE_KEY_ID", process.env.S1], ["APPSTORE_ISSUER_ID", process.env.S2], ["APPSTORE_API_KEY", process.env.S3]]
+              .map(([n, v]) => [n, (v || "").trim()]);
+            for (const [n, v] of vals) console.log(`${n}: ${v.length} characters`);
+            const pick = (test) => (vals.find(([, v]) => test(v)) || [])[1];
+            const keyText = pick((v) => v.length > 100);
+            const keyId = pick((v) => /^[A-Z0-9]{10}$/.test(v)) || "3XA729B26R"; // ID of the "GitHub ICU POC Decision" key (not secret on its own)
+            const issuer = pick((v) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v));
+            const missing = [!keyText && "the key text (.p8 file contents)", !keyId && "the 10-character Key ID", !issuer && "the Issuer ID"].filter(Boolean);
+            if (missing.length) { console.log(`::error::Missing from the repository secrets: ${missing.join(", ")}.`); process.exit(1); }
+            const body = keyText.replace(/\\n/g, "\n").replace(/-----(BEGIN|END)[^-]*-----/g, "").replace(/[^A-Za-z0-9+\/=]/g, "");
+            const pem = "-----BEGIN PRIVATE KEY-----\n" + body.match(/.{1,64}/g).join("\n") + "\n-----END PRIVATE KEY-----\n";
+            try { require("crypto").createPrivateKey(pem); } catch (e) { console.log("::error::The key text is not a readable .p8 key. Paste the whole text of the AuthKey file, including the BEGIN and END lines."); process.exit(1); }
+            fs.writeFileSync(process.env.ASC_KEY_PATH, pem);
+            fs.copyFileSync(process.env.ASC_KEY_PATH, `${process.env.HOME}/.appstoreconnect/private_keys/AuthKey_${keyId}.p8`);
+            fs.appendFileSync(process.env.GITHUB_ENV, `ASC_KEY_ID=${keyId}\nASC_ISSUER_ID=${issuer}\n`);
+            console.log("The App Store Connect key reads correctly.");
+          '
+
+      - name: Check the app is set up in App Store Connect
+        id: asc
+        run: cd "$APP_DIR" && node "$GITHUB_WORKSPACE/scripts/ios/prepare.mjs"
+
+      - name: Sign
+        run: |
+          cd "$APP_DIR"
+          node "$GITHUB_WORKSPACE/scripts/ios/signing.mjs" create "$SIGN_DIR"
+          KC="$RUNNER_TEMP/signing.keychain-db"
+          security create-keychain -p ci "$KC"
+          security set-keychain-settings -lut 7200 "$KC"
+          security unlock-keychain -p ci "$KC"
+          security list-keychains -d user -s "$KC" $(security list-keychains -d user | tr -d '"')
+          security import "$SIGN_DIR/dist.p12" -k "$KC" -P ci -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KC" >/dev/null
+          ID=$(security find-identity -p codesigning "$KC" | awk '/Distribution/ {print $2; exit}')
+          test -n "$ID"
+          security cms -D -i "$SIGN_DIR/app.mobileprovision" > "$SIGN_DIR/profile.plist"
+          plutil -extract Entitlements xml1 -o "$SIGN_DIR/entitlements.plist" "$SIGN_DIR/profile.plist"
+          cp "$SIGN_DIR/app.mobileprovision" Payload/App.app/embedded.mobileprovision
+          find Payload/App.app/Frameworks -maxdepth 1 \( -name '*.framework' -o -name '*.dylib' \) -print0 2>/dev/null |
+            xargs -0 -n1 codesign --force --timestamp=none --keychain "$KC" --sign "$ID"
+          codesign --force --timestamp=none --keychain "$KC" --sign "$ID" --entitlements "$SIGN_DIR/entitlements.plist" Payload/App.app
+          codesign --verify --deep --strict --verbose=2 Payload/App.app
+          ditto -c -k --keepParent Payload AI-VentSync.ipa
+
+      - name: Upload to App Store Connect
+        run: xcrun altool --upload-app -f "$APP_DIR/AI-VentSync.ipa" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      # Apple's beta review needs a contact and a description. The contact is copied from
+      # ICU POC Decision, and only if AI VentSync has none yet. Nothing personal is printed.
+      - name: Fill in the test information
+        env:
+          ASC_APP_ID: ${{ steps.asc.outputs.app_id }}
+        run: |
+          cat > "$APP_DIR/info.mjs" <<'JS'
+          const { get, post, patch } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/ios/asc.mjs`);
+          const appId = process.env.ASC_APP_ID;
+          try {
+            const other = (await get('/apps?filter[bundleId]=org.aliaraghimd.pocdecision')).data[0];
+            const mine = (await get(`/apps/${appId}/betaAppReviewDetail`)).data;
+            if (other && !mine.attributes.contactEmail) {
+              const a = (await get(`/apps/${other.id}/betaAppReviewDetail`)).data.attributes;
+              await patch(`/betaAppReviewDetails/${mine.id}`, { data: { type: 'betaAppReviewDetails', id: mine.id, attributes: {
+                contactFirstName: a.contactFirstName, contactLastName: a.contactLastName, contactPhone: a.contactPhone, contactEmail: a.contactEmail,
+                demoAccountRequired: false,
+                notes: 'No sign-in. The calculators, blood gas interpretation, PDF report and Learning review work without any code. The two AI tools need a beta access code from the developer.' } } });
+              console.log('Filled in the beta review contact from the other app.');
+            }
+            const locs = (await get(`/apps/${appId}/betaAppLocalizations`)).data;
+            if (!locs.some((l) => l.attributes.description && l.attributes.feedbackEmail)) {
+              const theirs = other ? (await get(`/apps/${other.id}/betaAppLocalizations`)).data.find((l) => l.attributes.feedbackEmail) : null;
+              const attributes = { description: 'Ventilator calculators, blood gas interpretation and waveform analysis for licensed clinicians. A teaching tool and point-of-care decision assistance only. Developed by Ali Araghi, MD.',
+                feedbackEmail: theirs?.attributes.feedbackEmail };
+              const en = locs.find((l) => l.attributes.locale.startsWith('en'));
+              if (en) await patch(`/betaAppLocalizations/${en.id}`, { data: { type: 'betaAppLocalizations', id: en.id, attributes } });
+              else await post('/betaAppLocalizations', { data: { type: 'betaAppLocalizations', attributes: { locale: 'en-US', ...attributes }, relationships: { app: { data: { type: 'apps', id: appId } } } } });
+              console.log('Filled in the beta test description.');
+            }
+          } catch (e) {
+            console.log(`::warning::Test information was not filled in: ${e.message}`);
+          }
+          JS
+          node "$APP_DIR/info.mjs"
+
+      - name: Share with TestFlight testers
+        env:
+          NOTES: ${{ inputs.notes }}
+          ASC_APP_ID: ${{ steps.asc.outputs.app_id }}
+        run: node scripts/ios/testflight.mjs "$ASC_APP_ID" "$BUILD_NUMBER"
+
+      - name: Remove the temporary signing certificate
+        if: always()
+        run: |
+          [ -d "$SIGN_DIR" ] && node scripts/ios/signing.mjs cleanup "$SIGN_DIR" || true
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -rf "$SIGN_DIR" "$(dirname "$ASC_KEY_PATH")" ~/.appstoreconnect
