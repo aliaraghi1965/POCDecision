@@ -25,6 +25,10 @@ jobs:
           npm i --no-save playwright@1
           npx playwright install --with-deps chromium
           node tests/offline-check.mjs --shots shots
+      - name: Nursing app, English and Farsi
+        run: |
+          npm run nursing:build
+          node tests/offline-check-nursing.mjs --shots shots/icu-rn
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: screenshots, path: shots }
@@ -48,10 +52,21 @@ jobs:
         with:
           name: ICU-POC-Decision-Android-test
           path: ICU-POC-Decision-test.apk
+      - name: Nursing app
+        run: |
+          npm run nursing:android
+          (cd nursing/android && ./gradlew assembleDebug)
+          cp nursing/android/app/build/outputs/apk/debug/app-debug.apk ICU-RN-POC-Decision-test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ICU-RN-POC-Decision-Android-test
+          path: ICU-RN-POC-Decision-test.apk
 
   ios:
     name: iOS simulator build
     needs: web
+    # Apple requires Xcode 27 from April 2027: change this to xcode-27 before then. On 2026-12-27
+    # GitHub had no xcode-27 machine free for this repository, so builds stay on macos-26 for now.
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -59,9 +74,17 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run cap:sync -- ios
+      - run: xcodebuild -version
       - name: Build for the simulator (unsigned)
         working-directory: ios/App
         run: |
+          xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Nursing app (unsigned)
+        run: |
+          npm run nursing:ios
+          cd nursing/ios/App
           xcodebuild -workspace App.xcworkspace -scheme App -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build CODE_SIGNING_ALLOWED=NO build

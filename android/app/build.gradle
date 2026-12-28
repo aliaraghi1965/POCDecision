@@ -16,8 +16,23 @@ android {
             ignoreAssetsPattern '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // A lasting signing key, when the build is given one, so that an update installs over the old version.
+    // Android refuses an update signed with a different key. See "Installing the app" in README.md.
+    def keystore = System.getenv('ANDROID_KEYSTORE_FILE')
+    signingConfigs {
+        if (keystore) {
+            lasting {
+                storeFile file(keystore)
+                storeType 'PKCS12'
+                storePassword 'android'
+                keyAlias 'poc'
+                keyPassword 'android'
+            }
+        }
+    }
     buildTypes {
         release {
+            if (keystore) signingConfig signingConfigs.lasting
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

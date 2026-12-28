@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-poc-home>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{APP_NAME}}</title>
+<link rel="stylesheet" href="app/fonts.css">
+<link rel="stylesheet" href="app/shell.css">
+<link rel="stylesheet" href="app/home.css">
+<link rel="stylesheet" href="app/nursing.css">
+</head>
+<body>
+<dialog class="accept" aria-labelledby="accept-en accept-fa">
+  <div class="home-langs" role="group" aria-label="Language / زبان">
+    <button type="button" lang="en" data-pocapp-lang="en">English</button>
+    <button type="button" lang="fa" data-pocapp-lang="fa">فارسی</button>
+  </div>
+  <div class="en" lang="en" dir="ltr">
+    <h2 id="accept-en">Before you start</h2>
+    <p><b>This is a beta test version for qualified health professionals. It is still being tested and may contain errors.</b></p>
+    <ul>
+      <li>Do not base patient care on it alone. It does not make a diagnosis or prescribe treatment.</li>
+      <li>It does not replace your assessment, physician orders, hospital policy or professional judgment. Clinical decisions remain the responsibility of the treating team.</li>
+      <li>If you are worried about a patient, call, whatever the app shows.</li>
+      <li>Do not enter patient names or record numbers.</li>
+    </ul>
+  </div>
+  <div class="fa" lang="fa" dir="rtl">
+    <h2 id="accept-fa">پیش از شروع</h2>
+    <p><b>این نسخه آزمایشی (بتا) ویژه متخصصان سلامت است. هنوز در حال آزمایش است و ممکن است خطا داشته باشد.</b></p>
+    <ul>
+      <li>مراقبت از بیمار را فقط بر پایه این برنامه انجام ندهید. این برنامه تشخیص نمی‌دهد و درمان تجویز نمی‌کند.</li>
+      <li>جای ارزیابی شما، دستور پزشک، سیاست بیمارستان یا قضاوت حرفه‌ای را نمی‌گیرد. مسئولیت تصمیم بالینی با تیم درمان است.</li>
+      <li>اگر نگران بیمار هستید، تماس بگیرید؛ هر چه برنامه نشان دهد.</li>
+      <li>نام بیمار یا شماره پرونده را وارد نکنید.</li>
+    </ul>
+  </div>
+  <button type="button" class="accept-ok"><span class="en" lang="en">I understand and agree</span><span class="fa" lang="fa">خواندم و می‌پذیرم</span></button>
+</dialog>
+<main class="home">
+  <img class="home-photo" src="app/img/home.jpg" alt="An ICU nurse at the bedside of a ventilated patient, drawing from an arterial line">
+  <section class="home-text">
+    <div class="home-langs" role="group" aria-label="Language / زبان">
+      <button type="button" lang="en" data-pocapp-lang="en">English</button>
+      <button type="button" lang="fa" data-pocapp-lang="fa">فارسی</button>
+    </div>
+    <h1 lang="en" dir="ltr">{{APP_NAME}} <span class="beta">Beta</span></h1>
+    <p class="home-lede"><span class="en" lang="en">For ICU nurses: what am I seeing, what can I do now, and when do I call? {{TOOL_COUNT}} tools, all working offline.</span><span class="fa" lang="fa">برای پرستاران ICU: چه می‌بینم، همین حالا چه کاری می‌توانم انجام دهم و چه زمانی باید تماس بگیرم؟ {{TOOL_COUNT_FA}} ابزار، همه بدون اینترنت.</span></p>
+    <button class="home-open" type="button" data-pocapp-menu><span class="en" lang="en">Choose a tool</span><span class="fa" lang="fa">انتخاب ابزار</span></button>
+    <aside class="desktop" aria-labelledby="desktop-en desktop-fa">
+      <h2 id="desktop-en" class="en" lang="en">At a work station? Use the desktop version</h2>
+      <h2 id="desktop-fa" class="fa" lang="fa">پشت کامپیوتر هستید؟ از نسخه دسکتاپ استفاده کنید</h2>
+      <p><span class="en" lang="en">Open this address on your work computer and bookmark it:</span><span class="fa" lang="fa">این نشانی را در کامپیوتر محل کار باز کنید و آن را نشانک (Bookmark) کنید:</span></p>
+      <a class="desktop-url" dir="ltr" href="https://aliaraghimd.org/poc-decision/icu-rn-poc-decision/">aliaraghimd.org/poc-decision<wbr><span style="white-space:nowrap">/icu-rn-poc-decision/</span></a>
+      <a class="desktop-mail" href="mailto:?subject=ICU%20RN%20POC%20Decision%2C%20desktop%20version&amp;body=https%3A%2F%2Faliaraghimd.org%2Fpoc-decision%2Ficu-rn-poc-decision%2F"><span class="en" lang="en">Email the link to myself</span><span class="fa" lang="fa">ارسال نشانی به ایمیل خودم</span></a>
+    </aside>
+    <p class="home-note"><span class="en" lang="en">For registered nurses. These tools support, and do not replace, your assessment, physician orders and unit protocols. If you are worried, call. <a href="about.html">Full disclaimer and guidance</a></span><span class="fa" lang="fa">ویژه پرستاران. این ابزارها پشتیبان ارزیابی شما، دستور پزشک و پروتکل بخش هستند و جای آن‌ها را نمی‌گیرند. اگر نگران بیمار هستید، تماس بگیرید. <a href="about.html">متن کامل سلب مسئولیت و راهنما</a></span></p>
+  </section>
+  <footer class="home-foot">
+    <p class="home-copy"><span class="en" lang="en">{{COPYRIGHT_EN}}</span><span class="fa" lang="fa">{{COPYRIGHT_FA}}</span></p>
+    <p class="home-credit" lang="en" dir="ltr">Photo: <a href="https://commons.wikimedia.org/wiki/File:Clinicians_in_Intensive_Care_Unit.jpg">Calleamanecer, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, cropped and resized</p>
+  </footer>
+</main>
+<script src="app/tools.js"></script><script src="app/shell.js"></script><script src="app/accept.js"></script>
+</body>
+</html>

@@ -7,7 +7,11 @@
     "build": "node scripts/build-www.mjs",
     "build:strict": "node scripts/build-www.mjs --strict",
     "test": "node tests/offline-check.mjs",
-    "cap:sync": "npm run build && npx cap sync"
+    "cap:sync": "npm run build && npx cap sync",
+    "nursing:build": "node scripts/build-nursing.mjs",
+    "nursing:test": "node tests/offline-check-nursing.mjs",
+    "nursing:android": "npm run nursing:build && node scripts/nursing-native.mjs android && cd nursing && npx cap sync android",
+    "nursing:ios": "npm run nursing:build && node scripts/nursing-native.mjs ios && cd nursing && npx cap sync ios"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.10",
