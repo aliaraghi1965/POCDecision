@@ -86,6 +86,12 @@ await Promise.all(['en', 'fa'].map(async lang => {
       if (info.pics.length) problems.push(`pictures failed: ${info.pics}`);
       if (info.left) problems.push('unfinished template text on the page');
       if (info.draft) problems.push('still says it is a draft');
+      if (id === 'home') {
+        const url = 'https://aliaraghimd.org/poc-decision/icu-rn-poc-decision/';
+        if (!await page.locator(`.desktop a[href="${url}"]`).isVisible()) problems.push('the desktop version notice is missing');
+        const mail = await page.locator('.desktop-mail').getAttribute('href');
+        if (!decodeURIComponent(mail).endsWith('body=' + url)) problems.push('the email with the desktop address is wrong');
+      }
       if (info.provider) problems.push('says "provider"; Ali asked for "physician"');
       if (shots) await page.screenshot({ path: path.join(shots, `${lang}-${id}.png`) });
 
